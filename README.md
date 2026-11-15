@@ -324,147 +324,148 @@ a licence per faculty.
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 106 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 107 changes in total.
 
 ### Sunday 15 November 2026
 
-| Time | Change | Commit |
-|---|---|---|
-| 20:57 | README: change log with the date and time of every change (Cairo time) | `ed09199` |
-| 20:11 | Seven Mechatronics courses with their training data, models and results; full README | `e33bae2` |
-| 19:41 | My files in the Study Studio; the assistant is now called Rafiq | `962dafb` |
-| 19:21 | Header menus open above the page bars; the assistant keeps its conversation | `3b6e004` |
+| Time | Change |
+|---|---|
+| 20:57 | README change log: date and time only (Cairo time), the change is added before each commit |
+| 20:57 | README: change log with the date and time of every change (Cairo time) |
+| 20:11 | Seven Mechatronics courses with their training data, models and results; full README |
+| 19:41 | My files in the Study Studio; the assistant is now called Rafiq |
+| 19:21 | Header menus open above the page bars; the assistant keeps its conversation |
 
 ### Saturday 14 November 2026
 
-| Time | Change | Commit |
-|---|---|---|
-| 20:12 | Logs move from Excel to SQLite; chat assistant (layer 1, free intent router) | `ce5776e` |
-| 14:50 | Site visitors page (main admin): the 'Total site visits' card opens who visits — phone / tablet / laptop, system, browser, IP, country (inside or outside Egypt) and internet provider from the offline GeoIP2Fast database, busiest hours and the latest visits with search | `74388d5` |
-| 14:28 | Start page: no 'Please sign in' message just for opening it; the message shows only when Sign in is pressed with empty fields | `b3522aa` |
-| 14:11 | Design pass over the whole site: line icons for badges, notifications and quick search; one field style (Ask, chat, support, activity log, date and link fields); readable activity log; one empty-state block; quiz answers with letters and right/wrong animation; button ripple, card lift and sliding tab background; layout fixes (calendar month, studio list, header, one back button, phone cards) | `c34b4f8` |
-| 13:37 | One look for the whole site: line icons instead of emoji, one search field (icon, clear button), one drop-down style, one chip/tab style for filters and tabs | `a8f552e` |
-| 03:17 | Danger zone: schedule the deletion of chosen data or the whole site (sentence, choice, 10-second warning, security code, 3/24 h waiting period, cancel, closed page) | `ac87346` |
+| Time | Change |
+|---|---|
+| 20:12 | Logs move from Excel to SQLite; chat assistant (layer 1, free intent router) |
+| 14:50 | Site visitors page (main admin): the 'Total site visits' card opens who visits — phone / tablet / laptop, system, browser, IP, country (inside or outside Egypt) and internet provider from the offline GeoIP2Fast database, busiest hours and the latest visits with search |
+| 14:28 | Start page: no 'Please sign in' message just for opening it; the message shows only when Sign in is pressed with empty fields |
+| 14:11 | Design pass over the whole site: line icons for badges, notifications and quick search; one field style (Ask, chat, support, activity log, date and link fields); readable activity log; one empty-state block; quiz answers with letters and right/wrong animation; button ripple, card lift and sliding tab background; layout fixes (calendar month, studio list, header, one back button, phone cards) |
+| 13:37 | One look for the whole site: line icons instead of emoji, one search field (icon, clear button), one drop-down style, one chip/tab style for filters and tabs |
+| 03:17 | Danger zone: schedule the deletion of chosen data or the whole site (sentence, choice, 10-second warning, security code, 3/24 h waiting period, cancel, closed page) |
 
 ### Friday 13 November 2026
 
-| Time | Change | Commit |
-|---|---|---|
-| 14:49 | Data vault: entry only from the main admin's profile; person page with summary, course filter, tabs and icons; course filter on the people list | `baaf6ec` |
+| Time | Change |
+|---|---|
+| 14:49 | Data vault: entry only from the main admin's profile; person page with summary, course filter, tabs and icons; course filter on the people list |
 
 ### Thursday 12 November 2026
 
-| Time | Change | Commit |
-|---|---|---|
-| 20:49 | Data vault (main admin only, own password): every person with his account, activity, chats and all uploaded files; Excel per person and for all; copies of photo questions kept | `cd1081c` |
-| 20:30 | Ask with a photo: OCR (Tesseract, EN+AR) turns a picture of the question into text for the search and classifier | `895bd53` |
-| 20:10 | Final report PDF (docs/StudyMate_Final_Report.pdf), presentation numbers updated, old reports archived | `e62856e` |
-| 20:05 | Help page title key; ignore runtime json files | `f14b217` |
-| 20:02 | Data card: new dataset sizes; ignore slide image cache | `e18bec9` |
-| 20:01 | Weekly report: even course tiles, 2x2 totals on phones | `f387e10` |
-| 19:56 | Back arrow, weekly report dashboard per course/doctor, direct Colab upload; bigger test sets, student query variants, more labelled questions, leak-free threshold tuning | `afb7c8d` |
-| 19:48 | Register: required university code, hints only when rule broken, mandatory doctor department shown to admin | `15ff98b` |
-| 19:41 | Admin can delete registered students (one or many) with all their data | `ca14686` |
-| 18:57 | Register steps (student/doctor), doctor requests, chat requests + block, no guest, select-all perms, badge creator, editable threshold | `a52fbc9` |
-| 18:40 | Saved questions, study plan, announcements, weekly report and admin activity log | `6d99e35` |
-| 11:53 | Move the privacy/who-can-sign-in note from the login page to Help | `d0b229d` |
-| 11:35 | Clear message when the password is left empty on sign-in | `7701429` |
-| 11:19 | Simpler login page and responsive layout for phone, tablet and laptop | `228d289` |
-| 11:08 | Balanced admin/doctor home like the student home, centred menu in the bar for everyone | `8e54088` |
-| 11:04 | Read ticks in chat, doctor username, registered users list to make admins | `5191bf8` |
-| 10:57 | Consistency pass: opaque sticky bar, styled file pickers, no chat suggestions, cleaner staff chip, login polish | `5b622a1` |
-| 10:49 | Auto-pick best search model, chat files + close chat, one-row top bar, remove language tooltip and exam count | `24d25ad` |
-| 10:42 | Admins tab with name/username/password/permissions, tabs stay in the Content page, trio cards on admin home | `a0e90f6` |
-| 10:28 | Login page fits the window; cache CSS/JS for a week with a version stamp | `fa6976e` |
-| 10:22 | Staff UI: calendar in the right column, only Support inbox button, themed language menu, Exams/Badges/Doctors as Content tabs (no numbers), course menu on Data page; remove stray test course data/MUL9 | `f366761` |
-| 10:16 | Slide results: drop repeated header/footer, slide pictures, structured text, best sentence with show more, grouping and quick answer | `835c44a` |
-| 10:06 | Admin bar: search replaces Badges, language dropdown, calendar only on home as a large card, separate Admins card | `034d2a4` |
-| 09:54 | Limit the Calm Academic design to the top bar only | `10d9198` |
-| 09:53 | Calm Academic look site-wide: Inter type, labelled pill nav with SVG icons, search pill, softer cards and buttons | `fefae64` |
-| 09:36 | Keep the hidden models page out of the quick search | `97427a5` |
-| 09:36 | Top-bar quick search, remove students icon from the bar, remove doctors/students export links and the dice icon | `51d9416` |
-| 09:29 | True/false detection, question-type counts, upload progress bar, new login page, confusion matrix for automatic evaluation, admins card, message buttons | `764b27b` |
-| 09:08 | Read text inside slide pictures (OCR), import Colab notebook results on the models page, improvement advice | `327a3bf` |
-| 02:44 | Doctor insights: unanswered questions, spaced-repetition reviews, students who need attention (daily notice + remind) | `53090ab` |
-| 02:33 | Report: formal text-only cover, abstract, detailed contents, conclusion, appendices and references | `784cc7c` |
-| 02:25 | Professional project report (English for submission, Arabic copy) with screenshots, workflows and permissions | `8aaeccf` |
-| 02:07 | Add Arabic project report (PDF) | `2dba9a8` |
-| 02:05 | README with screenshots, DEPLOY and HANDOVER guides | `dc77931` |
-| 02:02 | Optional free neural search method (fastembed, graceful fallback to Hybrid) | `20738b3` |
-| 01:59 | Studio: remove slide deck, unify tile icons; course dropdown with icons (title only); floating Help on every page (public read, staff-only add) | `905c01c` |
-| 01:54 | Add Colab notebooks: search-model training/evaluation and lecture-image recognition (with executed outputs) | `d1a85f1` |
-| 01:45 | Slate-blue palette, auto-evaluation of search models, questions follow-up, videos in Studio, live clock; stop tracking logs.xlsx | `71d9689` |
-| 01:18 | Studio shelf (quiz, mind map, slide deck + exams/progress/materials), slide preview, Help page with editable FAQ, My courses in nav, hidden password-protected AI models page, remove home tiles | `13d4119` |
-| 00:34 | Studio: tidy mind map, stacked listen notes with EN/AR voice, practice merged into quiz, Exams/Progress/Materials moved into Studio hub | `37b48ad` |
-| 00:23 | Ready exam option, search-method explanations, Cairo date, remove all courses, delete account with password | `649494e` |
-| 00:13 | Study Studio: one student tab with a summary report, flashcards, quick quiz, terms table (+Excel), concept map, infographic, revision slides (+PPTX) and read-aloud, all built from the lecture slides | `1fa66d4` |
+| Time | Change |
+|---|---|
+| 20:49 | Data vault (main admin only, own password): every person with his account, activity, chats and all uploaded files; Excel per person and for all; copies of photo questions kept |
+| 20:30 | Ask with a photo: OCR (Tesseract, EN+AR) turns a picture of the question into text for the search and classifier |
+| 20:10 | Final report PDF (docs/StudyMate_Final_Report.pdf), presentation numbers updated, old reports archived |
+| 20:05 | Help page title key; ignore runtime json files |
+| 20:02 | Data card: new dataset sizes; ignore slide image cache |
+| 20:01 | Weekly report: even course tiles, 2x2 totals on phones |
+| 19:56 | Back arrow, weekly report dashboard per course/doctor, direct Colab upload; bigger test sets, student query variants, more labelled questions, leak-free threshold tuning |
+| 19:48 | Register: required university code, hints only when rule broken, mandatory doctor department shown to admin |
+| 19:41 | Admin can delete registered students (one or many) with all their data |
+| 18:57 | Register steps (student/doctor), doctor requests, chat requests + block, no guest, select-all perms, badge creator, editable threshold |
+| 18:40 | Saved questions, study plan, announcements, weekly report and admin activity log |
+| 11:53 | Move the privacy/who-can-sign-in note from the login page to Help |
+| 11:35 | Clear message when the password is left empty on sign-in |
+| 11:19 | Simpler login page and responsive layout for phone, tablet and laptop |
+| 11:08 | Balanced admin/doctor home like the student home, centred menu in the bar for everyone |
+| 11:04 | Read ticks in chat, doctor username, registered users list to make admins |
+| 10:57 | Consistency pass: opaque sticky bar, styled file pickers, no chat suggestions, cleaner staff chip, login polish |
+| 10:49 | Auto-pick best search model, chat files + close chat, one-row top bar, remove language tooltip and exam count |
+| 10:42 | Admins tab with name/username/password/permissions, tabs stay in the Content page, trio cards on admin home |
+| 10:28 | Login page fits the window; cache CSS/JS for a week with a version stamp |
+| 10:22 | Staff UI: calendar in the right column, only Support inbox button, themed language menu, Exams/Badges/Doctors as Content tabs (no numbers), course menu on Data page; remove stray test course data/MUL9 |
+| 10:16 | Slide results: drop repeated header/footer, slide pictures, structured text, best sentence with show more, grouping and quick answer |
+| 10:06 | Admin bar: search replaces Badges, language dropdown, calendar only on home as a large card, separate Admins card |
+| 09:54 | Limit the Calm Academic design to the top bar only |
+| 09:53 | Calm Academic look site-wide: Inter type, labelled pill nav with SVG icons, search pill, softer cards and buttons |
+| 09:36 | Keep the hidden models page out of the quick search |
+| 09:36 | Top-bar quick search, remove students icon from the bar, remove doctors/students export links and the dice icon |
+| 09:29 | True/false detection, question-type counts, upload progress bar, new login page, confusion matrix for automatic evaluation, admins card, message buttons |
+| 09:08 | Read text inside slide pictures (OCR), import Colab notebook results on the models page, improvement advice |
+| 02:44 | Doctor insights: unanswered questions, spaced-repetition reviews, students who need attention (daily notice + remind) |
+| 02:33 | Report: formal text-only cover, abstract, detailed contents, conclusion, appendices and references |
+| 02:25 | Professional project report (English for submission, Arabic copy) with screenshots, workflows and permissions |
+| 02:07 | Add Arabic project report (PDF) |
+| 02:05 | README with screenshots, DEPLOY and HANDOVER guides |
+| 02:02 | Optional free neural search method (fastembed, graceful fallback to Hybrid) |
+| 01:59 | Studio: remove slide deck, unify tile icons; course dropdown with icons (title only); floating Help on every page (public read, staff-only add) |
+| 01:54 | Add Colab notebooks: search-model training/evaluation and lecture-image recognition (with executed outputs) |
+| 01:45 | Slate-blue palette, auto-evaluation of search models, questions follow-up, videos in Studio, live clock; stop tracking logs.xlsx |
+| 01:18 | Studio shelf (quiz, mind map, slide deck + exams/progress/materials), slide preview, Help page with editable FAQ, My courses in nav, hidden password-protected AI models page, remove home tiles |
+| 00:34 | Studio: tidy mind map, stacked listen notes with EN/AR voice, practice merged into quiz, Exams/Progress/Materials moved into Studio hub |
+| 00:23 | Ready exam option, search-method explanations, Cairo date, remove all courses, delete account with password |
+| 00:13 | Study Studio: one student tab with a summary report, flashcards, quick quiz, terms table (+Excel), concept map, infographic, revision slides (+PPTX) and read-aloud, all built from the lecture slides |
 
 ### Wednesday 11 November 2026
 
-| Time | Change | Commit |
-|---|---|---|
-| 23:51 | Opening the site link from outside (typed address, bookmark, shared link) always asks for a sign-in | `b71c7a6` |
-| 23:43 | Exams: "delete the question bank" moved from the Questions tab to Settings | `c1f0c17` |
-| 23:41 | Chat: direct messages on the site (by username), doctor/student Message button opens a chat, unread badge and notification | `4628a6e` |
-| 23:37 | Remove "My account" tab from the Content page (password lives in the profile) | `fae888f` |
-| 23:32 | Header exit button reads "Exit" followed by the signed-in name | `9ab6b74` |
-| 23:20 | Course picker on the Content and Exams pages (admin and doctors) | `6c398db` |
-| 23:17 | Exam settings reduced to two times: multiple choice and true/false (2-option questions); essay settings removed from the page | `bb6680d` |
-| 23:15 | Exam-finished notifications no longer open the student's attempt (privacy) | `632f7cd` |
-| 23:11 | Content page restructured into Lectures / Courses / Maintenance / Account tabs (admin and doctors) | `bbc3592` |
-| 23:07 | Exams page adapts to the uploaded questions: no essay chip, essay settings only when essay questions exist | `c95cd77` |
-| 23:04 | Home shortcut tiles (admin/doctor and student) in a single row on every screen size | `52766f2` |
-| 23:01 | Exams page restructured into Questions / Settings / Results tabs (admin and doctors) | `eba4ecf` |
-| 22:58 | Evaluation page is for the main admin only (hidden from doctors) | `5841e14` |
-| 22:43 | Course codes list: uploaded courses fill in names, new courses join the list, import button | `0cc8a97` |
-| 22:37 | Main admin can change own password from the profile; no support button for the admin | `9b6e7fa` |
-| 22:28 | Admin/doctor badges page, custom badges with notifications, purge-logs on course delete | `75137d6` |
-| 22:14 | Delete any course (even AI / all of them); course-code dropdown fed by an Excel list the admin uploads; no-courses page | `5665852` |
-| 22:05 | Badges (25, days/streak/questions/practice/topics/exams/habits) with page, nav icon and bell notices; mistakes review mode; roomier header | `e280bfd` |
-| 21:43 | Remove the footer line everywhere and the main-admin password note from the profile page | `3b61c2d` |
-| 21:37 | Eye button on every password field; generated password fills the fields (shown) instead of a separate line | `094e834` |
-| 21:34 | Admin password reset from the support inbox (shown once, works at once, unlocks); icon tooltips on hover | `61a79b1` |
-| 21:28 | Nav icons: click shows an animated tooltip (name + what it does), AR/EN | `40feab6` |
-| 21:24 | Forgot password: strong random password e-mailed with the login-details template (Brevo/Resend/SMTP), saved only after sending | `b8464ba` |
-| 21:14 | Strong password generator (trigram language model + secrets) on register and profile pages | `86bf941` |
-| 21:07 | Login: 5 tries per account with support pop-up (EN/AR); support icon + message form; admin support inbox | `ad9ff67` |
-| 20:54 | Semantic search (LSA) and hybrid TF-IDF+LSA, selectable on Ask page and compared in Evaluation | `63b9876` |
-| 18:12 | Remove the course drop-down from the top bar; students switch course with chips on their home page | `97919ee` |
-| 18:01 | Add calendar with exam scheduling, notifications bell, profile page with photo, doctors and courses pages; reorder admin cards | `ce81790` |
-| 17:39 | Remove page lag: async visit logging, cached Excel reads, faster fade-in, no hover-expanding nav, no web-font import | `4d220b0` |
-| 17:24 | Admin/doctor home page: doctors, students, traffic, courses (doctor: courses, students, exams, questions); students card shows per-course breakdown | `2cb1e79` |
-| 17:11 | Admin/doctor: delete several lectures (or all) of a course in one step | `6fdf911` |
-| 17:08 | Doctors sheet section: English only (table headers, title, notes) | `5150f95` |
-| 17:02 | Edu theme: light dashboard UI, capsule icon nav, new student home (activity chart, profile ring, week calendar, study plan) | `b8d3276` |
-| 16:52 | Students choose their courses; each doctor sees only his own students; site-wide UI polish | `dcc1ce2` |
-| 16:42 | Student home dashboard, UI polish, exams: live language, essay similarity grading, results history | `b860591` |
-| 16:28 | Fix the new exam parser test | `24f8191` |
-| 16:28 | Exams: ignore PDF headers/footers, accept an answer-key-only file | `7767081` |
-| 16:13 | Accounts (username/password, register, forgot, remember me), exams, Arabic translation, materials, admin exports | `bd3ba64` |
-| 15:58 | Admin: hide Google Sheet connection card until key file or SHEET_SYNC=1 | `6559ad7` |
+| Time | Change |
+|---|---|
+| 23:51 | Opening the site link from outside (typed address, bookmark, shared link) always asks for a sign-in |
+| 23:43 | Exams: "delete the question bank" moved from the Questions tab to Settings |
+| 23:41 | Chat: direct messages on the site (by username), doctor/student Message button opens a chat, unread badge and notification |
+| 23:37 | Remove "My account" tab from the Content page (password lives in the profile) |
+| 23:32 | Header exit button reads "Exit" followed by the signed-in name |
+| 23:20 | Course picker on the Content and Exams pages (admin and doctors) |
+| 23:17 | Exam settings reduced to two times: multiple choice and true/false (2-option questions); essay settings removed from the page |
+| 23:15 | Exam-finished notifications no longer open the student's attempt (privacy) |
+| 23:11 | Content page restructured into Lectures / Courses / Maintenance / Account tabs (admin and doctors) |
+| 23:07 | Exams page adapts to the uploaded questions: no essay chip, essay settings only when essay questions exist |
+| 23:04 | Home shortcut tiles (admin/doctor and student) in a single row on every screen size |
+| 23:01 | Exams page restructured into Questions / Settings / Results tabs (admin and doctors) |
+| 22:58 | Evaluation page is for the main admin only (hidden from doctors) |
+| 22:43 | Course codes list: uploaded courses fill in names, new courses join the list, import button |
+| 22:37 | Main admin can change own password from the profile; no support button for the admin |
+| 22:28 | Admin/doctor badges page, custom badges with notifications, purge-logs on course delete |
+| 22:14 | Delete any course (even AI / all of them); course-code dropdown fed by an Excel list the admin uploads; no-courses page |
+| 22:05 | Badges (25, days/streak/questions/practice/topics/exams/habits) with page, nav icon and bell notices; mistakes review mode; roomier header |
+| 21:43 | Remove the footer line everywhere and the main-admin password note from the profile page |
+| 21:37 | Eye button on every password field; generated password fills the fields (shown) instead of a separate line |
+| 21:34 | Admin password reset from the support inbox (shown once, works at once, unlocks); icon tooltips on hover |
+| 21:28 | Nav icons: click shows an animated tooltip (name + what it does), AR/EN |
+| 21:24 | Forgot password: strong random password e-mailed with the login-details template (Brevo/Resend/SMTP), saved only after sending |
+| 21:14 | Strong password generator (trigram language model + secrets) on register and profile pages |
+| 21:07 | Login: 5 tries per account with support pop-up (EN/AR); support icon + message form; admin support inbox |
+| 20:54 | Semantic search (LSA) and hybrid TF-IDF+LSA, selectable on Ask page and compared in Evaluation |
+| 18:12 | Remove the course drop-down from the top bar; students switch course with chips on their home page |
+| 18:01 | Add calendar with exam scheduling, notifications bell, profile page with photo, doctors and courses pages; reorder admin cards |
+| 17:39 | Remove page lag: async visit logging, cached Excel reads, faster fade-in, no hover-expanding nav, no web-font import |
+| 17:24 | Admin/doctor home page: doctors, students, traffic, courses (doctor: courses, students, exams, questions); students card shows per-course breakdown |
+| 17:11 | Admin/doctor: delete several lectures (or all) of a course in one step |
+| 17:08 | Doctors sheet section: English only (table headers, title, notes) |
+| 17:02 | Edu theme: light dashboard UI, capsule icon nav, new student home (activity chart, profile ring, week calendar, study plan) |
+| 16:52 | Students choose their courses; each doctor sees only his own students; site-wide UI polish |
+| 16:42 | Student home dashboard, UI polish, exams: live language, essay similarity grading, results history |
+| 16:28 | Fix the new exam parser test |
+| 16:28 | Exams: ignore PDF headers/footers, accept an answer-key-only file |
+| 16:13 | Accounts (username/password, register, forgot, remember me), exams, Arabic translation, materials, admin exports |
+| 15:58 | Admin: hide Google Sheet connection card until key file or SHEET_SYNC=1 |
 
 ### Tuesday 10 November 2026
 
-| Time | Change | Commit |
-|---|---|---|
-| 00:50 | Doctors: random password, own password change, private Google Sheet sync (admin only) | `84fab52` |
+| Time | Change |
+|---|---|
+| 00:50 | Doctors: random password, own password change, private Google Sheet sync (admin only) |
 
 ### Monday 09 November 2026
 
-| Time | Change | Commit |
-|---|---|---|
-| 19:45 | Data card: glossary count | `fa33d12` |
-| 19:41 | README and presentation outline: final version | `cefff09` |
-| 19:37 | Start page: type directly in the course field to search | `f591514` |
-| 19:30 | Start page: course picker is a searchable drop-down | `a9d93c7` |
-| 19:25 | Doctor accounts with private codes, per-doctor courses and data, course search drop-down | `8621542` |
-| 19:19 | Remove course name next to the site name in the header | `2ee0c8f` |
-| 19:07 | Merge Lecturer and Admin into one Admin area; hide student pages while in Admin | `05fc34a` |
-| 18:57 | Admin: upload several lecture PDFs at once | `d114274` |
-| 17:32 | Admin: delete lecture / delete course; search-method hint on the Ask page | `fd4a544` |
-| 17:06 | Add Automotive Engineering course, guest mode, lecturer-only evaluation, admin help | `a9a4f61` |
-| 16:42 | Reset logs.xlsx (empty, with the course column) | `ef59e66` |
-| 16:42 | Arabic/English interface, dark mode, multi-course support | `f26eb8e` |
-| 16:10 | StudyMate: course study assistant (Flask) + Render deploy config | `245805f` |
+| Time | Change |
+|---|---|
+| 19:45 | Data card: glossary count |
+| 19:41 | README and presentation outline: final version |
+| 19:37 | Start page: type directly in the course field to search |
+| 19:30 | Start page: course picker is a searchable drop-down |
+| 19:25 | Doctor accounts with private codes, per-doctor courses and data, course search drop-down |
+| 19:19 | Remove course name next to the site name in the header |
+| 19:07 | Merge Lecturer and Admin into one Admin area; hide student pages while in Admin |
+| 18:57 | Admin: upload several lecture PDFs at once |
+| 17:32 | Admin: delete lecture / delete course; search-method hint on the Ask page |
+| 17:06 | Add Automotive Engineering course, guest mode, lecturer-only evaluation, admin help |
+| 16:42 | Reset logs.xlsx (empty, with the course column) |
+| 16:42 | Arabic/English interface, dark mode, multi-course support |
+| 16:10 | StudyMate: course study assistant (Flask) + Render deploy config |
 
 <!-- CHANGELOG:END -->
