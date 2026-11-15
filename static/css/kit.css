@@ -329,3 +329,44 @@ html[data-mode="dark"] .as-fab:hover { background: var(--teal); filter: brightne
 /* the header (bell, language and profile menus) always opens above the page's own bars, e.g. "You are working on" */
 header.top { z-index: 70 !important; }
 .as-head .as-x + .as-x { margin-inline-start: -6px; }
+
+/* ---------- My files (Studio) ---------- */
+.mf-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px; align-items: start; margin-bottom: 18px; }
+.mf-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.mf-col > .card { margin: 0; }
+.mf-col h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
+.mf-col h3 .pill { margin-inline-start: auto; }
+.mf-drop { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 26px 16px;
+  border: 2px dashed var(--line); border-radius: 18px; background: var(--bg); cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.mf-drop:hover, .mf-drop.over { border-color: var(--teal); background: color-mix(in srgb, var(--teal) 6%, var(--bg)); }
+.mf-drop.has { border-style: solid; border-color: var(--teal); }
+.mf-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.mf-drop-ic { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--teal-soft); color: var(--teal); }
+.mf-drop b { overflow-wrap: anywhere; } .mf-drop small { color: var(--muted); }
+.mf-send { width: 100%; margin-top: 12px; }
+.mf-wait { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; } .mf-wait[hidden] { display: none; }
+.mf-quota { margin-top: 14px; } .mf-quota .track { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; margin-bottom: 6px; }
+.mf-quota .fill { height: 100%; background: var(--teal); border-radius: 99px; }
+.mf-files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.mf-files li { display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 14px; transition: border-color .15s ease, background .15s ease; }
+.mf-files li.on, .mf-files li:hover { border-color: var(--teal); background: color-mix(in srgb, var(--teal) 5%, transparent); }
+.mf-f { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; color: inherit; text-decoration: none; }
+.mf-ic { position: relative; width: 42px; height: 42px; flex: none; border-radius: 12px; display: grid; place-items: center; background: var(--teal-soft); color: var(--teal); }
+.mf-ic i { position: absolute; bottom: -5px; inset-inline-end: -6px; font-style: normal; font-size: 9px; font-weight: 700; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 0 4px; color: var(--muted); }
+.mf-t { display: flex; flex-direction: column; min-width: 0; } .mf-t b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mf-t small { font-size: 12px; }
+.mf-acts { display: flex; gap: 4px; } .mf-acts form { margin: 0; }
+.icon-btn.danger:hover { color: var(--red); }
+.mf-notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.mf-n { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 14px; background: var(--bg); line-height: 1.55; }
+.mf-n .ni { width: 30px; height: 30px; flex: none; border-radius: 10px; display: grid; place-items: center; background: var(--card); color: var(--teal); }
+.mf-n.gap .ni { color: var(--amber); } .mf-n.weak .ni { color: var(--red); } .mf-n.ok .ni { color: var(--green); }
+.mf-n a { font-weight: 600; white-space: nowrap; }
+.mf-hit { border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin-top: 10px; }
+.mf-hit-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .mf-hit-h a { margin-inline-start: auto; }
+.mf-hit p { margin: 6px 0 0; line-height: 1.6; max-height: 7.5em; overflow: hidden; }
+.mf-how ol { margin: 0 0 10px; padding-inline-start: 22px; line-height: 1.8; }
+.mf-pick { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mf-pick label { display: flex; align-items: center; gap: 8px; font-weight: 700; margin: 0; }
+.mf-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mf-defs { margin: 0; } .mf-defs dt { font-weight: 700; margin-top: 8px; } .mf-defs dd { margin: 2px 0 0; color: var(--muted); line-height: 1.5; }
+@media (max-width: 900px) { .mf-grid { grid-template-columns: 1fr; } .mf-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

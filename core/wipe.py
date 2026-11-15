@@ -30,7 +30,7 @@ _lock = threading.Lock()
 
 # what each choice deletes (paths relative to the project folder; globs allowed)
 CATS = {
-    "students":  ["data/students.json", "data/bookmarks.json", "data/avatars/s_*", "data/uploads/s_*", "data/*/exams/attempts",
+    "students":  ["data/students.json", "data/bookmarks.json", "data/myfiles", "data/avatars/s_*", "data/uploads/s_*", "data/*/exams/attempts",
                   "data/atrisk_notified.json", "data/followups.json"],
     "doctors":   ["data/doctors.json", "data/doctor_requests.json", "data/avatars/d_*", "data/uploads/d_*"],
     "content":   ["data/*/lectures", "data/*/passages.csv", "data/*/slides", "data/*/ocr_cache", "data/*/figures.json",

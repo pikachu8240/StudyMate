@@ -81,6 +81,11 @@ INTENTS = [
          kw="materials material download pdf lecture files slides files notes handouts course files ملفات مواد المواد تحميل نزل حمل ملازم محاضرات pdf malazem tahmeel",
          ans=("All the course files are here, and you can download them one by one or as one zip.",
               "كل ملفات المادة هنا، وتقدر تحمّلها واحد واحد أو كلها في ملف zip.")),
+    dict(id="myfiles", who="student", endpoint="my_files", icon="folder",
+         label=("My files", "ملفاتي"),
+         kw="my files upload my notes my summary my pdf study my notes summarise my file ملفاتي ملفاتى ملفي ارفع ملخصي ملخصاتي كشكولي ارفع ملف لخصلي ملفي ارفع الملخص malafaty",
+         ans=("Upload your own notes in My files: you get a summary, cards, a quiz and notes on what is missing.",
+              "ارفع ملخصاتك في «ملفاتي»: هيطلعلك ملخص وبطاقات وكويز وملاحظات على الناقص.")),
     dict(id="studio", who="student", endpoint="studio", icon="studio",
          label=("Study Studio", "استوديو المذاكرة"),
          kw="studio flashcards flash cards summary summaries videos terms glossary استوديو فلاش كارد بطاقات ملخص ملخصات فيديو فيديوهات مصطلحات",
@@ -186,9 +191,9 @@ SMALL = [
               "أهلاً! قولي محتاج إيه، مثلاً «امتحانات» أو «مستواي» أو «أذاكر إيه».")),
     dict(id="thanks", kw="thanks thank you thx great perfect شكرا شكرًا تسلم تسلمي ممتاز جميل متشكر",
          ans=("You're welcome! Ask me anything else.", "العفو! اسألني في أي حاجة تانية.")),
-    dict(id="who", kw="who are you what can you do your name what are you انت مين انت ايه بتعمل اسمك بتعمل ايه تقدر تعمل ايه",
-         ans=("I'm the StudyMate assistant. I take you to the right page and send your course questions to the lecture search.",
-              "أنا مساعد StudyMate. بوديك للصفحة المناسبة، وبوصّل أسئلة المادة لبحث المحاضرات.")),
+    dict(id="who", kw="who are you what can you do your name what are you rafiq rafik رفيق انت مين انت ايه بتعمل اسمك بتعمل ايه تقدر تعمل ايه",
+         ans=("I'm Rafiq, your StudyMate companion. I take you to the right page and send your course questions to the lecture search.",
+              "أنا رفيق، رفيقك في StudyMate. بوديك للصفحة المناسبة، وبوصّل أسئلة المادة لبحث المحاضرات.")),
 ]
 
 

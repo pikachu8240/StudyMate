@@ -38,8 +38,9 @@ def _students_file(tmp_path_factory):
     audit.FILE = lambda: d / "audit.jsonl"
     import app as _A
     _A.WEEKLY_FILE = lambda: d / "weekly_sent.json"
-    from core import assistant as _as
+    from core import assistant as _as, myfiles as _mf
     _as._hist_dir = lambda: d / "assistant"
+    _mf.ROOT = lambda: d / "myfiles"
 
 
 _UNI_N = [100000]
@@ -1810,3 +1811,78 @@ def test_assistant_endpoint_buttons_login_log_and_where_the_button_shows(client)
     r = adm.post("/assistant", json={"q": "who visited the site"}).get_json()
     assert r["ok"] and r["actions"][0]["url"] == "/visitors"
     assert "asFab" in adm.get("/overview").get_data(as_text=True)
+
+
+
+# ------------------------------------------------------------------ My files (the student's own notes)
+NOTES = ("Breadth-first search expands the shallowest node first and uses a FIFO queue. It is complete and optimal when every step costs the same.\n"
+         "Depth-first search expands the deepest node first and uses a LIFO stack. It needs little memory but it is not optimal.\n"
+         "A heuristic is an estimate of the cost from a node to the goal. An admissible heuristic never overestimates the true cost.\n"
+         "A* search orders nodes by f(n) = g(n) + h(n) and is optimal when the heuristic is admissible.\n"
+         "Minimax is a decision rule for two-player games: MAX picks the highest value and MIN picks the lowest value.\n"
+         "Alpha-beta pruning skips branches that cannot change the minimax decision, so the same answer is found faster.\n") * 3
+
+
+def _pdf_bytes(pages):
+    from reportlab.pdfgen import canvas
+    buf = io.BytesIO(); c = canvas.Canvas(buf)
+    for txt in pages:
+        y = 800
+        for line in txt.split("\n"):
+            c.drawString(40, y, line[:110]); y -= 16
+        c.showPage()
+    c.save(); return buf.getvalue()
+
+
+def test_myfiles_read_index_search_notes_and_delete():
+    from core import myfiles as MF
+    import app as A
+    rec = MF.add("S77", "AI", "my notes.txt", NOTES.encode())
+    assert rec["read"] >= 1 and rec["words"] > 100 and rec["title"] == "my notes"
+    pdf = MF.add("S77", "AI", "ch3.pdf", _pdf_bytes(["Uniform cost search expands the node with the lowest path cost g(n).",
+                                                    "Greedy best-first search expands the node that looks closest to the goal by h(n)."]))
+    assert pdf["ext"] == "pdf" and pdf["pages"] == 2 and pdf["n"] == 2
+    hits = MF.search("S77", "AI", "what is an admissible heuristic")
+    assert hits and "admissible" in hits[0]["text"].lower() and hits[0]["file"] == rec["id"]
+    assert MF.search("S77", "AI", "lowest path cost")[0]["page"] == 1
+    assert MF.search("OTHER", "AI", "heuristic") == []                      # every student has his own files
+    with pytest.raises(ValueError, match="type"):
+        MF.add("S77", "AI", "virus.exe", b"MZ....")
+    with pytest.raises(ValueError, match="type"):
+        MF.add("S77", "AI", "fake.pdf", b"not a pdf at all")
+    with pytest.raises(ValueError, match="empty"):
+        MF.add("S77", "AI", "empty.txt", b"   ")
+    st = A.load_state("AI")
+    nt = MF.notes("S77", "AI", st["topics"], {}, "en")
+    assert any(n["kind"] == "time" for n in nt)
+    assert MF.delete("S77", "AI", pdf["id"]) and len(MF.files("S77", "AI")) == 1
+    assert MF.search("S77", "AI", "lowest path cost") == [] or MF.search("S77", "AI", "lowest path cost")[0]["file"] != pdf["id"]
+    MF.delete_all("S77")
+    assert MF.files("S77", "AI") == []
+
+
+def test_myfiles_page_upload_study_tools_and_privacy(client):
+    import app as A
+    me = A.app.test_client(); as_student(me, "FILES1")
+    page = me.get("/my-files").get_data(as_text=True)
+    assert "mfForm" in page and "studioData" not in page                  # nothing uploaded yet: no study tools
+    r = me.post("/my-files", data={"files": [(io.BytesIO(NOTES.encode()), "search notes.txt")]}, content_type="multipart/form-data")
+    assert r.status_code == 302
+    page = me.get("/my-files?tool=quiz").get_data(as_text=True)
+    assert "search notes" in page and 'id="studioData"' in page and 'data-pane="quiz"' in page
+    data = json.loads(page.split('id="studioData">')[1].split("</script>")[0])
+    assert data["kit"]["summary"] and data["tool"] == "quiz"
+    assert "admissible" in me.get("/my-files", query_string={"q": "admissible heuristic"}).get_data(as_text=True)
+    from core import myfiles as MF
+    with me.session_transaction() as ses:
+        mine = ses["student_code"]
+    fid = MF.files(mine, config.DEFAULT_COURSE)[0]["id"]
+    assert me.get(f"/my-files/{fid}/file").status_code == 200
+    other = A.app.test_client(); as_student(other, "FILES2")
+    assert other.get(f"/my-files/{fid}/file").status_code == 404            # another student cannot open it
+    assert other.post(f"/my-files/{fid}/delete").status_code == 302 and MF.files(mine, config.DEFAULT_COURSE)
+    me.post(f"/my-files/{fid}/delete")
+    assert MF.files(mine, config.DEFAULT_COURSE) == []
+    assert "my_files" in A.app.view_functions and '/my-files' in me.get("/studio").get_data(as_text=True)
+    from core import assistant as AS
+    assert AS.reply("ارفع ملخصاتي", "student")["actions"][0]["endpoint"] == "my_files"

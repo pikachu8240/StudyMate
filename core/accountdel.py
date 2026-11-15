@@ -18,6 +18,9 @@ def delete_student(code):
     bookmarks.drop_student(code)
     badges.purge(code)
     custom_badges.purge_student(code)
+    from core import myfiles, assistant
+    myfiles.delete_all(code)
+    assistant.forget(key)
     return students.delete(code)
 
 

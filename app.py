@@ -2236,6 +2236,95 @@ def studio():
                            tool=tool if tool in ("quiz", "mind", "videos") else "quiz", vids=videos.items(course_code()))
 
 
+
+# ------------------------------------------------------------------ My files: the student's own notes, studied like the slides
+def _mf_topic(text):
+    """Course topics a page talks about: the whole page first, then each paragraph (a page of notes often mixes topics)."""
+    out = []
+    try:
+        clf = S()["clf"]
+        parts = [text[:1500]] + [p for p in re.split(r"\n+|(?<=[.!?])\s+(?=[A-Z\u0600-\u06FF])", text) if len(p.split()) >= 10]
+        for i, part in enumerate(parts[:25]):
+            topic, conf = clf.predict(part[:800])
+            if conf >= (0.35 if i == 0 else 0.45) and topic not in out:
+                out.append(topic)
+    except Exception:
+        pass
+    return out
+
+
+@app.route("/my-files", methods=["GET", "POST"])
+@student_required
+def my_files():
+    from core import myfiles as MF
+    me, code = student(), course_code()
+    if request.method == "POST":
+        ups = [f for f in request.files.getlist("files") if f and f.filename]
+        if not ups:
+            flash_t("mf_none")
+        added = 0
+        for f in ups[:10]:
+            try:
+                MF.add(me, code, f.filename, f.read(), _mf_topic)
+                added += 1
+            except ValueError as e:
+                flash(tr("mf_err_" + str(e), lang(), name=f.filename[:60], n=MF.MAX_FILES, mb=MF.MAX_BYTES // 2**20))
+            except Exception:
+                flash(tr("mf_err_read", lang(), name=f.filename[:60]))
+        if added:
+            flash_t("mf_added", n=added)
+        return redirect(url_for("my_files"))
+    visit("myfiles")
+    items = MF.files(me, code)
+    q = request.args.get("q", "").strip()
+    hits = MF.search(me, code, q) if q else []
+    for h in hits:
+        h["html"] = Markup(highlight(h["text"], q))
+    fid = request.args.get("f", "")
+    cur = next((x for x in items if x["id"] == fid), None)
+    kit = None
+    seed = request.args.get("seed", 0, type=int)
+    if items:
+        P = MF.passages(me, code)
+        if not P.empty:
+            kit = STU.build(P, S()["topics"], None, lecture=cur["n"] if cur else None, lang=lang(), seed=seed, n_summary=8,
+                            course_title=cur["title"] if cur else tr("mf_title", lang()))
+    lec_titles = {}
+    try:
+        cp = pd.read_csv(config.course_paths(code).passages).fillna("")
+        lec_titles = {str(int(k)): v for k, v in cp.groupby("lecture")["lecture_title"].first().items()}
+    except Exception:
+        pass
+    notes = MF.notes(me, code, S()["topics"], my_mastery(), lang(), S().get("engine"), lec_titles) if items else []
+    tool = request.args.get("tool", "report")
+    used = MF.used_bytes(me)
+    return render_template("my_files.html", items=items, cur=cur, kit=kit, notes=notes, q=q, hits=hits, seed=seed,
+                           tool=tool if tool in ("report", "flash", "quiz", "mind") else "report",
+                           limits={"files": MF.MAX_FILES, "mb": MF.MAX_BYTES // 2**20, "total": MF.MAX_TOTAL // 2**20,
+                                   "used": round(used / 2**20, 1), "pct": min(100, round(100 * used / MF.MAX_TOTAL))},
+                           exts=", ".join(sorted(MF.EXTS)))
+
+
+@app.route("/my-files/<fid>/delete", methods=["POST"])
+@student_required
+def my_files_delete(fid):
+    from core import myfiles as MF
+    if MF.delete(student(), course_code(), fid):
+        flash_t("mf_deleted")
+    return redirect(url_for("my_files"))
+
+
+@app.route("/my-files/<fid>/file")
+@student_required
+def my_files_file(fid):
+    from core import myfiles as MF
+    p = MF.path_of(student(), course_code(), fid)
+    if not p:
+        abort(404)
+    f = MF.get(student(), course_code(), fid)
+    return send_file(p, as_attachment=request.args.get("dl") == "1", download_name=f["name"])
+
+
 @app.route("/videos/<fid>")
 @student_required
 def video_file(fid):

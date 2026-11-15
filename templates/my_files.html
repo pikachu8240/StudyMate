@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% from "_ui.html" import page_head, course_picker, search_field with context %}
+{% block title %}{{ t('mf_title') }}{% endblock %}
+{% set tools = [
+  ('report', 'mf_t_report', 'mf_t_report_s', 'M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h7'),
+  ('flash', 'st_flash', 'mf_flash_s', 'M4 7h13v11H4z M7 4h13v11'),
+  ('quiz', 'st_quiz', 'mf_quiz_s', 'M5 4h14v16H5z M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7 M12 17v.5'),
+  ('mind', 'st_mind', 'mf_mind_s', 'M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z M4 5h4v3H4z M16 4h4v3h-4z M4 16h4v3H4z M16 17h4v3h-4z M8 7l2.5 3.5 M16 6l-2.5 4 M8 17l2.5-3 M16 18l-2.5-3.5')] %}
+{% set ext_icon = {'pdf': 'file', 'docx': 'file', 'pptx': 'file', 'txt': 'note', 'md': 'note', 'png': 'image', 'jpg': 'image', 'jpeg': 'image', 'webp': 'image'} %}
+{% block content %}
+{{ page_head('folder', t('mf_title'), t('mf_sub')) }}
+{{ course_picker(url_for('my_files')) }}
+
+<div class="mf-grid">
+  <div class="mf-col">
+    <section class="card mf-up fade" style="--i:2">
+      <h3>{{ icon('cloud-up') }}{{ t('mf_upload') }}</h3>
+      <form method="post" enctype="multipart/form-data" id="mfForm">
+        <label class="mf-drop" id="mfDrop">
+          <input type="file" name="files" id="mfInput" multiple accept=".pdf,.docx,.pptx,.txt,.md,.png,.jpg,.jpeg,.webp">
+          <span class="mf-drop-ic">{{ icon('cloud-up', 30) }}</span>
+          <b id="mfPicked">{{ t('mf_choose') }}</b>
+          <small>{{ t('mf_hint', mb=limits.mb, n=limits.files) }}</small>
+        </label>
+        <button class="btn teal mf-send" type="submit" id="mfSend">{{ icon('upload') }}{{ t('mf_btn') }}</button>
+        <p class="muted small mf-wait" id="mfWait" hidden>{{ icon('clock') }}{{ t('mf_wait') }}</p>
+      </form>
+      <div class="mf-quota"><div class="track"><div class="fill" style="width:{{ limits.pct }}%"></div></div>
+        <small class="muted">{{ t('mf_used', used=limits.used, total=limits.total) }} · {{ t('mf_private') }}</small></div>
+    </section>
+
+    <section class="card fade" style="--i:3">
+      <h3>{{ icon('folder') }}{{ t('mf_list') }} <span class="pill">{{ items|length }} / {{ limits.files }}</span></h3>
+      {% if not items %}{{ empty(t('mf_none_yet'), 'folder', True) }}{% endif %}
+      <ul class="mf-files">
+        {% for f in items %}
+        <li class="{{ 'on' if cur and cur.id == f.id }}">
+          <a class="mf-f" href="{{ url_for('my_files', f=f.id) }}">
+            <span class="mf-ic mf-{{ f.ext }}">{{ icon(ext_icon.get(f.ext, 'file'), 20) }}<i>{{ f.ext|upper }}</i></span>
+            <span class="mf-t"><b dir="auto">{{ f.title }}</b>
+              <small class="muted">{{ t('mf_meta', p=f.read, w=f.words) }}{% if f.ocr %} · {{ t('mf_ocr', n=f.ocr) }}{% endif %} · {{ f.uploaded }}</small></span>
+          </a>
+          <span class="mf-acts">
+            <a class="icon-btn" href="{{ url_for('my_files_file', fid=f.id) }}" target="_blank" title="{{ t('mf_view') }}" aria-label="{{ t('mf_view') }}">{{ icon('eye') }}</a>
+            <form method="post" action="{{ url_for('my_files_delete', fid=f.id) }}" onsubmit="return confirm({{ t('mf_del_q')|tojson }})">
+              <button class="icon-btn danger" type="submit" title="{{ t('mf_delete') }}" aria-label="{{ t('mf_delete') }}">{{ icon('trash') }}</button></form>
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  <div class="mf-col">
+    {% if items %}
+    <section class="card fade" style="--i:2">
+      <h3>{{ icon('bulb') }}{{ t('mf_notes') }}</h3>
+      <ul class="mf-notes">
+        {% for n in notes %}<li class="mf-n {{ n.kind }}"><span class="ni">{{ icon({'gap': 'alert', 'weak': 'target', 'ok': 'check', 'match': 'link', 'time': 'clock'}.get(n.kind, 'pin'), 18) }}</span>
+          <span>{{ n.text }}{% if n.kind == 'weak' and n.topic %} <a href="{{ url_for('practice', topic=n.topic) }}">{{ t('mf_practise') }}</a>{% endif %}</span></li>{% endfor %}
+      </ul>
+    </section>
+    <section class="card fade" style="--i:3" id="mfAsk">
+      <h3>{{ icon('search') }}{{ t('mf_ask') }}</h3>
+      <form method="get" class="sbar" action="{{ url_for('my_files') }}#mfAsk">{{ search_field(t('mf_ask_ph'), name='q', value=q) }}<button class="btn teal" type="submit">{{ t('mf_ask_btn') }}</button></form>
+      {% if q %}
+        {% if not hits %}<p class="muted">{{ t('mf_no_hits') }}</p>{% endif %}
+        {% for h in hits %}<div class="mf-hit"><div class="mf-hit-h"><b dir="auto">{{ h.title }}</b><span class="pill">{{ t('mf_page', n=h.page) }}</span>
+          <a class="small" href="{{ url_for('my_files_file', fid=h.file) }}{% if h.page %}#page={{ h.page }}{% endif %}" target="_blank">{{ t('mf_view') }}</a></div>
+          <p dir="auto">{{ h.html }}</p></div>{% endfor %}
+      {% endif %}
+    </section>
+    {% else %}
+    <section class="card fade mf-how" style="--i:2">
+      <h3>{{ icon('sparkle') }}{{ t('mf_how') }}</h3>
+      <ol>{% for i in range(1, 5) %}<li>{{ t('mf_step' ~ i) }}</li>{% endfor %}</ol>
+      <p class="muted small">{{ t('mf_types', x=exts) }}</p>
+    </section>
+    {% endif %}
+  </div>
+</div>
+
+{% if kit %}
+<div class="card st-pick fade mf-pick" style="--i:4">
+  <label>{{ icon('book-open') }}{{ t('mf_study') }}</label>
+  <span class="seg">
+    <a class="{{ 'on' if not cur }}" href="{{ url_for('my_files', tool=tool) }}">{{ t('mf_all') }}</a>
+    {% for f in items %}<a class="{{ 'on' if cur and cur.id == f.id }}" href="{{ url_for('my_files', f=f.id, tool=tool) }}" dir="auto">{{ f.title|truncate(28) }}</a>{% endfor %}
+  </span>
+</div>
+
+<div class="st-tiles mf-tiles fade" style="--i:5" role="tablist">
+  {% for id, name, sub, d in tools %}
+  <button type="button" class="st-tile{{ ' on' if id == tool }}" role="tab" data-tool="{{ id }}" aria-selected="{{ 'true' if id == tool else 'false' }}">
+    <span class="st-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ d }}"/></svg></span>
+    <b>{{ t(name) }}</b><small>{{ t(sub) }}</small>
+  </button>
+  {% endfor %}
+</div>
+
+<section class="card st-panel fade" style="--i:6" id="stPanel">
+  <div class="st-pane" data-pane="report" {{ 'hidden' if tool != 'report' }}>
+    <div class="st-head"><div><h2>{{ cur.title if cur else t('mf_all') }}</h2><p class="muted small">{{ t('mf_t_report_s') }}</p></div>
+      <div class="actions"><button type="button" class="btn" data-act="print">{{ t('st_pdf') }}</button></div></div>
+    <div class="st-stats">
+      <div><small>{{ t('mf_pages_n') }}</small><b>{{ kit.info.slides }}</b></div>
+      <div><small>{{ t('st_terms_n') }}</small><b>{{ kit.info.terms }}</b></div>
+      <div><small>{{ t('st_minutes') }}</small><b>{{ t('st_min', n=kit.info.minutes) }}</b></div>
+    </div>
+    <div class="st-two">
+      <div>
+        <h3>{{ t('st_summary') }}</h3>
+        <ol class="st-sum" dir="auto">
+          {% for s in kit.summary %}<li><span class="st-ref">{% if not cur %}{{ t('mf_file_n', n=s.lecture) }}·{% endif %}{{ t('mf_p', n=s.slide) }}</span><span>{{ s.text }}</span></li>{% endfor %}
+        </ol>
+        {% if not kit.summary %}<p class="muted">{{ t('mf_nosum') }}</p>{% endif %}
+      </div>
+      <div>
+        <h3>{{ t('st_key_terms') }}</h3>
+        <div class="st-chips" dir="auto">{% for k in kit.keywords[:12] %}<span class="pill">{{ k }}</span>{% endfor %}</div>
+        {% if kit.info.topics %}<h3 style="margin-top:18px">{{ t('mf_topics') }}</h3>
+        <div class="st-chips">{% for k in kit.info.topics %}<span class="pill">{{ k }}</span>{% endfor %}</div>{% endif %}
+        {% if kit.terms %}<h3 style="margin-top:18px">{{ t('mf_defs') }}</h3>
+        <dl class="mf-defs" dir="auto">{% for d in kit.terms[:8] %}<dt>{{ d.term }}</dt><dd>{{ d.definition }} <small class="muted">({{ t('mf_p', n=d.slide) }})</small></dd>{% endfor %}</dl>{% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="st-pane" data-pane="flash" {{ 'hidden' if tool != 'flash' }}>
+    <div class="st-head"><div><h2>{{ t('st_flash') }}</h2><p class="muted small">{{ t('mf_flash_s') }}</p></div>
+      <div class="actions"><button type="button" class="btn ghost" data-act="flash-reset">{{ t('st_reset') }}</button>
+        <a class="btn" href="{{ url_for('my_files', f=cur.id if cur else None, tool='flash', seed=seed + 1) }}">{{ t('st_shuffle') }}</a></div></div>
+    <div class="st-flash" id="stFlash"></div>
+  </div>
+  <div class="st-pane" data-pane="quiz" {{ 'hidden' if tool != 'quiz' }}>
+    <div class="st-head"><div><h2>{{ t('st_quiz') }}</h2><p class="muted small">{{ t('mf_quiz_s') }}</p></div>
+      <div class="actions"><button type="button" class="btn ghost" data-act="quiz-reset">{{ t('st_reset') }}</button>
+        <a class="btn" href="{{ url_for('my_files', f=cur.id if cur else None, tool='quiz', seed=seed + 1) }}">{{ t('st_newquiz') }}</a></div></div>
+    <div class="st-quiz" id="stQuiz"></div>
+  </div>
+  <div class="st-pane" data-pane="mind" {{ 'hidden' if tool != 'mind' }}>
+    <div class="st-head"><div><h2>{{ t('st_mind') }}</h2><p class="muted small">{{ t('st_mind_s') }}</p></div>
+      <div class="actions"><button type="button" class="btn" data-act="mind-png">{{ t('st_img') }}</button></div></div>
+    <div class="st-map" id="stMap"></div>
+    <p class="muted small" id="stMapInfo">{{ t('st_map_pick') }}</p>
+  </div>
+</section>
+
+<script type="application/json" id="studioData">{{ {'kit': kit, 'lecture': cur.n if cur else None, 'tool': tool,
+  'ui': {'card_of': t('st_card_of', i='{i}', n='{n}'), 'term': t('st_term'), 'def': t('st_def'), 'slide': t('mf_page', n='{n}'), 'flip': t('st_flip'),
+         'learning': t('st_learning'), 'know': t('st_know'), 'deck_done': t('st_deck_done'), 'known_n': t('st_known_n', a='{a}', b='{b}'), 'nocards': t('mf_nocards'),
+         'q_of': t('mf_q_of', i='{i}', n='{n}', l='{l}'), 'next': t('st_next'), 'again': t('st_again'), 'finish': t('st_finish'), 'q_term': t('st_q_term'), 'q_gap': t('st_q_gap'),
+         'right': t('st_right'), 'wrong': t('st_wrong'), 'from_slide': t('mf_from_page', n='{n}'), 'score': t('st_score', a='{a}', b='{b}'), 'noquiz': t('mf_noquiz'),
+         'map_slides': t('st_map_slides', s='{s}'), 'map_pick': t('st_map_pick'), 'ig_points': t('st_ig_points'), 'ig_terms': t('st_key_terms'), 'ig_topics': t('st_topics'),
+         'ig_footer': t('st_ig_footer'), 'slides_n': t('mf_pages_n'), 'terms_n': t('st_terms_n'), 'minutes': t('st_minutes'), 'min': t('st_min', n='{n}'),
+         'play': t('st_play'), 'play_all': t('st_play_all'), 'ar_note': t('st_ar_note', i='{i}'), 'ar_term': t('st_ar_term'), 'pause': t('st_pause'), 'no_voice': t('st_no_voice'), 'lecture': t('mf_file'), 'course': course}}|tojson }}</script>
+{% endif %}
+
+<script>
+(function () {
+  var inp = document.getElementById('mfInput'), drop = document.getElementById('mfDrop'), picked = document.getElementById('mfPicked'), form = document.getElementById('mfForm');
+  var base = picked.textContent;
+  function show() { var n = inp.files.length; picked.textContent = n ? (n === 1 ? inp.files[0].name : n + ' ' + {{ t('mf_n_files')|tojson }}) : base; drop.classList.toggle('has', n > 0); }
+  inp.addEventListener('change', show);
+  ['dragenter', 'dragover'].forEach(function (e) { drop.addEventListener(e, function (ev) { ev.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (e) { drop.addEventListener(e, function () { drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (ev) { ev.preventDefault(); inp.files = ev.dataTransfer.files; show(); });
+  form.addEventListener('submit', function (e) { if (!inp.files.length) { e.preventDefault(); inp.click(); return; } document.getElementById('mfWait').hidden = false; document.getElementById('mfSend').disabled = true; });
+})();
+</script>
+{% endblock %}
+{% block scripts %}{% if kit %}<script src="{{ url_for('static', filename='js/studio.js') }}"></script>{% endif %}{% endblock %}
