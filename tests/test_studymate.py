@@ -38,6 +38,8 @@ def _students_file(tmp_path_factory):
     audit.FILE = lambda: d / "audit.jsonl"
     import app as _A
     _A.WEEKLY_FILE = lambda: d / "weekly_sent.json"
+    from core import assistant as _as
+    _as._hist_dir = lambda: d / "assistant"
 
 
 _UNI_N = [100000]
@@ -1798,6 +1800,10 @@ def test_assistant_endpoint_buttons_login_log_and_where_the_button_shows(client)
     assert me.post("/assistant", json={"q": ""}).status_code == 400
     assert any(x["question"] == "عايز امتحانات" and x["intent"] == "exams" for x in read_sheet("Assistant"))
     assert "asFab" in me.get("/home").get_data(as_text=True)
+    h = me.get("/assistant/history").get_json()["messages"]             # the conversation is kept
+    assert [m["who"] for m in h[-2:]] == ["me", "bot"] and h[-2]["text"] == "عايز امتحانات" and h[-1]["actions"][0]["url"] == "/exams"
+    assert guest.get("/assistant/history").status_code == 401
+    assert me.post("/assistant/clear").get_json()["ok"] and me.get("/assistant/history").get_json()["messages"] == []
     adm = A.app.test_client()
     with adm.session_transaction() as ses:
         ses["lecturer"] = True; ses["admin_id"] = doctors.MASTER

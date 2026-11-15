@@ -2994,7 +2994,26 @@ def assistant_api():
                           "matched": "yes" if r["matched"] else "no"})
     except Exception:
         pass
+    assistant.remember(user_key(), {"who": "me", "text": q}, {"who": "bot", "text": r["answer"], "actions": actions})
     return jsonify(ok=True, answer=r["answer"], actions=actions)
+
+
+@app.route("/assistant/history")
+def assistant_history():
+    """The saved conversation, so it is still there after a reload, on another page or on another device."""
+    if not user_key():
+        return jsonify(ok=False), 401
+    from core import assistant
+    return jsonify(ok=True, messages=assistant.history(user_key()))
+
+
+@app.route("/assistant/clear", methods=["POST"])
+def assistant_clear():
+    if not user_key():
+        return jsonify(ok=False), 401
+    from core import assistant
+    assistant.forget(user_key())
+    return jsonify(ok=True)
 
 
 @app.route("/translate", methods=["POST"])

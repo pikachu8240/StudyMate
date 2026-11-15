@@ -302,3 +302,47 @@ def chips(side, lg):
                 ("Course files", "ملفات المادة")]
     return [("Dashboard", "لوحة المحاضر"), ("Create an exam", "اعمل امتحان"), ("Upload a lecture", "ارفع محاضرة"),
             ("Students", "الطلاب")]
+
+
+# ------------------------------------------------------------------ saved conversations (one file per user)
+import json as _json
+import time as _time
+KEEP = 80                                                   # messages kept per person
+
+
+def _hist_dir():
+    import config
+    return config.BASE_DIR / "data" / "assistant"
+
+
+def _hist_file(key):
+    safe = re.sub(r"[^A-Za-z0-9_-]", "", (key or "").replace(":", "_"))[:60]
+    return _hist_dir() / f"{safe}.json"
+
+
+def history(key):
+    """The saved conversation of one person: [{who: 'me'|'bot', text, actions, t}]."""
+    if not key:
+        return []
+    try:
+        return _json.loads(_hist_file(key).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+
+
+def remember(key, *msgs):
+    if not key:
+        return
+    f = _hist_file(key)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    h = (history(key) + [dict(m, t=int(_time.time())) for m in msgs])[-KEEP:]
+    tmp = f.with_suffix(".tmp")
+    tmp.write_text(_json.dumps(h, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(f)
+
+
+def forget(key):
+    try:
+        _hist_file(key).unlink()
+    except OSError:
+        pass

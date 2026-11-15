@@ -4,6 +4,7 @@
   <header class="as-head">
     <span class="as-ava">{{ icon('bot', 20) }}</span>
     <div><b>{{ t('as_title') }}</b><small>{{ t('as_sub') }}</small></div>
+    <button type="button" class="as-x" id="asNew" aria-label="{{ t('as_new') }}" title="{{ t('as_new') }}">{{ icon('plus', 18) }}</button>
     <button type="button" class="as-x" id="asClose" aria-label="{{ t('close') }}">{{ icon('x', 18) }}</button>
   </header>
   <div class="as-log" id="asLog" role="log" aria-live="polite">
@@ -17,5 +18,5 @@
     <button type="submit" class="as-send" aria-label="{{ t('as_send') }}">{{ icon('send', 18) }}</button>
   </form>
 </section>
-<script>window.STUDYMATE_AS = {url: "{{ url_for('assistant_api') }}", err: {{ t('as_err')|tojson }}, wait: {{ t('as_wait')|tojson }}, you: {{ t('as_you')|tojson }}};</script>
+<script>window.STUDYMATE_AS = {url: "{{ url_for('assistant_api') }}", hist: "{{ url_for('assistant_history') }}", clear: "{{ url_for('assistant_clear') }}", ask_clear: {{ t('as_new_q')|tojson }}, err: {{ t('as_err')|tojson }}, wait: {{ t('as_wait')|tojson }}, you: {{ t('as_you')|tojson }}};</script>
 <script src="{{ url_for('static', filename='js/assistant.js') }}"></script>

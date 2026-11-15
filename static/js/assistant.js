@@ -5,10 +5,24 @@
   var log = document.getElementById('asLog'), form = document.getElementById('asForm'), input = document.getElementById('asInput'),
       chips = document.getElementById('asChips'), busy = false;
 
+  var loaded = false, hello = log.innerHTML;
+  function load() {                                   // the saved conversation comes back after a reload or on another page
+    if (loaded) return; loaded = true;
+    fetch(C.hist, {credentials: 'same-origin'}).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok || !j.messages.length) return;
+      chips.hidden = true;
+      j.messages.forEach(function (m) { add(m.text, m.who === 'me' ? 'me' : 'bot', m.actions); });
+    }).catch(function () {});
+  }
   function open(on) {
     panel.hidden = !on; fab.setAttribute('aria-expanded', on ? 'true' : 'false'); fab.classList.toggle('on', on);
-    if (on) { setTimeout(function () { input.focus(); }, 50); }
+    try { sessionStorage.setItem('as-open', on ? '1' : '0'); } catch (e) {}
+    if (on) { load(); setTimeout(function () { input.focus(); log.scrollTop = log.scrollHeight; }, 50); }
   }
+  document.getElementById('asNew').addEventListener('click', function () {
+    if (!confirm(C.ask_clear)) return;
+    fetch(C.clear, {method: 'POST', credentials: 'same-origin'}).finally(function () { log.innerHTML = hello; chips.hidden = false; input.focus(); });
+  });
   fab.addEventListener('click', function () { open(panel.hidden); });
   document.getElementById('asClose').addEventListener('click', function () { open(false); fab.focus(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { open(false); fab.focus(); } });
@@ -44,4 +58,5 @@
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });
   chips.addEventListener('click', function (e) { var b = e.target.closest('.as-chip'); if (b) send(b.textContent); });
+  try { if (sessionStorage.getItem('as-open') === '1') open(true); } catch (e) {}     // stays open while moving between pages
 })();

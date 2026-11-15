@@ -36,7 +36,7 @@ CATS = {
     "content":   ["data/*/lectures", "data/*/passages.csv", "data/*/slides", "data/*/ocr_cache", "data/*/figures.json",
                   "data/*/videos", "data/*/videos.json", "models", "static/reports"],
     "exams":     ["data/*/exams"],
-    "chat":      ["data/chat.json", "data/chat_files"],
+    "chat":      ["data/chat.json", "data/chat_files", "data/assistant"],
     "logs":      ["logs.xlsx", "logs.db", "logs.db-wal", "logs.db-shm", "data/audit.jsonl", "data/weekly_sent.json"],
     "notices":   ["data/notifications.json", "data/announcements.json", "data/schedule.json", "data/badges.json",
                   "data/custom_badges.json", "data/support.json", "data/faq.json"],

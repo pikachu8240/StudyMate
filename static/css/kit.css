@@ -325,3 +325,7 @@ html[data-mode="dark"] .as-fab:hover { background: var(--teal); filter: brightne
 }
 @media print { .as-fab, .as-panel { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .as-panel, .as-msg { animation: none; } .as-fab { transition: none; } }
+
+/* the header (bell, language and profile menus) always opens above the page's own bars, e.g. "You are working on" */
+header.top { z-index: 70 !important; }
+.as-head .as-x + .as-x { margin-inline-start: -6px; }

@@ -69,6 +69,8 @@ T = {
                        "أهلاً! قولي محتاج أنهي صفحة، مثلاً «لوحة المحاضر» أو «اعمل امتحان» أو «الطلاب»."),
     "as_ph": ("Type here, e.g. “exams”…", "اكتب هنا، مثلاً «امتحانات»…"),
     "as_send": ("Send", "إرسال"),
+    "as_new": ("New conversation", "محادثة جديدة"),
+    "as_new_q": ("Start a new conversation? The current one will be deleted.", "تبدأ محادثة جديدة؟ المحادثة الحالية هتتمسح."),
     "as_you": ("You", "إنت"),
     "as_wait": ("…", "…"),
     "as_err": ("Something went wrong. Please try again.", "حصلت مشكلة. جرّب تاني."),
