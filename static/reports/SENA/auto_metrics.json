@@ -1,0 +1,176 @@
+{
+ "course": "SENA",
+ "when": "2026-11-15 19:59",
+ "slides": 105,
+ "lectures": 7,
+ "n_queries": 7,
+ "methods": {
+  "tfidf": {
+   "name": "TF-IDF",
+   "top1": 0.0,
+   "top3": 0.0,
+   "mrr": 0.171
+  },
+  "bm25": {
+   "name": "BM25",
+   "top1": 0.0,
+   "top3": 0.143,
+   "mrr": 0.172
+  },
+  "hybrid": {
+   "name": "Hybrid (TF-IDF + semantic)",
+   "top1": 0.0,
+   "top3": 0.143,
+   "mrr": 0.222
+  },
+  "lsa": {
+   "name": "Semantic (LSA)",
+   "top1": 0.0,
+   "top3": 0.143,
+   "mrr": 0.216
+  }
+ },
+ "offtopic": {
+  "total": 40,
+  "rejected": 29
+ },
+ "topic": {
+  "labels": [
+   "lec1",
+   "lec2",
+   "lec3",
+   "lec4",
+   "lec5",
+   "lec6",
+   "lec7"
+  ],
+  "matrix": [
+   [
+    11,
+    1,
+    2,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    12,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    2,
+    1,
+    11,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    14,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    13,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    15,
+    0
+   ],
+   [
+    0,
+    2,
+    0,
+    0,
+    3,
+    0,
+    10
+   ]
+  ],
+  "accuracy": 0.819,
+  "n": 105,
+  "per_class": [
+   {
+    "topic": "lec1",
+    "precision": 0.79,
+    "recall": 0.73,
+    "f1": 0.76,
+    "n": 15
+   },
+   {
+    "topic": "lec2",
+    "precision": 0.75,
+    "recall": 0.8,
+    "f1": 0.77,
+    "n": 15
+   },
+   {
+    "topic": "lec3",
+    "precision": 0.85,
+    "recall": 0.73,
+    "f1": 0.79,
+    "n": 15
+   },
+   {
+    "topic": "lec4",
+    "precision": 0.88,
+    "recall": 0.93,
+    "f1": 0.9,
+    "n": 15
+   },
+   {
+    "topic": "lec5",
+    "precision": 0.76,
+    "recall": 0.87,
+    "f1": 0.81,
+    "n": 15
+   },
+   {
+    "topic": "lec6",
+    "precision": 0.94,
+    "recall": 1.0,
+    "f1": 0.97,
+    "n": 15
+   },
+   {
+    "topic": "lec7",
+    "precision": 0.77,
+    "recall": 0.67,
+    "f1": 0.71,
+    "n": 15
+   }
+  ]
+ },
+ "history": [
+  {
+   "when": "2026-11-15 19:59",
+   "slides": 105,
+   "tfidf": 0.0,
+   "bm25": 0.0,
+   "hybrid": 0.0,
+   "lsa": 0.0
+  }
+ ]
+}

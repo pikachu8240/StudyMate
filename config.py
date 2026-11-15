@@ -95,6 +95,8 @@ def list_courses():
         except Exception:
             continue
         code = info.parent.name
+        if meta.get("hidden") and os.environ.get("STUDYMATE_SHOW_HIDDEN") != "1":     # an archived course (kept for the tests and the old report)
+            continue
         if (info.parent / "passages.csv").exists():
             lec, sl = _counts_of(info.parent)
             out.append({"code": code, "name_en": meta.get("name_en", code), "name_ar": meta.get("name_ar", ""),

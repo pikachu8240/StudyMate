@@ -1,0 +1,429 @@
+{
+ "course": "CTRL",
+ "train_questions": 336,
+ "test_questions": 84,
+ "slides": 105,
+ "slide_texts_added_to_training": 105,
+ "topics": {
+  "lec1": "Introduction to Control Systems and Mathematical Modeling",
+  "lec2": "Time Response and Steady-State Error",
+  "lec3": "Stability Analysis and Root Locus",
+  "lec4": "Frequency Response: Bode and Nyquist Analysis",
+  "lec5": "PID Control and Compensator Design",
+  "lec6": "State-Space Analysis and Design",
+  "lec7": "Digital Control and Practical Implementation"
+ },
+ "classifier": {
+  "nb": {
+   "accuracy": 0.7857,
+   "macro_f1": 0.7878,
+   "macro_precision": 0.7963,
+   "macro_recall": 0.7857,
+   "cv5_accuracy": 0.719,
+   "cv5_std": 0.0474,
+   "per_topic": {
+    "lec1": {
+     "precision": 0.714,
+     "recall": 0.833,
+     "f1": 0.769,
+     "n": 12
+    },
+    "lec2": {
+     "precision": 0.9,
+     "recall": 0.75,
+     "f1": 0.818,
+     "n": 12
+    },
+    "lec3": {
+     "precision": 0.643,
+     "recall": 0.75,
+     "f1": 0.692,
+     "n": 12
+    },
+    "lec4": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 12
+    },
+    "lec5": {
+     "precision": 0.583,
+     "recall": 0.583,
+     "f1": 0.583,
+     "n": 12
+    },
+    "lec6": {
+     "precision": 0.9,
+     "recall": 0.75,
+     "f1": 0.818,
+     "n": 12
+    },
+    "lec7": {
+     "precision": 0.833,
+     "recall": 0.833,
+     "f1": 0.833,
+     "n": 12
+    }
+   },
+   "confusion": [
+    [
+     10,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     9,
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     9,
+     0,
+     2,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     12,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     0,
+     0,
+     7,
+     0,
+     2
+    ],
+    [
+     0,
+     0,
+     3,
+     0,
+     0,
+     9,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     10
+    ]
+   ],
+   "errors": [
+    {
+     "question": "The inverted pendulum on a cart linearized about upright is:",
+     "true": "lec6",
+     "pred": "lec3"
+    },
+    {
+     "question": "The ITAE performance index penalizes:",
+     "true": "lec5",
+     "pred": "lec7"
+    },
+    {
+     "question": "Model-based design tools can automatically generate controller code. ( ) True ✔ ( ) False",
+     "true": "lec7",
+     "pred": "lec5"
+    },
+    {
+     "question": "The characteristic polynomial of a state-space system is:",
+     "true": "lec6",
+     "pred": "lec3"
+    },
+    {
+     "question": "In parallel PID form, Ki equals:",
+     "true": "lec5",
+     "pred": "lec1"
+    },
+    {
+     "question": "Lead compensation primarily improves:",
+     "true": "lec3",
+     "pred": "lec5"
+    },
+    {
+     "question": "The number of state variables equals the number of system inputs. ( ) True ( ) False ✔",
+     "true": "lec6",
+     "pred": "lec3"
+    },
+    {
+     "question": "Bumpless transfer refers to:",
+     "true": "lec5",
+     "pred": "lec1"
+    },
+    {
+     "question": "System identification means:",
+     "true": "lec1",
+     "pred": "lec6"
+    },
+    {
+     "question": "Dominant poles are those closest to the imaginary axis. ( ) True ✔ ( ) False",
+     "true": "lec2",
+     "pred": "lec3"
+    },
+    {
+     "question": "Split-range control uses one controller output to:",
+     "true": "lec5",
+     "pred": "lec7"
+    },
+    {
+     "question": "Open-loop control automatically corrects for disturbances. ( ) True ( ) False ✔",
+     "true": "lec1",
+     "pred": "lec5"
+    },
+    {
+     "question": "A PD controller adds to the open-loop transfer function:",
+     "true": "lec5",
+     "pred": "lec1"
+    },
+    {
+     "question": "In a lag compensator, z/p approximately equals:",
+     "true": "lec3",
+     "pred": "lec5"
+    },
+    {
+     "question": "The first-order Padé approximation of e^(−sT) is:",
+     "true": "lec3",
+     "pred": "lec2"
+    }
+   ]
+  },
+  "logreg": {
+   "accuracy": 0.8214,
+   "macro_f1": 0.8271,
+   "macro_precision": 0.8524,
+   "macro_recall": 0.8214,
+   "cv5_accuracy": 0.7238,
+   "cv5_std": 0.0422,
+   "per_topic": {
+    "lec1": {
+     "precision": 0.688,
+     "recall": 0.917,
+     "f1": 0.786,
+     "n": 12
+    },
+    "lec2": {
+     "precision": 0.9,
+     "recall": 0.75,
+     "f1": 0.818,
+     "n": 12
+    },
+    "lec3": {
+     "precision": 1.0,
+     "recall": 0.667,
+     "f1": 0.8,
+     "n": 12
+    },
+    "lec4": {
+     "precision": 1.0,
+     "recall": 0.917,
+     "f1": 0.957,
+     "n": 12
+    },
+    "lec5": {
+     "precision": 0.533,
+     "recall": 0.667,
+     "f1": 0.593,
+     "n": 12
+    },
+    "lec6": {
+     "precision": 1.0,
+     "recall": 0.917,
+     "f1": 0.957,
+     "n": 12
+    },
+    "lec7": {
+     "precision": 0.846,
+     "recall": 0.917,
+     "f1": 0.88,
+     "n": 12
+    }
+   },
+   "confusion": [
+    [
+     11,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     2,
+     9,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     8,
+     0,
+     3,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     11,
+     1,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     0,
+     0,
+     8,
+     0,
+     2
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     11,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     11
+    ]
+   ],
+   "errors": [
+    {
+     "question": "The inverted pendulum on a cart linearized about upright is:",
+     "true": "lec6",
+     "pred": "lec1"
+    },
+    {
+     "question": "Hurwitz determinants are used to:",
+     "true": "lec3",
+     "pred": "lec5"
+    },
+    {
+     "question": "The ITAE performance index penalizes:",
+     "true": "lec5",
+     "pred": "lec7"
+    },
+    {
+     "question": "Model-based design tools can automatically generate controller code. ( ) True ✔ ( ) False",
+     "true": "lec7",
+     "pred": "lec5"
+    },
+    {
+     "question": "Lead networks shift the gain crossover to lower frequency. ( ) True ( ) False ✔",
+     "true": "lec4",
+     "pred": "lec5"
+    },
+    {
+     "question": "The unit impulse response of a system equals:",
+     "true": "lec2",
+     "pred": "lec1"
+    },
+    {
+     "question": "Lead compensation primarily improves:",
+     "true": "lec3",
+     "pred": "lec5"
+    },
+    {
+     "question": "Bumpless transfer refers to:",
+     "true": "lec5",
+     "pred": "lec1"
+    },
+    {
+     "question": "Split-range control uses one controller output to:",
+     "true": "lec5",
+     "pred": "lec7"
+    },
+    {
+     "question": "Open-loop control automatically corrects for disturbances. ( ) True ( ) False ✔",
+     "true": "lec1",
+     "pred": "lec5"
+    },
+    {
+     "question": "A PD controller adds to the open-loop transfer function:",
+     "true": "lec5",
+     "pred": "lec1"
+    },
+    {
+     "question": "In a lag compensator, z/p approximately equals:",
+     "true": "lec3",
+     "pred": "lec5"
+    },
+    {
+     "question": "The first-order Padé approximation of e^(−sT) is:",
+     "true": "lec3",
+     "pred": "lec2"
+    },
+    {
+     "question": "The step response of a pure integrator 1/s is:",
+     "true": "lec2",
+     "pred": "lec5"
+    },
+    {
+     "question": "The system type is the number of pure integrators in the open-loop transfer function. ( ) True ✔ ( ) False",
+     "true": "lec2",
+     "pred": "lec1"
+    }
+   ]
+  }
+ },
+ "best_model": "logreg",
+ "search": {
+  "questions": 420,
+  "lecture_top1": 0.7786,
+  "lecture_top3": 0.8643,
+  "refused_course_questions": 44,
+  "test_questions": 84,
+  "test_top1": 0.8333,
+  "test_top3": 0.881,
+  "test_refused": 9,
+  "threshold": {
+   "similarity": 0.13,
+   "coverage": 0.3,
+   "tuned_on": "336 training questions + 20 off-topic"
+  },
+  "offtopic_total": 20,
+  "offtopic_refused": 17
+ },
+ "bank": {
+  "total": 420,
+  "mcq": 259,
+  "tf": 161
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "course": "AUTO",
+ "when": "2026-11-15 19:58",
+ "slides": 105,
+ "lectures": 7,
+ "n_queries": 7,
+ "methods": {
+  "tfidf": {
+   "name": "TF-IDF",
+   "top1": 0.0,
+   "top3": 0.0,
+   "mrr": 0.108
+  },
+  "bm25": {
+   "name": "BM25",
+   "top1": 0.0,
+   "top3": 0.0,
+   "mrr": 0.088
+  },
+  "hybrid": {
+   "name": "Hybrid (TF-IDF + semantic)",
+   "top1": 0.0,
+   "top3": 0.143,
+   "mrr": 0.134
+  },
+  "lsa": {
+   "name": "Semantic (LSA)",
+   "top1": 0.0,
+   "top3": 0.286,
+   "mrr": 0.154
+  }
+ },
+ "offtopic": {
+  "total": 40,
+  "rejected": 23
+ },
+ "topic": {
+  "labels": [
+   "lec1",
+   "lec2",
+   "lec3",
+   "lec4",
+   "lec5",
+   "lec6",
+   "lec7"
+  ],
+  "matrix": [
+   [
+    8,
+    3,
+    0,
+    0,
+    1,
+    2,
+    1
+   ],
+   [
+    1,
+    11,
+    1,
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    12,
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    2,
+    1,
+    0,
+    9,
+    0,
+    1
+   ],
+   [
+    2,
+    0,
+    0,
+    0,
+    0,
+    12,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    12
+   ]
+  ],
+  "accuracy": 0.752,
+  "n": 105,
+  "per_class": [
+   {
+    "topic": "lec1",
+    "precision": 0.62,
+    "recall": 0.53,
+    "f1": 0.57,
+    "n": 15
+   },
+   {
+    "topic": "lec2",
+    "precision": 0.65,
+    "recall": 0.73,
+    "f1": 0.69,
+    "n": 15
+   },
+   {
+    "topic": "lec3",
+    "precision": 0.86,
+    "recall": 0.8,
+    "f1": 0.83,
+    "n": 15
+   },
+   {
+    "topic": "lec4",
+    "precision": 0.88,
+    "recall": 1.0,
+    "f1": 0.94,
+    "n": 15
+   },
+   {
+    "topic": "lec5",
+    "precision": 0.75,
+    "recall": 0.6,
+    "f1": 0.67,
+    "n": 15
+   },
+   {
+    "topic": "lec6",
+    "precision": 0.71,
+    "recall": 0.8,
+    "f1": 0.75,
+    "n": 15
+   },
+   {
+    "topic": "lec7",
+    "precision": 0.8,
+    "recall": 0.8,
+    "f1": 0.8,
+    "n": 15
+   }
+  ]
+ },
+ "history": [
+  {
+   "when": "2026-11-15 19:58",
+   "slides": 105,
+   "tfidf": 0.0,
+   "bm25": 0.0,
+   "hybrid": 0.0,
+   "lsa": 0.0
+  }
+ ]
+}

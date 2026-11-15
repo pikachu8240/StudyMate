@@ -235,6 +235,7 @@ def build_index(passages: pd.DataFrame = None, topic_names: dict = None, course=
     passages["index_extra"] = ""
     if P.bank.exists():
         qb = pd.read_csv(P.bank)
+        qb = qb[pd.to_numeric(qb.lecture, errors="coerce").notna() & pd.to_numeric(qb.slide, errors="coerce").notna()]   # a bank without slide numbers adds nothing
         qb["pid"] = [f"L{int(l):02d}S{int(s):02d}" for l, s in zip(qb.lecture, qb.slide)]
         add = qb.groupby("pid").apply(lambda g: " ".join(g.question + " " + g.answer)).to_dict()
         passages["index_extra"] = passages["passage_id"].map(add).fillna("")

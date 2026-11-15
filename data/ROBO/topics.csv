@@ -1,0 +1,8 @@
+topic,name,name_ar,prerequisites,why
+lec1,L1: Introduction to Robotics and Robot Anatomy,م1: مقدمة في الروبوتات وتشريح الروبوت,,the introduction of the course
+lec2,L2: Spatial Descriptions and Transformations,م2: الأوصاف المكانية والتحويلات,lec1,lecture 2 builds on lecture 1
+lec3,L3: Forward Kinematics and Denavit-Hartenberg Convention,م3: الكينماتيكا الأمامية وطريقة دينافيت-هارتنبرج,lec2,lecture 3 builds on lecture 2
+lec4,L4: Inverse Kinematics,م4: الكينماتيكا العكسية,lec3,lecture 4 builds on lecture 3
+lec5,"L5: Velocity Kinematics, Jacobian and Statics",م5: كينماتيكا السرعة والجاكوبيان والاستاتيكا,lec4,lecture 5 builds on lecture 4
+lec6,L6: Manipulator Dynamics and Control,م6: ديناميكا الأذرع الروبوتية والتحكم فيها,lec5,lecture 6 builds on lecture 5
+lec7,"L7: Trajectory Generation, Mobile Robots and Robot Safety",م7: توليد المسارات والروبوتات المتنقلة وسلامة الروبوتات,lec6,lecture 7 builds on lecture 6

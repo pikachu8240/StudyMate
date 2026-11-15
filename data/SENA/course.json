@@ -1,0 +1,15 @@
+{
+ "name_en": "Sensors and Actuators",
+ "name_ar": "الحساسات والمشغلات",
+ "full": false,
+ "curated": true,
+ "source": "Mechatronics course material + question bank v5",
+ "examples_en": [
+  "BLDC motors commonly use how many Hall sensors for commutation?",
+  "Which flowmeter directly measures mass flow?",
+  "Piezoelectric sensors require which amplifier?",
+  "Which ADC architecture dominates embedded control microcontrollers?",
+  "At micro scale, which forces become dominant?"
+ ],
+ "examples_ar": []
+}

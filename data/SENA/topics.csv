@@ -1,0 +1,8 @@
+topic,name,name_ar,prerequisites,why
+lec1,L1: Measurement Fundamentals and Sensor Characteristics,م1: أساسيات القياس وخصائص الحساسات,,the introduction of the course
+lec2,"L2: Position, Displacement and Motion Sensors",م2: حساسات الموضع والإزاحة والحركة,lec1,lecture 2 builds on lecture 1
+lec3,"L3: Force, Strain, Pressure, Temperature and Flow Sensors",م3: حساسات القوة والانفعال والضغط والحرارة والتدفق,lec2,lecture 3 builds on lecture 2
+lec4,L4: Signal Conditioning and Data Acquisition,م4: تهيئة الإشارات واكتساب البيانات,lec3,lecture 4 builds on lecture 3
+lec5,"L5: Electric Actuators: DC, Brushless, Stepper and AC Motors",م5: المشغلات الكهربائية: محركات التيار المستمر وعديمة الفرش والخطوية والتيار المتردد,lec4,lecture 5 builds on lecture 4
+lec6,L6: Fluid Power Actuators: Hydraulics and Pneumatics,م6: مشغلات القدرة المائعة: الهيدروليك والنيوماتيك,lec5,lecture 6 builds on lecture 5
+lec7,"L7: Smart Materials, MEMS and Actuator Selection",م7: المواد الذكية وMEMS واختيار المشغل,lec6,lecture 7 builds on lecture 6

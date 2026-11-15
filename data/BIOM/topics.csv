@@ -1,0 +1,8 @@
+topic,name,name_ar,prerequisites,why
+lec1,L1: Introduction to Biomechatronics,م1: مقدمة في الميكاترونكس الحيوية,,the introduction of the course
+lec2,L2: Biomechanics of Human Movement and Gait,م2: الميكانيكا الحيوية لحركة الإنسان والمشي,lec1,lecture 2 builds on lecture 1
+lec3,L3: Muscle Physiology and Bio-Inspired Actuators,م3: فسيولوجيا العضلات والمشغلات المستوحاة من الأحياء,lec2,lecture 3 builds on lecture 2
+lec4,"L4: Biosignals, Sensors and Signal Processing",م4: الإشارات الحيوية والحساسات ومعالجة الإشارات,lec3,lecture 4 builds on lecture 3
+lec5,L5: Prosthetic Limbs: Design and Control,م5: الأطراف الصناعية: التصميم والتحكم,lec4,lecture 5 builds on lecture 4
+lec6,"L6: Exoskeletons, Orthoses and Rehabilitation Robotics",م6: الهياكل الخارجية والأجهزة التقويمية وروبوتات التأهيل,lec5,lecture 6 builds on lecture 5
+lec7,"L7: Neural Interfaces, Medical Device Regulation and Future Directions",م7: الواجهات العصبية وتنظيم الأجهزة الطبية والاتجاهات المستقبلية,lec6,lecture 7 builds on lecture 6

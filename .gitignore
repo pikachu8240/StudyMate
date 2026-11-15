@@ -5,7 +5,8 @@ venv/
 data/doctors.json
 secrets/
 data/students.json
-data/*/exams/
+data/*/exams/*
+!data/*/exams/bank.json
 data/avatars/
 data/profiles.json
 data/notifications.json

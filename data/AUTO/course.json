@@ -1,0 +1,15 @@
+{
+ "name_en": "Automotive Engineering",
+ "name_ar": "هندسة السيارات",
+ "full": false,
+ "curated": true,
+ "source": "Mechatronics course material + question bank v5",
+ "examples_en": [
+  "OBD and airbags became widespread in which decade?",
+  "A typical premium modern car can contain approximately how many ECUs?",
+  "Which subsystem includes the crash structure and closures?",
+  "The wiring harness is part of which architecture?",
+  "Which quantity does NOT appear in static axle load equations?"
+ ],
+ "examples_ar": []
+}

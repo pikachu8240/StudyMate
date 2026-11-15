@@ -127,8 +127,11 @@ def regenerate(code: str):
         bank = _cloze(passages, code)
         bank.to_csv(P.bank, index=False, encoding="utf-8-sig")
     # topic classifier trained on slide texts + the generated questions
-    train = pd.concat([passages.rename(columns={"text": "question"})[["question", "topic"]],
-                       bank[["question", "topic"]]], ignore_index=True)
+    parts = [passages.rename(columns={"text": "question"})[["question", "topic"]], bank[["question", "topic"]]]
+    if P.labeled.exists():                                       # hand-labelled questions (e.g. a lecturer's question bank) also teach the classifier
+        lab = pd.read_csv(P.labeled).dropna(subset=["question", "topic"])
+        parts.append(lab[lab.topic.isin(set(topics.topic))][["question", "topic"]])
+    train = pd.concat(parts, ignore_index=True)
     if train.topic.nunique() >= 2:
         pipe = make_pipeline("logreg").fit(train.question, train.topic)
     else:

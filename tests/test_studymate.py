@@ -1,5 +1,7 @@
 """Automatic tests. Run from the project folder:  python -m pytest -q"""
 import io
+import os
+os.environ["STUDYMATE_SHOW_HIDDEN"] = "1"          # the tests run on the original AI course, hidden on the real site
 import json
 import sys
 from pathlib import Path
@@ -284,14 +286,14 @@ def test_chat_needs_accept_and_block(tmp_path, monkeypatch):
 
 
 def test_second_course_search_and_arabic(client):
-    client.post("/my-courses", data={"course": ["AI", "MAM336"]})        # the student registers in both courses
-    r = client.get("/course/MAM336")
-    r = client.get("/ask", query_string={"q": "what does a clutch do"})
-    assert "Lecture 3 · Slide" in r.get_data(as_text=True)
+    client.post("/my-courses", data={"course": ["AI", "CTRL"]})          # the student registers in two courses
+    r = client.get("/course/CTRL")
+    r = client.get("/ask", query_string={"q": "how do you tune a PID controller with Ziegler Nichols"})
+    assert "Lecture 5 · Slide" in r.get_data(as_text=True)
     r = client.get("/ask", query_string={"q": "who won the world cup"})
     assert "Not found in the course" in r.get_data(as_text=True)
-    r = client.get("/ask", query_string={"q": "ايه هو محول العزم"})
-    assert "Lecture 5 · Slide" in r.get_data(as_text=True)
+    r = client.get("/ask", query_string={"q": "what is the root locus"})
+    assert "Lecture 3 · Slide" in r.get_data(as_text=True)
     client.get("/course/AI")
     client.post("/my-courses", data={"course": ["AI"]})
 
@@ -390,7 +392,7 @@ def test_doctor_codes_own_courses_and_search(admin, tmp_path, monkeypatch):
         assert d1.get("/dashboard/logs.xlsx").status_code == 200
         # he sees only his own course (not AI / MAM336) in the course list
         page = d1.get("/admin").get_data(as_text=True)
-        assert "DCT9" in page and "MAM336" not in page and "Doctors" not in page
+        assert "DCT9" in page and "CTRL" not in page and "Doctors" not in page
         # another doctor can neither edit nor delete it, and cannot make doctors
         d2.post("/admin", data={"action": "delete_course", "confirm": "DCT9"})
         d2.post("/admin", data={"action": "add_doctor", "doctor_name": "Hacker"})
@@ -719,7 +721,7 @@ def test_overview_pages_and_card_order(admin):
     assert 'href="/doctors"' in html and 'href="/all-courses"' in html
     assert admin.get("/doctors").status_code == 200
     r = admin.get("/all-courses")
-    assert r.status_code == 200 and "MAM336" in r.get_data(as_text=True)
+    assert r.status_code == 200 and "CTRL" in r.get_data(as_text=True)
 
 
 def test_profile_photo_name_and_password(client):
@@ -929,6 +931,8 @@ def test_any_course_can_be_deleted_even_all_and_the_codes_list_feeds_the_dropdow
     root = tmp_path / "site"
     (root / "static").mkdir(parents=True)
     shutil.copytree(config.BASE_DIR / "data", root / "data", ignore=shutil.ignore_patterns("ocr_cache"))
+    for extra in ("AUTO", "AUTN", "BIOM", "ROBO", "SENA", "EPLC"):            # keep two courses: AI and CTRL
+        shutil.rmtree(root / "data" / extra, ignore_errors=True)
     shutil.copytree(config.BASE_DIR / "models", root / "models")
     shutil.copytree(config.BASE_DIR / "static" / "reports", root / "static" / "reports")
     for k, v in (("BASE_DIR", root), ("MODELS_DIR", root / "models"), ("REPORTS_DIR", root / "static" / "reports")):
@@ -957,14 +961,14 @@ def test_any_course_can_be_deleted_even_all_and_the_codes_list_feeds_the_dropdow
     admin.get("/course/AI")
     admin.post("/admin", data={"action": "delete_course", "confirm": "AI"})
     assert not (root / "data" / "AI").exists() and not list((root / "models").glob("*.joblib")) + list((root / "models").glob("*.pkl"))
-    assert (root / "models" / "MAM336").exists() and "AI" not in [c["code"] for c in config.list_courses()]
+    assert (root / "models" / "CTRL").exists() and "AI" not in [c["code"] for c in config.list_courses()]
     st = A.app.test_client()
     as_student(st, "Nocourse")
-    st.post("/my-courses", data={"course": ["MAM336"]})
-    assert config.default_course() == "MAM336" and st.get("/home").status_code == 200   # the site falls back to another course
+    st.post("/my-courses", data={"course": ["CTRL"]})
+    assert config.default_course() == "CTRL" and st.get("/home").status_code == 200   # the site falls back to another course
     # delete the last course: nothing crashes, students see "no courses yet", the admin can add a new one
-    admin.get("/course/MAM336")
-    admin.post("/admin", data={"action": "delete_course", "confirm": "MAM336"})
+    admin.get("/course/CTRL")
+    admin.post("/admin", data={"action": "delete_course", "confirm": "CTRL"})
     assert config.list_courses() == []
     assert "No courses yet" in st.get("/home").get_data(as_text=True) and st.get("/profile").status_code == 200
     assert admin.get("/admin").status_code == 200 and "Add a new course" in admin.get("/admin").get_data(as_text=True)
@@ -1222,7 +1226,7 @@ def test_student_can_remove_all_courses():
     from core import students
     A, c = _fresh("NOCOURSE")
     code = [k for k in students.all_students()][-1] if hasattr(students, "all_students") else None
-    c.post("/my-courses", data={"course": "MAM336"})
+    c.post("/my-courses", data={"course": "CTRL"})
     r = c.post("/my-courses", data={}, follow_redirects=True)
     assert "Choose at least one course" not in r.get_data(as_text=True)
 

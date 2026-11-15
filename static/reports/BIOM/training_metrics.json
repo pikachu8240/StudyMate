@@ -1,0 +1,394 @@
+{
+ "course": "BIOM",
+ "train_questions": 336,
+ "test_questions": 84,
+ "slides": 105,
+ "slide_texts_added_to_training": 105,
+ "topics": {
+  "lec1": "Introduction to Biomechatronics",
+  "lec2": "Biomechanics of Human Movement and Gait",
+  "lec3": "Muscle Physiology and Bio-Inspired Actuators",
+  "lec4": "Biosignals, Sensors and Signal Processing",
+  "lec5": "Prosthetic Limbs: Design and Control",
+  "lec6": "Exoskeletons, Orthoses and Rehabilitation Robotics",
+  "lec7": "Neural Interfaces, Medical Device Regulation and Future Directions"
+ },
+ "classifier": {
+  "nb": {
+   "accuracy": 0.881,
+   "macro_f1": 0.881,
+   "macro_precision": 0.8878,
+   "macro_recall": 0.881,
+   "cv5_accuracy": 0.7571,
+   "cv5_std": 0.0307,
+   "per_topic": {
+    "lec1": {
+     "precision": 0.833,
+     "recall": 0.833,
+     "f1": 0.833,
+     "n": 12
+    },
+    "lec2": {
+     "precision": 0.909,
+     "recall": 0.833,
+     "f1": 0.87,
+     "n": 12
+    },
+    "lec3": {
+     "precision": 0.909,
+     "recall": 0.833,
+     "f1": 0.87,
+     "n": 12
+    },
+    "lec4": {
+     "precision": 0.846,
+     "recall": 0.917,
+     "f1": 0.88,
+     "n": 12
+    },
+    "lec5": {
+     "precision": 1.0,
+     "recall": 0.833,
+     "f1": 0.909,
+     "n": 12
+    },
+    "lec6": {
+     "precision": 0.8,
+     "recall": 1.0,
+     "f1": 0.889,
+     "n": 12
+    },
+    "lec7": {
+     "precision": 0.917,
+     "recall": 0.917,
+     "f1": 0.917,
+     "n": 12
+    }
+   },
+   "confusion": [
+    [
+     10,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     10,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     10,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     11,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     10,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     11
+    ]
+   ],
+   "errors": [
+    {
+     "question": "Gait analysis has no clinical use. ( ) True ( ) False ✔",
+     "true": "lec2",
+     "pred": "lec1"
+    },
+    {
+     "question": "A cochlear implant electrode array is placed in:",
+     "true": "lec1",
+     "pred": "lec7"
+    },
+    {
+     "question": "The K-level classification of amputees describes:",
+     "true": "lec5",
+     "pred": "lec4"
+    },
+    {
+     "question": "Pressure insoles in gait devices detect:",
+     "true": "lec4",
+     "pred": "lec2"
+    },
+    {
+     "question": "A common benchmark for exoskeleton performance is reduction in:",
+     "true": "lec1",
+     "pred": "lec6"
+    },
+    {
+     "question": "Agonist-antagonist myoneural interface (AMI) aims to:",
+     "true": "lec5",
+     "pred": "lec3"
+    },
+    {
+     "question": "Hydrogel actuators respond to stimuli such as:",
+     "true": "lec3",
+     "pred": "lec1"
+    },
+    {
+     "question": "Cable-driven (Bowden) transmissions in soft exosuits help to:",
+     "true": "lec3",
+     "pred": "lec6"
+    },
+    {
+     "question": "Inertial sensor-based gait analysis advantages include:",
+     "true": "lec2",
+     "pred": "lec4"
+    },
+    {
+     "question": "ISO 13485 specifies requirements for:",
+     "true": "lec7",
+     "pred": "lec6"
+    }
+   ]
+  },
+  "logreg": {
+   "accuracy": 0.8452,
+   "macro_f1": 0.8451,
+   "macro_precision": 0.8575,
+   "macro_recall": 0.8452,
+   "cv5_accuracy": 0.7524,
+   "cv5_std": 0.0117,
+   "per_topic": {
+    "lec1": {
+     "precision": 0.9,
+     "recall": 0.75,
+     "f1": 0.818,
+     "n": 12
+    },
+    "lec2": {
+     "precision": 0.9,
+     "recall": 0.75,
+     "f1": 0.818,
+     "n": 12
+    },
+    "lec3": {
+     "precision": 0.917,
+     "recall": 0.917,
+     "f1": 0.917,
+     "n": 12
+    },
+    "lec4": {
+     "precision": 0.786,
+     "recall": 0.917,
+     "f1": 0.846,
+     "n": 12
+    },
+    "lec5": {
+     "precision": 1.0,
+     "recall": 0.833,
+     "f1": 0.909,
+     "n": 12
+    },
+    "lec6": {
+     "precision": 0.75,
+     "recall": 1.0,
+     "f1": 0.857,
+     "n": 12
+    },
+    "lec7": {
+     "precision": 0.75,
+     "recall": 0.75,
+     "f1": 0.75,
+     "n": 12
+    }
+   },
+   "confusion": [
+    [
+     9,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     9,
+     1,
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     11,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     11,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     10,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     2,
+     9
+    ]
+   ],
+   "errors": [
+    {
+     "question": "Spinal cord circuits are mainly responsible for:",
+     "true": "lec1",
+     "pred": "lec7"
+    },
+    {
+     "question": "Gait analysis has no clinical use. ( ) True ( ) False ✔",
+     "true": "lec2",
+     "pred": "lec4"
+    },
+    {
+     "question": "A cochlear implant electrode array is placed in:",
+     "true": "lec1",
+     "pred": "lec7"
+    },
+    {
+     "question": "Thigh mass is roughly what fraction of total body mass in anthropometric tables?",
+     "true": "lec2",
+     "pred": "lec3"
+    },
+    {
+     "question": "The K-level classification of amputees describes:",
+     "true": "lec5",
+     "pred": "lec4"
+    },
+    {
+     "question": "Pressure insoles in gait devices detect:",
+     "true": "lec4",
+     "pred": "lec2"
+    },
+    {
+     "question": "A common benchmark for exoskeleton performance is reduction in:",
+     "true": "lec1",
+     "pred": "lec6"
+    },
+    {
+     "question": "Clinical evaluation compiles evidence on a device's safety and performance. ( ) True ✔ ( ) False",
+     "true": "lec7",
+     "pred": "lec1"
+    },
+    {
+     "question": "Agonist-antagonist myoneural interface (AMI) aims to:",
+     "true": "lec5",
+     "pred": "lec7"
+    },
+    {
+     "question": "ISO 14971 specifies risk management for medical devices. ( ) True ✔ ( ) False",
+     "true": "lec7",
+     "pred": "lec6"
+    },
+    {
+     "question": "Cable-driven (Bowden) transmissions in soft exosuits help to:",
+     "true": "lec3",
+     "pred": "lec6"
+    },
+    {
+     "question": "Inertial sensor-based gait analysis advantages include:",
+     "true": "lec2",
+     "pred": "lec4"
+    },
+    {
+     "question": "ISO 13485 specifies requirements for:",
+     "true": "lec7",
+     "pred": "lec6"
+    }
+   ]
+  }
+ },
+ "best_model": "nb",
+ "search": {
+  "questions": 420,
+  "lecture_top1": 0.6786,
+  "lecture_top3": 0.7381,
+  "refused_course_questions": 101,
+  "test_questions": 84,
+  "test_top1": 0.7024,
+  "test_top3": 0.75,
+  "test_refused": 21,
+  "threshold": {
+   "similarity": 0.14,
+   "coverage": 0.3,
+   "tuned_on": "336 training questions + 20 off-topic"
+  },
+  "offtopic_total": 20,
+  "offtopic_refused": 20
+ },
+ "bank": {
+  "total": 420,
+  "mcq": 259,
+  "tf": 161
+ }
+}

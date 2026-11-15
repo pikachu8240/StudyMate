@@ -1,0 +1,15 @@
+{
+ "name_en": "Embedded Systems and PLC Automation",
+ "name_ar": "النظم المدمجة وأتمتة المتحكمات المنطقية المبرمجة",
+ "full": false,
+ "curated": true,
+ "source": "Mechatronics course material + question bank v5",
+ "examples_en": [
+  "The original Intel 8051 contains how many bytes of on-chip RAM?",
+  "Which Cortex-M core adds DSP instructions and an optional FPU?",
+  "SWD (Serial Wire Debug) on Cortex-M uses how many signal wires?",
+  "Which C statement clears bit n of register REG?",
+  "Which statement toggles bit n of REG?"
+ ],
+ "examples_ar": []
+}
