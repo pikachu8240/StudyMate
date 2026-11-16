@@ -1,0 +1,26 @@
+{# Exam countdown card: the student's own exam date (or the doctor's scheduled exam), with a form to set / change / remove it. #}
+{% macro countdown_card(exam, next_url, i=2) %}
+<div class="card cd-card fade" style="--i:{{ i }}" id="countdown">
+  <div class="card-top"><h3>{{ icon('clock') }}{{ t('cd_title') }}</h3>{% if exam %}<span class="pill">{{ t('cd_own') if exam.own else t('cd_doctor') }}</span>{% endif %}</div>
+  {% if exam %}
+  <div class="cd-big">
+    {% if exam.cd.today %}<b>{{ t('cd_today') }}</b>
+    {% else %}<b data-count="{{ exam.cd.days }}">{{ exam.cd.days }}</b><span>{{ t('cd_days_left') }}</span>{% endif %}
+  </div>
+  <p class="muted small cd-sub">{{ t('cd_on', d=exam.cd.date, c=course) }}{% if exam.title %} · {{ exam.title }}{% endif %}{% if exam.cd.weeks %} · {{ t('cd_weeks', w=exam.cd.weeks, r=exam.cd.rest) }}{% endif %}</p>
+  {% endif %}
+  <form method="post" action="{{ url_for('exam_date') }}" class="cd-form">
+    <input type="hidden" name="next" value="{{ next_url }}">
+    <label class="small muted" for="cdDay">{{ t('cd_change') if exam and exam.own else t('cd_set') }}</label>
+    <div class="cd-row">
+      <input type="date" id="cdDay" name="day" value="{{ exam.cd.date if exam and exam.own else '' }}" min="{{ today }}" required>
+      <button class="btn small teal" type="submit">{{ t('cd_save') }}</button>
+    </div>
+  </form>
+  {% if exam and exam.own %}
+  <form method="post" action="{{ url_for('exam_date') }}"><input type="hidden" name="next" value="{{ next_url }}"><input type="hidden" name="clear" value="1">
+    <button class="btn small ghost cd-clear" type="submit">{{ t('cd_remove') }}</button></form>
+  {% endif %}
+  <a class="small" href="{{ url_for('plan_page') }}">{{ t('cd_plan') }} {{ icon('arrow') }}</a>
+</div>
+{% endmacro %}

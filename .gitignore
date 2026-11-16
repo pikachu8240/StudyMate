@@ -46,3 +46,6 @@ data/visitors.jsonl
 data/ipgeo.json
 data/assistant/
 data/myfiles/
+
+backups/
+data/exam_dates.json

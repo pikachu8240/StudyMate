@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_ui.html" import course_menu with context %}
+{% from "_countdown.html" import countdown_card with context %}
 {% block title %}{{ t('nav_home') }}{% endblock %}
 {% block content %}
 {% set wdn = t('home_wd').split(',') %}
@@ -61,6 +62,8 @@
       <div class="pname">{{ name }}</div>
       <div class="muted small">{{ t('home_overall') }} · {{ course }}</div>
     </div>
+
+    {{ countdown_card(exam, url_for('home'), 2) }}
 
     <div class="card fade" style="--i:3">
       <div class="week">

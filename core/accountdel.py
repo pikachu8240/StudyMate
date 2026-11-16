@@ -18,9 +18,11 @@ def delete_student(code):
     bookmarks.drop_student(code)
     badges.purge(code)
     custom_badges.purge_student(code)
-    from core import myfiles, assistant
+    from core import myfiles, assistant, examdate, backup
     myfiles.delete_all(code)
     assistant.forget(key)
+    examdate.forget_student(code)
+    backup.forget(key)                     # his personal copies (the site copies age out within a week)
     return students.delete(code)
 
 

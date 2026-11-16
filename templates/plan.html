@@ -1,13 +1,16 @@
 {% extends "base.html" %}
 {% from "_ui.html" import page_head %}
+{% from "_countdown.html" import countdown_card with context %}
 {% block title %}{{ t('plan_title') }}{% endblock %}
 {% block content %}
-{{ page_head('🗓', t('plan_title'), t('plan_sub_exam', d=exam.when[:10]) if exam else t('plan_sub_free')) }}
+{{ page_head('🗓', t('plan_title'), t('plan_sub_exam', d=exam.cd.date) if exam else t('plan_sub_free')) }}
+<div class="plan-wrap">
 <div class="card">
+  {% if exam and plan.days_left is not none %}<p class="muted small">{{ t('plan_spread', n=plan.days_left) }}</p>{% endif %}
   {% for d in plan.days %}
-  <div style="padding:12px 0;border-top:1px solid var(--line)">
-    <b>{{ t('plan_today') if d.date == today else d.date }}</b>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">
+  <div class="plan-day{{ ' review' if d.review }}">
+    <b>{{ t('plan_today') if d.date == today else d.date }}</b>{% if d.review %} <span class="pill">{{ t('plan_review_day') }}</span>{% endif %}
+    <div class="plan-tops">
       {% for x in d.topics %}
       <a class="btn ghost" href="{{ url_for('practice', topic=x.topic) }}">{{ x.name }} <small class="muted">· {{ t('plan_level', p=x.pct) }}</small> {{ icon('arrow') }}</a>
       {% endfor %}
@@ -15,5 +18,7 @@
   </div>
   {% else %}<p>{{ t('plan_empty') }}</p>{% endfor %}
   {% if plan.left %}<p class="muted small">{{ t('plan_left', n=plan.left) }}</p>{% endif %}
+</div>
+<div>{{ countdown_card(exam, url_for('plan_page'), 1) }}</div>
 </div>
 {% endblock %}

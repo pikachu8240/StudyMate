@@ -19,6 +19,7 @@ from core import photoq, uploads, vault, wipe
 from core import doctor_requests, bookmarks, audit, announce, plan as planlib, doctors, sheet_sync, students, mailer, notify, profiles, support, passgen, badges, catalog, custom_badges, adminpw, chat
 from core import studio as STU
 from core import accountdel
+from core import examdate, backup
 from core import faq, modelspw, autoeval, followup, videos, neural, insights, nbresults
 from core import slideview
 from core.passages import lecture_number
@@ -273,7 +274,7 @@ OPEN_WITHOUT_COURSES = {"static", "start", "register", "register_student", "regi
                         "support_inbox", "staff_home", "doctors_page", "export_doctors", "students_page", "students_export", "export_students",
                         "profile", "avatar", "notifications_page", "notifications_read", "generate_password", "download_logs", "course_codes_template",
                         "vault_page", "vault_lock", "vault_password", "vault_user", "vault_reset", "vault_file", "vault_all_xlsx", "vault_user_xlsx",
-                        "vault_danger", "vault_reopen"}
+                        "vault_danger", "vault_reopen", "backup_page", "backup_now", "backup_download", "backup_full", "backup_site_action"}
 WIPE_OPEN = {"static", "lecturer_login", "lecturer_logout", "start"}
 
 
@@ -324,6 +325,12 @@ def _count_visitor(resp):
                 and request.endpoint != "static" and not request.args.get("embed") and not app.config.get("TESTING_NO_VISITORS")):
             visitors.record(visitors.client_ip(request), request.headers.get("User-Agent", ""), user_key() or "", request.path)
     except Exception:                                            # noqa: BLE001 - counting must never break a page
+        pass
+    try:                                                         # daily backups: site copy + this person's copy (background)
+        if (not app.config.get("TESTING") and request.method == "GET" and resp.status_code == 200 and resp.mimetype == "text/html"
+                and request.endpoint not in (None, "static")):
+            backup.daily(user_key())
+    except Exception:                                            # noqa: BLE001
         pass
     return resp
 
@@ -456,6 +463,21 @@ def quick_links():
             add("👤", "nav_profile", "profile", "profile password حسابي")
         add("❓", "nav_help", "help_page", "help faq مساعدة")
     return items
+
+
+@app.context_processor
+def _live_exam():
+    """A student with an exam still running sees a bar with its time on every other page; at zero it is closed."""
+    try:
+        if not student() or session.get("lecturer") or request.endpoint in ("exams_take", "exams_submit", "exams_save", "static"):
+            return {"live_exam": None}
+        att = EX.active_attempt(course_code(), student())
+        if not att:
+            return {"live_exam": None}
+        import time as _t
+        return {"live_exam": {"left": max(0, int(att["deadline"] - _t.time()))}}
+    except Exception:                                            # noqa: BLE001
+        return {"live_exam": None}
 
 
 @app.context_processor
@@ -795,7 +817,7 @@ def student_home():
     greet = "gm" if hour < 12 else "ga" if hour < 18 else "ge"
     name = session.get("student_name") or me
     return render_template("home.html", stats=stats, items=items, weak=weak, week=wk, plan=plan, cont=cont, week_total=sum(w["n"] for w in wk), nxt=nxt, recent_q=recent_q, recent_e=recent_e,
-                           greet=greet, name=name, announcements=announce.latest(student_course_list() or [code]), exam_ready=len(EX.eligible(code)) > 0, today=__import__("datetime").date.today().isoformat())
+                           greet=greet, name=name, announcements=announce.latest(student_course_list() or [code]), exam_ready=len(EX.eligible(code)) > 0, exam=my_exam(code), today=__import__("datetime").date.today().isoformat())
 
 
 # ------------------------------------------------------------------ Ask
@@ -1533,11 +1555,46 @@ def plan_page():
     code = course_code()
     mastery = my_mastery()
     tp = [(t.topic, t["name_ar"] if lang() == "ar" else t["name"]) for _, t in S()["topics"].iterrows()]
-    nxt_exam = next((r for r in SCH.for_courses([code]) if r["when"][:10] >= _d.date.today().isoformat()), None)
-    exam_day = _d.date.fromisoformat(nxt_exam["when"][:10]) if nxt_exam else None
-    p = planlib.study_plan(mastery, tp, exam_day)
-    return render_template("plan.html", plan=p, exam=nxt_exam, today=_d.date.today().isoformat())
+    ex = my_exam(code)
+    p = planlib.study_plan(mastery, tp, ex["day"] if ex else None)
+    return render_template("plan.html", plan=p, exam=ex, today=_d.date.today().isoformat())
 
+
+def my_exam(code=None):
+    """The exam the countdown and the plan count to: the date the student set himself, else the next exam the doctor scheduled.
+    {"day": date, "own": bool, "cd": countdown, "title"} or None."""
+    import datetime as _d
+    code = code or course_code()
+    own = examdate.get(student(), code) if student() else None
+    if own and own >= _d.date.today():
+        return {"day": own, "own": True, "cd": examdate.countdown(own), "title": ""}
+    nxt = next((r for r in SCH.for_courses([code]) if r["when"][:10] >= _d.date.today().isoformat()), None)
+    if nxt:
+        day = _d.date.fromisoformat(nxt["when"][:10])
+        return {"day": day, "own": False, "cd": examdate.countdown(day), "title": nxt.get("title", "")}
+    return None
+
+
+@app.route("/exam-date", methods=["POST"])
+@student_required
+def exam_date():
+    """Set or clear the student's own exam date for the current course (exam countdown)."""
+    import datetime as _d
+    if request.form.get("clear"):
+        examdate.set_(student(), course_code(), None)
+        flash_t("cd_cleared")
+    else:
+        try:
+            day = _d.date.fromisoformat(request.form.get("day", ""))
+        except ValueError:
+            day = None
+        if not day or day <= _d.date.today() or day > _d.date.today() + _d.timedelta(days=365):
+            flash_t("cd_bad")
+        else:
+            examdate.set_(student(), course_code(), day)
+            flash_t("cd_saved")
+    nxt = request.form.get("next", "")
+    return redirect(nxt if nxt.startswith("/") and not nxt.startswith("//") else url_for("plan_page"))
 
 
 @app.route("/all-courses")
@@ -1660,6 +1717,92 @@ def profile():
 
 
 # ------------------------------------------------------------------ notifications
+# ------------------------------------------------------------------ Backups (every signed-in person; site copies: main admin)
+@app.route("/backup")
+def backup_page():
+    key = user_key()
+    if not key:
+        return redirect(url_for("start", next=request.path))
+    summary, _ = backup.personal_contents(key)
+    mine = backup.list_personal(key)
+    site = backup.list_site() if is_main_session() else None
+    role = "student" if key.startswith("s:") else ("master" if is_main_session() else ("admin" if session.get("lecturer") and is_subadmin() else "doctor"))
+    return render_template("backup.html", summary=summary, mine=mine, site=site, role=role, human=backup.human,
+                           keep_user=backup.KEEP_USER, keep_auto=backup.KEEP_AUTO, keep_manual=backup.KEEP_MANUAL,
+                           last_site=backup.last_site() if site is not None else None)
+
+
+def is_main_session():
+    return bool(session.get("lecturer")) and is_main()
+
+
+@app.route("/backup/now", methods=["POST"])
+def backup_now():
+    key = user_key()
+    if not key:
+        return redirect(url_for("start"))
+    if request.form.get("what") == "site":
+        if not is_main_session():
+            abort(403)
+        info = backup.make_site("manual")
+        audit.record(actor(), "backup_site", info["name"])
+        flash_t("bk_site_made", n=info["files"], s=backup.human(info["size"]))
+    else:
+        backup.make_personal(key)
+        flash_t("bk_me_made")
+    return redirect(url_for("backup_page"))
+
+
+@app.route("/backup/file/<kind>/<name>")
+def backup_download(kind, name):
+    key = user_key()
+    if not key:
+        return redirect(url_for("start"))
+    if kind == "site":
+        if not is_main_session():
+            abort(403)
+        p = backup.site_path(name)
+        if p:
+            audit.record(actor(), "backup_download", name)
+    else:
+        p = backup.personal_path(key, name)
+    if not p:
+        abort(404)
+    return send_file(p, as_attachment=True, download_name="StudyMate_" + name)
+
+
+@app.route("/backup/full")
+def backup_full():
+    key = user_key()
+    if not key:
+        return redirect(url_for("start"))
+    return send_file(backup.full_personal(key), as_attachment=True, mimetype="application/zip",
+                     download_name=f"StudyMate_{backup.safe(key)}_{__import__('datetime').date.today().isoformat()}_full.zip")
+
+
+@app.route("/backup/site", methods=["POST"])
+def backup_site_action():
+    """Main admin: delete a site copy, or put one back (needs the admin password; a copy of now is made first)."""
+    if not is_main_session():
+        abort(403)
+    name, act = request.form.get("name", ""), request.form.get("act", "")
+    if act == "delete":
+        if backup.delete_site(name):
+            audit.record(actor(), "backup_delete", name)
+            flash_t("bk_deleted")
+    elif act == "restore":
+        if not adminpw.verify(request.form.get("password", "")):
+            flash_t("bk_bad_pw")
+        elif not backup.site_path(name):
+            abort(404)
+        else:
+            safety = backup.restore_site(name)
+            audit.record(actor(), "backup_restore", name)
+            _STUDIO_CACHE.clear()
+            flash_t("bk_restored", n=name, s=safety)
+    return redirect(url_for("backup_page") + "#site")
+
+
 @app.route("/notifications")
 def notifications_page():
     key = user_key()
@@ -2208,8 +2351,55 @@ def studio_kit(lecture, seed=0, n=8):
             _STUDIO_CACHE.clear()
         passages = pd.read_csv(P.passages).fillna("")
         gl = pd.read_csv(P.glossary) if P.glossary.exists() else None
-        _STUDIO_CACHE[key] = (STU.lectures_of(passages), STU.build(passages, S()["topics"], gl, lecture=lecture, lang=lang(), seed=seed, n_summary=n, course_title=course_title()))
+        lecs, kit = STU.lectures_of(passages), STU.build(passages, S()["topics"], gl, lecture=lecture, lang=lang(), seed=seed, n_summary=n, course_title=course_title())
+        if kit is not None and len(kit.get("quiz") or []) < STUDIO_QUIZ_MIN:
+            kit["quiz"] = (kit.get("quiz") or []) + bank_quiz(course_code(), lecture, seed, STUDIO_QUIZ_MIN - len(kit.get("quiz") or []), lang())
+        _STUDIO_CACHE[key] = (lecs, kit)
     return _STUDIO_CACHE[key]
+
+
+STUDIO_QUIZ_MIN = 10
+
+
+def bank_quiz(code, lecture, seed, count, lang_="en"):
+    """Quick-quiz questions taken from the course's exam bank, for when the slides alone give too few.
+    Lecture of each bank question comes from questions_labeled.csv (column n = question id, topic = lecN)."""
+    if count <= 0:
+        return []
+    try:
+        bank = EX.load_bank(code)["questions"]
+    except Exception:                                              # noqa: BLE001
+        return []
+    lab = config.course_paths(code).labeled
+    lec_of = {}
+    if lab.exists():
+        try:
+            for r in pd.read_csv(lab).itertuples():
+                m = re.search(r"(\d+)", str(r.topic))
+                if m:
+                    lec_of[str(r.n)] = int(m.group(1))
+        except Exception:                                          # noqa: BLE001
+            pass
+    out = []
+    for k, q in bank.items():
+        if q.get("type") != "mcq":
+            continue
+        lec = lec_of.get(str(k))
+        if lecture and lec != lecture:
+            continue
+        side = q.get(lang_) or q.get("en") or q.get("ar")
+        if not side or not side.get("options"):
+            continue
+        try:
+            ans = int(q.get("answer"))
+        except (TypeError, ValueError):
+            continue
+        if not 0 <= ans < len(side["options"]):
+            continue
+        out.append({"q": side["q"], "kind": "bank", "options": list(side["options"]), "answer": ans, "slide": 0, "lecture": lec or 0,
+                    "why": side["options"][ans] + (" — " + side["model"] if side.get("model") else "")})
+    random.Random(seed).shuffle(out)
+    return out[:count]
 
 
 def _studio_args():
@@ -3168,6 +3358,8 @@ def exams_take():
     if not att:
         return redirect(url_for("exams"))
     import time as _t
+    if _t.time() >= att["deadline"]:                              # time is over: close the exam with what was saved
+        return redirect(url_for("exams_result", aid=_close_exam(att, {})["id"]))
     return render_template("exam_take.html", att=att, qs=EX.view_questions(att, lang()),
                            remaining=max(0, int(att["deadline"] - _t.time())))
 
@@ -3192,6 +3384,12 @@ def exams_submit():
         return redirect(url_for("exams"))
     import time as _t
     sent = {k[2:]: v[:4000] for k, v in request.form.items() if k.startswith("q_")} if _t.time() <= att["deadline"] + 60 else {}
+    att = _close_exam(att, sent)
+    return redirect(url_for("exams_result", aid=att["id"]))
+
+
+def _close_exam(att, sent):
+    """Grade an attempt (answers sent now + those saved before), tell the doctor, log it, give badges."""
     att = EX.finish(att, sent)
     me0 = students.get(student()) or {}
     cc = course_code()
@@ -3201,7 +3399,7 @@ def exams_submit():
                   "score_pct": att["pct"], "duration_sec": att["duration"], "lang": att["lang"],
                   "wrong": ",".join(d["id"] for d in att["details"] if d["score"] < 1)})
     award()
-    return redirect(url_for("exams_result", aid=att["id"]))
+    return att
 
 
 @app.route("/exams/result/<aid>")

@@ -43,6 +43,9 @@ def _students_file(tmp_path_factory):
     from core import assistant as _as, myfiles as _mf
     _as._hist_dir = lambda: d / "assistant"
     _mf.ROOT = lambda: d / "myfiles"
+    from core import examdate as _ed, backup as _bk
+    _ed._file = lambda: d / "exam_dates.json"
+    _bk.root = lambda: d / "backups"
 
 
 _UNI_N = [100000]
@@ -1571,11 +1574,11 @@ def test_saved_plan_announcements_report_and_audit(client, admin, tmp_path, monk
     import app as A
     client = A.app.test_client()
     as_student(client, "PLAN1")
-    # study plan: weakest first, two a day, nothing above 80 %
+    # study plan: weakest first, nothing above 80 %; two days before the exam = one study day + the review day
     today = dt.date(2026, 1, 1)
     topics = [("a", "A"), ("b", "B"), ("c", "C"), ("d", "D")]
     p = planlib.study_plan({"a": 0.9, "b": 0.2, "c": 0.5}, topics, dt.date(2026, 1, 3), today)
-    assert [x["topic"] for x in p["days"][0]["topics"]] == ["b", "d"] and p["days"][1]["topics"][0]["topic"] == "c"
+    assert [x["topic"] for x in p["days"][0]["topics"]] == ["b", "d", "c"] and p["days"][1]["review"] is True
     assert all(x["topic"] != "a" for d in p["days"] for x in d["topics"])
     rows = [{"time": "2026-01-01 10:00", "question": "What is X", "found": "no", "student_code": "S1", "helpful": "yes"}]
     w = planlib.weekly(rows, [], [], {}, today=today)
@@ -1890,3 +1893,137 @@ def test_myfiles_page_upload_study_tools_and_privacy(client):
     assert "my_files" in A.app.view_functions and '/my-files' in me.get("/studio").get_data(as_text=True)
     from core import assistant as AS
     assert AS.reply("ارفع ملخصاتي", "student")["actions"][0]["endpoint"] == "my_files"
+
+
+# ------------------------------------------------------------------ exam countdown, exam auto-close, studio quiz, backups
+def test_plan_spreads_topics_until_the_exam():
+    from datetime import date
+    from core import plan
+    tp = [("l%d" % i, "T%d" % i) for i in range(7)]
+    near = plan.study_plan({}, tp, date(2026, 11, 19), today=date(2026, 11, 16))
+    assert near["days_left"] == 3 and near["days"][-1]["review"] is True
+    assert sum(len(d["topics"]) for d in near["days"] if not d["review"]) == 7          # every weak topic placed before the review day
+    far = plan.study_plan({}, tp, date(2026, 12, 10), today=date(2026, 11, 16))
+    assert len([d for d in far["days"] if not d["review"]]) == 7 and far["days"][-1]["date"] == "2026-12-09"
+    free = plan.study_plan({"l0": .9}, tp, None, today=date(2026, 11, 16))
+    assert free["days_left"] is None and all(x["topic"] != "l0" for d in free["days"] for x in d["topics"])
+
+
+def test_exam_countdown_set_change_and_remove():
+    import datetime as dt
+    import app as A
+    A.app.config["TESTING"] = True
+    c = A.app.test_client()
+    as_student(c, "Countdown")
+    day = (dt.date.today() + dt.timedelta(days=10)).isoformat()
+    c.post("/exam-date", data={"day": day, "next": "/home"})
+    page = c.get("/home").get_data(as_text=True)
+    assert 'id="countdown"' in page and day in page and 'data-count="10"' in page
+    plan = c.get("/plan").get_data(as_text=True)
+    assert day in plan
+    c.post("/exam-date", data={"day": "2001-01-01"})                         # a past date is refused
+    assert day in c.get("/plan").get_data(as_text=True)
+    c.post("/exam-date", data={"clear": "1"})
+    assert day not in c.get("/plan").get_data(as_text=True)
+
+
+def test_exam_closes_itself_when_the_time_is_over():
+    import time
+    import app as A
+    from core import exams as EX
+    A.app.config["TESTING"] = True
+    c = A.app.test_client()
+    as_student(c, "Timeup")
+    code = "CTRL"
+    c.post("/my-courses", data={"course": [code]}); c.get("/course/" + code)
+    if not EX.eligible(code):
+        pytest.skip("no exam bank for the default course")
+    c.post("/exams/start", data={"count": "3"})
+    with c.session_transaction() as s:
+        me = s.get("student_code")
+    att = EX.active_attempt(code, me)
+    assert att
+    page = c.get("/home").get_data(as_text=True)                              # another page: the running-exam bar
+    assert 'id="lxBar"' in page
+    take = c.get("/exams/take").get_data(as_text=True)
+    assert 'id="examOver"' in take and "Date.now()" in take
+    att["deadline"] = time.time() - 5                                          # the time runs out
+    EX.save_attempt(att)
+    r = c.get("/exams/take")
+    assert r.status_code == 302 and "/exams/result/" in r.headers["Location"]
+    assert EX.active_attempt(code, me) is None
+
+
+def test_studio_quiz_is_topped_up_from_the_bank():
+    import app as A
+    qs = A.bank_quiz("CTRL", 1, 0, 9, "en")
+    assert len(qs) == 9 and all(q["kind"] == "bank" and q["lecture"] == 1 and 0 <= q["answer"] < len(q["options"]) for q in qs)
+    assert A.bank_quiz("CTRL", None, 0, 0) == []
+    with A.app.test_request_context("/"):
+        from flask import session
+        session["course"] = "CTRL"
+        _lecs, kit = A.studio_kit(1)
+    assert len(kit["quiz"]) >= A.STUDIO_QUIZ_MIN
+
+
+def test_personal_backup_page_copy_and_download():
+    import zipfile
+    import app as A
+    from core import backup
+    A.app.config["TESTING"] = True
+    c = A.app.test_client()
+    as_student(c, "Backupper")
+    page = c.get("/backup").get_data(as_text=True)
+    assert "bk-items" in page and 'id="site"' not in page                   # a student never sees the site copies
+    assert c.post("/backup/now").status_code == 302
+    with c.session_transaction() as s:
+        key = "s:" + s.get("student_code")
+    mine = backup.list_personal(key)
+    assert len(mine) == 1
+    r = c.get(f"/backup/file/me/{mine[0]['name']}")
+    z = zipfile.ZipFile(io.BytesIO(r.data))
+    assert "account.json" in z.namelist() and "password" not in z.read("account.json").decode()
+    assert c.get("/backup/file/me/..%2Fsecret.zip").status_code == 404
+    assert c.get("/backup/file/site/site_2026-01-01_0000_auto.zip").status_code == 403
+    full = zipfile.ZipFile(io.BytesIO(c.get("/backup/full").data))
+    assert "BACKUP.json" in full.namelist()
+    assert c.post("/backup/site", data={"act": "delete", "name": "x"}).status_code == 403
+
+
+def test_site_backup_keeps_seven_and_restores(tmp_path, monkeypatch):
+    import sqlite3, zipfile
+    from core import backup
+    base = tmp_path / "site"
+    (base / "data" / "C1" / "lectures").mkdir(parents=True)
+    (base / "data" / "C1" / "course.json").write_text("{}")
+    (base / "data" / "C1" / "lectures" / "big.pdf").write_text("pdf")
+    (base / "data" / "students.json").write_text('["v1"]')
+    con = sqlite3.connect(base / "logs.db"); con.execute("create table t(x)"); con.execute("insert into t values(1)"); con.commit(); con.close()
+    monkeypatch.setattr(backup, "base", lambda: base)
+    monkeypatch.setattr(backup, "root", lambda: tmp_path / "bk")
+    info = backup.make_site("manual")
+    names = zipfile.ZipFile(tmp_path / "bk" / "site" / info["name"]).namelist()
+    assert "logs.db" in names and "data/students.json" in names and "data/C1/course.json" in names
+    assert not any("lectures" in n for n in names)                          # course slides are in git, not copied
+    for i in range(9):                                                        # only the last 7 daily copies stay
+        (tmp_path / "bk" / "site" / f"site_2026-01-{i + 1:02d}_0300_auto.zip").write_bytes(b"x")
+    backup._prune(tmp_path / "bk" / "site", "site_*_auto.zip", backup.KEEP_AUTO)
+    assert len([b for b in backup.list_site() if b["kind"] == "auto"]) == 7
+    (base / "data" / "students.json").write_text('["v2"]')
+    safety = backup.restore_site(info["name"])
+    assert (base / "data" / "students.json").read_text() == '["v1"]' and backup.site_path(safety)
+    assert backup.site_path("../../etc.zip") is None
+
+
+def test_main_admin_sees_and_makes_site_backups(tmp_path, monkeypatch):
+    import app as A
+    from core import backup, doctors
+    admin = A.app.test_client()
+    with admin.session_transaction() as s:                     # signed in as the main admin (whatever his password is now)
+        s["lecturer"] = True; s["admin_id"] = doctors.MASTER; s["course"] = "CTRL"
+    monkeypatch.setattr(backup, "make_site", lambda kind="auto": {"name": "site_2026-11-16_1200_manual.zip", "files": 3, "size": 10})
+    page = admin.get("/backup").get_data(as_text=True)
+    assert 'id="site"' in page
+    r = admin.post("/backup/now", data={"what": "site"})
+    assert r.status_code == 302
+    assert admin.post("/backup/site", data={"act": "restore", "name": "site_2026-11-16_1200_manual.zip", "password": "wrong"}).status_code == 302

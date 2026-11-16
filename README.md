@@ -150,9 +150,11 @@ The AI-models page of the site (main administrator, second password) shows the a
 | **Practice** | questions per topic with two hints; every answer updates the topic level |
 | **Progress** | every topic red / amber / green; "study next" with the reason; spaced reviews |
 | **Study plan** | day-by-day plan from the weak topics |
-| **Study Studio** | per lecture: flash cards, quiz, mind map, summary, key terms, videos, exams, progress, course files, ask with a photo |
+| **Exam countdown** | the student sets the date of his exam (per course) → days left on the home page and the plan page; every topic below 80 % is spread over the days left and the day before the exam is a full review (falls back to the exam the doctor scheduled) |
+| **Study Studio** | per lecture: flash cards, quiz, mind map, summary, key terms, videos, exams, progress, course files, ask with a photo; when the slides give fewer than 10 quiz questions the quiz is topped up from the course's question bank |
 | **My files** | upload own notes / summaries / slides (PDF, Word, PowerPoint, text, photos) → summary, terms, cards, quiz, mind map, search inside them, and notes: topics not covered, weak topics present in the files with pages to read, which lecture each file follows |
-| **Exams** | choose the number of questions → random questions, timer = sum of their minutes, autosave and resume, automatic grading, result with mistakes |
+| **Exams** | choose the number of questions → random questions, timer = sum of their minutes, autosave and resume, automatic grading, result with mistakes; **when the time is over the exam closes by itself** (the page locks, saves and hands in; the clock counts to a fixed moment so a hidden tab cannot slow it; on any other page a bar shows the time left and hands the exam in at zero; reopening an expired exam grades what was saved) |
+| **Backups** (every person) | archive icon in the top bar → backup page: a copy of his own data made every day he visits (last 7 kept), "make a copy now", download any copy, and a full copy with his uploaded files |
 | **Rafiq** (assistant) | round button on every page: "I need exams" / «عايز امتحانات» / "3ayez emtehan" → answer + button to the page; course questions go to the search; conversation saved |
 | Motivation | 25 automatic badges + badges made by the doctor, day streak, notifications, calendar |
 | Communication | chat (after the other side accepts), announcements, support button |
@@ -175,6 +177,7 @@ The AI-models page of the site (main administrator, second password) shows the a
 | AI models page | second password; evaluation of every course; upload Colab results |
 | Monitoring | **site visitors** (device, system, browser, country and provider from an offline GeoIP database, busiest hours), **activity log**, support inbox (with password reset) |
 | Data vault | everything about every person (own password, 20-minute timeout, every view logged) |
+| **Site backups** | backup page (archive icon): copies of everything not in git, made daily and on demand; download, delete, put back (with the admin password) |
 | Danger zone | scheduled deletion of chosen data or the whole site: typed sentence → choice → 10-second warning → security code → 3 h / 24 h waiting period that can be cancelled |
 
 | Student home | Practice | Exams |
@@ -220,7 +223,7 @@ Browser (Jinja2 pages, one CSS design kit, small JS)  ──►  Flask app (app.
 | Deep learning | TensorFlow / Keras, MobileNetV2 (Google Colab) |
 | Storage | SQLite (`logs.db`, imported once from the old `logs.xlsx`), JSON files, joblib models |
 | Monitoring | GeoIP2Fast (offline) |
-| Quality | pytest (101 automatic tests), Playwright screenshots |
+| Quality | pytest (108 automatic tests), Playwright screenshots |
 | Hosting | GitHub (private) → PythonAnywhere |
 
 ## 7. How the project evolved
@@ -264,7 +267,8 @@ Browser (Jinja2 pages, one CSS design kit, small JS)  ──►  Flask app (app.
 * Doctor accounts approved by hand; data vault with its own password and audit of every view.
 * Files served only from known folders; student files private to their owner.
 * Accounts, logs, chat, uploads and secrets are **git-ignored**; the repository is private.
-* Planned: CSRF tokens on every form, a new secret key, daily off-site backups (3-2-1).
+* **Backups:** a daily site copy (activity log via SQLite's backup API, accounts, chats, attempts, student files …; last 7 daily + 5 hand-made kept) and a daily personal copy for every person; the main admin can download or put back a site copy (admin password, a safety copy is made first). Keep a weekly copy off the server (download → Google Drive).
+* Planned: CSRF tokens on every form, a new secret key.
 
 ## 10. Run, test and deploy
 ```bash
@@ -272,7 +276,7 @@ git clone https://github.com/pikachu8240/StudyMate.git && cd StudyMate
 python -m venv venv && source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python app.py                                          # http://127.0.0.1:5000
-python -m pytest -q                                    # 101 automatic tests
+python -m pytest -q                                    # 108 automatic tests
 python scripts/build_mechatronics.py "<Course Material>"   # rebuild + retrain the seven courses
 ```
 | Environment variable | Purpose |
@@ -297,7 +301,7 @@ models/<CODE>/        trained classifier, search index, threshold
 static/reports/       metrics, confusion matrices, charts
 scripts/              build_mechatronics.py, write_training_report.py, build_passages.py, train.py, evaluate.py
 notebooks/            Colab notebooks (search models, image CNN, site test)
-tests/                101 pytest tests
+tests/                108 pytest tests
 docs/                 TRAINING_RESULTS.md, reports, deployment guides, screenshots, workflow diagrams
 ```
 
@@ -314,7 +318,7 @@ a licence per faculty.
 ## 13. Documents delivered with the project
 | Document | |
 |---|---|
-| [MAIN.md](MAIN.md) · [docs/StudyMate_MAIN_AR.pdf](docs/StudyMate_MAIN_AR.pdf) | the master file of the whole project (every feature, evolution, problems, open items, full change log) and its Arabic illustrated version (42 pages, 68 figures) |
+| [MAIN.md](MAIN.md) · [docs/StudyMate_MAIN_AR.pdf](docs/StudyMate_MAIN_AR.pdf) | the master file of the whole project (every feature, evolution, problems, open items, full change log) and its Arabic illustrated version (46 pages, 75 figures) |
 | [docs/TRAINING_RESULTS.md](docs/TRAINING_RESULTS.md) | data, training method, results and every confusion matrix of the seven courses |
 | `docs/StudyMate_Final_Report.pdf` | the academic report (AI course) |
 | [docs/defense/StudyMate_Report_EN.pdf](docs/defense/StudyMate_Report_EN.pdf) · [StudyMate_Report_AR.pdf](docs/defense/StudyMate_Report_AR.pdf) | the defense reports (English / Arabic, 15 Nov 2026): every feature, workflows, models, evolution, references |
@@ -325,12 +329,13 @@ a licence per faculty.
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 108 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 109 changes in total.
 
 ### Monday 16 November 2026
 
 | Time | Change |
 |---|---|
+| 13:15 | Exam countdown, exams close by themselves at time-up, studio quiz topped up from the question bank, daily backups for the site and every user |
 | 12:47 | MAIN.md: master file of the whole project, with its Arabic illustrated PDF (docs/StudyMate_MAIN_AR.pdf) |
 
 ### Sunday 15 November 2026

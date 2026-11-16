@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% from "_ui.html" import page_head %}
+{% block title %}{{ t('bk_title') }}{% endblock %}
+{% block content %}
+{{ page_head('archive', t('bk_title'), t('bk_sub_' + role)) }}
+
+<div class="bk-grid">
+  <section class="card fade" style="--i:1">
+    <div class="card-top"><h3>{{ icon('user') }}{{ t('bk_mine') }}</h3><span class="pill">{{ t('bk_role_' + role) }}</span></div>
+    <div class="bk-status">
+      <div><span class="muted small">{{ t('bk_last') }}</span><b dir="ltr">{{ mine[0].when if mine else '—' }}</b></div>
+      <div><span class="muted small">{{ t('bk_kept') }}</span><b>{{ mine|length }} / {{ keep_user }}</b></div>
+      <div><span class="muted small">{{ t('bk_auto') }}</span><b>{{ t('bk_auto_daily') }}</b></div>
+    </div>
+    <h4 class="bk-h">{{ t('bk_inside') }}</h4>
+    <ul class="bk-items">
+      {% for k, n in summary %}<li><span>{{ t(k) }}</span><b>{{ n }}</b></li>{% endfor %}
+      <li><span>{{ t('bk_i_account') }}</span><b>{{ icon('check', 16) }}</b></li>
+    </ul>
+    <div class="actions">
+      <form method="post" action="{{ url_for('backup_now') }}" class="inline"><button class="btn teal" type="submit">{{ icon('archive') }}{{ t('bk_make_me') }}</button></form>
+      <a class="btn ghost" href="{{ url_for('backup_full') }}">{{ icon('download') }}{{ t('bk_full') }}</a>
+    </div>
+    <p class="muted small">{{ t('bk_full_note_' + ('student' if role == 'student' else 'staff')) }}</p>
+  </section>
+
+  <section class="card fade" style="--i:2">
+    <div class="card-top"><h3>{{ icon('clock') }}{{ t('bk_copies') }}</h3></div>
+    {% for b in mine %}
+    <div class="bk-row">
+      <span class="bk-ic">{{ icon('archive', 18) }}</span>
+      <span class="bk-t"><b dir="ltr">{{ b.when }}</b><small class="muted">{{ human(b.size) }}</small></span>
+      <a class="btn small ghost" href="{{ url_for('backup_download', kind='me', name=b.name) }}">{{ icon('download', 16) }}{{ t('bk_download') }}</a>
+    </div>
+    {% else %}{{ empty(t('bk_none_me'), 'archive') }}{% endfor %}
+  </section>
+</div>
+
+{% if site is not none %}
+<section class="card fade bk-site" style="--i:3" id="site">
+  <div class="card-top"><h3>{{ icon('building') }}{{ t('bk_site') }}</h3><span class="pill">{{ t('bk_only_main') }}</span></div>
+  <p class="muted small">{{ t('bk_site_sub', a=keep_auto, m=keep_manual) }}</p>
+  <div class="bk-status">
+    <div><span class="muted small">{{ t('bk_last') }}</span><b dir="ltr">{{ last_site.when if last_site else '—' }}</b></div>
+    <div><span class="muted small">{{ t('bk_size') }}</span><b>{{ human(last_site.size) if last_site else '—' }}</b></div>
+    <div><span class="muted small">{{ t('bk_kept') }}</span><b>{{ site|length }}</b></div>
+  </div>
+  <form method="post" action="{{ url_for('backup_now') }}" class="inline"><input type="hidden" name="what" value="site"><button class="btn teal" type="submit">{{ icon('archive') }}{{ t('bk_make_site') }}</button></form>
+  <div class="bk-list">
+    {% for b in site %}
+    <div class="bk-row">
+      <span class="bk-ic">{{ icon('archive', 18) }}</span>
+      <span class="bk-t"><b dir="ltr">{{ b.when }}</b><small class="muted">{{ human(b.size) }} · {{ t('bk_kind_' + b.kind) }}</small></span>
+      <a class="btn small ghost" href="{{ url_for('backup_download', kind='site', name=b.name) }}">{{ icon('download', 16) }}{{ t('bk_download') }}</a>
+      <details class="bk-more">
+        <summary class="btn small ghost">{{ icon('refresh', 16) }}{{ t('bk_restore') }}</summary>
+        <form method="post" action="{{ url_for('backup_site_action') }}" class="bk-restore" onsubmit="return confirm({{ t('bk_restore_confirm')|tojson }})">
+          <input type="hidden" name="act" value="restore"><input type="hidden" name="name" value="{{ b.name }}">
+          <p class="small">{{ t('bk_restore_note') }}</p>
+          <input type="password" name="password" placeholder="{{ t('bk_admin_pw') }}" required autocomplete="current-password">
+          <button class="btn small" type="submit">{{ t('bk_restore_go') }}</button>
+        </form>
+      </details>
+      <form method="post" action="{{ url_for('backup_site_action') }}" class="inline" onsubmit="return confirm({{ t('bk_delete_confirm')|tojson }})">
+        <input type="hidden" name="act" value="delete"><input type="hidden" name="name" value="{{ b.name }}">
+        <button class="btn small ghost danger" type="submit" title="{{ t('bk_delete') }}" aria-label="{{ t('bk_delete') }}">{{ icon('trash', 16) }}</button>
+      </form>
+    </div>
+    {% else %}{{ empty(t('bk_none_site'), 'archive') }}{% endfor %}
+  </div>
+  <p class="muted small">{{ t('bk_offsite') }}</p>
+</section>
+{% endif %}
+{% endblock %}

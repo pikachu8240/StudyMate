@@ -5,7 +5,7 @@
 > Defended on 15 Nov 2026. This file is the single overview of everything in the project: idea, data, models, every feature, how it evolved from the first plain Flask page to the last change, problems, open items and the full change log.
 > The Arabic illustrated version of this file is `docs/StudyMate_MAIN_AR.pdf`.
 
-**Last updated:** 2026-11-16 12:47 (Africa/Cairo)
+**Last updated:** 2026-11-16 13:15 (Africa/Cairo)
 
 ---
 
@@ -50,7 +50,7 @@
 | Repository private; accounts/logs/uploads git-ignored | privacy of students' data |
 | Seven Mechatronics courses replace the AI + MAM336 data (15 Nov) | the lecturer's real program material; AI course kept hidden for tests |
 
-**Numbers today:** 7 visible courses · 49 lectures · 735 slides · 2,940 bank questions · 101 automatic tests · 108+ commits · 3 Colab notebooks.
+**Numbers today:** 7 visible courses · 49 lectures · 735 slides · 2,940 bank questions · 108 automatic tests · 108+ commits · 3 Colab notebooks.
 
 ---
 
@@ -58,7 +58,7 @@
 
 | Chat File | Title | Created | Last Updated | Status | One-line Summary |
 |---|---|---|---|---|---|
-| `chats/2026-11-09_studymate-build.md` | StudyMate — build, deploy, defense (volumes 1–2) | 2026-11-09 | 2026-11-16 12:47 | In Progress | the whole project, from the first Flask page to the Mechatronics courses, Rafiq, My files and this MAIN file |
+| `chats/2026-11-09_studymate-build.md` | StudyMate — build, deploy, defense (volumes 1–2) | 2026-11-09 | 2026-11-16 13:15 | In Progress | the whole project, from the first Flask page to the Mechatronics courses, Rafiq, My files and this MAIN file |
 
 (Earlier work on the same project before 9 Nov — prototypes, design study, dataset preparation — is summarised in §12.)
 
@@ -152,11 +152,13 @@ Logistic Regression **91.5 %** (macro-F1 0.913), NB 84.0 %, 5-fold CV 91.2 % · 
 | Not found | `/ask` | off-topic questions refused with a clear message |
 | **Practice** | `/practice` | questions per topic, two hints, every answer updates the topic level; **mistakes review mode** (`?mode=mistakes`) goes through questions whose last answer was wrong |
 | **Progress** | `/progress` | every topic red / amber / green; "study next" with reason; spaced reviews |
-| Study plan | `/plan` | day-by-day plan from the weak topics |
+| Study plan | `/plan` | day-by-day plan from the weak topics; with an exam date every topic below 80 % is spread over the days left and the day before the exam is a full review |
+| **Exam countdown** | home card, `/plan`, `POST /exam-date` | the student sets his own exam date per course (`data/exam_dates.json`, `core/examdate.py`) → days left; falls back to the exam the doctor scheduled |
 | Saved questions | `/saved` | starred questions and answers |
-| **Study Studio** | `/studio` | per lecture or all: quick quiz, mind map (export as image), videos (files + YouTube); shelf to Exams, Progress, Materials, My files; ask with a photo |
+| **Study Studio** | `/studio` | per lecture or all: quick quiz (topped up to 10 from the course question bank when the slides give fewer — `bank_quiz()` in `app.py`), mind map (export as image), videos (files + YouTube); shelf to Exams, Progress, Materials, My files; ask with a photo |
 | **My files** | `/my-files` | upload own notes/summaries/slides (PDF, Word, PowerPoint, text, photos; 15 files/course, 15 MB/file, 80 MB/student, OCR up to 10 pages) → summary report (pages, terms, review time, definitions), flash cards, quiz, mind map linking files to course lectures, search inside them, notes: topics not covered, weak topics present with pages to read |
-| **Exams** | `/exams` | choose number of questions → random questions, timer = sum of their minutes, autosave + resume, automatic grading, result with mistakes, history |
+| **Exams** | `/exams` | choose number of questions → random questions, timer = sum of their minutes, autosave + resume, automatic grading, result with mistakes, history; **closes by itself when time is over**: page locks, saves and hands in (clock counts to a fixed moment); a bar on every other page shows the time left and hands in at zero; reopening an expired exam grades the saved answers |
+| **Backups** | archive icon → `/backup` | his own data copied every day he visits (last 7 kept), copy now, download, full copy with his My-files uploads |
 | Materials | `/materials` | lecture PDFs, download all as zip |
 | Rafiq | round button on every page | see §8 |
 | Badges | `/badges` | 25 automatic badges (days, streak, questions, practice, topics, exams, habits) + doctor's custom badges |
@@ -194,6 +196,7 @@ Logistic Regression **91.5 %** (macro-F1 0.913), NB 84.0 %, 5-fold CV 91.2 % · 
 | **Data vault** | `/vault` (own password, from the profile only) | every person: account, activity, chats, uploaded files, photo questions; Excel per person and for all; 20-minute timeout; every view logged |
 | **Danger zone** | `/vault/danger` | scheduled deletion of chosen data or the whole site: typed sentence → choice → 10-second warning → security code → 3 h / 24 h waiting period that can be cancelled → closed page |
 | Log export | `/dashboard/logs.xlsx` | SQLite log exported to Excel |
+| **Site backups** | `/backup` (main admin) | `core/backup.py`: daily automatic site copy on the first request of the day (background thread) + hand-made copies; everything not in git (logs.db via SQLite backup API, data/*.json, attempts, avatars, chats, My files, Rafiq …; course slides excluded); last 7 daily + 5 manual kept in `backups/` (git-ignored); download, delete, put back (admin password, safety copy first, audit-logged) |
 | Optional | | private Google-Sheet sync of doctors (`SHEET_SYNC=1`), e-mail via Brevo / Resend / SMTP |
 
 ## 8. Rafiq (رفيق), the chat assistant
@@ -224,7 +227,7 @@ Browser (Jinja2 pages, kit.css, small JS)  ──►  Flask app.py (routes, role
 | Deep learning | TensorFlow / Keras, MobileNetV2 (Colab) |
 | Storage | SQLite `logs.db` (tables per old sheet + `Assistant`; one-time import of `logs.xlsx`; `log_to_excel` name kept), JSON files, joblib models |
 | Monitoring | GeoIP2Fast (offline) |
-| Quality | pytest (101 tests, isolated temp logs), Playwright screenshots |
+| Quality | pytest (108 tests, isolated temp logs), Playwright screenshots |
 | Hosting | GitHub (private) → PythonAnywhere free plan |
 
 ## 11. Security and privacy
@@ -234,7 +237,8 @@ Browser (Jinja2 pages, kit.css, small JS)  ──►  Flask app.py (routes, role
 - Data vault with its own password, timeout and audit of every view; danger zone with several confirmations and a cancellable delay.
 - Student files private to their owner; files served only from known folders.
 - Accounts, logs, chat, uploads, assistant history and secrets git-ignored; repository private; read-only fine-grained token on the server.
-- **Not done yet:** CSRF tokens on forms, new `SECRET_KEY` + admin password rotation, daily off-site backups.
+- Daily backups (site + per person, 7 days) since 16 Nov; off-site copy is by hand (weekly download → Google Drive).
+- **Not done yet:** CSRF tokens on forms, new `SECRET_KEY` + admin password rotation.
 
 ## 12. How the project evolved
 
@@ -253,6 +257,7 @@ Browser (Jinja2 pages, kit.css, small JS)  ──►  Flask app.py (routes, role
 | **V8** | 14–15 Nov | log moved from Excel to **SQLite**; **Rafiq** (layer 1) with saved conversations; header menus fixed; **My files**; defense reports AR/EN + presentation; repo private |
 | **Mechatronics** | 15 Nov | seven courses from the lecturer's material: 49 lectures, 2,940 questions, models trained and evaluated per course, confusion matrices, training data in the repo; README rewritten with dated change log |
 | **MAIN** | 16 Nov | this master file + the Arabic illustrated PDF |
+| **V9** | 16 Nov | exam countdown + plan spread to the exam, exams close by themselves at time-up (+ running-exam bar), studio quiz topped up from the bank, daily backups for the site and every person (archive icon, backup page per role, restore for the main admin) |
 
 ## 13. Problems met and how they were solved
 | Problem | Solution |
@@ -280,7 +285,7 @@ git clone https://github.com/pikachu8240/StudyMate.git && cd StudyMate
 python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 python app.py                       # http://127.0.0.1:5000
-python -m pytest -q                 # 101 tests
+python -m pytest -q                 # 108 tests
 python scripts/build_mechatronics.py "<Course Material>"   # rebuild + retrain
 python scripts/write_training_report.py                    # docs/TRAINING_RESULTS.md
 ```
@@ -302,7 +307,7 @@ models/<CODE>/              classifier, search index, threshold
 static/reports/<CODE>/      metrics, confusion matrices, charts
 scripts/                    build_mechatronics.py, write_training_report.py, update_changelog.py, train.py, evaluate.py
 notebooks/                  Colab notebooks
-tests/test_studymate.py     101 tests
+tests/test_studymate.py     108 tests
 docs/                       MAIN AR PDF, TRAINING_RESULTS.md, defense/, DEPLOY.md, HANDOVER.md, USER_TEST.md, screenshots/
 ```
 
@@ -320,25 +325,25 @@ docs/                       MAIN AR PDF, TRAINING_RESULTS.md, defense/, DEPLOY.m
 ## 17. Open items and ideas (not done yet)
 **Pending**
 - PythonAnywhere: move aside old courses with the same codes (e.g. AUTO, BIOM) before the first pull of the new courses; install `python-pptx` for PowerPoint uploads; Tesseract for OCR.
-- Security: CSRF tokens, rotate `SECRET_KEY` and admin password, daily off-site backups.
+- Security: CSRF tokens, rotate `SECRET_KEY` and admin password.
 - Rafiq layer 2 (free LLM grounded in slides).
 - Real 5-student user test (`docs/USER_TEST.md`).
-- Studio quick quiz yields few questions on the short Mechatronics slides (cloze generator needs longer text).
 - Project 2 (Counselling Unit assistant) is a separate project.
 
-**Ideas proposed on 16 Nov (none chosen yet)** — mistakes notebook with the reason of each mistake; shared course notebook (approved by the doctor); question of the day; challenge between two friends; "ask the doctor" queue; exam countdown that spreads remaining topics over the days; lecture heat-map for the doctor; scheduled weekly mini-exams; exam-cheating signals; anonymous course feedback; control-office export format; site health page; retraining from "was this helpful?"; course comparison board; PWA phone app; score prediction; question generation from slides with doctor approval; Moodle LTI + university sign-in; PostgreSQL and own domain.
+**Ideas proposed on 16 Nov** (chosen and built: exam countdown, daily backups, studio quiz fix, plus exam auto-close) — still open: mistakes notebook with the reason of each mistake; shared course notebook (approved by the doctor); question of the day; challenge between two friends; "ask the doctor" queue; lecture heat-map for the doctor; scheduled weekly mini-exams; exam-cheating signals; anonymous course feedback; control-office export format; site health page; retraining from "was this helpful?"; course comparison board; PWA phone app; score prediction; question generation from slides with doctor approval; Moodle LTI + university sign-in; PostgreSQL and own domain.
 **Already present (not to be re-proposed):** mistakes review mode in Practice, weekly report for the doctor, study plan + spaced review, read-aloud, revision slides.
 
 ---
 
 ## 18. Global change log (every commit, newest first, Cairo time)
 
-108 changes in total.
+109 changes in total.
 
 ### Monday 16 November 2026
 
 | Time | Change |
 |---|---|
+| 13:15 | Exam countdown, exams close by themselves at time-up, studio quiz topped up from the question bank, daily backups for the site and every user |
 | 12:47 | MAIN.md: master file of the whole project, with its Arabic illustrated PDF (docs/StudyMate_MAIN_AR.pdf) |
 
 ### Sunday 15 November 2026

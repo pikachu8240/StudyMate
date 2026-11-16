@@ -28,6 +28,7 @@
   {% endfor %}
   <p><button class="btn green" type="submit" id="submitBtn">{{ t('exam_submit') }}</button></p>
 </form>
+<div class="exam-over" id="examOver" hidden role="alertdialog" aria-live="assertive"><div class="box"><b>{{ t('exam_time_up') }}</b><span class="muted">{{ t('exam_closing') }}</span></div></div>
 {% endblock %}
 {% block scripts %}
 <script>
@@ -49,8 +50,16 @@
   var t0; form.addEventListener('input', function () { count(); clearTimeout(t0); t0 = setTimeout(save, 800); });
   setInterval(save, 30000); count();
   function paint() { var m = Math.floor(left / 60), s = left % 60; timer.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; timer.className = 'timer' + (left <= 60 ? ' low' : ''); }
-  paint();
-  setInterval(function () { if (done) return; left -= 1; if (left <= 0) { done = true; timer.textContent = MSG_UP; form.submit(); return; } paint(); }, 1000);
+  var end = Date.now() + left * 1000;                       // count to a fixed moment: a hidden tab cannot slow the clock
+  function closeExam() {                                     // time over: lock the page, save, hand in by itself
+    done = true; timer.textContent = MSG_UP;
+    document.getElementById('examOver').hidden = false;
+    form.querySelectorAll('input, textarea').forEach(function (x) { x.readOnly = true; x.addEventListener('click', function (e) { e.preventDefault(); }); });
+    document.getElementById('submitBtn').disabled = true;
+    setTimeout(function () { form.submit(); }, 900);
+  }
+  function tick() { if (done) return; left = Math.max(0, Math.round((end - Date.now()) / 1000)); if (left <= 0) { closeExam(); return; } paint(); }
+  paint(); setInterval(tick, 1000); document.addEventListener('visibilitychange', tick);
   form.addEventListener('submit', function (e) { if (!done) { if (!confirm(MSG_CONFIRM)) { e.preventDefault(); return; } done = true; } });
 })();
 </script>

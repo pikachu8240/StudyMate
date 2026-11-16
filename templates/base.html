@@ -58,6 +58,7 @@
       {% if not is_master_user %}<button type="button" class="tool icon" id="supportBtn" title="{{ t('sup_title') }}" data-tip="{{ t('tip_support') }}" aria-label="{{ t('sup_title') }}">{{ icon('lifebuoy') }}</button>{% endif %}
       {% if quick_links and not is_lecturer %}<button type="button" class="tool qs-pill" id="qsBtn" aria-haspopup="dialog" title="{{ t('qs_title') }} (Ctrl K)" data-tip="{{ t('qs_title') }}" aria-label="{{ t('qs_title') }}">{{ ic('search') }}<span class="qs-t">{{ t('qs_title') }}</span><kbd>Ctrl K</kbd></button>{% endif %}
       {% if me_key %}
+      <a class="tool icon-btn{{ ' on' if request.path.startswith('/backup') }}" href="{{ url_for('backup_page') }}" title="{{ t('bk_title') }}" data-tip="{{ t('tip_backup') }}" aria-label="{{ t('bk_title') }}">{{ icon('archive') }}</a>
       {% if not is_lecturer %}<a class="tool icon-btn" href="{{ url_for('calendar_page') }}" title="{{ t('nav_calendar') }}" data-tip="{{ t('tip_calendar') }}" aria-label="{{ t('nav_calendar') }}">{{ icon('cal') }}</a>{% endif %}
       <div class="bell" id="bell">
         <button type="button" class="tool icon-btn" aria-haspopup="true" aria-expanded="false" aria-label="{{ t('notif_title') }}" title="{{ t('notif_title') }}" data-tip="{{ t('tip_bell') }}">{{ icon('bell') }}{% if unread %}<span class="badge">{{ unread if unread < 10 else '9+' }}</span>{% endif %}</button>
@@ -83,6 +84,14 @@
   </div>
 </header>
 <main>
+  {% if live_exam %}<form class="lx-banner" id="lxBar" method="post" action="{{ url_for('exams_submit') }}" data-left="{{ live_exam.left }}">
+    {{ icon('clock') }}<span>{{ t('lx_running') }}</span><b class="lx-time" id="lxTime" dir="ltr">--:--</b>
+    <a class="btn small" href="{{ url_for('exams_take') }}">{{ t('lx_back') }}</a>
+  </form>
+  <script>(function(){var f=document.getElementById('lxBar'),o=document.getElementById('lxTime'),end=Date.now()+(+f.dataset.left)*1000,sent=false;
+  function tick(){var l=Math.max(0,Math.round((end-Date.now())/1000));o.textContent=(l<600?'0':'')+Math.floor(l/60)+':'+(l%60<10?'0':'')+l%60;
+  if(l<=60)f.classList.add('low');if(l<=0&&!sent){sent=true;o.textContent='{{ t("lx_closing") }}';f.submit();}}
+  tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick);})();</script>{% endif %}
   {% if wipe_pending %}<a class="wp-banner" href="{{ url_for('vault_danger') }}">{{ icon('clock') }}{{ t('wp_banner', d=wipe_pending.due_text) }} — <b>{{ t('wp_cancel') }}</b></a>{% endif %}
   {% with msgs = get_flashed_messages() %}{% for m in msgs %}<div class="flash">{{ m }}</div>{% endfor %}{% endwith %}
   {% set in_studio = student_code and not is_lecturer and path.startswith(('/practice', '/progress', '/exams', '/materials')) %}

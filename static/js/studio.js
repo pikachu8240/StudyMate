@@ -68,7 +68,7 @@
     }
     var q = Q[qi];
     box.appendChild(el('div', 'muted small', fmt(U.q_of, { i: qi + 1, n: Q.length, l: q.lecture })));
-    box.appendChild(el('div', 'muted small', q.kind === 'term' ? U.q_term : U.q_gap));
+    box.appendChild(el('div', 'muted small', q.kind === 'term' ? U.q_term : (q.kind === 'bank' ? U.q_bank : U.q_gap)));
     var qt = el('div', 'st-q', q.q); qt.dir = 'ltr'; box.appendChild(qt);
     var opts = el('div', 'st-opts'); box.appendChild(opts);
     var fb = el('div', 'st-fb'); box.appendChild(fb);
@@ -82,7 +82,7 @@
         var ok = i === q.answer; if (ok) score++;
         $$('.st-opt', opts).forEach(function (x, j) { x.disabled = true; if (j === q.answer) { x.classList.add('ok'); x.firstChild.innerHTML = SV('M5 12.5l4.5 4.5L19 7.5', 16); } else if (j === i) { x.classList.add('bad'); x.firstChild.innerHTML = SV('M6 6l12 12M18 6L6 18', 16); } });
         fb.appendChild(el('b', ok ? 'ok' : 'bad', (ok ? U.right : U.wrong) + ' '));
-        fb.appendChild(document.createTextNode(fmt(U.from_slide, { n: q.slide }) + ' '));
+        if (q.slide) fb.appendChild(document.createTextNode(fmt(U.from_slide, { n: q.slide }) + ' '));
         var why = el('span', 'muted', q.why); why.dir = 'ltr'; fb.appendChild(why);
         nextBtn.hidden = false;
       });

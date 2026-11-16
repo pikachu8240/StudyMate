@@ -370,3 +370,57 @@ header.top { z-index: 70 !important; }
 .mf-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .mf-defs { margin: 0; } .mf-defs dt { font-weight: 700; margin-top: 8px; } .mf-defs dd { margin: 2px 0 0; color: var(--muted); line-height: 1.5; }
 @media (max-width: 900px) { .mf-grid { grid-template-columns: 1fr; } .mf-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* exam still running, shown on the other pages */
+.lx-banner { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px auto; max-width: 1180px; padding: 10px 16px; border-radius: 12px;
+  background: var(--teal-soft, #e8eef8); border: 1px solid var(--teal, #4a6fa5); color: var(--ink, #1f2937); font-weight: 600; }
+.lx-banner .lx-time { font-variant-numeric: tabular-nums; font-size: 1.15em; }
+.lx-banner .btn { margin-inline-start: auto; }
+.lx-banner.low { background: #fdecea; border-color: #c0392b; }
+.lx-banner.low .lx-time { color: #c0392b; }
+/* exam page: time over */
+.exam-over { position: fixed; inset: 0; z-index: 200; background: rgba(15, 23, 42, .55); display: flex; align-items: center; justify-content: center; }
+.exam-over[hidden] { display: none; }
+.exam-over .box { background: var(--card, #fff); color: var(--ink, #1f2937); padding: 26px 32px; border-radius: 16px; text-align: center; max-width: 380px; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+.exam-over .box b { display: block; font-size: 1.3em; margin-bottom: 6px; }
+
+/* exam countdown */
+.cd-card .card-top h3 { display: flex; align-items: center; gap: 6px; }
+.cd-big { display: flex; align-items: baseline; gap: 8px; margin: 4px 0 2px; }
+.cd-big b { font-size: 44px; line-height: 1; font-weight: 800; color: var(--teal, #4a6fa5); font-variant-numeric: tabular-nums; }
+.cd-big span { font-weight: 600; }
+.cd-sub { margin: 0 0 10px; }
+.cd-form { margin: 6px 0; }
+.cd-row { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+.cd-row input[type=date] { flex: 1; min-width: 0; }
+.cd-clear { margin: 2px 0 8px; }
+.plan-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+@media (max-width: 860px) { .plan-wrap { grid-template-columns: 1fr; } }
+.plan-day { padding: 12px 0; border-top: 1px solid var(--line); }
+.plan-day.review { background: var(--teal-soft, #eef3fb); border-radius: 10px; padding: 12px; }
+.plan-tops { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+
+/* backups */
+.bk-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 860px) { .bk-grid { grid-template-columns: 1fr; } }
+.bk-grid .card-top h3, .bk-site .card-top h3 { display: flex; align-items: center; gap: 6px; }
+.bk-status { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 8px 0 12px; }
+.bk-status > div { background: var(--bg-soft, #f4f6fa); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.bk-status b { font-size: 1.05em; }
+.bk-h { margin: 6px 0; font-size: .95em; }
+.bk-items { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+.bk-items li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+@media (max-width: 520px) { .bk-items { grid-template-columns: 1fr; } .bk-status { grid-template-columns: 1fr 1fr; } }
+.bk-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid var(--line); }
+.bk-row:first-of-type { border-top: 0; }
+.bk-ic { width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: var(--teal-soft, #e8eef8); color: var(--teal, #4a6fa5); }
+.bk-t { display: flex; flex-direction: column; flex: 1; min-width: 120px; }
+.bk-site { margin-top: 16px; }
+.bk-list { margin-top: 12px; }
+.bk-more { position: relative; }
+.bk-more summary { list-style: none; cursor: pointer; }
+.bk-more summary::-webkit-details-marker { display: none; }
+.bk-restore { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; max-width: 420px; }
+.bk-restore p { flex-basis: 100%; margin: 0; }
+.btn.danger { color: #c0392b; }
+.tool.icon-btn.on { color: var(--teal, #4a6fa5); }

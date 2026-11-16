@@ -4,6 +4,10 @@ tone groups the colour of the chip: add (green), remove (red), safety (amber), v
 """
 
 LABELS = {
+    "backup_site": ("archive", "safety", "Site backup made", "نسخة احتياطية للموقع"),
+    "backup_download": ("download", "view", "Site backup downloaded", "تحميل نسخة احتياطية"),
+    "backup_delete": ("archive", "remove", "Site backup deleted", "حذف نسخة احتياطية"),
+    "backup_restore": ("refresh", "safety", "Site backup restored", "استرجاع نسخة احتياطية"),
     "admin_added": ("shield", "add", "Admin added", "إضافة أدمن"),
     "admin_removed": ("shield", "remove", "Admin removed", "حذف أدمن"),
     "admin_password_reset": ("key", "safety", "Admin password reset", "تغيير كلمة سر أدمن"),
