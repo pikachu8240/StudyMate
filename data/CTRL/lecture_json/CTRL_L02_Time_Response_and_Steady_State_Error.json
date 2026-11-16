@@ -1,0 +1,220 @@
+{
+  "subject": "Control Systems Engineering",
+  "lecture_number": 2,
+  "lecture_title": "Time Response and Steady-State Error",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Analyze first-order and second-order system responses",
+        "Define time-domain performance specifications",
+        "Understand the effect of additional poles and zeros",
+        "Compute steady-state error using system type and error constants"
+      ],
+      "note": "Time-domain specs translate customer requirements into design targets.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Standard Test Inputs",
+      "bullets": [
+        "Step: sudden change in setpoint",
+        "Ramp: constant rate of change",
+        "Parabola: constant acceleration",
+        "Impulse: very short pulse, response equals system's natural behavior"
+      ],
+      "note": "Step response is the most common way to specify and test control systems.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "First-Order Systems",
+      "bullets": [
+        "G(s) = K / (tau s + 1)",
+        "Step response: y(t) = K (1 - e^(-t/tau))",
+        "Reaches 63.2% of final value at t = tau",
+        "Settling time (2%) approximately 4 tau"
+      ],
+      "note": "The time constant fully characterizes the speed of a first-order system.",
+      "equations": [
+        "G(s)=\\frac{K}{\\tau s+1},\\qquad y(t)=K\\left(1-e^{-t/\\tau}\\right)"
+      ],
+      "figure": "plot | First-order step response | time t/τ | y/K | 0,5 | 1-exp(-x) ; response | 0.632+0*x ; 63.2 % at t = τ"
+    },
+    {
+      "slide_number": 4,
+      "title": "Second-Order Systems",
+      "bullets": [
+        "G(s) = wn^2 / (s^2 + 2 zeta wn s + wn^2)",
+        "wn: natural frequency; zeta: damping ratio",
+        "Poles: s = -zeta wn +/- j wn sqrt(1 - zeta^2)",
+        "Behavior: underdamped (0 < zeta < 1), critically damped (zeta = 1), overdamped (zeta > 1)"
+      ],
+      "note": "Most closed-loop designs are approximated by a dominant second-order pair.",
+      "equations": [
+        "G(s)=\\frac{\\omega_n^2}{s^2+2\\zeta\\omega_ns+\\omega_n^2}"
+      ],
+      "figure": "plot | Second-order step responses (ωn = 1) | time (s) | y(t) | 0,15 | 1-exp(-0.2*x)*(cos(sqrt(1-0.04)*x)+0.2/sqrt(0.96)*sin(sqrt(0.96)*x)) ; ζ = 0.2 | 1-exp(-0.5*x)*(cos(sqrt(0.75)*x)+0.5/sqrt(0.75)*sin(sqrt(0.75)*x)) ; ζ = 0.5 | 1-exp(-x)*(1+x) ; ζ = 1 | 1-(2.618*exp(-0.382*x)-0.382*exp(-2.618*x))/2.236 ; ζ = 1.5"
+    },
+    {
+      "slide_number": 5,
+      "title": "Second-Order Step Response Specifications",
+      "bullets": [
+        "Rise time, peak time tp = pi / (wn sqrt(1 - zeta^2))",
+        "Percent overshoot: %OS = 100 exp(-zeta pi / sqrt(1 - zeta^2))",
+        "Settling time (2%): ts approximately 4 / (zeta wn)",
+        "Steady-state value equals DC gain for stable systems"
+      ],
+      "note": "zeta = 0.7 gives about 4.6% overshoot, a common design target.",
+      "equations": [
+        "M_p=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}},\\quad t_p=\\frac{\\pi}{\\omega_n\\sqrt{1-\\zeta^2}},\\quad t_s\\approx\\frac{4}{\\zeta\\omega_n}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Pole Locations and Response",
+      "bullets": [
+        "Real part sets decay rate: sigma = zeta wn",
+        "Imaginary part sets oscillation frequency: wd = wn sqrt(1 - zeta^2)",
+        "Constant damping ratio lines are radial lines from the origin",
+        "Poles further left respond faster"
+      ],
+      "note": "Design specifications define allowable regions in the s-plane.",
+      "equations": [],
+      "figure": "pz | -1+3j, -1-3j, -3, -0.5+1j, -0.5-1j |"
+    },
+    {
+      "slide_number": 7,
+      "title": "Higher-Order Systems and Dominant Poles",
+      "bullets": [
+        "Poles far to the left decay quickly and have small influence",
+        "Rule of thumb: poles more than about five times further left are negligible",
+        "Dominant poles closest to the imaginary axis govern the response",
+        "Pole-zero cancellation can reduce effective order"
+      ],
+      "note": "Approximate cancellation is fragile when parameters vary.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Effect of Zeros",
+      "bullets": [
+        "Left-half-plane zeros increase overshoot and speed",
+        "Right-half-plane zeros cause initial undershoot (non-minimum phase)",
+        "Zeros do not affect stability but shape transients",
+        "Example: some aircraft and boiler drum level dynamics"
+      ],
+      "note": "Non-minimum phase zeros fundamentally limit achievable control bandwidth.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Steady-State Error",
+      "bullets": [
+        "Error e(t) = r(t) - y(t) in unity feedback",
+        "Final value theorem: e_ss = lim s->0 of s E(s)",
+        "Valid only if the closed-loop system is stable",
+        "Depends on input type and open-loop system type"
+      ],
+      "note": "Always check stability before applying the final value theorem.",
+      "equations": [
+        "e_{ss}=\\lim_{s\\to0}\\frac{s\\,R(s)}{1+G(s)H(s)}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "System Type",
+      "bullets": [
+        "System type = number of pure integrators (poles at s = 0) in open-loop G(s)",
+        "Type 0: finite step error, infinite ramp error",
+        "Type 1: zero step error, finite ramp error",
+        "Type 2: zero step and ramp error, finite parabolic error"
+      ],
+      "note": "Adding an integrator (integral control) increases the system type by one.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Error Constants",
+      "bullets": [
+        "Position constant Kp = lim s->0 G(s); e_step = 1 / (1 + Kp)",
+        "Velocity constant Kv = lim s->0 s G(s); e_ramp = 1 / Kv",
+        "Acceleration constant Ka = lim s->0 s^2 G(s); e_parabola = 1 / Ka",
+        "Higher gains reduce error but may reduce stability"
+      ],
+      "note": "These constants link steady-state accuracy to the open-loop transfer function.",
+      "equations": [
+        "K_p=\\lim_{s\\to0}G(s),\\quad K_v=\\lim_{s\\to0}sG(s),\\quad K_a=\\lim_{s\\to0}s^2G(s)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Disturbance Rejection",
+      "bullets": [
+        "Disturbance transfer function: Y/D = G / (1 + C G) for input disturbance",
+        "Integral action in the controller rejects constant disturbances",
+        "Higher loop gain at low frequency improves rejection",
+        "Measured disturbances can be handled by feedforward"
+      ],
+      "note": "A cruise control with integral action holds speed on a constant grade.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Sensitivity to Parameter Variations",
+      "bullets": [
+        "Sensitivity S = (dT/T) / (dG/G) = 1 / (1 + G H)",
+        "High loop gain reduces sensitivity",
+        "Open-loop systems have sensitivity of 1",
+        "Trade-off with noise and stability"
+      ],
+      "note": "Feedback makes performance less dependent on precise plant parameters.",
+      "equations": [
+        "S_K^T=\\frac{\\partial T/T}{\\partial K/K}=\\frac{1}{1+GH}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Simulation Example",
+      "bullets": [
+        "Simulate step responses for zeta = 0.2, 0.5, 0.7, 1.0",
+        "Measure overshoot and settling time from simulation",
+        "Compare with analytical formulas",
+        "Observe effect of adding a pole or zero"
+      ],
+      "note": "Hands-on simulation builds intuition for pole-zero effects.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Second-order parameters zeta and wn define overshoot and speed",
+        "System type determines steady-state accuracy",
+        "Q1: Find zeta and wn for 10% overshoot and 2 s settling time",
+        "Q2: Compute the ramp steady-state error of a type 1 system"
+      ],
+      "note": "Next lecture addresses stability and the root locus.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010.",
+    "Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019.",
+    "Astrom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021."
+  ]
+}

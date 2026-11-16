@@ -1,0 +1,211 @@
+{
+  "subject": "Embedded Systems and PLC Automation",
+  "lecture_number": 1,
+  "lecture_title": "Introduction to Embedded Systems and Microcontroller Architecture",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Define embedded systems and their characteristics",
+        "Compare microprocessors, microcontrollers and SoCs",
+        "Describe CPU architecture, memory and buses",
+        "Survey popular microcontroller families"
+      ],
+      "note": "Embedded systems are the computing core of nearly every mechatronic product.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "What Is an Embedded System?",
+      "bullets": [
+        "Computer system dedicated to a specific function within a larger system",
+        "Constraints: cost, power, size, real-time response, reliability",
+        "Often no general-purpose user interface",
+        "Examples: washing machine controller, ABS ECU, drone flight controller"
+      ],
+      "note": "Most processors manufactured are used in embedded systems, not PCs.",
+      "equations": [],
+      "figure": "chain | Sensors > MCU (CPU + memory + peripherals) > Actuators > Physical process"
+    },
+    {
+      "slide_number": 3,
+      "title": "Microprocessor vs Microcontroller",
+      "bullets": [
+        "Microprocessor: CPU only; memory and I/O are external",
+        "Microcontroller: CPU, memory (flash, RAM) and peripherals on one chip",
+        "System-on-Chip (SoC): complex integration including GPUs, DSPs, radios",
+        "MCUs favor low cost and power; MPUs favor performance"
+      ],
+      "note": "Microcontrollers typically run bare-metal code or a small RTOS rather than a full OS.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "CPU Architecture Basics",
+      "bullets": [
+        "Register file, ALU, control unit, program counter",
+        "Instruction cycle: fetch, decode, execute",
+        "Pipelining increases instruction throughput",
+        "Word size: 8-bit, 16-bit, 32-bit"
+      ],
+      "note": "The ARM Cortex-M3 uses a three-stage pipeline.",
+      "equations": [],
+      "figure": "vchain | Fetch instruction (PC) > Decode > Execute (ALU) > Write back / update PC"
+    },
+    {
+      "slide_number": 5,
+      "title": "Von Neumann vs Harvard Architecture",
+      "bullets": [
+        "Von Neumann: shared memory and bus for instructions and data",
+        "Harvard: separate buses for program and data",
+        "Harvard allows simultaneous instruction fetch and data access",
+        "8051 uses Harvard memory organization; Cortex-M uses modified Harvard buses"
+      ],
+      "note": "Separate buses remove the instruction-data bottleneck.",
+      "equations": [],
+      "figure": "chain | Von Neumann: one bus for code + data > Harvard: separate code and data buses"
+    },
+    {
+      "slide_number": 6,
+      "title": "RISC vs CISC",
+      "bullets": [
+        "RISC: simple instructions, load/store architecture, many registers",
+        "CISC: complex instructions, variable length, memory operands",
+        "ARM, RISC-V and AVR are RISC; 8051 and x86 are CISC",
+        "Compiler technology made RISC dominant in embedded systems"
+      ],
+      "note": "RISC-V is an open instruction set architecture gaining wide adoption.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Memory Types",
+      "bullets": [
+        "Flash: non-volatile program storage",
+        "SRAM: fast volatile data memory",
+        "EEPROM: byte-erasable non-volatile parameter storage",
+        "Memory-mapped peripherals accessed through registers"
+      ],
+      "note": "Flash has limited erase cycles, typically on the order of 10,000 to 100,000.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "The 8051 Microcontroller",
+      "bullets": [
+        "8-bit CISC MCU introduced by Intel in 1980",
+        "4 KB on-chip ROM, 128 bytes RAM, 4 I/O ports, 2 timers, serial port (original 8051)",
+        "Still used widely in derivatives from many vendors",
+        "Classic platform for learning registers and assembly programming"
+      ],
+      "note": "The AT89C51 is a popular flash-based 8051 derivative used in education.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "ARM Cortex-M Family",
+      "bullets": [
+        "Cortex-M0/M0+: low power, low cost",
+        "Cortex-M3/M4: mainstream, M4 adds DSP instructions and optional FPU",
+        "Cortex-M7 and M33/M55: higher performance and security (TrustZone on v8-M)",
+        "Common core enables portable software (CMSIS)"
+      ],
+      "note": "STM32, NXP LPC/Kinetis and Nordic nRF are examples built on Cortex-M cores.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Other Microcontroller Families",
+      "bullets": [
+        "AVR (ATmega328P in Arduino Uno)",
+        "PIC microcontrollers from Microchip",
+        "ESP32 with integrated Wi-Fi and Bluetooth",
+        "TI MSP430 for ultra-low power and C2000 for motor control"
+      ],
+      "note": "Choice depends on peripherals, power, ecosystem and cost.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Clock and Reset System",
+      "bullets": [
+        "Clock sources: internal RC, external crystal, PLL multipliers",
+        "Higher clock increases performance and power consumption",
+        "Reset sources: power-on, brown-out, watchdog, external pin",
+        "Startup code initializes stack, memory and clocks before main()"
+      ],
+      "note": "Brown-out reset prevents erratic behavior when supply voltage drops.",
+      "equations": [
+        "T_{cycle}=\\frac{1}{f_{osc}},\\qquad f_{CPU}=\\frac{f_{osc}\\cdot N}{M\\cdot P}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Power Management",
+      "bullets": [
+        "Dynamic power proportional to C V^2 f",
+        "Sleep modes stop clocks to save energy",
+        "Wake-up from interrupts or timers",
+        "Battery-powered devices spend most time sleeping"
+      ],
+      "note": "Duty cycling allows coin-cell devices to run for years.",
+      "equations": [
+        "P_{dyn}=\\alpha\\,C\\,V_{DD}^2\\,f"
+      ],
+      "figure": "plot | Dynamic power vs supply voltage | V_DD (V) | relative power | 1,3.6 | (x/3.3)**2 ; P ∝ V² (fixed f)"
+    },
+    {
+      "slide_number": 13,
+      "title": "Development Tools",
+      "bullets": [
+        "IDEs: STM32CubeIDE, Keil MDK, MPLAB X, Arduino IDE, PlatformIO",
+        "Compilers (GCC, ARMCC), linkers and debuggers",
+        "JTAG/SWD debug probes for breakpoints and stepping",
+        "Simulators like Proteus for virtual prototyping"
+      ],
+      "note": "SWD uses only two signal wires for debugging Cortex-M devices.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Embedded System Design Process",
+      "bullets": [
+        "Requirements and specification",
+        "Hardware and software partitioning",
+        "Implementation, integration and testing",
+        "Certification and maintenance (e.g., firmware updates)"
+      ],
+      "note": "Early hardware-software co-design avoids costly late changes.",
+      "equations": [],
+      "figure": "vchain | Requirements > Architecture (HW / SW) > Implementation > Integration + test > Deployment"
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Embedded systems are dedicated, constrained computers",
+        "Microcontrollers integrate CPU, memory and peripherals",
+        "Q1: Compare Harvard and von Neumann architectures",
+        "Q2: List the main on-chip resources of the original 8051"
+      ],
+      "note": "Next lecture covers embedded C programming, GPIO, interrupts and timers.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Mazidi, M.A., Mazidi, J.G., McKinlay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006.",
+    "Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014."
+  ]
+}

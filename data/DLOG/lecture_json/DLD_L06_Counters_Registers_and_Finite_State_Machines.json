@@ -1,0 +1,218 @@
+{
+  "subject": "Digital Logic Design",
+  "lecture_number": 6,
+  "lecture_title": "Counters, Registers and Finite State Machines",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Design registers and shift registers",
+        "Build asynchronous and synchronous counters",
+        "Model systems as finite state machines",
+        "Design Moore and Mealy machines"
+      ],
+      "note": "FSMs are the standard way to design control logic.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Registers",
+      "bullets": [
+        "Group of flip-flops sharing a clock",
+        "Parallel load with enable",
+        "Store data words",
+        "Microcontroller special function registers"
+      ],
+      "note": "An 8-bit register holds one byte.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Shift Registers",
+      "bullets": [
+        "Serial-in serial-out, serial-in parallel-out, etc.",
+        "Shift data by one position per clock",
+        "Serial communication (SPI)",
+        "74HC595 expands MCU outputs"
+      ],
+      "note": "Shift registers convert between serial and parallel data.",
+      "equations": [],
+      "figure": "chain | Serial in > FF0 > FF1 > FF2 > FF3 > Serial out / parallel outputs"
+    },
+    {
+      "slide_number": 4,
+      "title": "Asynchronous (Ripple) Counters",
+      "bullets": [
+        "Each flip-flop clocked by previous output",
+        "Simple but delays accumulate",
+        "Glitches in decoded outputs",
+        "Used for frequency division"
+      ],
+      "note": "Each stage divides frequency by two.",
+      "equations": [],
+      "figure": "plot | 3-bit ripple counter waveforms | clock pulses | logic level (offset) | 0,8 | sq(x,0.5,1)*0.9+3.9 ; CLK | where((floor(x)%2)==1,1,0)*0.9+2.6 ; Q0 (÷2) | where((floor(x)%4)>=2,1,0)*0.9+1.3 ; Q1 (÷4) | where((floor(x)%8)>=4,1,0)*0.9 ; Q2 (÷8)"
+    },
+    {
+      "slide_number": 5,
+      "title": "Synchronous Counters",
+      "bullets": [
+        "All flip-flops share the same clock",
+        "Next-state logic computes the count",
+        "No ripple delay accumulation",
+        "Up/down, modulo-N and BCD counters"
+      ],
+      "note": "Synchronous counters are preferred in modern designs.",
+      "equations": [
+        "T_i=Q_0Q_1\\cdots Q_{i-1}\\quad(\\mathrm{binary\\ up\\ counter})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Modulo-N Counters",
+      "bullets": [
+        "Count from 0 to N−1 then reset",
+        "Decade counter: modulo 10",
+        "Frequency divider by N",
+        "Timer peripherals in microcontrollers"
+      ],
+      "note": "Prescalers in timers are modulo-N counters.",
+      "equations": [
+        "f_{out}=\\frac{f_{in}}{N}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Finite State Machines",
+      "bullets": [
+        "States, inputs, outputs and transitions",
+        "Next-state logic, state register and output logic",
+        "State diagrams and state tables",
+        "Model sequential control behavior"
+      ],
+      "note": "FSMs make control logic explicit and testable.",
+      "equations": [],
+      "figure": "chain | IDLE > START (button) > RUN (timer) > STOP (limit switch) > IDLE"
+    },
+    {
+      "slide_number": 8,
+      "title": "Moore and Mealy Machines",
+      "bullets": [
+        "Moore: outputs depend only on state",
+        "Mealy: outputs depend on state and inputs",
+        "Mealy often needs fewer states",
+        "Moore outputs are glitch-free and registered"
+      ],
+      "note": "Moore machines are easier to verify.",
+      "equations": [
+        "Z_{Moore}=f(S),\\qquad Z_{Mealy}=f(S,X)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "FSM Design Procedure",
+      "bullets": [
+        "Draw the state diagram from specifications",
+        "Assign binary codes to states",
+        "Derive next-state and output equations",
+        "Implement with flip-flops and logic"
+      ],
+      "note": "State assignment affects circuit complexity.",
+      "equations": [],
+      "figure": "vchain | Specification > State diagram > State table > State assignment > Next-state / output logic > Implementation"
+    },
+    {
+      "slide_number": 10,
+      "title": "State Encoding",
+      "bullets": [
+        "Binary: fewest flip-flops (ceil(log2 N))",
+        "One-hot: one flip-flop per state, simple logic",
+        "Gray encoding for low-power transitions",
+        "FPGAs often favor one-hot"
+      ],
+      "note": "One-hot trades flip-flops for faster logic.",
+      "equations": [
+        "n_{FF}=\\lceil\\log_2N\\rceil\\ (\\mathrm{binary}),\\qquad n_{FF}=N\\ (\\mathrm{one\\text{-}hot})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Example: Sequence Detector",
+      "bullets": [
+        "Detect the input pattern 101 on a serial line",
+        "States record progress through the pattern",
+        "Overlapping vs non-overlapping detection",
+        "Output pulse when pattern found"
+      ],
+      "note": "Sequence detectors are classic FSM exercises.",
+      "equations": [],
+      "figure": "chain | S0 (none) > S1 (got 1) > S2 (got 10) > S3 (got 101, Z = 1)"
+    },
+    {
+      "slide_number": 12,
+      "title": "Example: Traffic Light Controller",
+      "bullets": [
+        "States: green, yellow, red for each direction",
+        "Timer inputs trigger transitions",
+        "Pedestrian request input",
+        "Safety: never green in both directions"
+      ],
+      "note": "Safety properties should be checked formally.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Mod-6 Counter",
+      "bullets": [
+        "Needs 3 flip-flops (2^3 = 8 ≥ 6)",
+        "Count 000 → 101, then back to 000",
+        "Detect 110 to reset, or design next-state logic directly",
+        "Unused states 110 and 111 should return to 000"
+      ],
+      "note": "Always handle unused states to avoid lock-up.",
+      "equations": [
+        "n_{FF}=\\lceil\\log_26\\rceil=3"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Machine sequencing (pick-and-place cycles)",
+        "Communication protocol handlers",
+        "Quadrature encoder decoding",
+        "PLC sequential function charts are FSMs"
+      ],
+      "note": "Embedded firmware often implements FSMs in switch statements.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Registers and shift registers store data",
+        "Synchronous counters avoid ripple delays",
+        "Moore vs Mealy FSMs",
+        "Q: Why should unused counter states be handled?"
+      ],
+      "note": "Next: memory and programmable logic.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Mano, M.M., Ciletti, M.D. Digital Design: With an Introduction to the Verilog HDL, VHDL, and SystemVerilog, 6th Ed. Pearson, 2018.",
+    "Harris, S.L., Harris, D.M. Digital Design and Computer Architecture: RISC-V Edition. Morgan Kaufmann, 2022.",
+    "Wakerly, J.F. Digital Design: Principles and Practices, 5th Ed. Pearson, 2018."
+  ]
+}

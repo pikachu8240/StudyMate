@@ -22,7 +22,12 @@
           <b id="mfPicked">{{ t('mf_choose') }}</b>
           <small>{{ t('mf_hint', mb=limits.mb, n=limits.files) }}</small>
         </label>
-        <button class="btn teal mf-send" type="submit" id="mfSend">{{ icon('upload') }}{{ t('mf_btn') }}</button>
+        <ul class="mf-picked-list" id="mfList" hidden></ul>
+        <button class="btn teal mf-send" type="button" id="mfPick">{{ icon('upload') }}{{ t('mf_pick_btn') }}</button>
+        <div class="mf-acts" id="mfActs" hidden>
+          <button class="btn teal" type="submit" id="mfSend">{{ icon('book-open') }}{{ t('mf_read_btn') }}</button>
+          <button class="btn ghost danger" type="button" id="mfClear">{{ icon('trash') }}{{ t('mf_clear_btn') }}</button>
+        </div>
         <p class="muted small mf-wait" id="mfWait" hidden>{{ icon('clock') }}{{ t('mf_wait') }}</p>
       </form>
       <div class="mf-quota"><div class="track"><div class="fill" style="width:{{ limits.pct }}%"></div></div>
@@ -159,12 +164,24 @@
 (function () {
   var inp = document.getElementById('mfInput'), drop = document.getElementById('mfDrop'), picked = document.getElementById('mfPicked'), form = document.getElementById('mfForm');
   var base = picked.textContent;
-  function show() { var n = inp.files.length; picked.textContent = n ? (n === 1 ? inp.files[0].name : n + ' ' + {{ t('mf_n_files')|tojson }}) : base; drop.classList.toggle('has', n > 0); }
+  var list = document.getElementById('mfList'), acts = document.getElementById('mfActs'), pick = document.getElementById('mfPick');
+  function size(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+  function show() {                     // files chosen: list them, then "Read" and "Remove" take the place of "Upload"
+    var n = inp.files.length;
+    picked.textContent = n ? (n === 1 ? inp.files[0].name : n + ' ' + {{ t('mf_n_files')|tojson }}) : base;
+    drop.classList.toggle('has', n > 0);
+    list.innerHTML = '';
+    Array.prototype.forEach.call(inp.files, function (f) { var li = document.createElement('li'); var b = document.createElement('b'); b.textContent = f.name; b.dir = 'auto';
+      var sm = document.createElement('small'); sm.textContent = size(f.size); li.appendChild(b); li.appendChild(sm); list.appendChild(li); });
+    list.hidden = !n; acts.hidden = !n; pick.hidden = n > 0;
+  }
   inp.addEventListener('change', show);
+  pick.addEventListener('click', function () { inp.click(); });
+  document.getElementById('mfClear').addEventListener('click', function () { inp.value = ''; show(); });
   ['dragenter', 'dragover'].forEach(function (e) { drop.addEventListener(e, function (ev) { ev.preventDefault(); drop.classList.add('over'); }); });
   ['dragleave', 'drop'].forEach(function (e) { drop.addEventListener(e, function () { drop.classList.remove('over'); }); });
   drop.addEventListener('drop', function (ev) { ev.preventDefault(); inp.files = ev.dataTransfer.files; show(); });
-  form.addEventListener('submit', function (e) { if (!inp.files.length) { e.preventDefault(); inp.click(); return; } document.getElementById('mfWait').hidden = false; document.getElementById('mfSend').disabled = true; });
+  form.addEventListener('submit', function (e) { if (!inp.files.length) { e.preventDefault(); inp.click(); return; } document.getElementById('mfWait').hidden = false; document.getElementById('mfSend').disabled = true; document.getElementById('mfClear').disabled = true; });
 })();
 </script>
 {% endblock %}

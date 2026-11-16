@@ -1,0 +1,227 @@
+{
+  "subject": "Robotics Engineering",
+  "lecture_number": 2,
+  "lecture_title": "Spatial Descriptions and Transformations",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Represent position and orientation of rigid bodies",
+        "Use rotation matrices and their properties",
+        "Apply homogeneous transformations",
+        "Compare Euler angles, axis-angle and quaternions"
+      ],
+      "note": "These tools describe where every link and object is in space.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Frames and Position Vectors",
+      "bullets": [
+        "A coordinate frame has an origin and three orthonormal axes",
+        "Position vector A_P describes point P in frame {A}",
+        "World/base, link, tool and object frames are used",
+        "Notation specifies the reference frame explicitly"
+      ],
+      "note": "Craig's leading-superscript notation makes the frame of each vector explicit.",
+      "equations": [
+        "{}^{A}\\mathbf{p}=\\begin{pmatrix}p_x\\\\p_y\\\\p_z\\end{pmatrix}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Rotation Matrices",
+      "bullets": [
+        "Columns are unit vectors of frame {B} expressed in {A}",
+        "R is orthogonal: R^T R = I, so R^-1 = R^T",
+        "det(R) = +1 for proper rotations",
+        "Set of all rotation matrices forms SO(3)"
+      ],
+      "note": "Orthogonality means inverting a rotation costs only a transpose.",
+      "equations": [
+        "R^TR=I,\\qquad \\det R=+1"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Elementary Rotations",
+      "bullets": [
+        "Rotation about x by theta: Rx = [1 0 0; 0 c -s; 0 s c]",
+        "Rotation about y: Ry = [c 0 s; 0 1 0; -s 0 c]",
+        "Rotation about z: Rz = [c -s 0; s c 0; 0 0 1]",
+        "c = cos(theta), s = sin(theta)"
+      ],
+      "note": "Any rotation can be composed from elementary rotations.",
+      "equations": [
+        "R_z(\\theta)=\\left[\\begin{array}{ccc}\\cos\\theta&-\\sin\\theta&0\\\\\\sin\\theta&\\cos\\theta&0\\\\0&0&1\\end{array}\\right]"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Composition of Rotations",
+      "bullets": [
+        "A_R_C = A_R_B * B_R_C",
+        "Rotations about current (moving) axes: post-multiply",
+        "Rotations about fixed axes: pre-multiply",
+        "Matrix multiplication is not commutative"
+      ],
+      "note": "Order of rotations matters: rotating about x then z differs from z then x.",
+      "equations": [
+        "{}^{A}R_C={}^{A}R_B\\,{}^{B}R_C"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Euler Angles and Roll-Pitch-Yaw",
+      "bullets": [
+        "Three sequential rotations describe orientation",
+        "Z-Y-X (yaw-pitch-roll) common in vehicles and aircraft",
+        "Z-Y-Z Euler angles common in robot wrists",
+        "Suffer from singularities (gimbal lock)"
+      ],
+      "note": "Gimbal lock occurs when two rotation axes align, losing one degree of freedom.",
+      "equations": [
+        "R_{RPY}=R_z(\\psi)\\,R_y(\\theta)\\,R_x(\\phi)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Axis-Angle Representation",
+      "bullets": [
+        "Rotation by angle theta about unit axis k",
+        "Rodrigues' formula: R = I + sin(theta) K + (1 - cos(theta)) K^2",
+        "K is the skew-symmetric matrix of k",
+        "Exponential coordinates: R = exp([omega] theta)"
+      ],
+      "note": "Lynch and Park build their whole treatment on exponential coordinates.",
+      "equations": [
+        "R=I+\\sin\\theta\\,[\\hat\\omega]+(1-\\cos\\theta)[\\hat\\omega]^2"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Quaternions",
+      "bullets": [
+        "q = (w, x, y, z) with unit norm for rotations",
+        "q = (cos(theta/2), k sin(theta/2))",
+        "No singularities, compact (4 numbers), efficient composition",
+        "Used widely in IMUs, graphics and robotics software"
+      ],
+      "note": "q and -q represent the same rotation, a double-cover property.",
+      "equations": [
+        "q=\\left(\\cos\\frac{\\theta}{2},\\ \\hat{\\omega}\\sin\\frac{\\theta}{2}\\right),\\quad \\|q\\|=1"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Homogeneous Transformations",
+      "bullets": [
+        "T = [R p; 0 0 0 1] (4 x 4 matrix)",
+        "Transforms points: [A_P; 1] = A_T_B [B_P; 1]",
+        "Combines rotation and translation in one matrix",
+        "Set of all such transforms forms SE(3)"
+      ],
+      "note": "Homogeneous coordinates let rigid motions be chained by matrix multiplication.",
+      "equations": [
+        "T=\\left[\\begin{array}{cc}R&\\mathbf{p}\\\\\\mathbf{0}^T&1\\end{array}\\right]"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Composition and Inversion of Transforms",
+      "bullets": [
+        "Chaining: A_T_C = A_T_B * B_T_C",
+        "Inverse: T^-1 = [R^T, -R^T p; 0 1]",
+        "Transform equations solve for unknown frames in a robot cell",
+        "Example: locating an object seen by a camera in the robot base frame"
+      ],
+      "note": "Transform graphs help visualize chains of frames in a work cell.",
+      "equations": [
+        "T^{-1}=\\left[\\begin{array}{cc}R^T&-R^T\\mathbf{p}\\\\\\mathbf{0}^T&1\\end{array}\\right]"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Example: Camera to Robot Base",
+      "bullets": [
+        "Camera sees object: C_T_O",
+        "Camera mounted on base: B_T_C (from calibration)",
+        "Object in base frame: B_T_O = B_T_C * C_T_O",
+        "Robot plans grasp using B_T_O"
+      ],
+      "note": "Hand-eye calibration estimates the camera-to-robot transform.",
+      "equations": [
+        "{}^{B}T_{obj}={}^{B}T_{C}\\,{}^{C}T_{obj}"
+      ],
+      "figure": "vectors | x_base:3,0 ; camera:1,3 ; object:4,2"
+    },
+    {
+      "slide_number": 12,
+      "title": "Free Vectors vs Points",
+      "bullets": [
+        "Points are affected by translation",
+        "Free vectors (velocities, forces, directions) are affected only by rotation",
+        "Homogeneous coordinate 1 for points, 0 for vectors",
+        "Mixing them is a common source of errors"
+      ],
+      "note": "Using w = 0 automatically ignores the translation part for directions.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Twists and Screws (Preview)",
+      "bullets": [
+        "Any rigid motion can be described as rotation about and translation along a screw axis (Chasles' theorem)",
+        "Twist combines angular and linear velocity",
+        "Basis for product of exponentials kinematics",
+        "Compact and coordinate-free"
+      ],
+      "note": "The product of exponentials formula is an alternative to Denavit-Hartenberg parameters.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Software Tools",
+      "bullets": [
+        "ROS tf2 for frame management",
+        "Eigen (C++), NumPy/SciPy (Python) spatial math",
+        "Peter Corke's Robotics Toolbox for MATLAB and Python",
+        "Modern Robotics library accompanying Lynch and Park"
+      ],
+      "note": "Using well-tested libraries reduces errors in rotation conventions.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Rotation matrices and homogeneous transforms describe rigid body poses",
+        "Euler angles are intuitive but singular; quaternions avoid singularities",
+        "Q1: Compute the inverse of a given homogeneous transform",
+        "Q2: Compose rotations about fixed vs moving axes"
+      ],
+      "note": "Next lecture applies transforms to forward kinematics.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017.",
+    "MIT OpenCourseWare 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/"
+  ]
+}

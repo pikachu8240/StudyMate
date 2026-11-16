@@ -1,0 +1,229 @@
+{
+  "subject": "Signals and Systems",
+  "lecture_number": 6,
+  "lecture_title": "Sampling and Discrete-Time Systems",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "State the sampling theorem",
+        "Understand aliasing and anti-aliasing filters",
+        "Describe reconstruction and quantization",
+        "Analyze discrete systems with the z-transform"
+      ],
+      "note": "Every digital controller samples continuous signals.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Ideal Sampling",
+      "bullets": [
+        "x[n] = x(n T_s), T_s sampling period",
+        "Sampling frequency f_s = 1/T_s",
+        "Spectrum repeats every f_s",
+        "Impulse-train model of sampling"
+      ],
+      "note": "Sampling creates spectral copies.",
+      "equations": [
+        "x[n]=x(nT_s),\\qquad f_s=\\frac{1}{T_s}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Nyquist Sampling Theorem",
+      "bullets": [
+        "Band-limited signal with max frequency f_max",
+        "Perfect reconstruction if f_s > 2 f_max",
+        "Nyquist rate = 2 f_max",
+        "Nyquist frequency = f_s / 2"
+      ],
+      "note": "Practical systems sample 5-10 times faster.",
+      "equations": [
+        "f_s>2f_{max}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Aliasing",
+      "bullets": [
+        "Frequencies above f_s/2 fold back to lower frequencies",
+        "Alias frequency f_a = |f − k f_s|",
+        "Cannot be removed after sampling",
+        "Wagon-wheel effect in video"
+      ],
+      "note": "Aliased noise corrupts measurements permanently.",
+      "equations": [
+        "f_a=|f-kf_s|"
+      ],
+      "figure": "plot | Aliasing: 9 Hz sampled at 10 Hz appears as 1 Hz | time (s) | amplitude | 0,1 | sin(2*pi*9*x) ; 9 Hz signal | -sin(2*pi*1*x) ; 1 Hz alias | pts:0,0 0.1,-0.588 0.2,-0.951 0.3,-0.951 0.4,-0.588 0.5,0 0.6,0.588 0.7,0.951 0.8,0.951 0.9,0.588 1.0,0 ; samples"
+    },
+    {
+      "slide_number": 5,
+      "title": "Anti-Aliasing Filters",
+      "bullets": [
+        "Analog low-pass filter before the ADC",
+        "Attenuate content above f_s/2",
+        "Order chosen for required attenuation",
+        "Oversampling eases filter requirements"
+      ],
+      "note": "Always filter before sampling.",
+      "equations": [],
+      "figure": "chain | Analog signal > Anti-aliasing low-pass filter > Sample-and-hold > ADC > Digital processing"
+    },
+    {
+      "slide_number": 6,
+      "title": "Reconstruction",
+      "bullets": [
+        "Ideal: sinc interpolation",
+        "Practical: zero-order hold (DAC staircase)",
+        "ZOH adds delay T_s/2 and sinc droop",
+        "Reconstruction filter smooths output"
+      ],
+      "note": "ZOH delay reduces phase margin in digital control.",
+      "equations": [],
+      "figure": "plot | Zero-order hold reconstruction | time (s) | amplitude | 0,1 | sin(2*pi*1.5*x) ; original | sin(2*pi*1.5*floor(x*12)/12) ; ZOH output (fs = 12 Hz)"
+    },
+    {
+      "slide_number": 7,
+      "title": "Quantization",
+      "bullets": [
+        "ADC maps amplitude to 2^N levels",
+        "Step size q = V_FS / 2^N",
+        "Quantization noise power q^2 / 12",
+        "SNR ≈ 6.02 N + 1.76 dB"
+      ],
+      "note": "Each extra bit adds about 6 dB of SNR.",
+      "equations": [
+        "q=\\frac{V_{FS}}{2^N},\\qquad SNR\\approx6.02N+1.76\\ \\mathrm{dB}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Discrete-Time Sinusoids",
+      "bullets": [
+        "x[n] = cos(Omega n), Omega = omega T_s",
+        "Frequencies are periodic in Omega with period 2 pi",
+        "Highest distinct frequency Omega = pi",
+        "Periodic only if Omega / 2 pi is rational"
+      ],
+      "note": "Digital frequency is normalized to the sampling rate.",
+      "equations": [
+        "\\Omega=\\omega T_s=\\frac{2\\pi f}{f_s}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "The z-Transform",
+      "bullets": [
+        "X(z) = sum x[n] z^(−n)",
+        "z^(−1) represents a one-sample delay",
+        "ROC defines convergence",
+        "Discrete counterpart of the Laplace transform"
+      ],
+      "note": "z-transforms turn difference equations into algebra.",
+      "equations": [
+        "X(z)=\\sum_{n=0}^{\\infty}x[n]z^{-n}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "z-Transform Pairs and Properties",
+      "bullets": [
+        "delta[n] ↔ 1; u[n] ↔ z / (z − 1)",
+        "a^n u[n] ↔ z / (z − a)",
+        "Delay: x[n − k] ↔ z^(−k) X(z)",
+        "Convolution ↔ product"
+      ],
+      "note": "Delays become powers of z^-1.",
+      "equations": [
+        "a^nu[n]\\ \\leftrightarrow\\ \\frac{z}{z-a},\\qquad x[n-k]\\ \\leftrightarrow\\ z^{-k}X(z)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Discrete Transfer Functions and Stability",
+      "bullets": [
+        "H(z) = Y(z)/X(z)",
+        "Poles inside the unit circle: stable",
+        "Poles on the circle: marginal; outside: unstable",
+        "Mapping z = e^(s T_s)"
+      ],
+      "note": "The unit circle in z plays the role of the jω axis in s.",
+      "equations": [
+        "z=e^{sT_s},\\qquad |p_i|<1\\ \\Rightarrow\\ \\mathrm{stable}"
+      ],
+      "figure": "plot | Unit circle stability boundary in the z-plane | Re(z) | Im(z) | -1.5,1.5,-1.5:1.5 | param:cos(t*2.1),sin(t*2.1) ; unit circle | pts:0.6,0.3 ; stable pole | pts:0.6,-0.3 ; conjugate pole | pts:1.2,0 ; unstable pole"
+    },
+    {
+      "slide_number": 12,
+      "title": "Worked Example: Moving Average",
+      "bullets": [
+        "y[n] = (x[n] + x[n−1]) / 2",
+        "H(z) = (1 + z^(−1)) / 2",
+        "Zero at z = −1 blocks f_s/2 completely",
+        "DC gain H(1) = 1"
+      ],
+      "note": "Simple averaging is a low-pass FIR filter.",
+      "equations": [
+        "H(z)=\\frac{1+z^{-1}}{2},\\qquad H(1)=1,\\qquad H(-1)=0"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "ADC sampling of sensors in embedded controllers",
+        "Choosing control loop sampling rates",
+        "Digital encoders and timers",
+        "Avoiding aliasing in vibration measurement"
+      ],
+      "note": "Choose f_s from signal bandwidth and control needs.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Oversampling and Decimation",
+      "bullets": [
+        "Sample much faster than Nyquist, then filter digitally",
+        "Relaxes analog anti-aliasing requirements",
+        "Decimation reduces data rate after filtering",
+        "Sigma-delta ADCs use heavy oversampling"
+      ],
+      "note": "Oversampling by 4 gains about 6 dB (one bit).",
+      "equations": [
+        "\\Delta SNR\\approx10\\log_{10}\\frac{f_{s}}{2f_{max}}\\ \\mathrm{dB}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Sample at f_s > 2 f_max; use anti-aliasing filters",
+        "Quantization SNR ≈ 6.02 N + 1.76 dB",
+        "z-transform: stable if poles inside unit circle",
+        "Q: Why can aliasing not be fixed after sampling?"
+      ],
+      "note": "Next: digital filters and the DFT.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Oppenheim, A.V., Willsky, A.S., Nawab, S.H. Signals and Systems, 2nd Ed. Prentice Hall, 1997.",
+    "Lathi, B.P., Green, R.A. Linear Systems and Signals, 3rd Ed. Oxford University Press, 2018.",
+    "Haykin, S., Van Veen, B. Signals and Systems, 2nd Ed. Wiley, 2003.",
+    "Oppenheim, A.V., Schafer, R.W. Discrete-Time Signal Processing, 3rd Ed. Pearson, 2010."
+  ]
+}

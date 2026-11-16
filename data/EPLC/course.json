@@ -3,7 +3,7 @@
  "name_ar": "النظم المدمجة وأتمتة المتحكمات المنطقية المبرمجة",
  "full": false,
  "curated": true,
- "source": "Mechatronics course material + question bank v5",
+ "source": "Mechatronics course material + question bank (Mechatronics_Question_Banks_v7)",
  "examples_en": [
   "The original Intel 8051 contains how many bytes of on-chip RAM?",
   "Which Cortex-M core adds DSP instructions and an optional FPU?",

@@ -1,0 +1,217 @@
+{
+  "subject": "Robotics Engineering",
+  "lecture_number": 3,
+  "lecture_title": "Forward Kinematics and Denavit-Hartenberg Convention",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Define the forward kinematics problem",
+        "Assign frames using the Denavit-Hartenberg (DH) convention",
+        "Build link transforms and chain them",
+        "Solve examples for planar and spatial manipulators"
+      ],
+      "note": "Forward kinematics maps joint variables to end-effector pose.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "The Forward Kinematics Problem",
+      "bullets": [
+        "Input: joint variables q (angles or displacements)",
+        "Output: end-effector position and orientation",
+        "Always has a unique solution for serial manipulators",
+        "Computed by chaining link transforms: T = T1 T2 ... Tn"
+      ],
+      "note": "Forward kinematics is straightforward; inverse kinematics is harder.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Planar Two-Link Arm",
+      "bullets": [
+        "Link lengths l1, l2; joint angles theta1, theta2",
+        "x = l1 cos(theta1) + l2 cos(theta1 + theta2)",
+        "y = l1 sin(theta1) + l2 sin(theta1 + theta2)",
+        "Orientation phi = theta1 + theta2"
+      ],
+      "note": "This example will also be used for inverse kinematics and the Jacobian.",
+      "equations": [
+        "x=l_1\\cos\\theta_1+l_2\\cos(\\theta_1+\\theta_2),\\quad y=l_1\\sin\\theta_1+l_2\\sin(\\theta_1+\\theta_2)"
+      ],
+      "figure": "arm2r | 1.0 | 0.8 | 30 | 45"
+    },
+    {
+      "slide_number": 4,
+      "title": "Denavit-Hartenberg Parameters",
+      "bullets": [
+        "a_i: link length (distance along common normal)",
+        "alpha_i: link twist (angle between joint axes)",
+        "d_i: link offset (distance along joint axis)",
+        "theta_i: joint angle; d_i is variable for prismatic joints, theta_i for revolute"
+      ],
+      "note": "Four parameters per link are sufficient instead of six, by clever frame placement.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Standard vs Modified DH",
+      "bullets": [
+        "Standard (distal) DH: Spong and Siciliano conventions",
+        "Modified (proximal) DH: Craig's convention",
+        "Frame placement and transform order differ",
+        "Results are equivalent if applied consistently"
+      ],
+      "note": "Always state which convention is used when sharing DH tables.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Frame Assignment Rules (Standard DH)",
+      "bullets": [
+        "z_i axis along the axis of joint i+1",
+        "x_i along the common normal between z_(i-1) and z_i",
+        "y_i completes a right-handed frame",
+        "Special cases: parallel or intersecting axes"
+      ],
+      "note": "Ambiguous cases leave freedom of choice; pick choices that make parameters zero.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Link Transformation (Standard DH)",
+      "bullets": [
+        "A_i = Rot_z(theta_i) Trans_z(d_i) Trans_x(a_i) Rot_x(alpha_i)",
+        "Resulting matrix entries depend on cos and sin of theta_i and alpha_i",
+        "One matrix per joint",
+        "Base-to-tool transform = A_1 A_2 ... A_n"
+      ],
+      "note": "Each A_i depends on only one joint variable.",
+      "equations": [
+        "A_i=\\mathrm{Rot}_z(\\theta_i)\\,\\mathrm{Trans}_z(d_i)\\,\\mathrm{Trans}_x(a_i)\\,\\mathrm{Rot}_x(\\alpha_i)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Example: SCARA Robot",
+      "bullets": [
+        "Joints: R, R, P, R",
+        "Parallel vertical axes simplify alpha values to 0 or 180 degrees",
+        "Position depends on first two joints and prismatic joint",
+        "Last revolute joint sets tool orientation about vertical axis"
+      ],
+      "note": "SCARA kinematics are close to the planar two-link arm plus vertical motion.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Example: Spherical Wrist",
+      "bullets": [
+        "Three revolute joints with axes intersecting at one point (wrist center)",
+        "Decouples orientation from position",
+        "Equivalent to a set of Euler angles",
+        "Common in six-axis industrial robots"
+      ],
+      "note": "The wrist center enables closed-form inverse kinematics (Pieper's solution).",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Example: Six-Axis Articulated Robot",
+      "bullets": [
+        "First three joints position the wrist center",
+        "Last three joints orient the end-effector",
+        "DH table with six rows (PUMA 560 is a classic example)",
+        "Tool frame added with fixed transform"
+      ],
+      "note": "Most industrial six-axis arms follow this anthropomorphic plus spherical wrist design.",
+      "equations": [
+        "{}^{0}T_6=A_1A_2A_3A_4A_5A_6"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Product of Exponentials (PoE)",
+      "bullets": [
+        "T(q) = e^([S1] q1) e^([S2] q2) ... e^([Sn] qn) M",
+        "M: home configuration of end-effector",
+        "S_i: screw axes of joints in base frame at home",
+        "No need for link frames at each joint"
+      ],
+      "note": "PoE avoids DH singular cases and is easy to derive from robot geometry.",
+      "equations": [
+        "T(\\theta)=e^{[S_1]\\theta_1}e^{[S_2]\\theta_2}\\cdots e^{[S_n]\\theta_n}M"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Tool and Base Transforms",
+      "bullets": [
+        "Base transform locates robot in the world frame",
+        "Tool transform locates TCP (tool center point) relative to flange",
+        "TCP calibration improves accuracy",
+        "World_T_tool = World_T_base * base_T_flange(q) * flange_T_tool"
+      ],
+      "note": "Changing tools only changes the last fixed transform.",
+      "equations": [
+        "T_{world}^{tool}=T_{world}^{base}\\,T_{base}^{flange}(q)\\,T_{flange}^{tool}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Verification",
+      "bullets": [
+        "Check FK at known configurations (e.g., all zeros)",
+        "Visualize with robot models (URDF) in RViz",
+        "Compare with manufacturer data or measurements",
+        "Unit tests in software for kinematic functions"
+      ],
+      "note": "URDF files describe robot kinematics for ROS-based software.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Kinematic Calibration",
+      "bullets": [
+        "Real robots deviate from nominal parameters due to manufacturing tolerances",
+        "Measure end-effector positions with laser trackers",
+        "Identify corrected DH parameters by least squares",
+        "Improves absolute accuracy significantly"
+      ],
+      "note": "Calibration is essential for offline programming from CAD models.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Forward kinematics chains link transforms from base to tool",
+        "DH convention uses four parameters per link; PoE uses screw axes",
+        "Q1: Build the DH table for a 3-DOF articulated arm",
+        "Q2: Compute end-effector position of a planar arm for given angles"
+      ],
+      "note": "Next lecture tackles inverse kinematics.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017.",
+    "MIT OpenCourseWare 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/"
+  ]
+}

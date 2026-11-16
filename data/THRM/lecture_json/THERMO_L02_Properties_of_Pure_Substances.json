@@ -1,0 +1,224 @@
+{
+  "subject": "Engineering Thermodynamics",
+  "lecture_number": 2,
+  "lecture_title": "Properties of Pure Substances",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Describe phases and phase-change processes",
+        "Read property diagrams and tables",
+        "Use quality in the saturated mixture region",
+        "Apply the ideal gas equation and compressibility factor"
+      ],
+      "note": "Property data are the raw material of energy analysis.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Pure Substances and Phases",
+      "bullets": [
+        "Pure substance: fixed chemical composition (water, refrigerant, air)",
+        "Phases: solid, liquid, vapor",
+        "Compressed liquid, saturated liquid, saturated mixture",
+        "Saturated vapor, superheated vapor"
+      ],
+      "note": "Heating water at constant pressure passes through all these states.",
+      "equations": [],
+      "figure": "chain | Compressed liquid > Saturated liquid > Saturated mixture > Saturated vapor > Superheated vapor"
+    },
+    {
+      "slide_number": 3,
+      "title": "Saturation Temperature and Pressure",
+      "bullets": [
+        "Phase change at a given P occurs at T_sat",
+        "Water boils at 100 °C at 101.325 kPa",
+        "Higher pressure raises boiling temperature",
+        "Pressure cookers and boilers exploit this"
+      ],
+      "note": "At high altitude water boils below 100 °C.",
+      "equations": [],
+      "figure": "plot | Saturation curve of water | temperature (°C) | saturation pressure (kPa) | 20,200 | 0.61094*exp(17.625*x/(x+243.04)) ; Magnus approximation | pts:100,101.3 ; 1 atm boiling point"
+    },
+    {
+      "slide_number": 4,
+      "title": "Property Diagrams",
+      "bullets": [
+        "T-v diagram shows saturation dome",
+        "Critical point: liquid and vapor indistinguishable",
+        "Water: T_cr = 373.95 °C, P_cr = 22.06 MPa",
+        "P-v and P-T diagrams; triple point"
+      ],
+      "note": "The dome separates single-phase and two-phase regions.",
+      "equations": [],
+      "figure": "plot | T-v diagram of water: saturation dome (table data) | specific volume v (m³/kg, log scale) | temperature (°C) | 0.0008,100,logx,0:420 | pts:0.001,20 0.00104,100 0.00116,200 0.0014,300 0.0017,350 0.0031,374 ; saturated liquid line | pts:0.0031,374 0.0088,350 0.0217,300 0.127,200 1.67,100 57.8,20 ; saturated vapor line | pts:0.0031,374 ; critical point (374 °C, 22.06 MPa)"
+    },
+    {
+      "slide_number": 5,
+      "title": "Latent Heat",
+      "bullets": [
+        "Energy absorbed or released during phase change",
+        "Latent heat of vaporization h_fg (water at 1 atm: 2257 kJ/kg)",
+        "Latent heat of fusion (ice: 333.7 kJ/kg)",
+        "Temperature remains constant during phase change"
+      ],
+      "note": "Phase change stores large energy at constant temperature.",
+      "equations": [
+        "Q=m\\,h_{fg}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Property Tables",
+      "bullets": [
+        "Saturated tables by temperature or pressure",
+        "Superheated vapor tables",
+        "Compressed liquid approximated by saturated liquid at same T",
+        "Properties: v, u, h, s"
+      ],
+      "note": "Interpolation between table entries is common.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Enthalpy",
+      "bullets": [
+        "h = u + P v",
+        "Combines internal energy and flow work",
+        "Useful for flow processes",
+        "Units kJ/kg"
+      ],
+      "note": "Enthalpy appears naturally in control-volume analysis.",
+      "equations": [
+        "h=u+Pv"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Quality of Saturated Mixtures",
+      "bullets": [
+        "Quality x = m_vapor / m_total",
+        "x = 0 saturated liquid, x = 1 saturated vapor",
+        "y = y_f + x y_fg for v, u, h, s",
+        "Defined only inside the dome"
+      ],
+      "note": "Quality is a property only in the two-phase region.",
+      "equations": [
+        "x=\\frac{m_g}{m_f+m_g},\\qquad v=v_f+x\\,v_{fg},\\qquad h=h_f+x\\,h_{fg}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Ideal Gas Equation",
+      "bullets": [
+        "P v = R T or P V = m R T",
+        "R = R_u / M, R_u = 8.314 kJ/(kmol·K)",
+        "Air: R = 0.287 kJ/(kg·K)",
+        "Valid at low pressure and high temperature"
+      ],
+      "note": "Water vapor is not an ideal gas near saturation.",
+      "equations": [
+        "PV=mRT,\\qquad R=\\frac{R_u}{M}"
+      ],
+      "figure": "plot | Ideal gas isotherms for air (m = 1 kg) | specific volume v (m³/kg) | pressure P (kPa) | 0.2,2 | 0.287*300/x ; 300 K | 0.287*500/x ; 500 K | 0.287*800/x ; 800 K"
+    },
+    {
+      "slide_number": 10,
+      "title": "Compressibility Factor",
+      "bullets": [
+        "Z = P v / (R T)",
+        "Z = 1 for ideal gas",
+        "Generalized chart using reduced P_R and T_R",
+        "Deviation largest near the critical point"
+      ],
+      "note": "Real gas behavior matters in high-pressure storage.",
+      "equations": [
+        "Z=\\frac{Pv}{RT},\\qquad P_R=\\frac{P}{P_{cr}},\\qquad T_R=\\frac{T}{T_{cr}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Specific Heats",
+      "bullets": [
+        "c_v = (du/dT) at constant volume",
+        "c_p = (dh/dT) at constant pressure",
+        "Ideal gas: c_p - c_v = R; k = c_p / c_v",
+        "Air at room temperature: c_p = 1.005, c_v = 0.718 kJ/(kg·K), k = 1.4"
+      ],
+      "note": "Solids and liquids: c_p ≈ c_v = c.",
+      "equations": [
+        "\\Delta u=c_v\\Delta T,\\quad \\Delta h=c_p\\Delta T,\\quad c_p-c_v=R"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Incompressible Substances",
+      "bullets": [
+        "Specific volume essentially constant",
+        "Δu = c ΔT",
+        "Δh = c ΔT + v ΔP",
+        "Water liquid c ≈ 4.18 kJ/(kg·K)"
+      ],
+      "note": "Liquid heating calculations are simple with constant c.",
+      "equations": [
+        "\\Delta h=c\\,\\Delta T+v\\,\\Delta P"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Air Tank",
+      "bullets": [
+        "Tank 0.5 m^3, air at 600 kPa and 27 °C",
+        "m = P V / (R T) = 600 × 0.5 / (0.287 × 300)",
+        "m ≈ 3.48 kg",
+        "Heating to 77 °C raises P to 700 kPa"
+      ],
+      "note": "Constant volume: P is proportional to T.",
+      "equations": [
+        "m=\\frac{PV}{RT}=\\frac{600(0.5)}{0.287(300)}\\approx3.48\\ \\mathrm{kg}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Pneumatic reservoirs sized with the ideal gas law",
+        "Phase-change materials for thermal buffering",
+        "Heat pipes use evaporation and condensation",
+        "Pressure-temperature sensing in HVAC control"
+      ],
+      "note": "Heat pipes cool laptops and LEDs with latent heat.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Phase change at constant T and P",
+        "Quality defines states in the dome",
+        "Ideal gas: P v = R T; c_p - c_v = R",
+        "Q: Why does water boil at lower temperature at high altitude?"
+      ],
+      "note": "Next: the first law for closed systems.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Cengel, Y.A., Boles, M.A., Kanoglu, M. Thermodynamics: An Engineering Approach, 9th Ed. McGraw-Hill, 2019.",
+    "Moran, M.J., Shapiro, H.N., Boettner, D.D., Bailey, M.B. Fundamentals of Engineering Thermodynamics, 9th Ed. Wiley, 2018.",
+    "Borgnakke, C., Sonntag, R.E. Fundamentals of Thermodynamics, 10th Ed. Wiley, 2019."
+  ]
+}

@@ -195,7 +195,7 @@ class SearchEngine:
     def save(self, course=None):
         f = index_file(course)
         f.parent.mkdir(parents=True, exist_ok=True)
-        joblib.dump(self, f)
+        joblib.dump(self, f, compress=3)
 
     @staticmethod
     def load(course=None):

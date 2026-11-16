@@ -1,0 +1,223 @@
+{
+  "subject": "Robotics Engineering",
+  "lecture_number": 6,
+  "lecture_title": "Manipulator Dynamics and Control",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Derive equations of motion with Lagrange and Newton-Euler methods",
+        "Understand the structure of manipulator dynamics",
+        "Design independent joint and model-based controllers",
+        "Introduce force and impedance control"
+      ],
+      "note": "Dynamics relate joint torques to motion and are needed for high-performance control.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Dynamic Model Structure",
+      "bullets": [
+        "M(q) q'' + C(q, q') q' + g(q) = tau",
+        "M(q): symmetric positive definite inertia matrix",
+        "C(q, q') q': Coriolis and centrifugal terms",
+        "g(q): gravity torques; friction added separately"
+      ],
+      "note": "This standard form appears in all major robotics textbooks.",
+      "equations": [
+        "M(\\mathbf{q})\\ddot{\\mathbf{q}}+C(\\mathbf{q},\\dot{\\mathbf{q}})\\dot{\\mathbf{q}}+\\mathbf{g}(\\mathbf{q})=\\boldsymbol{\\tau}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Lagrangian Formulation",
+      "bullets": [
+        "Lagrangian L = K - P (kinetic minus potential energy)",
+        "Equations: d/dt (dL/dq'_i) - dL/dq_i = tau_i",
+        "Systematic, energy-based derivation",
+        "Gives closed-form symbolic equations"
+      ],
+      "note": "Lagrange's method avoids computing internal constraint forces.",
+      "equations": [
+        "\\frac{d}{dt}\\frac{\\partial\\mathcal{L}}{\\partial\\dot q_i}-\\frac{\\partial\\mathcal{L}}{\\partial q_i}=\\tau_i,\\quad \\mathcal{L}=K-P"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Example: Single-Link Pendulum Arm",
+      "bullets": [
+        "Kinetic energy K = 0.5 I theta'^2 (I about the joint)",
+        "Potential energy P = m g l_c (1 - cos(theta)) or equivalent",
+        "Equation: I theta'' + m g l_c sin(theta) = tau",
+        "Basis for joint controller design examples"
+      ],
+      "note": "l_c is the distance from joint to the link center of mass.",
+      "equations": [
+        "I\\ddot\\theta+mgl_c\\sin\\theta=\\tau"
+      ],
+      "figure": "plot | Single-link arm: gravity torque vs angle | θ (deg) | τ_g (N·m) | 0,360 | 2*9.81*0.5*sin(x*pi/180) ; m = 2 kg, l = 0.5 m"
+    },
+    {
+      "slide_number": 5,
+      "title": "Newton-Euler Formulation",
+      "bullets": [
+        "Forward recursion: compute link velocities and accelerations from base to tip",
+        "Backward recursion: compute forces and torques from tip to base",
+        "Computational complexity O(n), efficient for real-time computation",
+        "Used for inverse dynamics in controllers"
+      ],
+      "note": "The recursive Newton-Euler algorithm is the standard efficient inverse dynamics method.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Properties of Robot Dynamics",
+      "bullets": [
+        "M(q) is bounded and positive definite",
+        "M' - 2C is skew-symmetric with proper choice of C",
+        "Linear in dynamic parameters: tau = Y(q, q', q'') pi",
+        "Properties used in stability proofs and adaptive control"
+      ],
+      "note": "Linearity in parameters enables parameter identification and adaptive control.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Friction and Actuator Dynamics",
+      "bullets": [
+        "Viscous friction proportional to velocity",
+        "Coulomb friction with constant magnitude opposing motion",
+        "Gear transmissions reflect motor inertia: J_reflected = N^2 J_motor",
+        "High gear ratios make joints more decoupled and linear"
+      ],
+      "note": "With high gear ratios, motor inertia often dominates link inertia.",
+      "equations": [
+        "\\tau_f=F_c\\,\\mathrm{sgn}(\\dot q)+F_v\\,\\dot q"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Independent Joint Control",
+      "bullets": [
+        "Each joint controlled separately by PID",
+        "Coupling and gravity treated as disturbances",
+        "Effective with high gear ratios and moderate speeds",
+        "Common in industrial robots with feedforward additions"
+      ],
+      "note": "This simple approach is surprisingly effective for many industrial applications.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "PD Control with Gravity Compensation",
+      "bullets": [
+        "tau = Kp (q_d - q) - Kd q' + g(q)",
+        "Globally asymptotically stable for setpoint regulation (proof via Lyapunov)",
+        "Requires accurate gravity model",
+        "Simple yet theoretically grounded"
+      ],
+      "note": "Takegaki and Arimoto proved stability of this controller in 1981.",
+      "equations": [
+        "\\boldsymbol{\\tau}=K_p\\tilde{\\mathbf{q}}-K_d\\dot{\\mathbf{q}}+\\mathbf{g}(\\mathbf{q})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Computed Torque (Inverse Dynamics) Control",
+      "bullets": [
+        "tau = M(q) (q''_d + Kd e' + Kp e) + C(q, q') q' + g(q)",
+        "Linearizes and decouples the closed-loop dynamics: e'' + Kd e' + Kp e = 0",
+        "Excellent tracking with accurate model",
+        "Sensitive to model errors; robust and adaptive variants exist"
+      ],
+      "note": "Computed torque is the robotics counterpart of feedback linearization.",
+      "equations": [
+        "\\boldsymbol{\\tau}=M(\\mathbf{q})\\left(\\ddot{\\mathbf{q}}_d+K_d\\dot{\\tilde{\\mathbf{q}}}+K_p\\tilde{\\mathbf{q}}\\right)+C\\dot{\\mathbf{q}}+\\mathbf{g}"
+      ],
+      "figure": "block | q_d | q | Robot dynamics | Joint encoders | Computed torque"
+    },
+    {
+      "slide_number": 11,
+      "title": "Force Control",
+      "bullets": [
+        "Needed for contact tasks: grinding, assembly, polishing",
+        "Direct force control using force/torque sensor feedback",
+        "Hybrid position/force control splits task directions",
+        "Stability challenges with stiff environments"
+      ],
+      "note": "Raibert and Craig introduced hybrid position/force control in 1981.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Impedance Control for Manipulators",
+      "bullets": [
+        "Regulate dynamic relation between motion and contact force",
+        "Desired: M_d e'' + D_d e' + K_d e = F_ext",
+        "Does not track force directly but makes interaction compliant",
+        "Widely used in collaborative and torque-controlled robots"
+      ],
+      "note": "Torque-controlled arms like KUKA LBR iiwa support Cartesian impedance control.",
+      "equations": [
+        "M_d\\ddot{\\mathbf{e}}+B_d\\dot{\\mathbf{e}}+K_d\\mathbf{e}=\\mathbf{F}_{ext}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Dynamic Parameter Identification",
+      "bullets": [
+        "Excite robot with optimized trajectories",
+        "Measure joint torques (or motor currents) and motion",
+        "Least squares estimation using linear-in-parameters form",
+        "Base parameters: identifiable combinations of inertial parameters"
+      ],
+      "note": "Accurate parameters improve feedforward and collision detection.",
+      "equations": [
+        "\\boldsymbol{\\tau}=Y(\\mathbf{q},\\dot{\\mathbf{q}},\\ddot{\\mathbf{q}})\\,\\boldsymbol{\\pi}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Simulation of Robot Dynamics",
+      "bullets": [
+        "Forward dynamics: q'' = M^-1 (tau - C q' - g)",
+        "Integrate numerically with ODE solvers",
+        "Physics engines: MuJoCo, Bullet, Gazebo (ODE/DART), Isaac Sim",
+        "Validate controllers before hardware tests"
+      ],
+      "note": "MuJoCo is now open-source and widely used in robotics and reinforcement learning.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Robot dynamics: M(q) q'' + C(q, q') q' + g(q) = tau",
+        "Controllers range from independent PID to computed torque and impedance control",
+        "Q1: Derive the dynamics of a single-link arm using Lagrange's method",
+        "Q2: Explain why computed torque control is sensitive to model errors"
+      ],
+      "note": "Final lecture covers trajectory generation, mobile robots and safety.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017.",
+    "MIT OpenCourseWare 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/"
+  ]
+}

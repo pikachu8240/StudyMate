@@ -1,0 +1,222 @@
+{
+  "subject": "Fluid Mechanics",
+  "lecture_number": 3,
+  "lecture_title": "Fluid Kinematics and the Continuity Equation",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Describe velocity fields and flow visualization lines",
+        "Define the material derivative and acceleration",
+        "Apply conservation of mass to control volumes",
+        "Introduce vorticity, stream function and potential flow"
+      ],
+      "note": "Kinematics describes motion before considering forces.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Velocity Field",
+      "bullets": [
+        "V(x, y, z, t) = u i + v j + w k",
+        "One-, two- and three-dimensional flow approximations",
+        "Steady flow: ∂V/∂t = 0",
+        "Measurement: Pitot probes, hot-wire, LDV, PIV"
+      ],
+      "note": "The velocity field is the central unknown in fluid mechanics.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Streamlines, Pathlines and Streaklines",
+      "bullets": [
+        "Streamline: tangent to velocity at an instant",
+        "Pathline: trajectory of a single particle",
+        "Streakline: particles that passed through a fixed point (dye, smoke)",
+        "All three coincide in steady flow"
+      ],
+      "note": "Visualization lines help interpret experiments and CFD results.",
+      "equations": [],
+      "figure": "plot | Surface speed on a cylinder in uniform flow (potential flow) | angle θ from front stagnation point (deg) | surface speed / U | 0,180 | 2*abs(sin(x*pi/180)) ; u_θ = 2U sin θ | hline:1 ; free-stream speed U"
+    },
+    {
+      "slide_number": 4,
+      "title": "Material Derivative and Acceleration",
+      "bullets": [
+        "D/Dt = ∂/∂t + (V·∇)",
+        "Local acceleration from unsteadiness",
+        "Convective acceleration from spatial velocity changes",
+        "Steady nozzle flow still accelerates convectively"
+      ],
+      "note": "Acceleration exists even in steady flows with changing area.",
+      "equations": [
+        "\\frac{D\\mathbf{V}}{Dt}=\\frac{\\partial\\mathbf{V}}{\\partial t}+(\\mathbf{V}\\cdot\\nabla)\\mathbf{V}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Flow Rate",
+      "bullets": [
+        "Volume flow rate Q = ∫V·n dA = V_avg A",
+        "Mass flow rate m_dot = rho Q",
+        "Average velocity V_avg = Q / A",
+        "Laminar pipe flow: V_avg = V_max / 2"
+      ],
+      "note": "Flow rate is the quantity most often specified in system design.",
+      "equations": [
+        "Q=\\int_A\\mathbf{V}\\cdot\\mathbf{n}\\,dA=\\bar VA,\\qquad \\dot m=\\rho Q"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Conservation of Mass for a Control Volume",
+      "bullets": [
+        "Rate of mass change inside = mass inflow − mass outflow",
+        "Steady flow: sum of m_dot in = sum of m_dot out",
+        "Incompressible steady: A1 V1 = A2 V2",
+        "Junctions: flows into a node equal flows out"
+      ],
+      "note": "Continuity is the simplest and most used conservation law.",
+      "equations": [
+        "\\rho_1A_1V_1=\\rho_2A_2V_2"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Continuity Examples",
+      "bullets": [
+        "Pipe reduces from 100 mm to 50 mm: velocity quadruples",
+        "Tank filling: dV/dt = Q_in − Q_out",
+        "Hydraulic cylinder speed v = Q / A_piston",
+        "Rod side retracts faster for equal flow (smaller annulus area)"
+      ],
+      "note": "Cylinder speed control is a direct continuity application.",
+      "equations": [],
+      "figure": "plot | Velocity in a converging nozzle (Q = 0.01 m³/s) | diameter D (cm) | mean velocity V (m/s) | 2,10 | 0.01/(pi*(x/100)**2/4) ; V = 4Q / (πD²)"
+    },
+    {
+      "slide_number": 8,
+      "title": "Differential Form of Continuity",
+      "bullets": [
+        "∂rho/∂t + ∇·(rho V) = 0",
+        "Incompressible flow: ∇·V = ∂u/∂x + ∂v/∂y + ∂w/∂z = 0",
+        "Used to check candidate velocity fields",
+        "Example: V = (2x, −2y) satisfies incompressible continuity"
+      ],
+      "note": "The differential form underlies all CFD solvers.",
+      "equations": [
+        "\\frac{\\partial\\rho}{\\partial t}+\\nabla\\cdot(\\rho\\mathbf{V})=0"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Fluid Element Deformation",
+      "bullets": [
+        "Translation, rotation, linear strain and shear strain",
+        "Linear strain rate: ∂u/∂x",
+        "Shear strain rate: ∂u/∂y + ∂v/∂x",
+        "Viscous stresses are proportional to strain rates"
+      ],
+      "note": "Deformation rates link kinematics to viscous forces.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Vorticity and Rotation",
+      "bullets": [
+        "Vorticity omega = ∇ × V",
+        "Angular velocity of a fluid element = omega / 2",
+        "Irrotational flow: omega = 0 everywhere",
+        "Free vortex V ∝ 1/r (irrotational); forced vortex V ∝ r (rotational)"
+      ],
+      "note": "Vorticity concentrates in boundary layers and wakes.",
+      "equations": [
+        "\\boldsymbol{\\omega}=\\nabla\\times\\mathbf{V}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Stream Function",
+      "bullets": [
+        "Defined for 2D incompressible flow: u = ∂psi/∂y, v = −∂psi/∂x",
+        "Automatically satisfies continuity",
+        "Lines of constant psi are streamlines",
+        "Flow between two streamlines per unit depth = Δpsi"
+      ],
+      "note": "Stream functions simplify plotting and analyzing 2D flows.",
+      "equations": [
+        "u=\\frac{\\partial\\psi}{\\partial y},\\qquad v=-\\frac{\\partial\\psi}{\\partial x}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Velocity Potential and Potential Flow",
+      "bullets": [
+        "Irrotational flow allows V = ∇phi",
+        "Incompressible potential flow satisfies Laplace's equation",
+        "Building blocks: uniform flow, source, sink, vortex, doublet",
+        "Superposition models flow around cylinders and airfoils"
+      ],
+      "note": "Potential flow is valid outside thin boundary layers.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Reynolds Transport Theorem",
+      "bullets": [
+        "Converts system laws to control-volume form",
+        "dB_sys/dt = d/dt ∫_CV rho b dV + ∫_CS rho b (V·n) dA",
+        "With b = 1 it gives continuity; b = V gives momentum",
+        "Foundation for the next lectures' equations"
+      ],
+      "note": "RTT is the bridge from particle physics to engineering control volumes.",
+      "equations": [
+        "\\frac{dB_{sys}}{dt}=\\frac{\\partial}{\\partial t}\\int_{CV}\\rho b\\,dV+\\int_{CS}\\rho b\\,\\mathbf{V}\\cdot\\mathbf{n}\\,dA"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Worked Example: Pipe Network Node",
+      "bullets": [
+        "Inflow 0.05 m^3/s at node A splits into two branches",
+        "Branch 1 carries 0.02 m^3/s",
+        "Branch 2 carries 0.05 − 0.02 = 0.03 m^3/s",
+        "With branch 2 diameter 0.1 m, velocity = 0.03 / 0.00785 ≈ 3.8 m/s"
+      ],
+      "note": "Mass balance at nodes is the first step of network analysis.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Kinematics describes flow fields without forces",
+        "Continuity conserves mass in integral and differential forms",
+        "Q1: Water flows at 2 m/s in a 80 mm pipe; find velocity in a 40 mm section",
+        "Q2: Check whether u = 3x, v = −3y is an incompressible flow"
+      ],
+      "note": "Next lecture covers the Bernoulli and energy equations.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Munson, B.R., Okiishi, T.H., Huebsch, W.W., Rothmayer, A.P. Fundamentals of Fluid Mechanics, 8th Ed. Wiley, 2016.",
+    "Çengel, Y.A., Cimbala, J.M. Fluid Mechanics: Fundamentals and Applications, 4th Ed. McGraw-Hill, 2018.",
+    "White, F.M. Fluid Mechanics, 8th Ed. McGraw-Hill, 2016."
+  ]
+}

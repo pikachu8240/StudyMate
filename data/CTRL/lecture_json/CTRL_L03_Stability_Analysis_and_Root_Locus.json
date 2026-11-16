@@ -1,0 +1,222 @@
+{
+  "subject": "Control Systems Engineering",
+  "lecture_number": 3,
+  "lecture_title": "Stability Analysis and Root Locus",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Define stability for linear time-invariant systems",
+        "Apply the Routh-Hurwitz criterion",
+        "Construct root locus plots",
+        "Use root locus for gain selection and compensator design"
+      ],
+      "note": "Stability is the first requirement of any feedback system.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Definitions of Stability",
+      "bullets": [
+        "BIBO stability: bounded input gives bounded output",
+        "LTI system is stable if all poles have negative real parts",
+        "Marginal stability: simple poles on the imaginary axis",
+        "Unstable: any pole in the right half-plane or repeated poles on the axis"
+      ],
+      "note": "For LTI systems, stability depends only on pole locations, not on input.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Characteristic Equation",
+      "bullets": [
+        "Closed-loop poles are roots of 1 + G(s) H(s) = 0",
+        "Equivalent to the denominator polynomial of T(s)",
+        "Changing controller gains moves closed-loop poles",
+        "Direct root computation is easy numerically but gives limited insight"
+      ],
+      "note": "Root locus and Routh methods give insight into how parameters affect stability.",
+      "equations": [
+        "1+G(s)H(s)=0"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Routh-Hurwitz Criterion",
+      "bullets": [
+        "Arrange polynomial coefficients in the Routh array",
+        "Number of sign changes in first column equals number of RHP roots",
+        "Necessary condition: all coefficients present and of same sign",
+        "Special cases: zero in first column, entire row of zeros"
+      ],
+      "note": "A row of zeros indicates symmetric roots, such as a pair on the imaginary axis.",
+      "equations": [
+        "a_0s^n+a_1s^{n-1}+\\cdots+a_n=0,\\quad b_1=\\frac{a_1a_2-a_0a_3}{a_1}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Routh Example with Gain K",
+      "bullets": [
+        "Characteristic equation: s^3 + 6 s^2 + 11 s + 6 + K = 0",
+        "Routh array gives stability condition on K",
+        "Stable for -6 < K < 60",
+        "At K = 60, oscillation at frequency sqrt(11) rad/s"
+      ],
+      "note": "Range of stabilizing gains is a key result for proportional control design.",
+      "equations": [
+        "s^3+6s^2+11s+6+K=0\\ \\Rightarrow\\ -6<K<60,\\ \\ \\omega=\\sqrt{11}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Root Locus Concept",
+      "bullets": [
+        "Plot of closed-loop pole locations as gain K varies from 0 to infinity",
+        "Starts at open-loop poles (K = 0) and ends at open-loop zeros or infinity",
+        "Angle condition: angle of G(s)H(s) = 180 degrees (odd multiples)",
+        "Magnitude condition: |K G(s) H(s)| = 1"
+      ],
+      "note": "Evans developed the root locus method in 1948.",
+      "equations": [],
+      "figure": "plot | Root locus of KG(s) = K / (s(s+2)) | Real axis σ | Imaginary axis jω | -3,1,-3:3 | pts:0,0 -2,0 ; open-loop poles | pts:-2,0 0,0 ; real-axis segment | pts:-1,0 -1,3 ; branch (K > 1) | pts:-1,0 -1,-3 ; branch (K > 1)"
+    },
+    {
+      "slide_number": 7,
+      "title": "Root Locus Construction Rules",
+      "bullets": [
+        "Real axis segments lie to the left of an odd number of poles plus zeros",
+        "Number of asymptotes = n - m (poles minus zeros)",
+        "Asymptote angles: (2q + 1) 180 / (n - m)",
+        "Asymptote centroid: (sum of poles - sum of zeros) / (n - m)"
+      ],
+      "note": "These rules allow sketching quickly before using software for precision.",
+      "equations": [
+        "\\sigma_a=\\frac{\\sum p_i-\\sum z_i}{n-m},\\qquad \\theta_a=\\frac{(2k+1)\\,180^\\circ}{n-m}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Breakaway Points and Axis Crossings",
+      "bullets": [
+        "Breakaway/break-in points where branches leave or join the real axis",
+        "Found from dK/ds = 0",
+        "Imaginary axis crossings found via Routh array",
+        "Angles of departure from complex poles"
+      ],
+      "note": "Axis crossings give the critical gain and oscillation frequency.",
+      "equations": [
+        "\\frac{dK}{ds}=0"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Using Root Locus for Gain Selection",
+      "bullets": [
+        "Draw desired damping ratio line on the locus plot",
+        "Intersection gives gain achieving that damping",
+        "Check other poles for dominance assumption",
+        "Verify with step response simulation"
+      ],
+      "note": "MATLAB rlocus and sisotool automate this process interactively.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Effect of Adding Poles and Zeros",
+      "bullets": [
+        "Adding a pole pushes the locus to the right (less stable)",
+        "Adding a zero pulls the locus to the left (more stable)",
+        "Basis for lead (zero dominant) and lag (pole near origin) compensators",
+        "PD control adds a zero; PI control adds a pole at origin and a zero"
+      ],
+      "note": "Compensator design with root locus is essentially placing poles and zeros to reshape the locus.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Lead Compensator via Root Locus",
+      "bullets": [
+        "C(s) = K (s + z) / (s + p) with z < p",
+        "Adds positive phase to pass locus through desired poles",
+        "Improves transient response (speed, damping)",
+        "Compute required angle deficiency from angle condition"
+      ],
+      "note": "Lead compensation approximates PD control while limiting high-frequency noise amplification.",
+      "equations": [
+        "C(s)=K_c\\frac{s+z}{s+p},\\quad |z|<|p|"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Lag Compensator via Root Locus",
+      "bullets": [
+        "C(s) = (s + z) / (s + p) with p < z, both near origin",
+        "Increases low-frequency gain to reduce steady-state error",
+        "Small effect on transient response if pole and zero are close",
+        "Adds slow closed-loop pole-zero pair"
+      ],
+      "note": "Ratio z / p approximately equals improvement factor in error constant.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Stability of Systems with Delay",
+      "bullets": [
+        "Time delay e^(-sT) adds phase lag without changing magnitude",
+        "Pade approximation gives rational model for root locus analysis",
+        "Delays reduce achievable gain and bandwidth",
+        "Common in process control and networked systems"
+      ],
+      "note": "Delay is often the main stability limit in practical systems.",
+      "equations": [
+        "e^{-sT}\\approx\\frac{1-sT/2}{1+sT/2}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Relative Stability",
+      "bullets": [
+        "How far poles are from instability, not just whether they are stable",
+        "Measured by damping ratio and real part magnitude",
+        "Gain and phase margins in frequency domain (next lecture)",
+        "Robustness to parameter changes"
+      ],
+      "note": "A barely stable system is unacceptable in practice due to modeling uncertainty.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Stability requires all closed-loop poles in the left half-plane",
+        "Routh-Hurwitz and root locus analyze stability as gains change",
+        "Q1: Find the gain range for stability using Routh's array",
+        "Q2: Sketch the root locus of K / (s (s + 2)(s + 5))"
+      ],
+      "note": "Next lecture introduces frequency-domain analysis.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010.",
+    "Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019.",
+    "Astrom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021."
+  ]
+}

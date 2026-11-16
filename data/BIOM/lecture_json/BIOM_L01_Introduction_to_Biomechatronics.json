@@ -1,0 +1,206 @@
+{
+  "subject": "Biomechatronics",
+  "lecture_number": 1,
+  "lecture_title": "Introduction to Biomechatronics",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Define biomechatronics and its scope",
+        "Review the human body as a mechatronic system",
+        "Survey application areas: prosthetics, orthotics, rehabilitation, surgery",
+        "Introduce design challenges unique to human-machine systems"
+      ],
+      "note": "Biomechatronics integrates biology, mechanics, electronics and control to assist or augment humans.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "What Is Biomechatronics?",
+      "bullets": [
+        "Interdisciplinary field joining mechatronics with biology and medicine",
+        "Devices interact physically and often neurally with the human body",
+        "Goals: restore, assist, augment or study human function",
+        "Examples: powered prostheses, exoskeletons, cochlear implants, surgical robots"
+      ],
+      "note": "The MIT Biomechatronics group, led by Hugh Herr, helped popularize the term.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "The Human Body as a Mechatronic System",
+      "bullets": [
+        "Skeleton: rigid links and joints (mechanical structure)",
+        "Muscles: actuators producing tension only",
+        "Sensory receptors: proprioceptors, mechanoreceptors (sensors)",
+        "Nervous system: controller with hierarchical and reflex loops"
+      ],
+      "note": "This analogy guides how engineered devices are designed to interface with the body.",
+      "equations": [],
+      "figure": "chain | Sensory receptors > Afferent nerves > CNS (brain / spinal cord) > Efferent nerves > Muscles"
+    },
+    {
+      "slide_number": 4,
+      "title": "Sensory Systems in the Body",
+      "bullets": [
+        "Muscle spindles sense muscle length and its rate of change",
+        "Golgi tendon organs sense muscle tension",
+        "Cutaneous mechanoreceptors sense touch, pressure and vibration",
+        "Vestibular system senses head orientation and acceleration"
+      ],
+      "note": "Lost sensory feedback is a major limitation of current prosthetic limbs.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Motor Control Hierarchy",
+      "bullets": [
+        "Cortex plans voluntary movements",
+        "Cerebellum and basal ganglia coordinate and refine motion",
+        "Spinal cord circuits generate reflexes and rhythmic patterns",
+        "Neural transmission delays of tens of milliseconds limit feedback speed"
+      ],
+      "note": "Long delays mean humans rely heavily on feedforward and predictive control.",
+      "equations": [],
+      "figure": "vchain | Cortex: planning > Brainstem / cerebellum: coordination > Spinal cord: reflexes > Muscles"
+    },
+    {
+      "slide_number": 6,
+      "title": "Application Areas",
+      "bullets": [
+        "Prosthetics: replacement of lost limbs",
+        "Orthotics and exoskeletons: support or augment existing limbs",
+        "Rehabilitation robotics: therapy after stroke or injury",
+        "Neural interfaces, artificial organs, surgical robotics, sports technology"
+      ],
+      "note": "The Popovic textbook covers each of these areas in dedicated chapters.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Historical Milestones",
+      "bullets": [
+        "Mechanical body-powered prostheses (cable-driven hooks) in the 20th century",
+        "Myoelectric prostheses developed from the mid-20th century onward",
+        "Cochlear implants as the most widespread neural prosthesis",
+        "Powered lower-limb prostheses and exoskeletons commercialized in the 2000s-2010s"
+      ],
+      "note": "The cochlear implant shows that neural interfaces can become routine clinical devices.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Design Requirements",
+      "bullets": [
+        "Safety: limits on force, speed, electrical current and temperature",
+        "Weight and inertia: especially critical for wearable distal devices",
+        "Energy autonomy: battery capacity vs device mass",
+        "Comfort, cosmetics, ease of donning and user acceptance"
+      ],
+      "note": "Many technically capable devices fail in practice because users abandon uncomfortable systems.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Human-Machine Interface Levels",
+      "bullets": [
+        "Mechanical interface: sockets, cuffs, straps transferring forces",
+        "Sensor interface: measuring user intent (EMG, IMU, force)",
+        "Neural interface: direct connection to nerves or brain",
+        "Feedback interface: haptic or neural stimulation to the user"
+      ],
+      "note": "The quality of the physical interface often limits overall device performance.",
+      "equations": [],
+      "figure": "chain | Physical HMI (force) > Cognitive HMI (display) > Neural HMI (EMG / EEG)"
+    },
+    {
+      "slide_number": 10,
+      "title": "Core Engineering Disciplines",
+      "bullets": [
+        "Biomechanics: modeling motion and forces",
+        "Actuators and sensors: compact, efficient, compliant",
+        "Biosignal processing and machine learning for intent detection",
+        "Control theory: impedance, adaptive and shared control"
+      ],
+      "note": "Each discipline maps to a later lecture in this course.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Physical Human-Robot Interaction (pHRI)",
+      "bullets": [
+        "Device and user exchange energy continuously",
+        "Stability of coupled human-robot system must be guaranteed",
+        "Compliance and backdrivability improve safety",
+        "Transparency: device should not resist voluntary motion when not assisting"
+      ],
+      "note": "Passivity-based design is a common approach to guarantee coupled stability.",
+      "equations": [],
+      "figure": "block | intent | motion | Device + human | Sensors | Controller"
+    },
+    {
+      "slide_number": 12,
+      "title": "Evaluation Methods",
+      "bullets": [
+        "Clinical outcome measures: walking speed, Fugl-Meyer score, functional tests",
+        "Metabolic cost measured by indirect calorimetry",
+        "Biomechanical analysis with motion capture and force plates",
+        "User satisfaction and long-term usage studies"
+      ],
+      "note": "Reduction in metabolic cost of walking is a common benchmark for exoskeletons.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Ethical and Social Aspects",
+      "bullets": [
+        "Accessibility and cost of advanced devices",
+        "Data privacy for physiological signals",
+        "Augmentation vs restoration debates",
+        "Informed consent and user involvement in design"
+      ],
+      "note": "User-centered design involves people with disabilities throughout development.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Course Roadmap",
+      "bullets": [
+        "Lecture 2: biomechanics of human movement",
+        "Lecture 3: muscles and actuators; Lecture 4: biosignals and sensors",
+        "Lecture 5: prosthetics; Lecture 6: exoskeletons and rehabilitation",
+        "Lecture 7: neural interfaces, regulation and future directions"
+      ],
+      "note": "The course progresses from understanding the body to building devices that interact with it.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Biomechatronics merges mechatronics with human biology",
+        "The body itself is a sensor-actuator-controller system",
+        "Q1: Map human subsystems to mechatronic components",
+        "Q2: List three design requirements specific to wearable devices"
+      ],
+      "note": "Next lecture covers the biomechanics of human movement.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Popovic, M.B. (Ed.) Biomechatronics, 2nd Ed. Academic Press (Elsevier), 2024."
+  ]
+}

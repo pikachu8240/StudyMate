@@ -1,0 +1,214 @@
+{
+  "subject": "Digital Logic Design",
+  "lecture_number": 7,
+  "lecture_title": "Memory, Programmable Logic and HDLs",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Classify memory types",
+        "Describe memory organization and addressing",
+        "Explain PLDs and FPGAs",
+        "Introduce hardware description languages"
+      ],
+      "note": "Programmable hardware brings flexibility to digital design.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Memory Types",
+      "bullets": [
+        "RAM: SRAM (fast, volatile) and DRAM (dense, refresh needed)",
+        "ROM, EPROM, EEPROM, Flash (non-volatile)",
+        "FRAM and MRAM emerging",
+        "Microcontrollers combine Flash and SRAM"
+      ],
+      "note": "Flash holds program code; SRAM holds variables.",
+      "equations": [],
+      "figure": "chain | Volatile: SRAM, DRAM > Non-volatile: ROM, EEPROM, Flash > Emerging: FRAM, MRAM"
+    },
+    {
+      "slide_number": 3,
+      "title": "Memory Organization",
+      "bullets": [
+        "2^n words × m bits",
+        "Address decoder selects a word",
+        "Read and write control signals",
+        "Capacity = 2^n × m bits"
+      ],
+      "note": "A 16-bit address accesses 64 K locations.",
+      "equations": [
+        "\\mathrm{Capacity}=2^n\\times m\\ \\mathrm{bits}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Memory Timing and Interfaces",
+      "bullets": [
+        "Access time and cycle time",
+        "Parallel buses vs serial (SPI, I2C) memories",
+        "Wait states for slow memories",
+        "Caches bridge processor and memory speed"
+      ],
+      "note": "Serial memories save pins in embedded systems.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "ROM as Combinational Logic",
+      "bullets": [
+        "Address inputs = function inputs",
+        "Data outputs = function outputs",
+        "Any truth table stored directly",
+        "Lookup tables for sine, logarithm, conversions"
+      ],
+      "note": "Lookup tables trade memory for computation time.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Programmable Logic Devices",
+      "bullets": [
+        "PLA: programmable AND and OR arrays",
+        "PAL: programmable AND, fixed OR",
+        "CPLD: multiple PAL-like blocks, non-volatile",
+        "Replaced discrete glue logic"
+      ],
+      "note": "CPLDs start instantly at power-up.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "FPGAs",
+      "bullets": [
+        "Configurable logic blocks with lookup tables (LUTs)",
+        "Flip-flops, routing, block RAM, DSP slices",
+        "SRAM-based configuration loaded at power-up",
+        "Massive parallelism for real-time processing"
+      ],
+      "note": "FPGAs implement custom hardware without fabrication.",
+      "equations": [],
+      "figure": "chain | LUT (any k-input function) > Flip-flop > Programmable routing > Block RAM / DSP > I/O"
+    },
+    {
+      "slide_number": 8,
+      "title": "FPGA vs Microcontroller",
+      "bullets": [
+        "MCU: sequential software, easy programming",
+        "FPGA: parallel hardware, deterministic timing",
+        "FPGAs suit high-speed motor control and vision",
+        "SoC FPGAs combine both"
+      ],
+      "note": "Many systems use an MCU and FPGA together.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Hardware Description Languages",
+      "bullets": [
+        "Verilog and VHDL describe hardware behavior and structure",
+        "Synthesized into gates and flip-flops",
+        "Simulation verifies designs before hardware",
+        "Not software: statements describe parallel hardware"
+      ],
+      "note": "HDL code becomes circuits, not instructions.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Verilog Basics",
+      "bullets": [
+        "module with inputs and outputs",
+        "assign for combinational logic",
+        "always @(posedge clk) for sequential logic",
+        "Non-blocking assignment (<=) in clocked blocks"
+      ],
+      "note": "Coding style determines what hardware is inferred.",
+      "equations": [
+        "\\mathtt{always\\ @(posedge\\ clk)\\ q\\ <=\\ d;}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Design Flow",
+      "bullets": [
+        "Specification and HDL coding",
+        "Simulation (testbenches)",
+        "Synthesis, placement and routing",
+        "Timing analysis and bitstream generation"
+      ],
+      "note": "Timing closure is often the hardest step.",
+      "equations": [],
+      "figure": "vchain | HDL design > Behavioral simulation > Synthesis > Place and route > Timing analysis > Bitstream / programming"
+    },
+    {
+      "slide_number": 12,
+      "title": "Testbenches and Verification",
+      "bullets": [
+        "Apply stimulus and check outputs automatically",
+        "Waveform viewers for debugging",
+        "Assertions and coverage",
+        "Hardware-in-the-loop testing"
+      ],
+      "note": "Verification often takes more effort than design.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Memory Sizing",
+      "bullets": [
+        "Microcontroller with 20-bit address bus, 8-bit data",
+        "Addressable locations = 2^20 = 1,048,576",
+        "Capacity = 1 MB",
+        "A 32 KB SRAM needs 15 address lines"
+      ],
+      "note": "Address lines grow with log2 of memory size.",
+      "equations": [
+        "2^{20}\\times8\\ \\mathrm{bits}=1\\ \\mathrm{MB},\\qquad 32\\,\\mathrm{KB}=2^{15}\\ \\mathrm{bytes}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "FPGA-based motor control and PWM generation",
+        "High-speed encoder counting",
+        "Image processing for machine vision",
+        "EEPROM for storing calibration data"
+      ],
+      "note": "FPGAs give microsecond-level deterministic control.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "SRAM, DRAM, Flash, EEPROM characteristics",
+        "FPGAs use LUTs, flip-flops and routing",
+        "Verilog/VHDL describe hardware",
+        "Q: Why is HDL code not the same as software?"
+      ],
+      "note": "Digital logic is the foundation of all embedded and control hardware.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Mano, M.M., Ciletti, M.D. Digital Design: With an Introduction to the Verilog HDL, VHDL, and SystemVerilog, 6th Ed. Pearson, 2018.",
+    "Harris, S.L., Harris, D.M. Digital Design and Computer Architecture: RISC-V Edition. Morgan Kaufmann, 2022.",
+    "Wakerly, J.F. Digital Design: Principles and Practices, 5th Ed. Pearson, 2018."
+  ]
+}

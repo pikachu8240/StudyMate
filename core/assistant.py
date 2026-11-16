@@ -346,6 +346,70 @@ def remember(key, *msgs):
     tmp.replace(f)
 
 
+# ------------------------------------------------------------------ permanent record (main admin)
+def _arch_dir():
+    import config
+    return config.BASE_DIR / "data" / "assistant_archive"
+
+
+def archive(key, q, answer, intent, matched, page="", lang="", role=""):
+    """Every exchange with Rafiq, kept for the main admin (the person's own "clear" only empties his chat window)."""
+    if not key:
+        return
+    d = _arch_dir()
+    d.mkdir(parents=True, exist_ok=True)
+    line = _json.dumps({"t": int(_time.time()), "q": q, "a": answer, "intent": intent, "matched": bool(matched),
+                        "page": page, "lang": lang, "role": role}, ensure_ascii=False)
+    with open(d / _hist_file(key).name.replace(".json", ".jsonl"), "a", encoding="utf-8") as f:
+        f.write(line + "\n")
+
+
+def archive_people():
+    """[{key, n, last, unmatched}] newest first."""
+    out = []
+    d = _arch_dir()
+    for f in d.glob("*.jsonl") if d.exists() else []:
+        rows = archive_of_file(f)
+        if rows:
+            out.append({"file": f.stem, "n": len(rows), "last": rows[-1]["t"], "unmatched": sum(not r["matched"] for r in rows),
+                        "last_q": rows[-1]["q"]})
+    return sorted(out, key=lambda r: r["last"], reverse=True)
+
+
+def archive_of_file(f):
+    rows = []
+    try:
+        for line in f.read_text(encoding="utf-8").splitlines():
+            try:
+                rows.append(_json.loads(line))
+            except ValueError:
+                pass
+    except OSError:
+        pass
+    return rows
+
+
+def archive_of(file_stem):
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,60}", file_stem or ""):
+        return []
+    return archive_of_file(_arch_dir() / f"{file_stem}.jsonl")
+
+
+def archive_all():
+    out = []
+    d = _arch_dir()
+    for f in d.glob("*.jsonl") if d.exists() else []:
+        out += [dict(r, who=f.stem) for r in archive_of_file(f)]
+    return sorted(out, key=lambda r: r["t"])
+
+
+def forget_archive(key):
+    try:
+        (_arch_dir() / _hist_file(key).name.replace(".json", ".jsonl")).unlink()
+    except OSError:
+        pass
+
+
 def forget(key):
     try:
         _hist_file(key).unlink()

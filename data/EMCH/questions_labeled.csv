@@ -1,0 +1,421 @@
+﻿question,topic,type,n,split
+Magnetic flux density B is measured in:,lec1,mcq,1,train
+Magnetic flux phi is measured in:,lec1,mcq,2,train
+Relationship between B and H is:,lec1,mcq,3,train
+Permeability of free space mu_0 is:,lec1,mcq,4,train
+Magnetomotive force is:,lec1,mcq,5,train
+Reluctance of a magnetic path is:,lec1,mcq,6,train
+"Magnetic ""Ohm's law"" is:",lec1,mcq,7,train
+"In a core with a small air gap, total reluctance is dominated by:",lec1,mcq,8,test
+Ferromagnetic materials saturate at roughly:,lec1,mcq,9,train
+Saturation causes:,lec1,mcq,10,train
+Hysteresis loss is proportional to:,lec1,mcq,11,test
+Eddy current loss is proportional to:,lec1,mcq,12,train
+Cores are laminated to reduce:,lec1,mcq,13,train
+Faraday's law states that induced voltage is:,lec1,mcq,14,train
+Lenz's law states that induced current:,lec1,mcq,15,test
+Inductance of a coil is:,lec1,mcq,16,train
+Doubling the number of turns multiplies inductance by:,lec1,mcq,17,train
+Force on a conductor carrying current in a field is:,lec1,mcq,18,train
+Voltage induced in a conductor moving in a field is:,lec1,mcq,19,test
+"In a motor, the induced voltage that opposes the supply is called:",lec1,mcq,20,train
+"In the linear DC machine, as speed increases the current:",lec1,mcq,21,test
+The linear machine reaches steady state when:,lec1,mcq,22,train
+Reluctance force tends to:,lec1,mcq,23,test
+NdFeB magnets offer:,lec1,mcq,24,train
+Remanence B_r is:,lec1,mcq,25,train
+Coercivity H_c is:,lec1,mcq,26,train
+A core with N = 500 turns and 2 A has MMF:,lec1,mcq,27,train
+"With total reluctance 2.29 × 10^6 A·t/Wb and MMF 1000 A·t, flux is about:",lec1,mcq,28,train
+Energy stored in an inductor's magnetic field is:,lec1,mcq,29,test
+Relative permeability of iron compared with air is:,lec1,mcq,30,train
+Mutual inductance couples:,lec1,mcq,31,train
+Air gaps in inductors are used to:,lec1,mcq,32,train
+Every motor can also operate as a:,lec1,mcq,33,train
+Field energy relation gives force as:,lec1,mcq,34,train
+Core loss consists of:,lec1,mcq,35,train
+The direction of force on a conductor in a motor is given by:,lec1,mcq,36,train
+The direction of induced current in a generator is given by:,lec1,mcq,37,train
+B = mu H. ( ) True ✔ ( ) False,lec1,tf,38,train
+Reluctance is analogous to resistance. ( ) True ✔ ( ) False,lec1,tf,39,test
+Air gaps have low reluctance. ( ) True ( ) False ✔,lec1,tf,40,train
+Laminations reduce eddy current losses. ( ) True ✔ ( ) False,lec1,tf,41,train
+Faraday's law relates induced voltage to changing flux. ( ) True ✔ ( ) False,lec1,tf,42,train
+Inductance is proportional to the number of turns. ( ) True ( ) False ✔,lec1,tf,43,test
+Force on a conductor equals B I L. ( ) True ✔ ( ) False,lec1,tf,44,train
+Back-EMF increases with speed. ( ) True ✔ ( ) False,lec1,tf,45,train
+Saturation increases permeability. ( ) True ( ) False ✔,lec1,tf,46,train
+Hysteresis loss is proportional to frequency. ( ) True ✔ ( ) False,lec1,tf,47,train
+NdFeB magnets have high energy product. ( ) True ✔ ( ) False,lec1,tf,48,train
+MMF is measured in ampere-turns. ( ) True ✔ ( ) False,lec1,tf,49,train
+Lenz's law says induced current aids the flux change. ( ) True ( ) False ✔,lec1,tf,50,test
+Every motor can act as a generator. ( ) True ✔ ( ) False,lec1,tf,51,train
+Eddy loss is independent of lamination thickness. ( ) True ( ) False ✔,lec1,tf,52,test
+Solenoids pull plungers to reduce reluctance. ( ) True ✔ ( ) False,lec1,tf,53,train
+Electrical steel saturates near 1.5-2 T. ( ) True ✔ ( ) False,lec1,tf,54,train
+Flux is measured in tesla. ( ) True ( ) False ✔,lec1,tf,55,train
+Gapped cores give more linear inductance. ( ) True ✔ ( ) False,lec1,tf,56,train
+Coercivity is the field needed to demagnetize a magnet. ( ) True ✔ ( ) False,lec1,tf,57,train
+Iron permeability is similar to air. ( ) True ( ) False ✔,lec1,tf,58,train
+"In the linear machine, starting current is highest. ( ) True ✔ ( ) False",lec1,tf,59,train
+Core loss includes copper losses. ( ) True ( ) False ✔,lec1,tf,60,test
+Transformers operate on the principle of:,lec2,mcq,61,train
+Transformers work with:,lec2,mcq,62,test
+Ideal transformer voltage ratio is:,lec2,mcq,63,train
+Ideal transformer current ratio is:,lec2,mcq,64,test
+A step-down transformer:,lec2,mcq,65,train
+Impedance referred to the primary is:,lec2,mcq,66,train
+A 10:1 transformer with 8 Ω load presents at the primary:,lec2,mcq,67,test
+Leakage reactance represents:,lec2,mcq,68,test
+Core loss in the equivalent circuit is represented by:,lec2,mcq,69,train
+Magnetizing reactance X_m represents:,lec2,mcq,70,train
+The open-circuit test determines:,lec2,mcq,71,train
+The short-circuit test determines:,lec2,mcq,72,train
+"During the short-circuit test, applied voltage is:",lec2,mcq,73,train
+Copper loss varies with load as:,lec2,mcq,74,test
+Core loss varies with load:,lec2,mcq,75,train
+Maximum transformer efficiency occurs when:,lec2,mcq,76,train
+Core loss 1 kW and full-load copper loss 4 kW: maximum efficiency at load fraction:,lec2,mcq,77,test
+Voltage regulation is:,lec2,mcq,78,train
+Leading power factor loads can make regulation:,lec2,mcq,79,train
+Large power transformers have efficiency typically above:,lec2,mcq,80,train
+Delta-wye transformers introduce a phase shift of:,lec2,mcq,81,train
+Delta windings help by:,lec2,mcq,82,train
+Autotransformers:,lec2,mcq,83,train
+A variac is a:,lec2,mcq,84,train
+Current transformer secondaries must never be:,lec2,mcq,85,train
+Potential transformers are used to:,lec2,mcq,86,train
+A 230/12 V transformer has turns ratio about:,lec2,mcq,87,train
+"Supplying 5 A on its secondary, the ideal primary current is about:",lec2,mcq,88,train
+SMPS transformers are small because they operate at:,lec2,mcq,89,train
+Isolation transformers are used for:,lec2,mcq,90,train
+The approximate equivalent circuit moves the shunt branch to:,lec2,mcq,91,train
+The power rating of transformers is expressed in:,lec2,mcq,92,train
+Distribution transformers often use Δ-Y connection to:,lec2,mcq,93,train
+Transformer inrush current occurs:,lec2,mcq,94,train
+Impedance matching with transformers is used in:,lec2,mcq,95,test
+A transformer with 500 primary turns at 230 V needs how many secondary turns for 23 V?,lec2,mcq,96,test
+Transformer copper loss at half load compared with full load is:,lec2,mcq,97,train
+Transformers work on DC. ( ) True ( ) False ✔,lec2,tf,98,train
+V1/V2 = N1/N2 in an ideal transformer. ( ) True ✔ ( ) False,lec2,tf,99,train
+Step-down transformers increase current. ( ) True ✔ ( ) False,lec2,tf,100,test
+Referred impedance equals a^2 Z_L. ( ) True ✔ ( ) False,lec2,tf,101,train
+The open-circuit test measures copper loss. ( ) True ( ) False ✔,lec2,tf,102,train
+The short-circuit test uses rated voltage. ( ) True ( ) False ✔,lec2,tf,103,train
+Copper loss is proportional to load current squared. ( ) True ✔ ( ) False,lec2,tf,104,test
+Maximum efficiency occurs when copper loss equals core loss. ( ) True ✔ ( ) False,lec2,tf,105,train
+Autotransformers provide electrical isolation. ( ) True ( ) False ✔,lec2,tf,106,train
+CT secondaries must never be opened under load. ( ) True ✔ ( ) False,lec2,tf,107,test
+Laminated cores reduce eddy currents. ( ) True ✔ ( ) False,lec2,tf,108,train
+Transformer ratings are given in kVA. ( ) True ✔ ( ) False,lec2,tf,109,train
+Δ-Y transformers introduce a 30° phase shift. ( ) True ✔ ( ) False,lec2,tf,110,test
+Leakage reactance represents core loss. ( ) True ( ) False ✔,lec2,tf,111,train
+Large transformers have efficiencies above 98%. ( ) True ✔ ( ) False,lec2,tf,112,train
+Leading loads can cause negative voltage regulation. ( ) True ✔ ( ) False,lec2,tf,113,train
+Core loss changes strongly with load. ( ) True ( ) False ✔,lec2,tf,114,train
+SMPS transformers operate at high frequency. ( ) True ✔ ( ) False,lec2,tf,115,train
+Delta windings trap third harmonics. ( ) True ✔ ( ) False,lec2,tf,116,train
+Magnetizing reactance is in the series branch. ( ) True ( ) False ✔,lec2,tf,117,train
+Isolation transformers improve safety. ( ) True ✔ ( ) False,lec2,tf,118,train
+Inrush current occurs at energization. ( ) True ✔ ( ) False,lec2,tf,119,train
+A variac is a variable autotransformer. ( ) True ✔ ( ) False,lec2,tf,120,train
+The commutator in a DC machine acts as a:,lec3,mcq,121,train
+The armature of a conventional DC machine is on the:,lec3,mcq,122,train
+Field poles in a DC machine are on the:,lec3,mcq,123,train
+Induced EMF in a DC machine is:,lec3,mcq,124,train
+Induced torque in a DC machine is:,lec3,mcq,125,train
+Power conversion in a DC machine satisfies:,lec3,mcq,126,train
+"In SI units, torque constant and back-EMF constant of a PM DC motor are:",lec3,mcq,127,test
+Interpoles are used to:,lec3,mcq,128,test
+Armature reaction:,lec3,mcq,129,test
+Compensating windings are used to:,lec3,mcq,130,train
+"In a shunt machine, the field winding is connected:",lec3,mcq,131,train
+"In a series machine, the field winding is:",lec3,mcq,132,test
+Terminal voltage of a separately excited generator is:,lec3,mcq,133,train
+Terminal voltage of a separately excited generator with load:,lec3,mcq,134,train
+A self-excited shunt generator requires:,lec3,mcq,135,train
+A shunt generator fails to build up voltage if:,lec3,mcq,136,train
+Cumulatively compounded generators can give:,lec3,mcq,137,train
+Differentially compounded generators are suited for:,lec3,mcq,138,train
+The magnetization curve plots:,lec3,mcq,139,train
+"At the same field current, EMF scales with:",lec3,mcq,140,train
+A machine giving 240 V at 1500 rpm gives at 1000 rpm (same field):,lec3,mcq,141,train
+Rotational losses include:,lec3,mcq,142,train
+"E_A = 250 V, R_A = 0.2 Ω, I_A = 40 A gives terminal voltage:",lec3,mcq,143,test
+Output power in that case is:,lec3,mcq,144,test
+Brush voltage drop is typically:,lec3,mcq,145,train
+Tachogenerators produce voltage proportional to:,lec3,mcq,146,train
+Brush wear is a disadvantage of:,lec3,mcq,147,train
+Permanent magnet DC motors have:,lec3,mcq,148,test
+"In generating mode, armature current flows:",lec3,mcq,149,train
+Regenerative braking in DC drives:,lec3,mcq,150,train
+The DC machine constant K depends on:,lec3,mcq,151,train
+Commutation problems cause:,lec3,mcq,152,train
+Efficiency of a DC generator is:,lec3,mcq,153,test
+Separately excited machines use:,lec3,mcq,154,test
+A shunt generator's voltage drops more with load than a separately excited one because:,lec3,mcq,155,train
+Copper losses in a DC machine include:,lec3,mcq,156,train
+A DC machine with K phi = 1.5 V·s/rad at 150 rad/s generates E_A of:,lec3,mcq,157,test
+The commutator converts AC armature voltage to DC. ( ) True ✔ ( ) False,lec3,tf,158,train
+E_A = K phi omega. ( ) True ✔ ( ) False,lec3,tf,159,train
+Torque is proportional to armature voltage directly. ( ) True ( ) False ✔,lec3,tf,160,train
+Interpoles improve commutation. ( ) True ✔ ( ) False,lec3,tf,161,test
+Armature reaction strengthens the main field. ( ) True ( ) False ✔,lec3,tf,162,train
+Shunt generators need residual magnetism. ( ) True ✔ ( ) False,lec3,tf,163,train
+Series field windings carry armature current. ( ) True ✔ ( ) False,lec3,tf,164,train
+Terminal voltage of a generator equals E_A + I_A R_A. ( ) True ( ) False ✔,lec3,tf,165,train
+Compounding can flatten generator voltage regulation. ( ) True ✔ ( ) False,lec3,tf,166,train
+EMF at constant field is proportional to speed. ( ) True ✔ ( ) False,lec3,tf,167,train
+Brushed DC machines need brush maintenance. ( ) True ✔ ( ) False,lec3,tf,168,test
+Tachogenerators measure speed. ( ) True ✔ ( ) False,lec3,tf,169,train
+PM DC motors have adjustable field current. ( ) True ( ) False ✔,lec3,tf,170,train
+Rotational losses include friction and windage. ( ) True ✔ ( ) False,lec3,tf,171,train
+k_t equals k_e in SI units. ( ) True ✔ ( ) False,lec3,tf,172,train
+Differential compound generators have flat voltage. ( ) True ( ) False ✔,lec3,tf,173,train
+Regenerative braking returns energy to the supply. ( ) True ✔ ( ) False,lec3,tf,174,train
+Field poles are usually on the rotor of DC machines. ( ) True ( ) False ✔,lec3,tf,175,train
+Developed power equals E_A I_A. ( ) True ✔ ( ) False,lec3,tf,176,train
+A shunt generator builds up voltage with any field resistance. ( ) True ( ) False ✔,lec3,tf,177,train
+Magnetization curves show saturation. ( ) True ✔ ( ) False,lec3,tf,178,train
+Compensating windings cancel armature reaction. ( ) True ✔ ( ) False,lec3,tf,179,train
+Brush drop is negligible in all machines. ( ) True ( ) False ✔,lec3,tf,180,train
+The DC motor voltage equation is:,lec4,mcq,181,test
+No-load speed of a DC motor is approximately:,lec4,mcq,182,train
+Stall torque of a PM DC motor is:,lec4,mcq,183,train
+Torque-speed curve of a PM DC motor is:,lec4,mcq,184,train
+Maximum mechanical power of a PM DC motor occurs at:,lec4,mcq,185,train
+Maximum efficiency of a DC motor typically occurs at:,lec4,mcq,186,train
+Series DC motor torque at low saturation is proportional to:,lec4,mcq,187,train
+Series DC motors must never run:,lec4,mcq,188,train
+Series motors are suited for:,lec4,mcq,189,train
+Starting current of a DC motor is high because:,lec4,mcq,190,train
+A 24 V motor with R_A = 1 Ω draws at start:,lec4,mcq,191,test
+Armature voltage control gives:,lec4,mcq,192,train
+Field weakening increases:,lec4,mcq,193,train
+Field weakening region is a:,lec4,mcq,194,train
+Field weakening cannot be applied to:,lec4,mcq,195,train
+Armature resistance speed control is:,lec4,mcq,196,train
+An H-bridge allows:,lec4,mcq,197,train
+Average voltage with unipolar PWM duty D is:,lec4,mcq,198,train
+Armature inductance in PWM drives:,lec4,mcq,199,train
+The electrical equation of a DC motor is:,lec4,mcq,200,test
+The mechanical equation is:,lec4,mcq,201,train
+Quadrant II operation corresponds to:,lec4,mcq,202,train
+Quadrant III operation corresponds to:,lec4,mcq,203,train
+"A 24 V motor, k = 0.05 V·s/rad, has no-load speed:",lec4,mcq,204,train
+Its stall torque with R_A = 1 Ω is:,lec4,mcq,205,test
+"At 0.3 N·m load, its speed is:",lec4,mcq,206,train
+Gear motors are used to:,lec4,mcq,207,test
+Shunt DC motors have speed regulation that is:,lec4,mcq,208,test
+Increasing supply voltage of a PM motor shifts the torque-speed line:,lec4,mcq,209,train
+The slope of the torque-speed line depends on:,lec4,mcq,210,test
+Electronic drives replace starting resistors by:,lec4,mcq,211,train
+The transfer function omega/V of a DC motor is:,lec4,mcq,212,train
+Mechanical time constant of a DC motor depends on:,lec4,mcq,213,test
+Regenerating motors in battery systems:,lec4,mcq,214,train
+Brushed DC motors are popular in small devices because they are:,lec4,mcq,215,train
+Speed of a DC motor drops under load mainly due to:,lec4,mcq,216,train
+A motor with k_t = 0.1 N·m/A drawing 5 A produces torque:,lec4,mcq,217,train
+V_T = E_A + I_A R_A for a motor. ( ) True ✔ ( ) False,lec4,tf,218,train
+Starting current is limited by back-EMF. ( ) True ( ) False ✔,lec4,tf,219,test
+PM DC motors have linear torque-speed curves. ( ) True ✔ ( ) False,lec4,tf,220,train
+Series motors can overspeed at no load. ( ) True ✔ ( ) False,lec4,tf,221,train
+Maximum power occurs at stall. ( ) True ( ) False ✔,lec4,tf,222,train
+Armature voltage control gives constant torque capability below base speed. ( ) True ✔ ( ) False,lec4,tf,223,train
+Field weakening increases torque capability. ( ) True ( ) False ✔,lec4,tf,224,test
+Field weakening works on PM motors directly. ( ) True ( ) False ✔,lec4,tf,225,train
+H-bridges allow four-quadrant operation. ( ) True ✔ ( ) False,lec4,tf,226,train
+Armature resistance control is efficient. ( ) True ( ) False ✔,lec4,tf,227,train
+Series motor torque is proportional to current squared. ( ) True ✔ ( ) False,lec4,tf,228,train
+Regeneration occurs in quadrants II and IV. ( ) True ✔ ( ) False,lec4,tf,229,train
+Armature inductance smooths PWM current. ( ) True ✔ ( ) False,lec4,tf,230,train
+DC motors have both electrical and mechanical time constants. ( ) True ✔ ( ) False,lec4,tf,231,train
+Increasing supply voltage raises no-load speed. ( ) True ✔ ( ) False,lec4,tf,232,train
+Shunt motors have poor speed regulation. ( ) True ( ) False ✔,lec4,tf,233,train
+Gear motors reduce output torque. ( ) True ( ) False ✔,lec4,tf,234,train
+Speed drops under load due to armature resistance drop. ( ) True ✔ ( ) False,lec4,tf,235,train
+Maximum efficiency occurs at stall. ( ) True ( ) False ✔,lec4,tf,236,train
+Electronic current limiting replaces starting resistors. ( ) True ✔ ( ) False,lec4,tf,237,train
+The torque-speed line slope depends on armature resistance. ( ) True ✔ ( ) False,lec4,tf,238,train
+Quadrant I is forward motoring. ( ) True ✔ ( ) False,lec4,tf,239,test
+Series motors suit traction applications. ( ) True ✔ ( ) False,lec4,tf,240,test
+Synchronous speed of an induction motor is:,lec5,mcq,241,train
+A 4-pole motor on 50 Hz has synchronous speed:,lec5,mcq,242,train
+A 2-pole motor on 60 Hz has synchronous speed:,lec5,mcq,243,test
+Slip is defined as:,lec5,mcq,244,train
+Typical full-load slip of induction motors is:,lec5,mcq,245,train
+Rotor frequency equals:,lec5,mcq,246,test
+"At synchronous speed, induction motor torque is:",lec5,mcq,247,train
+Reversing two supply phases:,lec5,mcq,248,train
+Squirrel-cage rotors consist of:,lec5,mcq,249,test
+Wound-rotor motors allow:,lec5,mcq,250,train
+"In the equivalent circuit, mechanical load appears as:",lec5,mcq,251,test
+Air-gap power relates to rotor copper loss by:,lec5,mcq,252,train
+Converted mechanical power is:,lec5,mcq,253,train
+Induced torque equals:,lec5,mcq,254,train
+A 4-pole 50 Hz motor runs at 1440 rpm. Its slip is:,lec5,mcq,255,train
+"With P_AG = 10 kW and s = 0.04, rotor copper loss is:",lec5,mcq,256,test
+Rotor frequency at s = 0.04 on 50 Hz is:,lec5,mcq,257,train
+Breakdown (maximum) torque is:,lec5,mcq,258,train
+Increasing rotor resistance:,lec5,mcq,259,train
+Maximum torque is proportional to:,lec5,mcq,260,test
+Direct-on-line starting current is typically:,lec5,mcq,261,train
+Star-delta starting reduces starting current and torque to:,lec5,mcq,262,test
+Soft starters control starting by:,lec5,mcq,263,train
+VFDs control speed by varying:,lec5,mcq,264,train
+Constant V/f keeps:,lec5,mcq,265,train
+"Above base frequency, VFDs operate in:",lec5,mcq,266,train
+IE classes describe:,lec5,mcq,267,train
+Electric motors consume about what share of global electricity?,lec5,mcq,268,train
+Single-phase induction motors need an auxiliary winding because:,lec5,mcq,269,test
+Capacitor-start motors use a capacitor to:,lec5,mcq,270,train
+Fan power with speed varies as:,lec5,mcq,271,train
+NEMA design D motors have:,lec5,mcq,272,train
+The induction motor equivalent circuit resembles a:,lec5,mcq,273,test
+Rotor currents in an induction motor are produced by:,lec5,mcq,274,train
+Motor current signature analysis is used for:,lec5,mcq,275,train
+Induction motors are popular because they are:,lec5,mcq,276,test
+Vector control of induction motors provides:,lec5,mcq,277,train
+n_s = 120 f / P. ( ) True ✔ ( ) False,lec5,tf,278,train
+Induction motors run exactly at synchronous speed. ( ) True ( ) False ✔,lec5,tf,279,train
+Rotor frequency equals s f. ( ) True ✔ ( ) False,lec5,tf,280,train
+Rotor copper loss equals s P_AG. ( ) True ✔ ( ) False,lec5,tf,281,train
+Breakdown torque increases with rotor resistance. ( ) True ( ) False ✔,lec5,tf,282,train
+Maximum torque is proportional to voltage squared. ( ) True ✔ ( ) False,lec5,tf,283,train
+Swapping two phases reverses rotation. ( ) True ✔ ( ) False,lec5,tf,284,train
+Star-delta starting reduces current to one third. ( ) True ✔ ( ) False,lec5,tf,285,train
+VFDs keep V/f constant below base speed. ( ) True ✔ ( ) False,lec5,tf,286,train
+Squirrel-cage rotors use slip rings. ( ) True ( ) False ✔,lec5,tf,287,train
+Single-phase induction motors are self-starting without auxiliary windings. ( ) True ( ) False ✔,lec5,tf,288,test
+Fan power varies with speed cubed. ( ) True ✔ ( ) False,lec5,tf,289,train
+High slip operation is efficient. ( ) True ( ) False ✔,lec5,tf,290,train
+Induced torque equals P_AG / omega_sync. ( ) True ✔ ( ) False,lec5,tf,291,train
+DOL starting current can be 5-8 times rated. ( ) True ✔ ( ) False,lec5,tf,292,train
+IE4 motors are more efficient than IE1. ( ) True ✔ ( ) False,lec5,tf,293,train
+Field weakening above base speed gives constant torque. ( ) True ( ) False ✔,lec5,tf,294,train
+Soft starters ramp voltage. ( ) True ✔ ( ) False,lec5,tf,295,train
+Induction motors need brushes. ( ) True ( ) False ✔,lec5,tf,296,train
+Higher rotor resistance increases starting torque. ( ) True ✔ ( ) False,lec5,tf,297,test
+The equivalent circuit resembles a transformer. ( ) True ✔ ( ) False,lec5,tf,298,train
+Vector control gives high dynamic performance. ( ) True ✔ ( ) False,lec5,tf,299,train
+VFDs can save energy in fans and pumps. ( ) True ✔ ( ) False,lec5,tf,300,train
+The rotor of a synchronous machine rotates at:,lec6,mcq,301,train
+The field winding of a synchronous machine is supplied with:,lec6,mcq,302,train
+Frequency of a synchronous generator is:,lec6,mcq,303,train
+A 2-pole generator at 3000 rpm produces:,lec6,mcq,304,train
+Hydro generators typically use:,lec6,mcq,305,train
+Steam turbine generators typically use:,lec6,mcq,306,train
+Synchronous reactance X_S accounts for:,lec6,mcq,307,train
+The per-phase generator equation is:,lec6,mcq,308,train
+Internal voltage E_A is controlled by:,lec6,mcq,309,train
+Real power of a synchronous machine is:,lec6,mcq,310,train
+Maximum power (static stability limit) occurs at delta:,lec6,mcq,311,train
+Exceeding the stability limit causes:,lec6,mcq,312,train
+Increasing excitation (E_A) raises:,lec6,mcq,313,train
+"When a generator is paralleled with an infinite bus, the governor controls:",lec6,mcq,314,train
+Field current of a generator on an infinite bus controls:,lec6,mcq,315,train
+Conditions for synchronization include matching:,lec6,mcq,316,train
+Synchronous motors are not self-starting because:,lec6,mcq,317,train
+Damper (amortisseur) windings allow:,lec6,mcq,318,test
+An over-excited synchronous motor:,lec6,mcq,319,train
+An under-excited synchronous motor operates at:,lec6,mcq,320,test
+V-curves plot:,lec6,mcq,321,train
+Minimum armature current on a V-curve corresponds to:,lec6,mcq,322,train
+Synchronous condensers are:,lec6,mcq,323,train
+Synchronous motor speed under varying load:,lec6,mcq,324,train
+Pull-out torque of a synchronous motor occurs at:,lec6,mcq,325,test
+PMSMs replace the field winding with:,lec6,mcq,326,train
+PMSM advantages include:,lec6,mcq,327,train
+Synchronous reluctance motors produce torque from:,lec6,mcq,328,train
+"V_phi = 230 V, E_A = 280 V, X_S = 4 Ω gives P_max about:",lec6,mcq,329,test
+"For P = 20 kW in that machine, delta is about:",lec6,mcq,330,train
+An automatic voltage regulator (AVR) controls:,lec6,mcq,331,train
+The E_A phasor in a generator leads V_phi by:,lec6,mcq,332,train
+"In motor operation, E_A:",lec6,mcq,333,train
+Brushless exciters supply field current using:,lec6,mcq,334,train
+Servo motors in robots are usually:,lec6,mcq,335,test
+Grid electricity is mostly generated by:,lec6,mcq,336,test
+Incorrect synchronization to the grid can cause:,lec6,mcq,337,train
+Synchronous machines run at exactly synchronous speed. ( ) True ✔ ( ) False,lec6,tf,338,test
+Synchronous motors are self-starting without damper windings. ( ) True ( ) False ✔,lec6,tf,339,train
+f = n P / 120. ( ) True ✔ ( ) False,lec6,tf,340,test
+Field current controls reactive power on an infinite bus. ( ) True ✔ ( ) False,lec6,tf,341,train
+Governor controls reactive power. ( ) True ( ) False ✔,lec6,tf,342,train
+Power is maximum at delta = 90°. ( ) True ✔ ( ) False,lec6,tf,343,train
+Over-excited motors operate at leading power factor. ( ) True ✔ ( ) False,lec6,tf,344,train
+V-curves plot armature current against field current. ( ) True ✔ ( ) False,lec6,tf,345,train
+Minimum armature current occurs at unity power factor. ( ) True ✔ ( ) False,lec6,tf,346,test
+Synchronous motor speed decreases with load. ( ) True ( ) False ✔,lec6,tf,347,train
+PMSMs use permanent magnets on the rotor. ( ) True ✔ ( ) False,lec6,tf,348,test
+Hydro generators use two-pole rotors. ( ) True ( ) False ✔,lec6,tf,349,train
+Damper windings help starting and damp oscillations. ( ) True ✔ ( ) False,lec6,tf,350,train
+Synchronous condensers correct power factor. ( ) True ✔ ( ) False,lec6,tf,351,train
+X_S includes armature reaction effects. ( ) True ✔ ( ) False,lec6,tf,352,train
+Exceeding pull-out torque causes loss of synchronism. ( ) True ✔ ( ) False,lec6,tf,353,train
+Synchronous reluctance motors use magnets. ( ) True ( ) False ✔,lec6,tf,354,test
+Increasing excitation increases stability margin. ( ) True ✔ ( ) False,lec6,tf,355,train
+Synchronization requires matching phase sequence. ( ) True ✔ ( ) False,lec6,tf,356,test
+AVR controls generator field current. ( ) True ✔ ( ) False,lec6,tf,357,train
+Grid power mostly comes from DC generators. ( ) True ( ) False ✔,lec6,tf,358,train
+Brushless exciters use rotating rectifiers. ( ) True ✔ ( ) False,lec6,tf,359,train
+PMSMs have high power density. ( ) True ✔ ( ) False,lec6,tf,360,train
+BLDC motors replace brushes with:,lec7,mcq,361,train
+BLDC motors typically have back-EMF that is:,lec7,mcq,362,train
+Hall sensors in BLDC motors detect:,lec7,mcq,363,train
+Six-step commutation energizes how many phases at a time?,lec7,mcq,364,train
+Number of commutation states per electrical revolution in six-step drive is:,lec7,mcq,365,train
+Sensorless BLDC control commonly uses:,lec7,mcq,366,test
+PMSMs have back-EMF that is:,lec7,mcq,367,train
+Field-oriented control controls separately:,lec7,mcq,368,train
+PMSM torque in FOC is proportional to:,lec7,mcq,369,train
+A 1.8° stepper motor has steps per revolution:,lec7,mcq,370,train
+Stepper motors are typically operated:,lec7,mcq,371,train
+Microstepping provides:,lec7,mcq,372,train
+Stepper pull-out torque:,lec7,mcq,373,train
+Higher supply voltage for a stepper:,lec7,mcq,374,train
+Stepper motors may lose position when:,lec7,mcq,375,train
+Mid-band resonance in steppers can cause:,lec7,mcq,376,train
+Hybrid steppers combine:,lec7,mcq,377,train
+Servo motors use feedback from:,lec7,mcq,378,train
+Servo drives typically use cascaded loops of:,lec7,mcq,379,train
+Absolute encoders provide:,lec7,mcq,380,train
+Incremental encoder with 1000 PPR and quadrature decoding gives resolution:,lec7,mcq,381,train
+Resolvers are preferred in:,lec7,mcq,382,train
+Linear motors provide:,lec7,mcq,383,train
+Voice coil actuators are suited for:,lec7,mcq,384,test
+RMS torque is used to check:,lec7,mcq,385,train
+"For a cycle of 2 N·m (0.2 s), 0.5 N·m (1.0 s), 0 (0.8 s), RMS torque is about:",lec7,mcq,386,train
+Peak torque must be below:,lec7,mcq,387,train
+Load-to-motor inertia ratio is typically kept below about:,lec7,mcq,388,train
+The first step in motor selection is to:,lec7,mcq,389,test
+"Compared with steppers, servo motors:",lec7,mcq,390,train
+Brushed DC motors' main drawback is:,lec7,mcq,391,test
+Induction motors with VFDs are favored for:,lec7,mcq,392,train
+Gearboxes added to motors:,lec7,mcq,393,train
+Torque constant k_t relates:,lec7,mcq,394,train
+FOC transforms currents using:,lec7,mcq,395,test
+A 200-step motor driven at 1000 full steps per second rotates at:,lec7,mcq,396,train
+Trapezoidal BLDC drive compared with sinusoidal FOC typically gives:,lec7,mcq,397,test
+BLDC motors use electronic commutation. ( ) True ✔ ( ) False,lec7,tf,398,train
+Six-step commutation energizes all three phases at once. ( ) True ( ) False ✔,lec7,tf,399,train
+PMSMs have sinusoidal back-EMF. ( ) True ✔ ( ) False,lec7,tf,400,train
+FOC controls torque through i_q. ( ) True ✔ ( ) False,lec7,tf,401,test
+A 1.8° stepper has 200 steps per revolution. ( ) True ✔ ( ) False,lec7,tf,402,train
+Steppers always need encoders. ( ) True ( ) False ✔,lec7,tf,403,train
+Microstepping improves smoothness. ( ) True ✔ ( ) False,lec7,tf,404,train
+Stepper torque increases with speed. ( ) True ( ) False ✔,lec7,tf,405,train
+Servo motors use position feedback. ( ) True ✔ ( ) False,lec7,tf,406,test
+Absolute encoders require homing at power-up. ( ) True ( ) False ✔,lec7,tf,407,train
+Resolvers are rugged position sensors. ( ) True ✔ ( ) False,lec7,tf,408,train
+Linear motors eliminate transmission backlash. ( ) True ✔ ( ) False,lec7,tf,409,test
+RMS torque determines thermal suitability. ( ) True ✔ ( ) False,lec7,tf,410,train
+Peak torque can exceed the motor's peak rating safely. ( ) True ( ) False ✔,lec7,tf,411,train
+Lower inertia ratios improve servo control. ( ) True ✔ ( ) False,lec7,tf,412,train
+Brushed DC motors are maintenance-free. ( ) True ( ) False ✔,lec7,tf,413,test
+Steppers can miss steps under overload. ( ) True ✔ ( ) False,lec7,tf,414,train
+Clarke and Park transforms are used in FOC. ( ) True ✔ ( ) False,lec7,tf,415,train
+Voice coils suit long strokes with heavy loads. ( ) True ( ) False ✔,lec7,tf,416,train
+Higher supply voltage extends stepper speed range. ( ) True ✔ ( ) False,lec7,tf,417,test
+Sensorless BLDC uses back-EMF detection. ( ) True ✔ ( ) False,lec7,tf,418,train
+Motor selection starts from the motion profile. ( ) True ✔ ( ) False,lec7,tf,419,train
+Gearboxes reduce reflected load inertia. ( ) True ✔ ( ) False,lec7,tf,420,test

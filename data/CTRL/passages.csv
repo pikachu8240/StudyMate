@@ -3,672 +3,809 @@ L01S01,CTRL,1,Introduction To Control Systems And Mathematical Modeling,1,CONTRO
 Introduction to Control Systems and Mathematical
 Modeling
 Lecture Overview and Objectives
-• Define open-loop and closed-loop control systems
-• Model mechanical and electrical systems with differential equations
-• Apply the Laplace transform to obtain transfer functions
-• Use block diagram algebra
-Note: Modeling is the first step in every control design.",lec1,topic_map
+Define open-loop and closed-loop control systems
+Model mechanical and electrical systems with differential equations
+Apply the Laplace transform to obtain transfer functions
+Use block diagram algebra
+Note:
+Modeling is the first step in every control design.",lec1,topic_map
 L01S02,CTRL,1,Introduction To Control Systems And Mathematical Modeling,2,"What Is a Control System? Plant: the system to be controlled Controller: computes the input to achieve a desired output Sensor measures the output; actuator applies the control input Reference (set point), disturbance and noise are external signals Note: Examples include cruise control, room temperature regulation and robot joint servos.","What Is a Control System?
-• Plant: the system to be controlled
-• Controller: computes the input to achieve a desired output
-• Sensor measures the output; actuator applies the control input
-• Reference (set point), disturbance and noise are external signals
-Note: Examples include cruise control, room temperature regulation and robot joint servos.",lec1,topic_map
+Plant: the system to be controlled
+Controller: computes the input to achieve a desired output
+Sensor measures the output; actuator applies the control input
+Reference (set point), disturbance and noise are external signals
+Note:
+Examples include cruise control, room temperature regulation and robot joint servos.",lec1,topic_map
 L01S03,CTRL,1,Introduction To Control Systems And Mathematical Modeling,3,Open-Loop vs Closed-Loop Control Open-loop: input computed without measuring output Closed-loop: output measured and fed back to compare with reference Feedback reduces sensitivity to disturbances and parameter variations Feedback can destabilize a system if poorly designed Note: A toaster with a timer is open-loop; a thermostat-controlled oven is closed-loop.,"Open-Loop vs Closed-Loop Control
-• Open-loop: input computed without measuring output
-• Closed-loop: output measured and fed back to compare with reference
-• Feedback reduces sensitivity to disturbances and parameter variations
-• Feedback can destabilize a system if poorly designed
-Note: A toaster with a timer is open-loop; a thermostat-controlled oven is closed-loop.",lec1,topic_map
+Open-loop: input computed without measuring
+output
+Closed-loop: output measured and fed back to
+compare with reference
+Feedback reduces sensitivity to disturbances and
+parameter variations
+Feedback can destabilize a system if poorly designed
+Note:
+A toaster with a timer is open-loop; a thermostat-controlled oven is closed-loop.",lec1,topic_map
 L01S04,CTRL,1,Introduction To Control Systems And Mathematical Modeling,4,"Benefits of Feedback Disturbance rejection Robustness to modeling errors Ability to stabilize unstable plants Shaping of dynamic response (speed, damping) Note: The cost of feedback is the need for sensors and the risk of instability or noise amplification.","Benefits of Feedback
-• Disturbance rejection
-• Robustness to modeling errors
-• Ability to stabilize unstable plants
-• Shaping of dynamic response (speed, damping)
-Note: The cost of feedback is the need for sensors and the risk of instability or noise amplification.",lec1,topic_map
+Disturbance rejection
+Robustness to modeling errors
+Ability to stabilize unstable plants
+Shaping of dynamic response (speed, damping)
+Note:
+The cost of feedback is the need for sensors and the risk of instability or noise amplification.",lec1,topic_map
 L01S05,CTRL,1,Introduction To Control Systems And Mathematical Modeling,5,"Modeling Mechanical Systems Mass-spring-damper: m x'' + c x' + k x = F Rotational system: J theta'' + b theta' + k theta = T Newton's laws or energy (Lagrange) methods Assumptions: lumped parameters, linear elements Note: The mass-spring-damper is the prototype second-order system.","Modeling Mechanical Systems
-• Mass-spring-damper: m x'' + c x' + k x = F
-• Rotational system: J theta'' + b theta' + k theta = T
-• Newton's laws or energy (Lagrange) methods
-• Assumptions: lumped parameters, linear elements
-Note: The mass-spring-damper is the prototype second-order system.",lec1,topic_map
+Mass-spring-damper: m x'' + c x' + k x = F
+Rotational system: J theta'' + b theta' + k theta = T
+Newton's laws or energy (Lagrange) methods
+Assumptions: lumped parameters, linear elements
+Note:
+The mass-spring-damper is the prototype second-order system.",lec1,topic_map
 L01S06,CTRL,1,Introduction To Control Systems And Mathematical Modeling,6,"Modeling Electrical Systems Resistor: v = R i; inductor: v = L di/dt; capacitor: i = C dv/dt Kirchhoff's voltage and current laws RLC circuit is analogous to mass-spring-damper Operational amplifier circuits realize controllers Note: Force-voltage analogy maps mass to inductance, damping to resistance and compliance to capacitance.","Modeling Electrical Systems
-• Resistor: v = R i; inductor: v = L di/dt; capacitor: i = C dv/dt
-• Kirchhoff's voltage and current laws
-• RLC circuit is analogous to mass-spring-damper
-• Operational amplifier circuits realize controllers
-Note: Force-voltage analogy maps mass to inductance, damping to resistance and compliance to capacitance.",lec1,topic_map
+Resistor: v = R i; inductor: v = L di/dt; capacitor: i = C dv/dt
+Kirchhoff's voltage and current laws
+RLC circuit is analogous to mass-spring-damper
+Operational amplifier circuits realize controllers
+Note:
+Force-voltage analogy maps mass to inductance, damping to resistance and compliance to capacitance.",lec1,topic_map
 L01S07,CTRL,1,Introduction To Control Systems And Mathematical Modeling,7,"Electromechanical Systems: DC Motor Electrical: V = R i + L di/dt + Ke omega Mechanical: J omega' + b omega = Kt i Back-EMF constant Ke equals torque constant Kt in SI units Transfer function omega(s)/V(s) = Kt / ((J s + b)(L s + R) + Kt Ke) Note: The DC motor model appears in robotics, mechatronics and automotive actuators.","Electromechanical Systems: DC Motor
-• Electrical: V = R i + L di/dt + Ke omega
-• Mechanical: J omega' + b omega = Kt i
-• Back-EMF constant Ke equals torque constant Kt in SI units
-• Transfer function omega(s)/V(s) = Kt / ((J s + b)(L s + R) + Kt Ke)
-Note: The DC motor model appears in robotics, mechatronics and automotive actuators.",lec1,topic_map
+Electrical: V = R i + L di/dt + Ke omega
+Mechanical: J omega' + b omega = Kt i
+Back-EMF constant Ke equals torque constant Kt in SI
+units
+Transfer function omega(s)/V(s) = Kt / ((J s + b)(L s +
+R) + Kt Ke)
+Note:
+The DC motor model appears in robotics, mechatronics and automotive actuators.",lec1,topic_map
 L01S08,CTRL,1,Introduction To Control Systems And Mathematical Modeling,8,"Laplace Transform F(s) = integral from 0 to infinity of f(t) e^(-st) dt Converts linear ODEs into algebraic equations Derivative property: L{f'} = s F(s) - f(0) Common pairs: step 1/s, ramp 1/s^2, e^(-at) -> 1/(s + a) Note: Zero initial conditions are assumed when deriving transfer functions.","Laplace Transform
-• F(s) = integral from 0 to infinity of f(t) e^(-st) dt
-• Converts linear ODEs into algebraic equations
-• Derivative property: L{f'} = s F(s) - f(0)
-• Common pairs: step 1/s, ramp 1/s^2, e^(-at) -> 1/(s + a)
-Note: Zero initial conditions are assumed when deriving transfer functions.",lec1,topic_map
+F(s) = integral from 0 to infinity of f(t) e^(-st) dt
+Converts linear ODEs into algebraic equations
+Derivative property: L{f'} = s F(s) - f(0)
+Common pairs: step 1/s, ramp 1/s^2, e^(-at) -> 1/(s + a)
+Note:
+Zero initial conditions are assumed when deriving transfer functions.",lec1,topic_map
 L01S09,CTRL,1,Introduction To Control Systems And Mathematical Modeling,9,Transfer Functions G(s) = Y(s) / U(s) with zero initial conditions Poles: roots of denominator; zeros: roots of numerator Order equals highest power of s in the denominator DC gain = G(0) for stable systems Note: Pole locations determine the natural modes of the system response.,"Transfer Functions
-• G(s) = Y(s) / U(s) with zero initial conditions
-• Poles: roots of denominator; zeros: roots of numerator
-• Order equals highest power of s in the denominator
-• DC gain = G(0) for stable systems
-Note: Pole locations determine the natural modes of the system response.",lec1,topic_map
+G(s) = Y(s) / U(s) with zero initial conditions
+Poles: roots of denominator; zeros: roots of numerator
+Order equals highest power of s in the denominator
+DC gain = G(0) for stable systems
+Note:
+Pole locations determine the natural modes of the system response.",lec1,topic_map
 L01S10,CTRL,1,Introduction To Control Systems And Mathematical Modeling,10,Block Diagram Algebra Series blocks multiply: G1 G2 Parallel blocks add: G1 + G2 Negative feedback: T(s) = G / (1 + G H) Moving summing points and pick off points to simplify diagrams Note: The feedback formula is the most frequently used result in classical control.,"Block Diagram Algebra
-• Series blocks multiply: G1 G2
-• Parallel blocks add: G1 + G2
-• Negative feedback: T(s) = G / (1 + G H)
-• Moving summing points and pick off points to simplify diagrams
-Note: The feedback formula is the most frequently used result in classical control.",lec1,topic_map
+Series blocks multiply: G1 G2
+Parallel blocks add: G1 + G2
+Negative feedback: T(s) = G / (1 + G H)
+Moving summing points and pick off points to simplify diagrams
+Note:
+The feedback formula is the most frequently used result in classical control.",lec1,topic_map
 L01S11,CTRL,1,Introduction To Control Systems And Mathematical Modeling,11,"Signal Flow Graphs and Mason's Rule Nodes represent signals, branches represent gains Mason's gain formula computes overall transfer function Requires identifying forward paths and loops Useful for complex multi-loop systems Note: Mason's rule avoids repeated block diagram manipulation.","Signal Flow Graphs and Mason's Rule
-• Nodes represent signals, branches represent gains
-• Mason's gain formula computes overall transfer function
-• Requires identifying forward paths and loops
-• Useful for complex multi-loop systems
-Note: Mason's rule avoids repeated block diagram manipulation.",lec1,topic_map
+Nodes represent signals, branches represent gains
+Mason's gain formula computes overall transfer function
+Requires identifying forward paths and loops
+Useful for complex multi-loop systems
+Note:
+Mason's rule avoids repeated block diagram manipulation.",lec1,topic_map
 L01S12,CTRL,1,Introduction To Control Systems And Mathematical Modeling,12,Linear iz ation Real systems are often nonlinear Linear ize around an operating point using Taylor series Delta x' = (df/dx) delta x + (df/du) delta u Example: pendulum sin(theta) approximately theta for small angles Note: Linear models are valid only near the operating point used for linear iz ation.,"Linear iz ation
-• Real systems are often nonlinear
-• Linear ize around an operating point using Taylor series
-• Delta x' = (df/dx) delta x + (df/du) delta u
-• Example: pendulum sin(theta) approximately theta for small angles
-Note: Linear models are valid only near the operating point used for linear iz ation.",lec1,topic_map
+Real systems are often nonlinear
+Linear ize around an operating point using Taylor series
+Delta x' = (df/dx) delta x + (df/du) delta u
+Example: pendulum sin(theta) approximately theta for small angles
+Note:
+Linear models are valid only near the operating point used for linear iz ation.",lec1,topic_map
 L01S13,CTRL,1,Introduction To Control Systems And Mathematical Modeling,13,"Modeling with Software MAT LAB/S imu link, Python control library, Model ica tf(), ss(), feedback() functions build and connect models Simulation validates models against experimental data System identification estimates models from measured input-output data Note: Python's python-control package offers a MAT LAB-like toolbox for free.","Modeling with Software
-• MAT LAB/S imu link, Python control library, Model ica
-• tf(), ss(), feedback() functions build and connect models
-• Simulation validates models against experimental data
-• System identification estimates models from measured input-output data
-Note: Python's python-control package offers a MAT LAB-like toolbox for free.",lec1,topic_map
+MAT LAB/S imu link, Python control library, Model ica
+tf(), ss(), feedback() functions build and connect models
+Simulation validates models against experimental data
+System identification estimates models from measured input-output data
+Note:
+Python's python-control package offers a MAT LAB-like toolbox for free.",lec1,topic_map
 L01S14,CTRL,1,Introduction To Control Systems And Mathematical Modeling,14,"Example: Cruise Control Model m v' + b v = u (engine force), with disturbance from grade Transfer function V(s)/U(s) = 1 / (m s + b) First-order system with time constant m / b Basis for designing a proportional-integral speed controller Note: A strom and Murray use cruise control as a running example throughout their book.","Example: Cruise Control Model
-• m v' + b v = u (engine force), with disturbance from grade
-• Transfer function V(s)/U(s) = 1 / (m s + b)
-• First-order system with time constant m / b
-• Basis for designing a proportional-integral speed controller
-Note: A strom and Murray use cruise control as a running example throughout their book.",lec1,topic_map
-L01S15,CTRL,1,Introduction To Control Systems And Mathematical Modeling,15,"Summary and Review Questions Feedback improves robustness and disturbance rejection Physical laws plus Laplace transforms give transfer function models Q1: Derive the transfer function of an RLC series circuit Q2: Reduce a given block diagram with a feedback loop Note: Next lecture analyzes time responses of these models. References: [1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010. [2] Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019. [4] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021.","Summary and Review Questions
-• Feedback improves robustness and disturbance rejection
-• Physical laws plus Laplace transforms give transfer function models
-• Q1: Derive the transfer function of an RLC series circuit
-• Q2: Reduce a given block diagram with a feedback loop
-Note: Next lecture analyzes time responses of these models.
+m v' + b v = u (engine force), with disturbance from
+grade
+Transfer function V(s)/U(s) = 1 / (m s + b)
+First-order system with time constant m / b
+Basis for designing a proportional-integral speed
+controller
+Note:
+A strom and Murray use cruise control as a running example throughout their book.",lec1,topic_map
+L01S15,CTRL,1,Introduction To Control Systems And Mathematical Modeling,15,"Summary and Review Questions Feedback improves robustness and disturbance rejection Physical laws plus Laplace transforms give transfer function models Q1: Derive the transfer function of an RLC series circuit Q2: Reduce a given block diagram with a feedback loop References: [1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010. [2] Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019. [3] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021. Note: Next lecture analyzes time responses of these models.","Summary and Review Questions
+Feedback improves robustness and disturbance rejection
+Physical laws plus Laplace transforms give transfer function models
+Q1: Derive the transfer function of an RLC series circuit
+Q2: Reduce a given block diagram with a feedback loop
 References:
 [1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010.
 [2] Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019.
-[4] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021.",lec1,topic_map
+[3] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021.
+Note:
+Next lecture analyzes time responses of these models.",lec1,topic_map
 L02S01,CTRL,2,Time Response And Steady State Error,1,CONTROL SYSTEMS ENGINEERING | OF 7 Time Response and Steady-State Error Lecture Overview and Objectives Analyze first-order and second-order system responses Define time-domain performance specifications Understand the effect of additional poles and zeros Compute steady-state error using system type and error constants Note: Time-domain specs translate customer requirements into design targets.,"CONTROL SYSTEMS ENGINEERING | LECTURE 2 OF 7
 Time Response and Steady-State Error
 Lecture Overview and Objectives
-• Analyze first-order and second-order system responses
-• Define time-domain performance specifications
-• Understand the effect of additional poles and zeros
-• Compute steady-state error using system type and error constants
-Note: Time-domain specs translate customer requirements into design targets.",lec2,topic_map
+Analyze first-order and second-order system responses
+Define time-domain performance specifications
+Understand the effect of additional poles and zeros
+Compute steady-state error using system type and error constants
+Note:
+Time-domain specs translate customer requirements into design targets.",lec2,topic_map
 L02S02,CTRL,2,Time Response And Steady State Error,2,"Standard Test Inputs Step: sudden change in set point Ramp: constant rate of change Parabola: constant acceleration Impulse: very short pulse, response equals system's natural behavior Note: Step response is the most common way to specify and test control systems.","Standard Test Inputs
-• Step: sudden change in set point
-• Ramp: constant rate of change
-• Parabola: constant acceleration
-• Impulse: very short pulse, response equals system's natural behavior
-Note: Step response is the most common way to specify and test control systems.",lec2,topic_map
+Step: sudden change in set point
+Ramp: constant rate of change
+Parabola: constant acceleration
+Impulse: very short pulse, response equals system's natural behavior
+Note:
+Step response is the most common way to specify and test control systems.",lec2,topic_map
 L02S03,CTRL,2,Time Response And Steady State Error,3,First-Order Systems G(s) = K / (tau s + 1) Step response: y(t) = K (1 - e^(-t/tau)) Reaches 63.2% of final value at t = tau Settling time (2%) approximately 4 tau Note: The time constant fully characterizes the speed of a first-order system.,"First-Order Systems
-• G(s) = K / (tau s + 1)
-• Step response: y(t) = K (1 - e^(-t/tau))
-• Reaches 63.2% of final value at t = tau
-• Settling time (2%) approximately 4 tau
-Note: The time constant fully characterizes the speed of a first-order system.",lec2,topic_map
+G(s) = K / (tau s + 1)
+Step response: y(t) = K (1 - e^(-t/tau))
+Reaches 63.2% of final value at t = tau
+Settling time (2%) approximately 4 tau
+Note:
+The time constant fully characterizes the speed of a first-order system.",lec2,topic_map
 L02S04,CTRL,2,Time Response And Steady State Error,4,"Second-Order Systems G(s) = wn^2 / (s^2 + 2 zeta wn s + wn^2) wn: natural frequency; zeta: damping ratio Poles: s = -zeta wn +/- j wn sqrt(1 - zeta^2) Behavior: under damped (0 < zeta < 1), critically damped (zeta = 1), over damped (zeta > 1) Note: Most closed-loop designs are approximated by a dominant second-order pair.","Second-Order Systems
-• G(s) = wn^2 / (s^2 + 2 zeta wn s + wn^2)
-• wn: natural frequency; zeta: damping ratio
-• Poles: s = -zeta wn +/- j wn sqrt(1 - zeta^2)
-• Behavior: under damped (0 < zeta < 1), critically damped (zeta = 1), over damped (zeta >
-1)
-Note: Most closed-loop designs are approximated by a dominant second-order pair.",lec2,topic_map
+G(s) = wn^2 / (s^2 + 2 zeta wn s + wn^2)
+wn: natural frequency; zeta: damping ratio
+Poles: s = -zeta wn +/- j wn sqrt(1 - zeta^2)
+Behavior: under damped (0 < zeta < 1), critically
+damped (zeta = 1), over damped (zeta > 1)
+Note:
+Most closed-loop designs are approximated by a dominant second-order pair.",lec2,topic_map
 L02S05,CTRL,2,Time Response And Steady State Error,5,"Second-Order Step Response Specifications Rise time, peak time tp = pi / (wn sqrt(1 - zeta^2)) Percent overshoot: %OS = 100 exp(-zeta pi / sqrt(1 - zeta^2)) Settling time (2%): ts approximately 4 / (zeta wn) Steady-state value equals DC gain for stable systems Note: zeta = 0.7 gives about 4.6% overshoot, a common design target.","Second-Order Step Response Specifications
-• Rise time, peak time tp = pi / (wn sqrt(1 - zeta^2))
-• Percent overshoot: %OS = 100 exp(-zeta pi / sqrt(1 - zeta^2))
-• Settling time (2%): ts approximately 4 / (zeta wn)
-• Steady-state value equals DC gain for stable systems
-Note: zeta = 0.7 gives about 4.6% overshoot, a common design target.",lec2,topic_map
+Rise time, peak time tp = pi / (wn sqrt(1 - zeta^2))
+Percent overshoot: %OS = 100 exp(-zeta pi / sqrt(1 - zeta^2))
+Settling time (2%): ts approximately 4 / (zeta wn)
+Steady-state value equals DC gain for stable systems
+Note:
+zeta = 0.7 gives about 4.6% overshoot, a common design target.",lec2,topic_map
 L02S06,CTRL,2,Time Response And Steady State Error,6,Pole Locations and Response Real part sets decay rate: sigma = zeta wn Imaginary part sets oscillation frequency: wd = wn sqrt(1 - zeta^2) Constant damping ratio lines are radial lines from the origin Poles further left respond faster Note: Design specifications define allowable regions in the s-plane.,"Pole Locations and Response
-• Real part sets decay rate: sigma = zeta wn
-• Imaginary part sets oscillation frequency: wd = wn sqrt(1 - zeta^2)
-• Constant damping ratio lines are radial lines from the origin
-• Poles further left respond faster
-Note: Design specifications define allowable regions in the s-plane.",lec2,topic_map
+Real part sets decay rate: sigma = zeta wn
+Imaginary part sets oscillation frequency: wd = wn
+sqrt(1 - zeta^2)
+Constant damping ratio lines are radial lines from the
+origin
+Poles further left respond faster
+Note:
+Design specifications define allowable regions in the s-plane.",lec2,topic_map
 L02S07,CTRL,2,Time Response And Steady State Error,7,Higher-Order Systems and Dominant Poles Poles far to the left decay quickly and have small influence Rule of thumb: poles more than about five times further left are negligible Dominant poles closest to the imaginary axis govern the response Pole-zero cancellation can reduce effective order Note: Approximate cancellation is fragile when parameters vary.,"Higher-Order Systems and Dominant Poles
-• Poles far to the left decay quickly and have small influence
-• Rule of thumb: poles more than about five times further left are negligible
-• Dominant poles closest to the imaginary axis govern the response
-• Pole-zero cancellation can reduce effective order
-Note: Approximate cancellation is fragile when parameters vary.",lec2,topic_map
+Poles far to the left decay quickly and have small influence
+Rule of thumb: poles more than about five times further left are negligible
+Dominant poles closest to the imaginary axis govern the response
+Pole-zero cancellation can reduce effective order
+Note:
+Approximate cancellation is fragile when parameters vary.",lec2,topic_map
 L02S08,CTRL,2,Time Response And Steady State Error,8,Effect of Zeros Left-half-plane zeros increase overshoot and speed Right-half-plane zeros cause initial undershoot (non-minimum phase) Zeros do not affect stability but shape transients Example: some aircraft and boiler drum level dynamics Note: Non-minimum phase zeros fundamentally limit achievable control bandwidth.,"Effect of Zeros
-• Left-half-plane zeros increase overshoot and speed
-• Right-half-plane zeros cause initial undershoot (non-minimum phase)
-• Zeros do not affect stability but shape transients
-• Example: some aircraft and boiler drum level dynamics
-Note: Non-minimum phase zeros fundamentally limit achievable control bandwidth.",lec2,topic_map
+Left-half-plane zeros increase overshoot and speed
+Right-half-plane zeros cause initial undershoot (non-minimum phase)
+Zeros do not affect stability but shape transients
+Example: some aircraft and boiler drum level dynamics
+Note:
+Non-minimum phase zeros fundamentally limit achievable control bandwidth.",lec2,topic_map
 L02S09,CTRL,2,Time Response And Steady State Error,9,Steady-State Error Error e(t) = r(t) - y(t) in unity feedback Final value theorem: e_ss = lim s->0 of s E(s) Valid only if the closed-loop system is stable Depends on input type and open-loop system type Note: Always check stability before applying the final value theorem.,"Steady-State Error
-• Error e(t) = r(t) - y(t) in unity feedback
-• Final value theorem: e_ss = lim s->0 of s E(s)
-• Valid only if the closed-loop system is stable
-• Depends on input type and open-loop system type
-Note: Always check stability before applying the final value theorem.",lec2,topic_map
+Error e(t) = r(t) - y(t) in unity feedback
+Final value theorem: e_ss = lim s->0 of s E(s)
+Valid only if the closed-loop system is stable
+Depends on input type and open-loop system type
+Note:
+Always check stability before applying the final value theorem.",lec2,topic_map
 L02S10,CTRL,2,Time Response And Steady State Error,10,"System Type System type = number of pure integrator s (poles at s = 0) in open-loop G(s) Type 0: finite step error, infinite ramp error Type 1: zero step error, finite ramp error Type 2: zero step and ramp error, finite parabolic error Note: Adding an integrator (integral control) increases the system type by one.","System Type
-• System type = number of pure integrator s (poles at s = 0) in open-loop G(s)
-• Type 0: finite step error, infinite ramp error
-• Type 1: zero step error, finite ramp error
-• Type 2: zero step and ramp error, finite parabolic error
-Note: Adding an integrator (integral control) increases the system type by one.",lec2,topic_map
+System type = number of pure integrator s (poles at s = 0) in open-loop G(s)
+Type 0: finite step error, infinite ramp error
+Type 1: zero step error, finite ramp error
+Type 2: zero step and ramp error, finite parabolic error
+Note:
+Adding an integrator (integral control) increases the system type by one.",lec2,topic_map
 L02S11,CTRL,2,Time Response And Steady State Error,11,Error Constants Position constant Kp = lim s->0 G(s); e_step = 1 / (1 + Kp) Velocity constant Kv = lim s->0 s G(s); e_ramp = 1 / Kv Acceleration constant Ka = lim s->0 s^2 G(s); e_parabola = 1 / Ka Higher gains reduce error but may reduce stability Note: These constants link steady-state accuracy to the open-loop transfer function.,"Error Constants
-• Position constant Kp = lim s->0 G(s); e_step = 1 / (1 + Kp)
-• Velocity constant Kv = lim s->0 s G(s); e_ramp = 1 / Kv
-• Acceleration constant Ka = lim s->0 s^2 G(s); e_parabola = 1 / Ka
-• Higher gains reduce error but may reduce stability
-Note: These constants link steady-state accuracy to the open-loop transfer function.",lec2,topic_map
+Position constant Kp = lim s->0 G(s); e_step = 1 / (1 + Kp)
+Velocity constant Kv = lim s->0 s G(s); e_ramp = 1 / Kv
+Acceleration constant Ka = lim s->0 s^2 G(s); e_parabola = 1 / Ka
+Higher gains reduce error but may reduce stability
+Note:
+These constants link steady-state accuracy to the open-loop transfer function.",lec2,topic_map
 L02S12,CTRL,2,Time Response And Steady State Error,12,Disturbance Rejection Disturbance transfer function: Y/D = G / (1 + C G) for input disturbance Integral action in the controller rejects constant disturbances Higher loop gain at low frequency improves rejection Measured disturbances can be handled by feed forward Note: A cruise control with integral action holds speed on a constant grade.,"Disturbance Rejection
-• Disturbance transfer function: Y/D = G / (1 + C G) for input disturbance
-• Integral action in the controller rejects constant disturbances
-• Higher loop gain at low frequency improves rejection
-• Measured disturbances can be handled by feed forward
-Note: A cruise control with integral action holds speed on a constant grade.",lec2,topic_map
+Disturbance transfer function: Y/D = G / (1 + C G) for input disturbance
+Integral action in the controller rejects constant disturbances
+Higher loop gain at low frequency improves rejection
+Measured disturbances can be handled by feed forward
+Note:
+A cruise control with integral action holds speed on a constant grade.",lec2,topic_map
 L02S13,CTRL,2,Time Response And Steady State Error,13,Sensitivity to Parameter Variations Sensitivity S = (dT/T) / (dG/G) = 1 / (1 + G H) High loop gain reduces sensitivity Open-loop systems have sensitivity of 1 Trade-off with noise and stability Note: Feedback makes performance less dependent on precise plant parameters.,"Sensitivity to Parameter Variations
-• Sensitivity S = (dT/T) / (dG/G) = 1 / (1 + G H)
-• High loop gain reduces sensitivity
-• Open-loop systems have sensitivity of 1
-• Trade-off with noise and stability
-Note: Feedback makes performance less dependent on precise plant parameters.",lec2,topic_map
+Sensitivity S = (dT/T) / (dG/G) = 1 / (1 + G H)
+High loop gain reduces sensitivity
+Open-loop systems have sensitivity of 1
+Trade-off with noise and stability
+Note:
+Feedback makes performance less dependent on precise plant parameters.",lec2,topic_map
 L02S14,CTRL,2,Time Response And Steady State Error,14,"Simulation Example Simulate step responses for zeta = 0.2, 0.5, 0.7, 1.0 Measure overshoot and settling time from simulation Compare with analytical formulas Observe effect of adding a pole or zero Note: Hands-on simulation builds intuition for pole-zero effects.","Simulation Example
-• Simulate step responses for zeta = 0.2, 0.5, 0.7, 1.0
-• Measure overshoot and settling time from simulation
-• Compare with analytical formulas
-• Observe effect of adding a pole or zero
-Note: Hands-on simulation builds intuition for pole-zero effects.",lec2,topic_map
-L02S15,CTRL,2,Time Response And Steady State Error,15,"Summary and Review Questions Second-order parameters zeta and wn define overshoot and speed System type determines steady-state accuracy Q1: Find zeta and wn for 10% overshoot and 2 s settling time Q2: Compute the ramp steady-state error of a type 1 system Note: Next lecture addresses stability and the root locus. References: [1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010. [2] Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019.","Summary and Review Questions
-• Second-order parameters zeta and wn define overshoot and speed
-• System type determines steady-state accuracy
-• Q1: Find zeta and wn for 10% overshoot and 2 s settling time
-• Q2: Compute the ramp steady-state error of a type 1 system
-Note: Next lecture addresses stability and the root locus.
-References:
-[1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010.
-[2] Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019.",lec2,topic_map
-L03S01,CTRL,3,Stability Analysis And Root Locus,1,CONTROL SYSTEMS ENGINEERING | OF 7 Stability Analysis and Root Locus Lecture Overview and Objectives Define stability for linear time-invariant systems Apply the Routh-Hurwit z criterion Construct root locus plots Use root locus for gain selection and com pens at or design Note: Stability is the first requirement of any feedback system.,"CONTROL SYSTEMS ENGINEERING | LECTURE 3 OF 7
-Stability Analysis and Root Locus
-Lecture Overview and Objectives
-• Define stability for linear time-invariant systems
-• Apply the Routh-Hurwit z criterion
-• Construct root locus plots
-• Use root locus for gain selection and com pens at or design
-Note: Stability is the first requirement of any feedback system.",lec3,topic_map
-L03S02,CTRL,3,Stability Analysis And Root Locus,2,"Definitions of Stability BIBO stability: bounded input gives bounded output LTI system is stable if all poles have negative real parts Marginal stability: simple poles on the imaginary axis Unstable: any pole in the right half-plane or repeated poles on the axis Note: For LTI systems, stability depends only on pole locations, not on input.","Definitions of Stability
-• BIBO stability: bounded input gives bounded output
-• LTI system is stable if all poles have negative real parts
-• Marginal stability: simple poles on the imaginary axis
-• Unstable: any pole in the right half-plane or repeated poles on the axis
-Note: For LTI systems, stability depends only on pole locations, not on input.",lec3,topic_map
-L03S03,CTRL,3,Stability Analysis And Root Locus,3,Characteristic Equation Closed-loop poles are roots of 1 + G(s) H(s) = 0 Equivalent to the denominator polynomial of T(s) Changing controller gains moves closed-loop poles Direct root computation is easy numerically but gives limited insight Note: Root locus and Routh methods give insight into how parameters affect stability.,"Characteristic Equation
-• Closed-loop poles are roots of 1 + G(s) H(s) = 0
-• Equivalent to the denominator polynomial of T(s)
-• Changing controller gains moves closed-loop poles
-• Direct root computation is easy numerically but gives limited insight
-Note: Root locus and Routh methods give insight into how parameters affect stability.",lec3,topic_map
-L03S04,CTRL,3,Stability Analysis And Root Locus,4,"Routh-Hurwit z Criterion Arrange polynomial coefficients in the Routh array Number of sign changes in first column equals number of RHP roots Necessary condition: all coefficients present and of same sign Special cases: zero in first column, entire row of zeros Note: A row of zeros indicates symmetric roots, such as a pair on the imaginary axis.","Routh-Hurwit z Criterion
-• Arrange polynomial coefficients in the Routh array
-• Number of sign changes in first column equals number of RHP roots
-• Necessary condition: all coefficients present and of same sign
-• Special cases: zero in first column, entire row of zeros
-Note: A row of zeros indicates symmetric roots, such as a pair on the imaginary axis.",lec3,topic_map
-L03S05,CTRL,3,Stability Analysis And Root Locus,5,"Routh Example with Gain K Characteristic equation: s^3 + 6 s^2 + 11 s + 6 + K = 0 Routh array gives stability condition on K Stable for -6 < K < 60 At K = 60, oscillation at frequency sqrt(11) rad/s Note: Range of stabilizing gains is a key result for proportional control design.","Routh Example with Gain K
-• Characteristic equation: s^3 + 6 s^2 + 11 s + 6 + K = 0
-• Routh array gives stability condition on K
-• Stable for -6 < K < 60
-• At K = 60, oscillation at frequency sqrt(11) rad/s
-Note: Range of stabilizing gains is a key result for proportional control design.",lec3,topic_map
-L03S06,CTRL,3,Stability Analysis And Root Locus,6,Root Locus Concept Plot of closed-loop pole locations as gain K varies from 0 to infinity Starts at open-loop poles (K = 0) and ends at open-loop zeros or infinity Angle condition: angle of G(s)H(s) = 180 degrees (odd multiples) Magnitude condition: |K G(s) H(s)| = 1 Note: Evans developed the root locus method in 1948.,"Root Locus Concept
-• Plot of closed-loop pole locations as gain K varies from 0 to infinity
-• Starts at open-loop poles (K = 0) and ends at open-loop zeros or infinity
-• Angle condition: angle of G(s)H(s) = 180 degrees (odd multiples)
-• Magnitude condition: |K G(s) H(s)| = 1
-Note: Evans developed the root locus method in 1948.",lec3,topic_map
-L03S07,CTRL,3,Stability Analysis And Root Locus,7,Root Locus Construction Rules Real axis segments lie to the left of an odd number of poles plus zeros Number of asymptote s = n - m (poles minus zeros) Asymptote angles: (2q + 1) 180 / (n - m) Asymptote centro id: (sum of poles - sum of zeros) / (n - m) Note: These rules allow sketching quickly before using software for precision.,"Root Locus Construction Rules
-• Real axis segments lie to the left of an odd number of poles plus zeros
-• Number of asymptote s = n - m (poles minus zeros)
-• Asymptote angles: (2q + 1) 180 / (n - m)
-• Asymptote centro id: (sum of poles - sum of zeros) / (n - m)
-Note: These rules allow sketching quickly before using software for precision.",lec3,topic_map
-L03S08,CTRL,3,Stability Analysis And Root Locus,8,Breakaway Points and Axis Crossings Breakaway/break-in points where branches leave or join the real axis Found from dK/ds = 0 Imaginary axis crossings found via Routh array Angles of departure from complex poles Note: Axis crossings give the critical gain and oscillation frequency.,"Breakaway Points and Axis Crossings
-• Breakaway/break-in points where branches leave or join the real axis
-• Found from dK/ds = 0
-• Imaginary axis crossings found via Routh array
-• Angles of departure from complex poles
-Note: Axis crossings give the critical gain and oscillation frequency.",lec3,topic_map
-L03S09,CTRL,3,Stability Analysis And Root Locus,9,Using Root Locus for Gain Selection Draw desired damping ratio line on the locus plot Intersection gives gain achieving that damping Check other poles for dominance assumption Verify with step response simulation Note: MAT LAB r locus and s iso tool automate this process interactively.,"Using Root Locus for Gain Selection
-• Draw desired damping ratio line on the locus plot
-• Intersection gives gain achieving that damping
-• Check other poles for dominance assumption
-• Verify with step response simulation
-Note: MAT LAB r locus and s iso tool automate this process interactively.",lec3,topic_map
-L03S10,CTRL,3,Stability Analysis And Root Locus,10,Effect of Adding Poles and Zeros Adding a pole pushes the locus to the right (less stable) Adding a zero pulls the locus to the left (more stable) Basis for lead (zero dominant) and lag (pole near origin) com pens at or s PD control adds a zero; PI control adds a pole at origin and a zero Note: Com pens at or design with root locus is essentially placing poles and zeros to reshape the locus.,"Effect of Adding Poles and Zeros
-• Adding a pole pushes the locus to the right (less stable)
-• Adding a zero pulls the locus to the left (more stable)
-• Basis for lead (zero dominant) and lag (pole near origin) com pens at or s
-• PD control adds a zero; PI control adds a pole at origin and a zero
-Note: Com pens at or design with root locus is essentially placing poles and zeros to reshape the locus.",lec3,topic_map
-L03S11,CTRL,3,Stability Analysis And Root Locus,11,"Lead Com pens at or via Root Locus C(s) = K (s + z) / (s + p) with z < p Adds positive phase to pass locus through desired poles Improves transient response (speed, damping) Compute required angle deficiency from angle condition Note: Lead compensation approximates PD control while limiting high-frequency noise amplification.","Lead Com pens at or via Root Locus
-• C(s) = K (s + z) / (s + p) with z < p
-• Adds positive phase to pass locus through desired poles
-• Improves transient response (speed, damping)
-• Compute required angle deficiency from angle condition
-Note: Lead compensation approximates PD control while limiting high-frequency noise amplification.",lec3,topic_map
-L03S12,CTRL,3,Stability Analysis And Root Locus,12,"Lag Com pens at or via Root Locus C(s) = (s + z) / (s + p) with p < z, both near origin Increases low-frequency gain to reduce steady-state error Small effect on transient response if pole and zero are close Adds slow closed-loop pole-zero pair Note: Ratio z / p approximately equals improvement factor in error constant.","Lag Com pens at or via Root Locus
-• C(s) = (s + z) / (s + p) with p < z, both near origin
-• Increases low-frequency gain to reduce steady-state error
-• Small effect on transient response if pole and zero are close
-• Adds slow closed-loop pole-zero pair
-Note: Ratio z / p approximately equals improvement factor in error constant.",lec3,topic_map
-L03S13,CTRL,3,Stability Analysis And Root Locus,13,Stability of Systems with Delay Time delay e^(-sT) adds phase lag without changing magnitude Pade approximation gives rational model for root locus analysis Delays reduce achievable gain and bandwidth Common in process control and networked systems Note: Delay is often the main stability limit in practical systems.,"Stability of Systems with Delay
-• Time delay e^(-sT) adds phase lag without changing magnitude
-• Pade approximation gives rational model for root locus analysis
-• Delays reduce achievable gain and bandwidth
-• Common in process control and networked systems
-Note: Delay is often the main stability limit in practical systems.",lec3,topic_map
-L03S14,CTRL,3,Stability Analysis And Root Locus,14,"Relative Stability How far poles are from instability, not just whether they are stable Measured by damping ratio and real part magnitude Gain and phase margins in frequency domain (next lecture) Robustness to parameter changes Note: A barely stable system is unacceptable in practice due to modeling uncertainty.","Relative Stability
-• How far poles are from instability, not just whether they are stable
-• Measured by damping ratio and real part magnitude
-• Gain and phase margins in frequency domain (next lecture)
-• Robustness to parameter changes
-Note: A barely stable system is unacceptable in practice due to modeling uncertainty.",lec3,topic_map
-L03S15,CTRL,3,Stability Analysis And Root Locus,15,"Summary and Review Questions Stability requires all closed-loop poles in the left half-plane Routh-Hurwit z and root locus analyze stability as gains change Q1: Find the gain range for stability using Routh's array Q2: Sketch the root locus of K / (s (s + 2)(s + 5)) Note: Next lecture introduces frequency-domain analysis. References: [1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010. [2] Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019. [3] Franklin, G.F., Powell, J.D., Emami-Nae in i, A. Feedback Control of Dynamic Systems, 8th Ed. Pearson, 2019.","Summary and Review Questions
-• Stability requires all closed-loop poles in the left half-plane
-• Routh-Hurwit z and root locus analyze stability as gains change
-• Q1: Find the gain range for stability using Routh's array
-• Q2: Sketch the root locus of K / (s (s + 2)(s + 5))
-Note: Next lecture introduces frequency-domain analysis.
+Simulate step responses for zeta = 0.2, 0.5, 0.7, 1.0
+Measure overshoot and settling time from simulation
+Compare with analytical formulas
+Observe effect of adding a pole or zero
+Note:
+Hands-on simulation builds intuition for pole-zero effects.",lec2,topic_map
+L02S15,CTRL,2,Time Response And Steady State Error,15,"Summary and Review Questions Second-order parameters zeta and wn define overshoot and speed System type determines steady-state accuracy Q1: Find zeta and wn for 10% overshoot and 2 s settling time Q2: Compute the ramp steady-state error of a type 1 system References: [1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010. [2] Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019. [3] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021. Note: Next lecture addresses stability and the root locus.","Summary and Review Questions
+Second-order parameters zeta and wn define overshoot and speed
+System type determines steady-state accuracy
+Q1: Find zeta and wn for 10% overshoot and 2 s settling time
+Q2: Compute the ramp steady-state error of a type 1 system
 References:
 [1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010.
 [2] Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019.
-[3] Franklin, G.F., Powell, J.D., Emami-Nae in i, A. Feedback Control of Dynamic Systems, 8th Ed. Pearson, 2019.",lec3,topic_map
+[3] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021.
+Note:
+Next lecture addresses stability and the root locus.",lec2,topic_map
+L03S01,CTRL,3,Stability Analysis And Root Locus,1,CONTROL SYSTEMS ENGINEERING | OF 7 Stability Analysis and Root Locus Lecture Overview and Objectives Define stability for linear time-invariant systems Apply the Routh-Hurwit z criterion Construct root locus plots Use root locus for gain selection and com pens at or design Note: Stability is the first requirement of any feedback system.,"CONTROL SYSTEMS ENGINEERING | LECTURE 3 OF 7
+Stability Analysis and Root Locus
+Lecture Overview and Objectives
+Define stability for linear time-invariant systems
+Apply the Routh-Hurwit z criterion
+Construct root locus plots
+Use root locus for gain selection and com pens at or design
+Note:
+Stability is the first requirement of any feedback system.",lec3,topic_map
+L03S02,CTRL,3,Stability Analysis And Root Locus,2,"Definitions of Stability BIBO stability: bounded input gives bounded output LTI system is stable if all poles have negative real parts Marginal stability: simple poles on the imaginary axis Unstable: any pole in the right half-plane or repeated poles on the axis Note: For LTI systems, stability depends only on pole locations, not on input.","Definitions of Stability
+BIBO stability: bounded input gives bounded output
+LTI system is stable if all poles have negative real parts
+Marginal stability: simple poles on the imaginary axis
+Unstable: any pole in the right half-plane or repeated poles on the axis
+Note:
+For LTI systems, stability depends only on pole locations, not on input.",lec3,topic_map
+L03S03,CTRL,3,Stability Analysis And Root Locus,3,Characteristic Equation Closed-loop poles are roots of 1 + G(s) H(s) = 0 Equivalent to the denominator polynomial of T(s) Changing controller gains moves closed-loop poles Direct root computation is easy numerically but gives limited insight Note: Root locus and Routh methods give insight into how parameters affect stability.,"Characteristic Equation
+Closed-loop poles are roots of 1 + G(s) H(s) = 0
+Equivalent to the denominator polynomial of T(s)
+Changing controller gains moves closed-loop poles
+Direct root computation is easy numerically but gives limited insight
+Note:
+Root locus and Routh methods give insight into how parameters affect stability.",lec3,topic_map
+L03S04,CTRL,3,Stability Analysis And Root Locus,4,"Routh-Hurwit z Criterion Arrange polynomial coefficients in the Routh array Number of sign changes in first column equals number of RHP roots Necessary condition: all coefficients present and of same sign Special cases: zero in first column, entire row of zeros Note: A row of zeros indicates symmetric roots, such as a pair on the imaginary axis.","Routh-Hurwit z Criterion
+Arrange polynomial coefficients in the Routh array
+Number of sign changes in first column equals number of RHP roots
+Necessary condition: all coefficients present and of same sign
+Special cases: zero in first column, entire row of zeros
+Note:
+A row of zeros indicates symmetric roots, such as a pair on the imaginary axis.",lec3,topic_map
+L03S05,CTRL,3,Stability Analysis And Root Locus,5,"Routh Example with Gain K Characteristic equation: s^3 + 6 s^2 + 11 s + 6 + K = 0 Routh array gives stability condition on K Stable for -6 < K < 60 At K = 60, oscillation at frequency sqrt(11) rad/s Note: Range of stabilizing gains is a key result for proportional control design.","Routh Example with Gain K
+Characteristic equation: s^3 + 6 s^2 + 11 s + 6 + K = 0
+Routh array gives stability condition on K
+Stable for -6 < K < 60
+At K = 60, oscillation at frequency sqrt(11) rad/s
+Note:
+Range of stabilizing gains is a key result for proportional control design.",lec3,topic_map
+L03S06,CTRL,3,Stability Analysis And Root Locus,6,Root Locus Concept Plot of closed-loop pole locations as gain K varies from 0 to infinity Starts at open-loop poles (K = 0) and ends at open-loop zeros or infinity Angle condition: angle of G(s)H(s) = 180 degrees (odd multiples) Magnitude condition: |K G(s) H(s)| = 1 Note: Evans developed the root locus method in 1948.,"Root Locus Concept
+Plot of closed-loop pole locations as gain K varies
+from 0 to infinity
+Starts at open-loop poles (K = 0) and ends at
+open-loop zeros or infinity
+Angle condition: angle of G(s)H(s) = 180 degrees
+(odd multiples)
+Magnitude condition: |K G(s) H(s)| = 1
+Note:
+Evans developed the root locus method in 1948.",lec3,topic_map
+L03S07,CTRL,3,Stability Analysis And Root Locus,7,Root Locus Construction Rules Real axis segments lie to the left of an odd number of poles plus zeros Number of asymptote s = n - m (poles minus zeros) Asymptote angles: (2q + 1) 180 / (n - m) Asymptote centro id: (sum of poles - sum of zeros) / (n - m) Note: These rules allow sketching quickly before using software for precision.,"Root Locus Construction Rules
+Real axis segments lie to the left of an odd number of poles plus zeros
+Number of asymptote s = n - m (poles minus zeros)
+Asymptote angles: (2q + 1) 180 / (n - m)
+Asymptote centro id: (sum of poles - sum of zeros) / (n - m)
+Note:
+These rules allow sketching quickly before using software for precision.",lec3,topic_map
+L03S08,CTRL,3,Stability Analysis And Root Locus,8,Breakaway Points and Axis Crossings Breakaway/break-in points where branches leave or join the real axis Found from dK/ds = 0 Imaginary axis crossings found via Routh array Angles of departure from complex poles Note: Axis crossings give the critical gain and oscillation frequency.,"Breakaway Points and Axis Crossings
+Breakaway/break-in points where branches leave or join the real axis
+Found from dK/ds = 0
+Imaginary axis crossings found via Routh array
+Angles of departure from complex poles
+Note:
+Axis crossings give the critical gain and oscillation frequency.",lec3,topic_map
+L03S09,CTRL,3,Stability Analysis And Root Locus,9,Using Root Locus for Gain Selection Draw desired damping ratio line on the locus plot Intersection gives gain achieving that damping Check other poles for dominance assumption Verify with step response simulation Note: MAT LAB r locus and s iso tool automate this process interactively.,"Using Root Locus for Gain Selection
+Draw desired damping ratio line on the locus plot
+Intersection gives gain achieving that damping
+Check other poles for dominance assumption
+Verify with step response simulation
+Note:
+MAT LAB r locus and s iso tool automate this process interactively.",lec3,topic_map
+L03S10,CTRL,3,Stability Analysis And Root Locus,10,Effect of Adding Poles and Zeros Adding a pole pushes the locus to the right (less stable) Adding a zero pulls the locus to the left (more stable) Basis for lead (zero dominant) and lag (pole near origin) com pens at or s PD control adds a zero; PI control adds a pole at origin and a zero Note: Com pens at or design with root locus is essentially placing poles and zeros to reshape the locus.,"Effect of Adding Poles and Zeros
+Adding a pole pushes the locus to the right (less stable)
+Adding a zero pulls the locus to the left (more stable)
+Basis for lead (zero dominant) and lag (pole near origin) com pens at or s
+PD control adds a zero; PI control adds a pole at origin and a zero
+Note:
+Com pens at or design with root locus is essentially placing poles and zeros to reshape the locus.",lec3,topic_map
+L03S11,CTRL,3,Stability Analysis And Root Locus,11,"Lead Com pens at or via Root Locus C(s) = K (s + z) / (s + p) with z < p Adds positive phase to pass locus through desired poles Improves transient response (speed, damping) Compute required angle deficiency from angle condition Note: Lead compensation approximates PD control while limiting high-frequency noise amplification.","Lead Com pens at or via Root Locus
+C(s) = K (s + z) / (s + p) with z < p
+Adds positive phase to pass locus through desired poles
+Improves transient response (speed, damping)
+Compute required angle deficiency from angle condition
+Note:
+Lead compensation approximates PD control while limiting high-frequency noise amplification.",lec3,topic_map
+L03S12,CTRL,3,Stability Analysis And Root Locus,12,"Lag Com pens at or via Root Locus C(s) = (s + z) / (s + p) with p < z, both near origin Increases low-frequency gain to reduce steady-state error Small effect on transient response if pole and zero are close Adds slow closed-loop pole-zero pair Note: Ratio z / p approximately equals improvement factor in error constant.","Lag Com pens at or via Root Locus
+C(s) = (s + z) / (s + p) with p < z, both near origin
+Increases low-frequency gain to reduce steady-state error
+Small effect on transient response if pole and zero are close
+Adds slow closed-loop pole-zero pair
+Note:
+Ratio z / p approximately equals improvement factor in error constant.",lec3,topic_map
+L03S13,CTRL,3,Stability Analysis And Root Locus,13,Stability of Systems with Delay Time delay e^(-sT) adds phase lag without changing magnitude Pade approximation gives rational model for root locus analysis Delays reduce achievable gain and bandwidth Common in process control and networked systems Note: Delay is often the main stability limit in practical systems.,"Stability of Systems with Delay
+Time delay e^(-sT) adds phase lag without changing magnitude
+Pade approximation gives rational model for root locus analysis
+Delays reduce achievable gain and bandwidth
+Common in process control and networked systems
+Note:
+Delay is often the main stability limit in practical systems.",lec3,topic_map
+L03S14,CTRL,3,Stability Analysis And Root Locus,14,"Relative Stability How far poles are from instability, not just whether they are stable Measured by damping ratio and real part magnitude Gain and phase margins in frequency domain (next lecture) Robustness to parameter changes Note: A barely stable system is unacceptable in practice due to modeling uncertainty.","Relative Stability
+How far poles are from instability, not just whether they are stable
+Measured by damping ratio and real part magnitude
+Gain and phase margins in frequency domain (next lecture)
+Robustness to parameter changes
+Note:
+A barely stable system is unacceptable in practice due to modeling uncertainty.",lec3,topic_map
+L03S15,CTRL,3,Stability Analysis And Root Locus,15,"Summary and Review Questions Stability requires all closed-loop poles in the left half-plane Routh-Hurwit z and root locus analyze stability as gains change Q1: Find the gain range for stability using Routh's array Q2: Sketch the root locus of K / (s (s + 2)(s + 5)) References: [1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010. [2] Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019. [3] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021. Note: Next lecture introduces frequency-domain analysis.","Summary and Review Questions
+Stability requires all closed-loop poles in the left half-plane
+Routh-Hurwit z and root locus analyze stability as gains change
+Q1: Find the gain range for stability using Routh's array
+Q2: Sketch the root locus of K / (s (s + 2)(s + 5))
+References:
+[1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010.
+[2] Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019.
+[3] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021.
+Note:
+Next lecture introduces frequency-domain analysis.",lec3,topic_map
 L04S01,CTRL,4,Frequency Response Bode And Nyquist Analysis,1,CONTROL SYSTEMS ENGINEERING | OF 7 Frequency Response: Bode and Ny qui st Analysis Lecture Overview and Objectives Define frequency response of LTI systems Construct Bode magnitude and phase plots Apply the Ny qui st stability criterion Use gain and phase margins to assess robustness Note: Frequency methods relate directly to measurable sinusoidal responses and robustness.,"CONTROL SYSTEMS ENGINEERING | LECTURE 4 OF 7
 Frequency Response: Bode and Ny qui st Analysis
 Lecture Overview and Objectives
-• Define frequency response of LTI systems
-• Construct Bode magnitude and phase plots
-• Apply the Ny qui st stability criterion
-• Use gain and phase margins to assess robustness
-Note: Frequency methods relate directly to measurable sinusoidal responses and robustness.",lec4,topic_map
+Define frequency response of LTI systems
+Construct Bode magnitude and phase plots
+Apply the Ny qui st stability criterion
+Use gain and phase margins to assess robustness
+Note:
+Frequency methods relate directly to measurable sinusoidal responses and robustness.",lec4,topic_map
 L04S02,CTRL,4,Frequency Response Bode And Nyquist Analysis,2,Frequency Response Definition Sinusoidal input produces sinusoidal output at same frequency in steady state Magnitude ratio |G(j omega)| and phase shift angle G(j omega) Obtained by substituting s = j omega Can be measured experimentally with a signal analyzer Note: Experimental frequency response can identify plants without detailed physics.,"Frequency Response Definition
-• Sinusoidal input produces sinusoidal output at same frequency in steady state
-• Magnitude ratio |G(j omega)| and phase shift angle G(j omega)
-• Obtained by substituting s = j omega
-• Can be measured experimentally with a signal analyzer
-Note: Experimental frequency response can identify plants without detailed physics.",lec4,topic_map
+Sinusoidal input produces sinusoidal output at same frequency in steady state
+Magnitude ratio |G(j omega)| and phase shift angle G(j omega)
+Obtained by substituting s = j omega
+Can be measured experimentally with a signal analyzer
+Note:
+Experimental frequency response can identify plants without detailed physics.",lec4,topic_map
 L04S03,CTRL,4,Frequency Response Bode And Nyquist Analysis,3,Bode Plot Basics Magnitude in decibels: 20 log10 |G(j omega)| Phase in degrees; both versus log frequency Products of factors become sums in dB and degrees Asymptotic straight-line approximations Note: The logarithmic scale lets us add contributions of individual poles and zeros.,"Bode Plot Basics
-• Magnitude in decibels: 20 log10 |G(j omega)|
-• Phase in degrees; both versus log frequency
-• Products of factors become sums in dB and degrees
-• Asymptotic straight-line approximations
-Note: The logarithmic scale lets us add contributions of individual poles and zeros.",lec4,topic_map
+Magnitude in decibels: 20 log10 |G(j omega)|
+Phase in degrees; both versus log frequency
+Products of factors become sums in dB and degrees
+Asymptotic straight-line approximations
+Note:
+The logarithmic scale lets us add contributions of individual poles and zeros.",lec4,topic_map
 L04S04,CTRL,4,Frequency Response Bode And Nyquist Analysis,4,"Bode Plots of Basic Factors Constant gain K: flat magnitude 20 log K, zero phase Integrator 1/s: -20 dB/decade slope, -90 degrees phase First-order pole 1/(tau s + 1): break at 1/tau, -20 dB/decade after, phase to -90 First-order zero: +20 dB/decade, phase to +90 Note: Asymptotic plots are accurate within 3 dB at the break frequency for first-order factors.","Bode Plots of Basic Factors
-• Constant gain K: flat magnitude 20 log K, zero phase
-• Integrator 1/s: -20 dB/decade slope, -90 degrees phase
-• First-order pole 1/(tau s + 1): break at 1/tau, -20 dB/decade after, phase to -90
-• First-order zero: +20 dB/decade, phase to +90
-Note: Asymptotic plots are accurate within 3 dB at the break frequency for first-order factors.",lec4,topic_map
+Constant gain K: flat magnitude 20 log K, zero phase
+Integrator 1/s: -20 dB/decade slope, -90 degrees
+phase
+First-order pole 1/(tau s + 1): break at 1/tau, -20
+dB/decade after, phase to -90
+First-order zero: +20 dB/decade, phase to +90
+Note:
+Asymptotic plots are accurate within 3 dB at the break frequency for first-order factors.",lec4,topic_map
 L04S05,CTRL,4,Frequency Response Bode And Nyquist Analysis,5,"Second-Order Factors Break frequency at wn with -40 dB/decade slope Resonant peak for zeta < 0.707: Mr = 1 / (2 zeta sqrt(1 - zeta^2)) Phase goes from 0 to -180 degrees, -90 at wn Low damping gives sharp phase transition Note: Lightly damped resonances in mechanical structures appear as sharp peaks in Bode plots.","Second-Order Factors
-• Break frequency at wn with -40 dB/decade slope
-• Resonant peak for zeta < 0.707: Mr = 1 / (2 zeta sqrt(1 - zeta^2))
-• Phase goes from 0 to -180 degrees, -90 at wn
-• Low damping gives sharp phase transition
-Note: Lightly damped resonances in mechanical structures appear as sharp peaks in Bode plots.",lec4,topic_map
+Break frequency at wn with -40 dB/decade slope
+Resonant peak for zeta < 0.707: Mr = 1 / (2 zeta
+sqrt(1 - zeta^2))
+Phase goes from 0 to -180 degrees, -90 at wn
+Low damping gives sharp phase transition
+Note:
+Lightly damped resonances in mechanical structures appear as sharp peaks in Bode plots.",lec4,topic_map
 L04S06,CTRL,4,Frequency Response Bode And Nyquist Analysis,6,"Bandwidth Frequency where closed-loop magnitude drops 3 dB below its low-frequency value Higher bandwidth gives faster response For second-order systems bandwidth relates to wn and zeta Limited by actuator saturation, sensor noise and un modeled dynamics Note: Rise time is roughly inversely proportional to bandwidth.","Bandwidth
-• Frequency where closed-loop magnitude drops 3 dB below its low-frequency value
-• Higher bandwidth gives faster response
-• For second-order systems bandwidth relates to wn and zeta
-• Limited by actuator saturation, sensor noise and un modeled dynamics
-Note: Rise time is roughly inversely proportional to bandwidth.",lec4,topic_map
+Frequency where closed-loop magnitude drops 3 dB below its low-frequency value
+Higher bandwidth gives faster response
+For second-order systems bandwidth relates to wn and zeta
+Limited by actuator saturation, sensor noise and un modeled dynamics
+Note:
+Rise time is roughly inversely proportional to bandwidth.",lec4,topic_map
 L04S07,CTRL,4,Frequency Response Bode And Nyquist Analysis,7,Ny qui st Plot Polar plot of G(j omega)H(j omega) as omega varies from -infinity to infinity Based on Cauchy's argument principle Encirclement s of the -1 point relate to closed-loop stability Handles open-loop unstable systems and time delays Note: The Ny qui st criterion is more general than Bode-based margin rules.,"Ny qui st Plot
-• Polar plot of G(j omega)H(j omega) as omega varies from -infinity to infinity
-• Based on Cauchy's argument principle
-• Encirclement s of the -1 point relate to closed-loop stability
-• Handles open-loop unstable systems and time delays
-Note: The Ny qui st criterion is more general than Bode-based margin rules.",lec4,topic_map
-L04S08,CTRL,4,Frequency Response Bode And Nyquist Analysis,8,"Ny qui st Stability Criterion Z = N + P Z: closed-loop RHP poles; P: open-loop RHP poles N: clockwise encirclement s of -1 by the Ny qui st plot Stable if Z = 0, i.e., N = -P (counterclockwise encirclement s equal P) Note: For open-loop stable plants, the plot must not encircle -1.","Ny qui st Stability Criterion
-• Z = N + P
-• Z: closed-loop RHP poles; P: open-loop RHP poles
-• N: clockwise encirclement s of -1 by the Ny qui st plot
-• Stable if Z = 0, i.e., N = -P (counterclockwise encirclement s equal P)
-Note: For open-loop stable plants, the plot must not encircle -1.",lec4,topic_map
+Polar plot of G(j omega)H(j omega) as omega varies
+from -infinity to infinity
+Based on Cauchy's argument principle
+Encirclement s of the -1 point relate to closed-loop
+stability
+Handles open-loop unstable systems and time delays
+Note:
+The Ny qui st criterion is more general than Bode-based margin rules.",lec4,topic_map
+L04S08,CTRL,4,Frequency Response Bode And Nyquist Analysis,8,"Ny qui st Stability Criterion Z=N+P Z: closed-loop RHP poles; P: open-loop RHP poles N: clockwise encirclement s of -1 by the Ny qui st plot Stable if Z = 0, i.e., N = -P (counterclockwise encirclement s equal P) Note: For open-loop stable plants, the plot must not encircle -1.","Ny qui st Stability Criterion
+Z=N+P
+Z: closed-loop RHP poles; P: open-loop RHP poles
+N: clockwise encirclement s of -1 by the Ny qui st plot
+Stable if Z = 0, i.e., N = -P (counterclockwise encirclement s equal P)
+Note:
+For open-loop stable plants, the plot must not encircle -1.",lec4,topic_map
 L04S09,CTRL,4,Frequency Response Bode And Nyquist Analysis,9,Gain Margin Factor by which gain can increase before instability Measured at phase crossover frequency where phase = -180 degrees GM (dB) = -20 log10 |G(j omega_pc)| Typical requirement: GM greater than about 6 dB Note: Gain margin protects against uncertainty in plant gain.,"Gain Margin
-• Factor by which gain can increase before instability
-• Measured at phase crossover frequency where phase = -180 degrees
-• GM (dB) = -20 log10 |G(j omega_pc)|
-• Typical requirement: GM greater than about 6 dB
-Note: Gain margin protects against uncertainty in plant gain.",lec4,topic_map
+Factor by which gain can increase before instability
+Measured at phase crossover frequency where phase = -180 degrees
+GM (dB) = -20 log10 |G(j omega_pc)|
+Typical requirement: GM greater than about 6 dB
+Note:
+Gain margin protects against uncertainty in plant gain.",lec4,topic_map
 L04S10,CTRL,4,Frequency Response Bode And Nyquist Analysis,10,"Phase Margin Additional phase lag allowed before instability Measured at gain crossover frequency where |G| = 1 (0 dB) PM = 180 + angle G(j omega_gc) Typical requirement: PM roughly 45-60 degrees Note: For second-order systems, PM approximately equals 100 zeta for PM below about 70 degrees.","Phase Margin
-• Additional phase lag allowed before instability
-• Measured at gain crossover frequency where |G| = 1 (0 dB)
-• PM = 180 + angle G(j omega_gc)
-• Typical requirement: PM roughly 45-60 degrees
-Note: For second-order systems, PM approximately equals 100 zeta for PM below about 70 degrees.",lec4,topic_map
+Additional phase lag allowed before instability
+Measured at gain crossover frequency where |G| = 1 (0 dB)
+PM = 180 + angle G(j omega_gc)
+Typical requirement: PM roughly 45-60 degrees
+Note:
+For second-order systems, PM approximately equals 100 zeta for PM below about 70 degrees.",lec4,topic_map
 L04S11,CTRL,4,Frequency Response Bode And Nyquist Analysis,11,Time Delay in Frequency Domain e^(-j omega T) has unit magnitude and phase -omega T (radians) Delay reduces phase margin increasingly at high frequency Maximum tolerable delay = PM (rad) / omega_gc Explains why delay limits bandwidth Note: This simple formula is useful for networked and digital control design.,"Time Delay in Frequency Domain
-• e^(-j omega T) has unit magnitude and phase -omega T (radians)
-• Delay reduces phase margin increasingly at high frequency
-• Maximum tolerable delay = PM (rad) / omega_gc
-• Explains why delay limits bandwidth
-Note: This simple formula is useful for networked and digital control design.",lec4,topic_map
+e^(-j omega T) has unit magnitude and phase -omega T (radians)
+Delay reduces phase margin increasingly at high frequency
+Maximum tolerable delay = PM (rad) / omega_gc
+Explains why delay limits bandwidth
+Note:
+This simple formula is useful for networked and digital control design.",lec4,topic_map
 L04S12,CTRL,4,Frequency Response Bode And Nyquist Analysis,12,Loop Shaping Principles High loop gain at low frequencies for tracking and disturbance rejection Low loop gain at high frequencies for noise attenuation and robustness Crossover with slope about -20 dB/decade for good phase margin Bode's gain-phase relationship links slope and phase for minimum-phase systems Note: Loop shaping is the foundation of classical frequency-domain design.,"Loop Shaping Principles
-• High loop gain at low frequencies for tracking and disturbance rejection
-• Low loop gain at high frequencies for noise attenuation and robustness
-• Crossover with slope about -20 dB/decade for good phase margin
-• Bode's gain-phase relationship links slope and phase for minimum-phase systems
-Note: Loop shaping is the foundation of classical frequency-domain design.",lec4,topic_map
+High loop gain at low frequencies for tracking and disturbance rejection
+Low loop gain at high frequencies for noise attenuation and robustness
+Crossover with slope about -20 dB/decade for good phase margin
+Bode's gain-phase relationship links slope and phase for minimum-phase systems
+Note:
+Loop shaping is the foundation of classical frequency-domain design.",lec4,topic_map
 L04S13,CTRL,4,Frequency Response Bode And Nyquist Analysis,13,"Sensitivity Functions Sensitivity S = 1 / (1 + L); complementary sensitivity T = L / (1 + L) S + T = 1 at every frequency Small S needed at low frequency, small T at high frequency Peak of |S| (Ms) is a robustness measure; Ms below about 2 is common Note: 1/Ms equals the shortest distance from the Ny qui st curve to the -1 point.","Sensitivity Functions
-• Sensitivity S = 1 / (1 + L); complementary sensitivity T = L / (1 + L)
-• S + T = 1 at every frequency
-• Small S needed at low frequency, small T at high frequency
-• Peak of |S| (Ms) is a robustness measure; Ms below about 2 is common
-Note: 1/Ms equals the shortest distance from the Ny qui st curve to the -1 point.",lec4,topic_map
+Sensitivity S = 1 / (1 + L); complementary sensitivity T = L / (1 + L)
+S + T = 1 at every frequency
+Small S needed at low frequency, small T at high frequency
+Peak of |S| (Ms) is a robustness measure; Ms below about 2 is common
+Note:
+1/Ms equals the shortest distance from the Ny qui st curve to the -1 point.",lec4,topic_map
 L04S14,CTRL,4,Frequency Response Bode And Nyquist Analysis,14,"Experimental Frequency Response Apply sine sweeps or chirp signals to a plant Measure input and output, compute FFT-based transfer function Identify resonances and delays Fit models for controller design Note: Mecha tronic servo axes are often tuned using measured frequency responses.","Experimental Frequency Response
-• Apply sine sweeps or chirp signals to a plant
-• Measure input and output, compute FFT-based transfer function
-• Identify resonances and delays
-• Fit models for controller design
-Note: Mecha tronic servo axes are often tuned using measured frequency responses.",lec4,topic_map
-L04S15,CTRL,4,Frequency Response Bode And Nyquist Analysis,15,"Summary and Review Questions Bode and Ny qui st plots characterize frequency response Gain and phase margins quantify robustness Q1: Sketch the Bode plot of 10 / (s (s + 1)(0.1 s + 1)) Q2: Compute the maximum delay given PM = 50 degrees at 10 rad/s Note: Next lecture applies these tools to PID and com pens at or design. References: [1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010. [3] Franklin, G.F., Powell, J.D., Emami-Nae in i, A. Feedback Control of Dynamic Systems, 8th Ed. Pearson, 2019. [4] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021.","Summary and Review Questions
-• Bode and Ny qui st plots characterize frequency response
-• Gain and phase margins quantify robustness
-• Q1: Sketch the Bode plot of 10 / (s (s + 1)(0.1 s + 1))
-• Q2: Compute the maximum delay given PM = 50 degrees at 10 rad/s
-Note: Next lecture applies these tools to PID and com pens at or design.
+Apply sine sweeps or chirp signals to a plant
+Measure input and output, compute FFT-based transfer function
+Identify resonances and delays
+Fit models for controller design
+Note:
+Mecha tronic servo axes are often tuned using measured frequency responses.",lec4,topic_map
+L04S15,CTRL,4,Frequency Response Bode And Nyquist Analysis,15,"Summary and Review Questions Bode and Ny qui st plots characterize frequency response Gain and phase margins quantify robustness Q1: Sketch the Bode plot of 10 / (s (s + 1)(0.1 s + 1)) Q2: Compute the maximum delay given PM = 50 degrees at 10 rad/s References: [1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010. [2] Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019. [3] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021. Note: Next lecture applies these tools to PID and com pens at or design.","Summary and Review Questions
+Bode and Ny qui st plots characterize frequency response
+Gain and phase margins quantify robustness
+Q1: Sketch the Bode plot of 10 / (s (s + 1)(0.1 s + 1))
+Q2: Compute the maximum delay given PM = 50 degrees at 10 rad/s
 References:
 [1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010.
-[3] Franklin, G.F., Powell, J.D., Emami-Nae in i, A. Feedback Control of Dynamic Systems, 8th Ed. Pearson, 2019.
-[4] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021.",lec4,topic_map
+[2] Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019.
+[3] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021.
+Note:
+Next lecture applies these tools to PID and com pens at or design.",lec4,topic_map
 L05S01,CTRL,5,Pid Control And Compensator Design,1,"CONTROL SYSTEMS ENGINEERING | OF 7 PID Control and Com pens at or Design Lecture Overview and Objectives Explain proportional, integral and derivative actions Present PID forms and practical modifications Apply tuning methods: Ziegler-Nichols and model-based Design lead and lag com pens at or s in the frequency domain Note: PID is by far the most widely used controller in industry.","CONTROL SYSTEMS ENGINEERING | LECTURE 5 OF 7
 PID Control and Com pens at or Design
 Lecture Overview and Objectives
-• Explain proportional, integral and derivative actions
-• Present PID forms and practical modifications
-• Apply tuning methods: Ziegler-Nichols and model-based
-• Design lead and lag com pens at or s in the frequency domain
-Note: PID is by far the most widely used controller in industry.",lec5,topic_map
+Explain proportional, integral and derivative actions
+Present PID forms and practical modifications
+Apply tuning methods: Ziegler-Nichols and model-based
+Design lead and lag com pens at or s in the frequency domain
+Note:
+PID is by far the most widely used controller in industry.",lec5,topic_map
 L05S02,CTRL,5,Pid Control And Compensator Design,2,"PID Control Law u(t) = Kp e(t) + Ki integral of e dt + Kd de/dt Transfer function: C(s) = Kp + Ki/s + Kd s Standard (ISA) form: Kp (1 + 1/(Ti s) + Td s) Ti integral time, Td derivative time Note: A strom and Ha gglund note that PID-type control dominates industrial loops.","PID Control Law
-• u(t) = Kp e(t) + Ki integral of e dt + Kd de/dt
-• Transfer function: C(s) = Kp + Ki/s + Kd s
-• Standard (ISA) form: Kp (1 + 1/(Ti s) + Td s)
-• Ti integral time, Td derivative time
-Note: A strom and Ha gglund note that PID-type control dominates industrial loops.",lec5,topic_map
+u(t) = Kp e(t) + Ki integral of e dt + Kd de/dt
+Transfer function: C(s) = Kp + Ki/s + Kd s
+Standard (ISA) form: Kp (1 + 1/(Ti s) + Td s)
+Ti integral time, Td derivative time
+Note:
+A strom and Ha gglund note that PID-type control dominates industrial loops.",lec5,topic_map
 L05S03,CTRL,5,Pid Control And Compensator Design,3,"Proportional Action Control effort proportional to current error Increasing Kp speeds response and reduces steady-state error Too high Kp causes overshoot, oscillation or instability Type 0 plants keep nonzero steady-state error with P control alone Note: P control acts like a spring pulling the output toward the reference.","Proportional Action
-• Control effort proportional to current error
-• Increasing Kp speeds response and reduces steady-state error
-• Too high Kp causes overshoot, oscillation or instability
-• Type 0 plants keep nonzero steady-state error with P control alone
-Note: P control acts like a spring pulling the output toward the reference.",lec5,topic_map
+Control effort proportional to current error
+Increasing Kp speeds response and reduces steady-state error
+Too high Kp causes overshoot, oscillation or instability
+Type 0 plants keep nonzero steady-state error with P control alone
+Note:
+P control acts like a spring pulling the output toward the reference.",lec5,topic_map
 L05S04,CTRL,5,Pid Control And Compensator Design,4,"Integral Action Accumulates past error Eliminates steady-state error for step references and constant disturbances Adds phase lag, which may reduce stability Integrator windup when actuator saturates Note: Integral action is needed in most regulation tasks for zero offset.","Integral Action
-• Accumulates past error
-• Eliminates steady-state error for step references and constant disturbances
-• Adds phase lag, which may reduce stability
-• Integrator windup when actuator saturates
-Note: Integral action is needed in most regulation tasks for zero offset.",lec5,topic_map
+Accumulates past error
+Eliminates steady-state error for step references and
+constant disturbances
+Adds phase lag, which may reduce stability
+Integrator windup when actuator saturates
+Note:
+Integral action is needed in most regulation tasks for zero offset.",lec5,topic_map
 L05S05,CTRL,5,Pid Control And Compensator Design,5,"Derivative Action Responds to rate of change of error, predicting future error Adds damping and phase lead Amplifies high-frequency noise Implemented with a filter: Kd s / (Tf s + 1) Note: A derivative filter time constant around Td/N with N about 5-20 is typical.","Derivative Action
-• Responds to rate of change of error, predicting future error
-• Adds damping and phase lead
-• Amplifies high-frequency noise
-• Implemented with a filter: Kd s / (Tf s + 1)
-Note: A derivative filter time constant around Td/N with N about 5-20 is typical.",lec5,topic_map
+Responds to rate of change of error, predicting future error
+Adds damping and phase lead
+Amplifies high-frequency noise
+Implemented with a filter: Kd s / (Tf s + 1)
+Note:
+A derivative filter time constant around Td/N with N about 5-20 is typical.",lec5,topic_map
 L05S06,CTRL,5,Pid Control And Compensator Design,6,Practical PID Modifications Derivative on measurement to avoid derivative kick from set point steps Set point weighting on proportional term Anti-windup: clamping or back-calculation Bump less transfer between manual and automatic modes Note: These modifications often matter more in practice than precise tuning values.,"Practical PID Modifications
-• Derivative on measurement to avoid derivative kick from set point steps
-• Set point weighting on proportional term
-• Anti-windup: clamping or back-calculation
-• Bump less transfer between manual and automatic modes
-Note: These modifications often matter more in practice than precise tuning values.",lec5,topic_map
+Derivative on measurement to avoid derivative kick from set point steps
+Set point weighting on proportional term
+Anti-windup: clamping or back-calculation
+Bump less transfer between manual and automatic modes
+Note:
+These modifications often matter more in practice than precise tuning values.",lec5,topic_map
 L05S07,CTRL,5,Pid Control And Compensator Design,7,"Ziegler-Nichols Ultimate Gain Method Increase P gain until sustained oscillation: ultimate gain Ku, period Pu Classical PID settings: Kp = 0.6 Ku, Ti = 0.5 Pu, Td = 0.125 Pu Gives aggressive response with roughly quarter-amplitude decay Requires driving the process to the stability limit Note: Ziegler and Nichols published their tuning rules in 1942.","Ziegler-Nichols Ultimate Gain Method
-• Increase P gain until sustained oscillation: ultimate gain Ku, period Pu
-• Classical PID settings: Kp = 0.6 Ku, Ti = 0.5 Pu, Td = 0.125 Pu
-• Gives aggressive response with roughly quarter-amplitude decay
-• Requires driving the process to the stability limit
-Note: Ziegler and Nichols published their tuning rules in 1942.",lec5,topic_map
+Increase P gain until sustained oscillation: ultimate gain Ku, period Pu
+Classical PID settings: Kp = 0.6 Ku, Ti = 0.5 Pu, Td = 0.125 Pu
+Gives aggressive response with roughly quarter-amplitude decay
+Requires driving the process to the stability limit
+Note:
+Ziegler and Nichols published their tuning rules in 1942.",lec5,topic_map
 L05S08,CTRL,5,Pid Control And Compensator Design,8,"Step Response (Reaction Curve) Methods Fit first-order plus dead time (FOPDT) model: K e^(-L s) / (T s + 1) Ziegler-Nichols open-loop rules from K, L, T Cohen-Coon and SIMC (Sko ge stad) rules Lambda tuning sets closed-loop time constant explicitly Note: SIMC rules are popular for robust tuning in process industries.","Step Response (Reaction Curve) Methods
-• Fit first-order plus dead time (FOPDT) model: K e^(-L s) / (T s + 1)
-• Ziegler-Nichols open-loop rules from K, L, T
-• Cohen-Coon and SIMC (Sko ge stad) rules
-• Lambda tuning sets closed-loop time constant explicitly
-Note: SIMC rules are popular for robust tuning in process industries.",lec5,topic_map
+Fit first-order plus dead time (FOPDT) model: K e^(-L
+s) / (T s + 1)
+Ziegler-Nichols open-loop rules from K, L, T
+Cohen-Coon and SIMC (Sko ge stad) rules
+Lambda tuning sets closed-loop time constant
+explicitly
+Note:
+SIMC rules are popular for robust tuning in process industries.",lec5,topic_map
 L05S09,CTRL,5,Pid Control And Compensator Design,9,"Model-Based and Automatic Tuning Pole placement for low-order models Internal Model Control (IMC) tuning Relay auto tuning finds Ku and Pu safely Optimization of performance indices (IAE, ITAE) with robustness constraints Note: Relay feedback by A strom and Ha gglund is widely used in commercial auto tuners.","Model-Based and Automatic Tuning
-• Pole placement for low-order models
-• Internal Model Control (IMC) tuning
-• Relay auto tuning finds Ku and Pu safely
-• Optimization of performance indices (IAE, ITAE) with robustness constraints
-Note: Relay feedback by A strom and Ha gglund is widely used in commercial auto tuners.",lec5,topic_map
+Pole placement for low-order models
+Internal Model Control (IMC) tuning
+Relay auto tuning finds Ku and Pu safely
+Optimization of performance indices (IAE, ITAE) with robustness constraints
+Note:
+Relay feedback by A strom and Ha gglund is widely used in commercial auto tuners.",lec5,topic_map
 L05S10,CTRL,5,Pid Control And Compensator Design,10,"Lead Com pens at or Design (Frequency Domain) C(s) = K (T s + 1) / (alpha T s + 1), alpha < 1 Maximum phase lead: sin(phi_max) = (1 - alpha) / (1 + alpha) Occurs at omega_max = 1 / (T sqrt(alpha)) Place omega_max at the new crossover frequency Note: Lead compensation increases phase margin and bandwidth.","Lead Com pens at or Design (Frequency Domain)
-• C(s) = K (T s + 1) / (alpha T s + 1), alpha < 1
-• Maximum phase lead: sin(phi_max) = (1 - alpha) / (1 + alpha)
-• Occurs at omega_max = 1 / (T sqrt(alpha))
-• Place omega_max at the new crossover frequency
-Note: Lead compensation increases phase margin and bandwidth.",lec5,topic_map
+C(s) = K (T s + 1) / (alpha T s + 1), alpha < 1
+Maximum phase lead: sin(phi_max) = (1 - alpha) / (1 + alpha)
+Occurs at omega_max = 1 / (T sqrt(alpha))
+Place omega_max at the new crossover frequency
+Note:
+Lead compensation increases phase margin and bandwidth.",lec5,topic_map
 L05S11,CTRL,5,Pid Control And Compensator Design,11,"Lag Com pens at or Design C(s) = (T s + 1) / (beta T s + 1), beta > 1 Increases low-frequency gain by factor beta Place corner frequencies well below crossover (about one decade) Improves steady-state accuracy with little effect on margins Note: Lag compensation is the frequency-domain counterpart of PI control.","Lag Com pens at or Design
-• C(s) = (T s + 1) / (beta T s + 1), beta > 1
-• Increases low-frequency gain by factor beta
-• Place corner frequencies well below crossover (about one decade)
-• Improves steady-state accuracy with little effect on margins
-Note: Lag compensation is the frequency-domain counterpart of PI control.",lec5,topic_map
+C(s) = (T s + 1) / (beta T s + 1), beta > 1
+Increases low-frequency gain by factor beta
+Place corner frequencies well below crossover (about one decade)
+Improves steady-state accuracy with little effect on margins
+Note:
+Lag compensation is the frequency-domain counterpart of PI control.",lec5,topic_map
 L05S12,CTRL,5,Pid Control And Compensator Design,12,"Lead-Lag and Cascade Control Lead-lag combines transient and steady-state improvements Cascade control: inner fast loop (e.g., current) and outer slow loop (e.g., speed, position) Inner loop bandwidth typically several times faster than outer loop Common in motor drives and process plants Note: Motor drives typically use current, velocity and position loops in cascade.","Lead-Lag and Cascade Control
-• Lead-lag combines transient and steady-state improvements
-• Cascade control: inner fast loop (e.g., current) and outer slow loop (e.g., speed, position)
-• Inner loop bandwidth typically several times faster than outer loop
-• Common in motor drives and process plants
-Note: Motor drives typically use current, velocity and position loops in cascade.",lec5,topic_map
+Lead-lag combines transient and steady-state improvements
+Cascade control: inner fast loop (e.g., current) and outer slow loop (e.g., speed, position)
+Inner loop bandwidth typically several times faster than outer loop
+Common in motor drives and process plants
+Note:
+Motor drives typically use current, velocity and position loops in cascade.",lec5,topic_map
 L05S13,CTRL,5,Pid Control And Compensator Design,13,Feed forward Control Uses reference or measured disturbance to act before error appears Ideal feed forward approximates inverse plant dynamics Combined with feedback for robustness Improves tracking in motion control Note: Feed forward does not affect stability since it is outside the feedback loop.,"Feed forward Control
-• Uses reference or measured disturbance to act before error appears
-• Ideal feed forward approximates inverse plant dynamics
-• Combined with feedback for robustness
-• Improves tracking in motion control
-Note: Feed forward does not affect stability since it is outside the feedback loop.",lec5,topic_map
+Uses reference or measured disturbance to act before error appears
+Ideal feed forward approximates inverse plant dynamics
+Combined with feedback for robustness
+Improves tracking in motion control
+Note:
+Feed forward does not affect stability since it is outside the feedback loop.",lec5,topic_map
 L05S14,CTRL,5,Pid Control And Compensator Design,14,Case Study: DC Motor Position Servo Plant: K / (s (tau s + 1)) PD or lead controller adds damping Integral added if load torque disturbances must be rejected Validate with step tests and disturbance tests Note: This case appears in nearly every mechatronics laboratory course.,"Case Study: DC Motor Position Servo
-• Plant: K / (s (tau s + 1))
-• PD or lead controller adds damping
-• Integral added if load torque disturbances must be rejected
-• Validate with step tests and disturbance tests
-Note: This case appears in nearly every mechatronics laboratory course.",lec5,topic_map
-L05S15,CTRL,5,Pid Control And Compensator Design,15,"Summary and Review Questions PID combines present, past and predicted error Tuning methods and practical modifications determine real-world performance Q1: Apply Ziegler-Nichols given Ku = 8 and Pu = 2 s Q2: Design a lead com pens at or to add 40 degrees of phase Note: Next lecture covers state-space methods. References: [1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010. [3] Franklin, G.F., Powell, J.D., Emami-Nae in i, A. Feedback Control of Dynamic Systems, 8th Ed. Pearson, 2019. [6] A strom, K.J., Ha gglund, T. Advanced PID Control. ISA, 2006.","Summary and Review Questions
-• PID combines present, past and predicted error
-• Tuning methods and practical modifications determine real-world performance
-• Q1: Apply Ziegler-Nichols given Ku = 8 and Pu = 2 s
-• Q2: Design a lead com pens at or to add 40 degrees of phase
-Note: Next lecture covers state-space methods.
+Plant: K / (s (tau s + 1))
+PD or lead controller adds damping
+Integral added if load torque disturbances must be rejected
+Validate with step tests and disturbance tests
+Note:
+This case appears in nearly every mechatronics laboratory course.",lec5,topic_map
+L05S15,CTRL,5,Pid Control And Compensator Design,15,"Summary and Review Questions PID combines present, past and predicted error Tuning methods and practical modifications determine real-world performance Q1: Apply Ziegler-Nichols given Ku = 8 and Pu = 2 s Q2: Design a lead com pens at or to add 40 degrees of phase References: [1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010. [2] Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019. [3] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021. Note: Next lecture covers state-space methods.","Summary and Review Questions
+PID combines present, past and predicted error
+Tuning methods and practical modifications determine real-world performance
+Q1: Apply Ziegler-Nichols given Ku = 8 and Pu = 2 s
+Q2: Design a lead com pens at or to add 40 degrees of phase
 References:
 [1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010.
-[3] Franklin, G.F., Powell, J.D., Emami-Nae in i, A. Feedback Control of Dynamic Systems, 8th Ed. Pearson, 2019.
-[6] A strom, K.J., Ha gglund, T. Advanced PID Control. ISA, 2006.",lec5,topic_map
+[2] Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019.
+[3] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021.
+Note:
+Next lecture covers state-space methods.",lec5,topic_map
 L06S01,CTRL,6,State Space Analysis And Design,1,"CONTROL SYSTEMS ENGINEERING | OF 7 State-Space Analysis and Design Lecture Overview and Objectives Represent systems in state-space form Analyze stability, control l ability and ob ser v ability Design state feedback by pole placement Design observers and introduce LQR Note: State-space methods handle multivariable systems and are the basis of modern control.","CONTROL SYSTEMS ENGINEERING | LECTURE 6 OF 7
 State-Space Analysis and Design
 Lecture Overview and Objectives
-• Represent systems in state-space form
-• Analyze stability, control l ability and ob ser v ability
-• Design state feedback by pole placement
-• Design observers and introduce LQR
-Note: State-space methods handle multivariable systems and are the basis of modern control.",lec6,topic_map
-L06S02,CTRL,6,State Space Analysis And Design,2,"State-Space Representation x' = A x + B u y = C x + D u x: state vector, u: inputs, y: outputs Same framework for single and multiple inputs and outputs Note: MIT 16.30 focuses on state-space design and analysis.","State-Space Representation
-• x' = A x + B u
-• y = C x + D u
-• x: state vector, u: inputs, y: outputs
-• Same framework for single and multiple inputs and outputs
-Note: MIT 16.30 focuses on state-space design and analysis.",lec6,topic_map
+Represent systems in state-space form
+Analyze stability, control l ability and ob ser v ability
+Design state feedback by pole placement
+Design observers and introduce LQR
+Note:
+State-space methods handle multivariable systems and are the basis of modern control.",lec6,topic_map
+L06S02,CTRL,6,State Space Analysis And Design,2,"State-Space Representation x' = A x + B u y=Cx+Du x: state vector, u: inputs, y: outputs Same framework for single and multiple inputs and outputs Note: MIT 16.30 focuses on state-space design and analysis.","State-Space Representation
+x' = A x + B u
+y=Cx+Du
+x: state vector, u: inputs, y: outputs
+Same framework for single and multiple inputs and outputs
+Note:
+MIT 16.30 focuses on state-space design and analysis.",lec6,topic_map
 L06S03,CTRL,6,State Space Analysis And Design,3,"From Differential Equations to State Space Choose states as energy-storing variables (positions, velocities, currents) Example mass-spring-damper: x1 = position, x2 = velocity A = [0 1; -k/m -c/m], B = [0; 1/m] State choice is not unique; similarity transforms relate realization s Note: Physical states make models easier to interpret and to measure.","From Differential Equations to State Space
-• Choose states as energy-storing variables (positions, velocities, currents)
-• Example mass-spring-damper: x1 = position, x2 = velocity
-• A = [0 1; -k/m -c/m], B = [0; 1/m]
-• State choice is not unique; similarity transforms relate realization s
-Note: Physical states make models easier to interpret and to measure.",lec6,topic_map
+Choose states as energy-storing variables (positions, velocities, currents)
+Example mass-spring-damper: x1 = position, x2 = velocity
+A = [0 1; -k/m -c/m], B = [0; 1/m]
+State choice is not unique; similarity transforms relate realization s
+Note:
+Physical states make models easier to interpret and to measure.",lec6,topic_map
 L06S04,CTRL,6,State Space Analysis And Design,4,"Relation to Transfer Functions G(s) = C (s I - A)^-1 B + D Poles of G(s) are eigenvalues of A (unless cancelled) Canonical forms: controllable and observable canonical forms Minimal realization has no uncontrollable or unobservable modes Note: Software converts between ss and tf, but cancellations can hide unstable modes.","Relation to Transfer Functions
-• G(s) = C (s I - A)^-1 B + D
-• Poles of G(s) are eigenvalues of A (unless cancelled)
-• Canonical forms: controllable and observable canonical forms
-• Minimal realization has no uncontrollable or unobservable modes
-Note: Software converts between ss and tf, but cancellations can hide unstable modes.",lec6,topic_map
+G(s) = C (s I - A)^-1 B + D
+Poles of G(s) are eigenvalues of A (unless cancelled)
+Canonical forms: controllable and observable canonical forms
+Minimal realization has no uncontrollable or unobservable modes
+Note:
+Software converts between ss and tf, but cancellations can hide unstable modes.",lec6,topic_map
 L06S05,CTRL,6,State Space Analysis And Design,5,Solution of State Equations x(t) = e^(At) x(0) + integral of e^(A(t - tau)) B u(tau) dtau e^(At) is the state transition matrix Stability: all eigenvalues of A have negative real parts Modal decomposition using ei gen vectors Note: Eigenvalues determine the speed and oscillation of each mode.,"Solution of State Equations
-• x(t) = e^(At) x(0) + integral of e^(A(t - tau)) B u(tau) dtau
-• e^(At) is the state transition matrix
-• Stability: all eigenvalues of A have negative real parts
-• Modal decomposition using ei gen vectors
-Note: Eigenvalues determine the speed and oscillation of each mode.",lec6,topic_map
+x(t) = e^(At) x(0) + integral of e^(A(t - tau)) B u(tau) dtau
+e^(At) is the state transition matrix
+Stability: all eigenvalues of A have negative real parts
+Modal decomposition using ei gen vectors
+Note:
+Eigenvalues determine the speed and oscillation of each mode.",lec6,topic_map
 L06S06,CTRL,6,State Space Analysis And Design,6,Control l ability System controllable if any state can be reached with suitable input Control l ability matrix: Wc = [B AB A^2B ... A^(n-1)B] Controllable if rank(Wc) = n Required for arbitrary pole placement by state feedback Note: Uncontrollable stable modes are acceptable; uncontrollable unstable modes are not.,"Control l ability
-• System controllable if any state can be reached with suitable input
-• Control l ability matrix: Wc = [B AB A^2B ... A^(n-1)B]
-• Controllable if rank(Wc) = n
-• Required for arbitrary pole placement by state feedback
-Note: Uncontrollable stable modes are acceptable; uncontrollable unstable modes are not.",lec6,topic_map
+System controllable if any state can be reached with suitable input
+Control l ability matrix: Wc = [B AB A^2B ... A^(n-1)B]
+Controllable if rank(Wc) = n
+Required for arbitrary pole placement by state feedback
+Note:
+Uncontrollable stable modes are acceptable; uncontrollable unstable modes are not.",lec6,topic_map
 L06S07,CTRL,6,State Space Analysis And Design,7,"Ob ser v ability System observable if initial state can be determined from output measurements Ob ser v ability matrix: Wo = [C; CA; ...; CA^(n-1)] Observable if rank(Wo) = n Duality: (A, C) observable iff (A^T, C^T) controllable Note: Ob ser v ability is required to estimate all states with an observer.","Ob ser v ability
-• System observable if initial state can be determined from output measurements
-• Ob ser v ability matrix: Wo = [C; CA; ...; CA^(n-1)]
-• Observable if rank(Wo) = n
-• Duality: (A, C) observable iff (A^T, C^T) controllable
-Note: Ob ser v ability is required to estimate all states with an observer.",lec6,topic_map
+System observable if initial state can be determined from output measurements
+Ob ser v ability matrix: Wo = [C; CA; ...; CA^(n-1)]
+Observable if rank(Wo) = n
+Duality: (A, C) observable iff (A^T, C^T) controllable
+Note:
+Ob ser v ability is required to estimate all states with an observer.",lec6,topic_map
 L06S08,CTRL,6,State Space Analysis And Design,8,State Feedback and Pole Placement Control law: u = -K x + N r Closed-loop dynamics: x' = (A - B K) x + B N r Choose K to place eigenvalues of A - BK at desired locations Ackermann's formula for single-input systems Note: Desired pole locations come from time-domain specifications such as zeta and wn.,"State Feedback and Pole Placement
-• Control law: u = -K x + N r
-• Closed-loop dynamics: x' = (A - B K) x + B N r
-• Choose K to place eigenvalues of A - BK at desired locations
-• Ackermann's formula for single-input systems
-Note: Desired pole locations come from time-domain specifications such as zeta and wn.",lec6,topic_map
+Control law: u = -K x + N r
+Closed-loop dynamics: x' = (A - B K) x + B N r
+Choose K to place eigenvalues of A - BK at desired locations
+Ackermann's formula for single-input systems
+Note:
+Desired pole locations come from time-domain specifications such as zeta and wn.",lec6,topic_map
 L06S09,CTRL,6,State Space Analysis And Design,9,Reference Tracking Scale N chosen for unit DC gain Integral action by augmenting state with integral of error Augmented system: x_i' = r - y Provides robustness to constant disturbances Note: Integral augmentation is the state-space equivalent of PI control.,"Reference Tracking
-• Scale N chosen for unit DC gain
-• Integral action by augmenting state with integral of error
-• Augmented system: x_i' = r - y
-• Provides robustness to constant disturbances
-Note: Integral augmentation is the state-space equivalent of PI control.",lec6,topic_map
+Scale N chosen for unit DC gain
+Integral action by augmenting state with integral of error
+Augmented system: x_i' = r - y
+Provides robustness to constant disturbances
+Note:
+Integral augmentation is the state-space equivalent of PI control.",lec6,topic_map
 L06S10,CTRL,6,State Space Analysis And Design,10,State Observers (Lu en berger) Estimate: x_hat' = A x_hat + B u + L (y - C x_hat) Error dynamics: e' = (A - L C) e Choose L to place observer poles faster than controller poles (roughly 2-5 times) Observer can be designed by duality with pole placement Note: Observers provide estimates of un measured states like velocity from position measurements.,"State Observers (Lu en berger)
-• Estimate: x_hat' = A x_hat + B u + L (y - C x_hat)
-• Error dynamics: e' = (A - L C) e
-• Choose L to place observer poles faster than controller poles (roughly 2-5 times)
-• Observer can be designed by duality with pole placement
-Note: Observers provide estimates of un measured states like velocity from position measurements.",lec6,topic_map
+Estimate: x_hat' = A x_hat + B u + L (y - C x_hat)
+Error dynamics: e' = (A - L C) e
+Choose L to place observer poles faster than
+controller poles (roughly 2-5 times)
+Observer can be designed by duality with pole
+placement
+Note:
+Observers provide estimates of un measured states like velocity from position measurements.",lec6,topic_map
 L06S11,CTRL,6,State Space Analysis And Design,11,Separation Principle Controller and observer can be designed independently Closed-loop eigenvalues = eig(A - BK) together with eig(A - LC) Combined system is called a dynamic output feedback com pens at or Robustness is not guaranteed automatically Note: Doyle's 1978 work showed LQG controllers can have arbitrarily small robustness margins.,"Separation Principle
-• Controller and observer can be designed independently
-• Closed-loop eigenvalues = eig(A - BK) together with eig(A - LC)
-• Combined system is called a dynamic output feedback com pens at or
-• Robustness is not guaranteed automatically
-Note: Doyle's 1978 work showed LQG controllers can have arbitrarily small robustness margins.",lec6,topic_map
+Controller and observer can be designed independently
+Closed-loop eigenvalues = eig(A - BK) together with eig(A - LC)
+Combined system is called a dynamic output feedback com pens at or
+Robustness is not guaranteed automatically
+Note:
+Doyle's 1978 work showed LQG controllers can have arbitrarily small robustness margins.",lec6,topic_map
 L06S12,CTRL,6,State Space Analysis And Design,12,Linear Quadratic Regulator (LQR) Minimize J = integral of (x^T Q x + u^T R u) dt Solution: u = -K x with K = R^-1 B^T P P solves the algebraic Ric cat i equation: A^T P + P A - P B R^-1 B^T P + Q = 0 Q and R trade state error against control effort Note: LQR guarantees at least 60 degrees phase margin and infinite gain margin for single-input systems with full state feedback.,"Linear Quadratic Regulator (LQR)
-• Minimize J = integral of (x^T Q x + u^T R u) dt
-• Solution: u = -K x with K = R^-1 B^T P
-• P solves the algebraic Ric cat i equation: A^T P + P A - P B R^-1 B^T P + Q = 0
-• Q and R trade state error against control effort
-Note: LQR guarantees at least 60 degrees phase margin and infinite gain margin for single-input systems with full state feedback.",lec6,topic_map
+Minimize J = integral of (x^T Q x + u^T R u) dt
+Solution: u = -K x with K = R^-1 B^T P
+P solves the algebraic Ric cat i equation: A^T P + P A - P B R^-1 B^T P + Q = 0
+Q and R trade state error against control effort
+Note:
+LQR guarantees at least 60 degrees phase margin and infinite gain margin for single-input systems with full state feedback.",lec6,topic_map
 L06S13,CTRL,6,State Space Analysis And Design,13,Kalman Filter as Optimal Observer Observer gain chosen optimal ly given process and measurement noise co variances Combined with LQR gives LQG control Steady-state gain from a dual Ric cat i equation Widely used in navigation and robotics Note: The Kalman filter is the stochastic counterpart of LQR by duality.,"Kalman Filter as Optimal Observer
-• Observer gain chosen optimal ly given process and measurement noise co variances
-• Combined with LQR gives LQG control
-• Steady-state gain from a dual Ric cat i equation
-• Widely used in navigation and robotics
-Note: The Kalman filter is the stochastic counterpart of LQR by duality.",lec6,topic_map
+Observer gain chosen optimal ly given process and measurement noise co variances
+Combined with LQR gives LQG control
+Steady-state gain from a dual Ric cat i equation
+Widely used in navigation and robotics
+Note:
+The Kalman filter is the stochastic counterpart of LQR by duality.",lec6,topic_map
 L06S14,CTRL,6,State Space Analysis And Design,14,"Example: Inverted Pendulum on a Cart Four states: cart position, cart velocity, pendulum angle, angular velocity Linear i zed model is unstable but controllable LQR stabilizes the pendulum upright Observer estimates velocities from position and angle encoders Note: The inverted pendulum is a classic benchmark for state-space control.","Example: Inverted Pendulum on a Cart
-• Four states: cart position, cart velocity, pendulum angle, angular velocity
-• Linear i zed model is unstable but controllable
-• LQR stabilizes the pendulum upright
-• Observer estimates velocities from position and angle encoders
-Note: The inverted pendulum is a classic benchmark for state-space control.",lec6,topic_map
-L06S15,CTRL,6,State Space Analysis And Design,15,"Summary and Review Questions State-space models describe internal dynamics of MIMO systems Control l ability and ob ser v ability enable pole placement and observers Q1: Check control l ability of a given (A, B) pair Q2: Compute K for desired closed-loop poles of a double integrator Note: Final lecture covers digital implementation of controllers. References: [1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010. [4] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021. [5] MIT Open Course Ware 16.30 Feedback Control Systems (Fall 2010), J. How and E. F razz oli. https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/","Summary and Review Questions
-• State-space models describe internal dynamics of MIMO systems
-• Control l ability and ob ser v ability enable pole placement and observers
-• Q1: Check control l ability of a given (A, B) pair
-• Q2: Compute K for desired closed-loop poles of a double integrator
-Note: Final lecture covers digital implementation of controllers.
+Four states: cart position, cart velocity, pendulum
+angle, angular velocity
+Linear i zed model is unstable but controllable
+LQR stabilizes the pendulum upright
+Observer estimates velocities from position and
+angle encoders
+Note:
+The inverted pendulum is a classic benchmark for state-space control.",lec6,topic_map
+L06S15,CTRL,6,State Space Analysis And Design,15,"Summary and Review Questions State-space models describe internal dynamics of MIMO systems Control l ability and ob ser v ability enable pole placement and observers Q1: Check control l ability of a given (A, B) pair Q2: Compute K for desired closed-loop poles of a double integrator References: [1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010. [2] Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019. [3] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021. Note: Final lecture covers digital implementation of controllers.","Summary and Review Questions
+State-space models describe internal dynamics of MIMO systems
+Control l ability and ob ser v ability enable pole placement and observers
+Q1: Check control l ability of a given (A, B) pair
+Q2: Compute K for desired closed-loop poles of a double integrator
 References:
 [1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010.
-[4] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021.
-[5] MIT Open Course Ware 16.30 Feedback Control Systems (Fall 2010), J. How and E. F razz oli. https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/",lec6,topic_map
+[2] Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019.
+[3] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021.
+Note:
+Final lecture covers digital implementation of controllers.",lec6,topic_map
 L07S01,CTRL,7,Digital Control And Practical Implementation,1,"CONTROL SYSTEMS ENGINEERING | OF 7 Digital Control and Practical Implementation Lecture Overview and Objectives Explain sampling, quantization and aliasing Introduce the z-transform and discrete transfer functions Disc ret ize continuous controllers Address practical issues: saturation, windup, noise and timing Note: Nearly all modern controllers run on digital processors.","CONTROL SYSTEMS ENGINEERING | LECTURE 7 OF 7
 Digital Control and Practical Implementation
 Lecture Overview and Objectives
-• Explain sampling, quantization and aliasing
-• Introduce the z-transform and discrete transfer functions
-• Disc ret ize continuous controllers
-• Address practical issues: saturation, windup, noise and timing
-Note: Nearly all modern controllers run on digital processors.",lec7,topic_map
+Explain sampling, quantization and aliasing
+Introduce the z-transform and discrete transfer functions
+Disc ret ize continuous controllers
+Address practical issues: saturation, windup, noise and timing
+Note:
+Nearly all modern controllers run on digital processors.",lec7,topic_map
 L07S02,CTRL,7,Digital Control And Practical Implementation,2,"Digital Control Loop Structure Sensor signal sampled by ADC at period T Controller algorithm computes control output in software DAC or PWM drives the actuator, often with zero-order hold Computation delay adds latency to the loop Note: The zero-order hold introduces an effective delay of about T/2.","Digital Control Loop Structure
-• Sensor signal sampled by ADC at period T
-• Controller algorithm computes control output in software
-• DAC or PWM drives the actuator, often with zero-order hold
-• Computation delay adds latency to the loop
-Note: The zero-order hold introduces an effective delay of about T/2.",lec7,topic_map
+Sensor signal sampled by ADC at period T
+Controller algorithm computes control output in
+software
+DAC or PWM drives the actuator, often with
+zero-order hold
+Computation delay adds latency to the loop
+Note:
+The zero-order hold introduces an effective delay of about T/2.",lec7,topic_map
 L07S03,CTRL,7,Digital Control And Practical Implementation,3,Sampling and Aliasing Ny qui st-Shannon: sample faster than twice the highest frequency of interest Frequencies above fs/2 fold into lower frequencies (aliasing) Anti-aliasing analog filters before ADC Rule of thumb: sample 10-30 times the closed-loop bandwidth Note: Aliased noise cannot be removed after sampling.,"Sampling and Aliasing
-• Ny qui st-Shannon: sample faster than twice the highest frequency of interest
-• Frequencies above fs/2 fold into lower frequencies (aliasing)
-• Anti-aliasing analog filters before ADC
-• Rule of thumb: sample 10-30 times the closed-loop bandwidth
-Note: Aliased noise cannot be removed after sampling.",lec7,topic_map
+Ny qui st-Shannon: sample faster than twice the
+highest frequency of interest
+Frequencies above fs/2 fold into lower frequencies
+(aliasing)
+Anti-aliasing analog filters before ADC
+Rule of thumb: sample 10-30 times the closed-loop
+bandwidth
+Note:
+Aliased noise cannot be removed after sampling.",lec7,topic_map
 L07S04,CTRL,7,Digital Control And Practical Implementation,4,Quantization ADC resolution: n bits give 2^n levels Quantization step = full-scale range / 2^n Causes limit cycles and noise in control loops Encoder resolution limits position control precision Note: A 12-bit ADC over 0-3.3 V gives a step of about 0.8 mV.,"Quantization
-• ADC resolution: n bits give 2^n levels
-• Quantization step = full-scale range / 2^n
-• Causes limit cycles and noise in control loops
-• Encoder resolution limits position control precision
-Note: A 12-bit ADC over 0-3.3 V gives a step of about 0.8 mV.",lec7,topic_map
+ADC resolution: n bits give 2^n levels
+Quantization step = full-scale range / 2^n
+Causes limit cycles and noise in control loops
+Encoder resolution limits position control precision
+Note:
+A 12-bit ADC over 0-3.3 V gives a step of about 0.8 mV.",lec7,topic_map
 L07S05,CTRL,7,Digital Control And Practical Implementation,5,Z-Transform X(z) = sum over k of x[k] z^(-k) z = e^(sT) maps s-plane to z-plane Left half s-plane maps inside the unit circle Delay of one sample corresponds to z^-1 Note: Discrete-time stability requires all poles inside the unit circle.,"Z-Transform
-• X(z) = sum over k of x[k] z^(-k)
-• z = e^(sT) maps s-plane to z-plane
-• Left half s-plane maps inside the unit circle
-• Delay of one sample corresponds to z^-1
-Note: Discrete-time stability requires all poles inside the unit circle.",lec7,topic_map
+X(z) = sum over k of x[k] z^(-k)
+z = e^(sT) maps s-plane to z-plane
+Left half s-plane maps inside the unit circle
+Delay of one sample corresponds to z^-1
+Note:
+Discrete-time stability requires all poles inside the unit circle.",lec7,topic_map
 L07S06,CTRL,7,Digital Control And Practical Implementation,6,Difference Equations Discrete systems described by y[k] = a1 y[k-1] + ... + b0 u[k] + b1 u[k-1] + ... Directly implementable in code Transfer function H(z) = Y(z) / U(z) Initial conditions stored in software state variables Note: Difference equations are what actually run inside the microcontroller.,"Difference Equations
-• Discrete systems described by y[k] = a1 y[k-1] + ... + b0 u[k] + b1 u[k-1] + ...
-• Directly implementable in code
-• Transfer function H(z) = Y(z) / U(z)
-• Initial conditions stored in software state variables
-Note: Difference equations are what actually run inside the microcontroller.",lec7,topic_map
+Discrete systems described by y[k] = a1 y[k-1] + ... + b0 u[k] + b1 u[k-1] + ...
+Directly implementable in code
+Transfer function H(z) = Y(z) / U(z)
+Initial conditions stored in software state variables
+Note:
+Difference equations are what actually run inside the microcontroller.",lec7,topic_map
 L07S07,CTRL,7,Digital Control And Practical Implementation,7,Pole Mapping Between s and z Planes Continuous pole s maps to discrete pole z = e^(sT) Constant settling time corresponds to circles of constant radius in the z-plane Constant damping ratio maps to logarithmic spirals Poles near z = 1 are slow; poles near the origin are fast (deadbeat at z = 0) Note: Designing directly in the z-plane lets engineers place discrete poles to meet time-domain specifications.,"Pole Mapping Between s and z Planes
-• Continuous pole s maps to discrete pole z = e^(sT)
-• Constant settling time corresponds to circles of constant radius in the z-plane
-• Constant damping ratio maps to logarithmic spirals
-• Poles near z = 1 are slow; poles near the origin are fast (deadbeat at z = 0)
-Note: Designing directly in the z-plane lets engineers place discrete poles to meet time-domain specifications.",lec7,topic_map
+Continuous pole s maps to discrete pole z = e^(sT)
+Constant settling time corresponds to circles of constant radius in the z-plane
+Constant damping ratio maps to logarithmic spirals
+Poles near z = 1 are slow; poles near the origin are fast (deadbeat at z = 0)
+Note:
+Designing directly in the z-plane lets engineers place discrete poles to meet time-domain specifications.",lec7,topic_map
 L07S08,CTRL,7,Digital Control And Practical Implementation,8,Disc ret iz ation Methods Forward Euler: s -> (z - 1) / T Backward Euler: s -> (z - 1) / (z T) Tus tin (bi linear): s -> (2/T)(z - 1)/(z + 1) Zero-order hold equivalent and matched pole-zero methods Note: Tus tin preserves stability and is widely used for disc ret i zing controllers.,"Disc ret iz ation Methods
-• Forward Euler: s -> (z - 1) / T
-• Backward Euler: s -> (z - 1) / (z T)
-• Tus tin (bi linear): s -> (2/T)(z - 1)/(z + 1)
-• Zero-order hold equivalent and matched pole-zero methods
-Note: Tus tin preserves stability and is widely used for disc ret i zing controllers.",lec7,topic_map
+Forward Euler: s -> (z - 1) / T
+Backward Euler: s -> (z - 1) / (z T)
+Tus tin (bi linear): s -> (2/T)(z - 1)/(z + 1)
+Zero-order hold equivalent and matched pole-zero methods
+Note:
+Tus tin preserves stability and is widely used for disc ret i zing controllers.",lec7,topic_map
 L07S09,CTRL,7,Digital Control And Practical Implementation,9,"Discrete PID Implementation Position form computes u[k] directly from P, I and D terms Velocity (incremental) form computes delta u[k], naturally avoids windup issues Integral via rectangular or trapezoidal summation Derivative via filtered backward difference Note: The incremental form is convenient when the actuator itself integrates commands.","Discrete PID Implementation
-• Position form computes u[k] directly from P, I and D terms
-• Velocity (incremental) form computes delta u[k], naturally avoids windup issues
-• Integral via rectangular or trapezoidal summation
-• Derivative via filtered backward difference
-Note: The incremental form is convenient when the actuator itself integrates commands.",lec7,topic_map
+Position form computes u[k] directly from P, I and D terms
+Velocity (incremental) form computes delta u[k], naturally avoids windup issues
+Integral via rectangular or trapezoidal summation
+Derivative via filtered backward difference
+Note:
+The incremental form is convenient when the actuator itself integrates commands.",lec7,topic_map
 L07S10,CTRL,7,Digital Control And Practical Implementation,10,"Actuator Saturation and Anti-Windup Real actuators have limits on output and rate Integrator keeps growing during saturation, causing large overshoot Clamping: stop integration when output saturates Back-calculation: feed back difference between commanded and saturated output Note: Anti-windup is essential in any practical PI or PID implementation.","Actuator Saturation and Anti-Windup
-• Real actuators have limits on output and rate
-• Integrator keeps growing during saturation, causing large overshoot
-• Clamping: stop integration when output saturates
-• Back-calculation: feed back difference between commanded and saturated output
-Note: Anti-windup is essential in any practical PI or PID implementation.",lec7,topic_map
+Real actuators have limits on output and rate
+Integrator keeps growing during saturation, causing
+large overshoot
+Clamping: stop integration when output saturates
+Back-calculation: feed back difference between
+commanded and saturated output
+Note:
+Anti-windup is essential in any practical PI or PID implementation.",lec7,topic_map
 L07S11,CTRL,7,Digital Control And Practical Implementation,11,Timing and Real-Time Execution Fixed sampling period using timer interrupts J it ter in sampling degrades performance Execution time must fit within the sampling period Real-time operating systems manage multiple control tasks Note: Measuring worst-case execution time is part of verifying embedded controllers.,"Timing and Real-Time Execution
-• Fixed sampling period using timer interrupts
-• J it ter in sampling degrades performance
-• Execution time must fit within the sampling period
-• Real-time operating systems manage multiple control tasks
-Note: Measuring worst-case execution time is part of verifying embedded controllers.",lec7,topic_map
+Fixed sampling period using timer interrupts
+J it ter in sampling degrades performance
+Execution time must fit within the sampling period
+Real-time operating systems manage multiple control tasks
+Note:
+Measuring worst-case execution time is part of verifying embedded controllers.",lec7,topic_map
 L07S12,CTRL,7,Digital Control And Practical Implementation,12,Fixed-Point Implementation Microcontrollers without floating-point units use integer arithmetic Scaling (Q-format) represents fractional numbers Overflow and rounding must be handled carefully Many modern MCUs include single-precision FPUs Note: Q15 format stores numbers in the range -1 to just under 1 with 15 fractional bits.,"Fixed-Point Implementation
-• Microcontrollers without floating-point units use integer arithmetic
-• Scaling (Q-format) represents fractional numbers
-• Overflow and rounding must be handled carefully
-• Many modern MCUs include single-precision FPUs
-Note: Q15 format stores numbers in the range -1 to just under 1 with 15 fractional bits.",lec7,topic_map
+Microcontrollers without floating-point units use integer arithmetic
+Scaling (Q-format) represents fractional numbers
+Overflow and rounding must be handled carefully
+Many modern MCUs include single-precision FPUs
+Note:
+Q15 format stores numbers in the range -1 to just under 1 with 15 fractional bits.",lec7,topic_map
 L07S13,CTRL,7,Digital Control And Practical Implementation,13,"Noise and Filtering Measurement noise amplified by high controller gains and derivative action Digital low-pass filters (IIR, FIR, moving average) Filters add phase lag that reduces margins Sensor fusion and observers provide cleaner estimates Note: Filter design must be considered together with loop stability.","Noise and Filtering
-• Measurement noise amplified by high controller gains and derivative action
-• Digital low-pass filters (IIR, FIR, moving average)
-• Filters add phase lag that reduces margins
-• Sensor fusion and observers provide cleaner estimates
-Note: Filter design must be considered together with loop stability.",lec7,topic_map
+Measurement noise amplified by high controller gains and derivative action
+Digital low-pass filters (IIR, FIR, moving average)
+Filters add phase lag that reduces margins
+Sensor fusion and observers provide cleaner estimates
+Note:
+Filter design must be considered together with loop stability.",lec7,topic_map
 L07S14,CTRL,7,Digital Control And Practical Implementation,14,"Hardware-in-the-Loop Testing Real controller hardware connected to a real-time plant simulation Tests timing, I/O and fault handling safely Automatic code generation from S imu link models Bridge between simulation and physical prototype Note: HIL testing is standard in automotive and aerospace control development.","Hardware-in-the-Loop Testing
-• Real controller hardware connected to a real-time plant simulation
-• Tests timing, I/O and fault handling safely
-• Automatic code generation from S imu link models
-• Bridge between simulation and physical prototype
-Note: HIL testing is standard in automotive and aerospace control development.",lec7,topic_map
-L07S15,CTRL,7,Digital Control And Practical Implementation,15,"Summary and Review Questions Sampling rate, quantization and delay affect digital control performance Disc ret iz ation and anti-windup are key implementation steps Q1: Disc ret ize C(s) = (s + 2)/(s + 10) using Tus tin with T = 0.01 s Q2: Explain back-calculation anti-windup Note: This completes the control systems course. References: [4] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021. [6] A strom, K.J., Ha gglund, T. Advanced PID Control. ISA, 2006. [7] Franklin, G.F., Powell, J.D., Workman, M.L. Digital Control of Dynamic Systems, 3rd Ed. Addison-Wesley, 1998.","Summary and Review Questions
-• Sampling rate, quantization and delay affect digital control performance
-• Disc ret iz ation and anti-windup are key implementation steps
-• Q1: Disc ret ize C(s) = (s + 2)/(s + 10) using Tus tin with T = 0.01 s
-• Q2: Explain back-calculation anti-windup
-Note: This completes the control systems course.
+Real controller hardware connected to a real-time plant simulation
+Tests timing, I/O and fault handling safely
+Automatic code generation from S imu link models
+Bridge between simulation and physical prototype
+Note:
+HIL testing is standard in automotive and aerospace control development.",lec7,topic_map
+L07S15,CTRL,7,Digital Control And Practical Implementation,15,"Summary and Review Questions Sampling rate, quantization and delay affect digital control performance Disc ret iz ation and anti-windup are key implementation steps Q1: Disc ret ize C(s) = (s + 2)/(s + 10) using Tus tin with T = 0.01 s Q2: Explain back-calculation anti-windup References: [1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010. [2] Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019. [3] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021. Note: This completes the control systems course.","Summary and Review Questions
+Sampling rate, quantization and delay affect digital control performance
+Disc ret iz ation and anti-windup are key implementation steps
+Q1: Disc ret ize C(s) = (s + 2)/(s + 10) using Tus tin with T = 0.01 s
+Q2: Explain back-calculation anti-windup
 References:
-[4] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021.
-[6] A strom, K.J., Ha gglund, T. Advanced PID Control. ISA, 2006.
-[7] Franklin, G.F., Powell, J.D., Workman, M.L. Digital Control of Dynamic Systems, 3rd Ed. Addison-Wesley, 1998.",lec7,topic_map
+[1] Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010.
+[2] Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019.
+[3] A strom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021.
+Note:
+This completes the control systems course.",lec7,topic_map

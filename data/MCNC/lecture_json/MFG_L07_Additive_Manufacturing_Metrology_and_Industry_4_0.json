@@ -1,0 +1,217 @@
+{
+  "subject": "Manufacturing Processes and CNC",
+  "lecture_number": 7,
+  "lecture_title": "Additive Manufacturing, Metrology and Industry 4.0",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Describe additive manufacturing processes",
+        "Compare additive and subtractive manufacturing",
+        "Introduce dimensional metrology and inspection",
+        "Explore Industry 4.0 and digital manufacturing"
+      ],
+      "note": "Digital manufacturing integrates design, production and data.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Additive Manufacturing Principles",
+      "bullets": [
+        "Build parts layer by layer from digital models",
+        "STL or 3MF model sliced into layers",
+        "Complex geometry at no extra cost",
+        "Ideal for prototypes and customized parts"
+      ],
+      "note": "Complexity is free in additive manufacturing.",
+      "equations": [],
+      "figure": "chain | CAD model > STL / 3MF export > Slicing into layers > Layer-by-layer build > Post-processing"
+    },
+    {
+      "slide_number": 3,
+      "title": "AM Process Categories (ISO/ASTM 52900)",
+      "bullets": [
+        "Material extrusion (FDM/FFF)",
+        "Vat photopolymerization (SLA, DLP)",
+        "Powder bed fusion (SLS, SLM/DMLS)",
+        "Material jetting, binder jetting, DED, sheet lamination"
+      ],
+      "note": "Dental labs use SLA/DLP resins and metal SLM.",
+      "equations": [],
+      "figure": "chain | Material extrusion (FDM) > Vat photopolymerization (SLA) > Powder bed fusion (SLS / SLM) > Binder / material jetting > DED"
+    },
+    {
+      "slide_number": 4,
+      "title": "FDM / FFF Printing",
+      "bullets": [
+        "Thermoplastic filament extruded through heated nozzle",
+        "Layer height 0.1-0.3 mm",
+        "Anisotropic strength (weak between layers)",
+        "Low cost; G-code controlled like CNC"
+      ],
+      "note": "Desktop 3D printers are CNC machines with an extruder.",
+      "equations": [
+        "t_{print}\\approx\\frac{V}{w\\,h\\,v}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "SLA/DLP and Powder Bed Fusion",
+      "bullets": [
+        "SLA: laser cures liquid resin, high resolution",
+        "DLP: projector cures whole layer at once",
+        "SLS: laser sinters polymer powder, no supports needed",
+        "SLM: laser melts metal powder for dense metal parts"
+      ],
+      "note": "Metal AM produces titanium implants and frameworks.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Additive vs Subtractive Manufacturing",
+      "bullets": [
+        "AM: complex shapes, low volume, less material waste",
+        "Machining: better accuracy and finish, broader materials",
+        "Hybrid machines combine both",
+        "Choose by geometry, volume, material and tolerance"
+      ],
+      "note": "AM wins when complexity is high.",
+      "equations": [],
+      "figure": "plot | Cost per part vs complexity (illustrative) | part complexity (relative) | cost per part (relative) | 1,10 | 2+0.4*x**1.8 ; CNC machining | 8+0.2*x ; additive manufacturing"
+    },
+    {
+      "slide_number": 7,
+      "title": "Dimensional Metrology",
+      "bullets": [
+        "Calipers, micrometers and height gauges",
+        "Coordinate measuring machines (CMM)",
+        "Optical and laser scanners",
+        "Measurement uncertainty and calibration traceability"
+      ],
+      "note": "Measurement must be ten times more precise than the tolerance.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Measurement Uncertainty and Gauge R&R",
+      "bullets": [
+        "Repeatability and reproducibility studies",
+        "Gauge R&R < 10% of tolerance is acceptable",
+        "Calibration chain to national standards",
+        "Environmental control (20 °C reference temperature)"
+      ],
+      "note": "ISO 1 sets 20 °C as the reference temperature for length measurement.",
+      "equations": [
+        "\\%GRR=\\frac{6\\sigma_{GRR}}{USL-LSL}\\times100\\%"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Statistical Process Control",
+      "bullets": [
+        "Control charts monitor process stability",
+        "X-bar and R charts",
+        "Control limits at ± 3 sigma",
+        "Detect special causes before defects occur"
+      ],
+      "note": "Trends signal tool wear before parts go out of tolerance.",
+      "equations": [],
+      "figure": "plot | X-bar control chart | sample number | deviation from 10.000 mm (µm) | 1,25 | 4*sin(1.7*x)+2*cos(3.1*x)+where(x>20,6*(x-20)/5,0) ; sample means (drift after 20) | 12+0*x ; UCL | 0*x ; center line | -12+0*x ; LCL"
+    },
+    {
+      "slide_number": 10,
+      "title": "Industry 4.0",
+      "bullets": [
+        "Cyber-physical production systems",
+        "IIoT sensors and connectivity (OPC UA, MQTT)",
+        "Big data, AI and cloud analytics",
+        "Flexible, customized and autonomous production"
+      ],
+      "note": "Data turns machines into self-optimizing systems.",
+      "equations": [],
+      "figure": "chain | Machines + sensors > Edge / IIoT connectivity > Cloud data platform > Analytics / AI > Decisions back to production"
+    },
+    {
+      "slide_number": 11,
+      "title": "Digital Twins in Manufacturing",
+      "bullets": [
+        "Virtual model mirrors the physical machine",
+        "Simulate processes before production",
+        "Predict tool wear and maintenance",
+        "Virtual commissioning of automation"
+      ],
+      "note": "Digital twins reduce ramp-up time for new lines.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Predictive Maintenance and Monitoring",
+      "bullets": [
+        "Spindle vibration and current monitoring",
+        "Tool wear prediction with machine learning",
+        "Condition-based maintenance scheduling",
+        "OEE (overall equipment effectiveness) tracking"
+      ],
+      "note": "World-class OEE is around 85%.",
+      "equations": [
+        "OEE=\\mathrm{Availability}\\times\\mathrm{Performance}\\times\\mathrm{Quality}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: OEE",
+      "bullets": [
+        "Availability: 420 of 480 min planned = 87.5%",
+        "Performance: 380 parts of ideal 450 = 84.4%",
+        "Quality: 370 good of 380 = 97.4%",
+        "OEE = 0.875 × 0.844 × 0.974 ≈ 71.9%"
+      ],
+      "note": "Availability and speed losses dominate in this example.",
+      "equations": [
+        "OEE=0.875\\times0.844\\times0.974\\approx71.9\\%"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Dental CAD/CAM: scan, design, mill or print restorations",
+        "Rapid prototyping of robot parts",
+        "Smart CNC machines with sensors and analytics",
+        "In-process measurement and closed-loop machining"
+      ],
+      "note": "Digital dentistry is a showcase of CAD/CAM and AM.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "AM categories per ISO/ASTM 52900",
+        "Metrology: CMM, uncertainty, SPC",
+        "Industry 4.0: IIoT, digital twins, predictive maintenance",
+        "Q: When is additive manufacturing preferred over CNC machining?"
+      ],
+      "note": "Modern manufacturing blends physical processes with digital intelligence.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Kalpakjian, S., Schmid, S.R. Manufacturing Engineering and Technology, 8th Ed. Pearson, 2020.",
+    "Groover, M.P. Fundamentals of Modern Manufacturing, 7th Ed. Wiley, 2019.",
+    "Smid, P. CNC Programming Handbook, 3rd Ed. Industrial Press, 2008.",
+    "ISO 6983-1:2009 Numerical control of machines — Program format and definitions of address words."
+  ]
+}

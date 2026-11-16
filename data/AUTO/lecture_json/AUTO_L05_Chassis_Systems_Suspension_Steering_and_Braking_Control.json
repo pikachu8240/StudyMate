@@ -1,0 +1,212 @@
+{
+  "subject": "Automotive Engineering",
+  "lecture_number": 5,
+  "lecture_title": "Chassis Systems: Suspension, Steering and Braking Control",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Model suspension using the quarter-car model",
+        "Compare passive, semi-active and active suspensions",
+        "Explain steering geometry and electric power steering",
+        "Describe ABS and electronic stability control (ESC)"
+      ],
+      "note": "Chassis systems determine ride comfort, handling and active safety.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Suspension Functions",
+      "bullets": [
+        "Isolate the body from road irregularities (ride comfort)",
+        "Keep tires in contact with the road (road holding)",
+        "Control body motions: roll, pitch, heave",
+        "Maintain wheel geometry under load (camber, toe)"
+      ],
+      "note": "These goals conflict, so suspension design is always a compromise.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Quarter-Car Model",
+      "bullets": [
+        "Two masses: sprung mass m_s (body) and unsprung mass m_u (wheel)",
+        "Suspension spring k_s and damper c_s between masses",
+        "Tire modeled as spring k_t between unsprung mass and road",
+        "Inputs: road profile; outputs: body acceleration, suspension travel, tire deflection"
+      ],
+      "note": "The quarter-car is the standard benchmark for suspension analysis and control design.",
+      "equations": [],
+      "figure": "plot | Quarter-car body acceleration gain | frequency (Hz) | body acceleration gain | 0.3,20,logx | 1/sqrt((1-(x/1.2)**2)**2+(2*0.25*x/1.2)**2) ; ζ = 0.25 | 1/sqrt((1-(x/1.2)**2)**2+(2*0.5*x/1.2)**2) ; ζ = 0.5"
+    },
+    {
+      "slide_number": 4,
+      "title": "Quarter-Car Equations",
+      "bullets": [
+        "m_s * z_s'' = -k_s (z_s - z_u) - c_s (z_s' - z_u')",
+        "m_u * z_u'' = k_s (z_s - z_u) + c_s (z_s' - z_u') - k_t (z_u - z_r)",
+        "Body natural frequency typically about 1-1.5 Hz for passenger cars",
+        "Wheel-hop frequency typically about 10-15 Hz"
+      ],
+      "note": "Humans are most sensitive to vertical vibration around 4-8 Hz, between these two modes.",
+      "equations": [
+        "m_s\\ddot z_s=-k_s(z_s-z_u)-c_s(\\dot z_s-\\dot z_u)",
+        "m_u\\ddot z_u=k_s(z_s-z_u)+c_s(\\dot z_s-\\dot z_u)-k_t(z_u-z_r)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Suspension Types",
+      "bullets": [
+        "Passive: fixed spring and damper characteristics",
+        "Semi-active: damping adjusted in real time (e.g., magnetorheological or valve-controlled dampers)",
+        "Active: actuators add or remove energy, can control body attitude directly",
+        "Air suspension: adjustable ride height and spring rate"
+      ],
+      "note": "Skyhook control is a classic semi-active strategy that emulates a damper attached to an inertial reference.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Steering Geometry",
+      "bullets": [
+        "Ackermann geometry lets inner and outer wheels follow concentric circles at low speed",
+        "Caster angle provides self-centering torque",
+        "Kingpin inclination and scrub radius affect steering feel and braking stability",
+        "Toe and camber settings influence tire wear and handling"
+      ],
+      "note": "True Ackermann is often modified in practice because tires operate with slip angles at speed.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Electric Power Steering (EPS)",
+      "bullets": [
+        "Electric motor assists the driver, replacing hydraulic pumps",
+        "Torque sensor in the steering column measures driver input",
+        "Assist torque from boost curves depending on vehicle speed",
+        "Enables ADAS functions such as lane keeping and parking assist"
+      ],
+      "note": "EPS saves fuel because it consumes power only when assisting.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Steer-by-Wire",
+      "bullets": [
+        "Removes the mechanical link between steering wheel and road wheels",
+        "Road wheel actuator and steering feedback actuator controlled electronically",
+        "Variable steering ratio and improved packaging",
+        "Requires redundancy for functional safety"
+      ],
+      "note": "Steer-by-wire production vehicles exist but redundancy and certification are major challenges.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Hydraulic Brake System",
+      "bullets": [
+        "Master cylinder converts pedal force to hydraulic pressure",
+        "Vacuum or electric booster amplifies driver force",
+        "Disc brakes: caliper clamps pads on a rotating disc",
+        "Brake torque: T_b = 2 * mu_pad * p * A_piston * r_eff (per disc with two pad surfaces)"
+      ],
+      "note": "Brake fade occurs when high temperature reduces the pad friction coefficient.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Anti-lock Braking System (ABS)",
+      "bullets": [
+        "Prevents wheel lock to keep steerability and stability",
+        "Wheel speed sensors detect excessive deceleration or slip",
+        "Hydraulic modulator cycles pressure: hold, release, reapply",
+        "Keeps slip near the tire friction peak"
+      ],
+      "note": "ABS typically cycles pressure several times per second during an intervention.",
+      "equations": [],
+      "figure": "vchain | Wheel speed sensors > Slip estimation in ECU > Pressure hold / dump / build > Wheel near peak μ"
+    },
+    {
+      "slide_number": 11,
+      "title": "Traction Control System (TCS)",
+      "bullets": [
+        "Prevents excessive wheel spin during acceleration",
+        "Uses brake intervention on the spinning wheel",
+        "Reduces engine or motor torque",
+        "Improves traction on low-friction and split-friction surfaces"
+      ],
+      "note": "TCS reuses ABS hardware with additional software and engine torque requests.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Lateral Dynamics and Bicycle Model",
+      "bullets": [
+        "Combine left and right wheels into single front and rear wheels",
+        "States: lateral velocity and yaw rate",
+        "Tire lateral force: F_y = C_alpha * alpha (linear region)",
+        "Steady-state yaw rate: r = v * delta / (L + K_us * v^2) with understeer gradient K_us"
+      ],
+      "note": "The bicycle model is the foundation of ESC and many ADAS controllers.",
+      "equations": [
+        "\\delta=\\frac{L}{R}+K_{us}\\,a_y"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Understeer and Oversteer",
+      "bullets": [
+        "Understeer: front axle saturates first; car turns less than commanded",
+        "Oversteer: rear axle saturates first; car may spin",
+        "Neutral steer: both axles reach limits together",
+        "Most production cars are tuned to mild understeer for stability"
+      ],
+      "note": "Oversteer vehicles become unstable above a critical speed in the linear model.",
+      "equations": [],
+      "figure": "plot | Steering angle vs lateral acceleration | a_y (m/s²) | δ (deg) | 0,8 | 2+0.5*x ; understeer (K_us > 0) | 2+0*x ; neutral | 2-0.2*x ; oversteer (K_us < 0)"
+    },
+    {
+      "slide_number": 14,
+      "title": "Electronic Stability Control (ESC)",
+      "bullets": [
+        "Compares measured yaw rate with reference from the bicycle model",
+        "Applies individual wheel brakes to generate corrective yaw moment",
+        "Sensors: steering angle, yaw rate, lateral acceleration, wheel speeds",
+        "Mandated on new passenger cars in the US, EU and many other markets"
+      ],
+      "note": "Studies have found ESC substantially reduces single-vehicle crashes and rollovers.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "The quarter-car model captures the ride-handling compromise",
+        "EPS and brake-by-wire enable automated driving functions",
+        "Q1: Derive the quarter-car natural frequencies for given parameters",
+        "Q2: Explain how ESC corrects an oversteering vehicle"
+      ],
+      "note": "Next lecture examines the electronics and networks that connect all these systems.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Gillespie, T.D. Fundamentals of Vehicle Dynamics, Revised Ed. SAE International, 2021.",
+    "Reif, K. (Ed.) Automotive Mechatronics: Automotive Networking, Driving Stability Systems, Electronics. Springer Vieweg, 2015."
+  ]
+}

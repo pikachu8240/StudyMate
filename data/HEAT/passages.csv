@@ -1,0 +1,789 @@
+﻿passage_id,course,lecture,lecture_title,slide,text,display,topic,topic_source
+L01S01,HEAT,1,Introduction And Modes Of Heat Transfer,1,"HEAT TRANSFER | OF 7 Introduction and Modes of Heat Transfer Lecture Overview and Objectives Distinguish heat transfer from thermodynamics Introduce conduction, convection and radiation Write the rate equations for each mode Apply surface energy balances Note: Heat transfer answers how fast energy moves, not just how much.","HEAT TRANSFER | LECTURE 1 OF 7
+Introduction and Modes of Heat Transfer
+Lecture Overview and Objectives
+Distinguish heat transfer from thermodynamics
+Introduce conduction, convection and radiation
+Write the rate equations for each mode
+Apply surface energy balances
+Note:
+Heat transfer answers how fast energy moves, not just how much.",lec1,topic_map
+L01S02,HEAT,1,Introduction And Modes Of Heat Transfer,2,"Thermodynamics vs Heat Transfer Thermodynamics: amounts of energy between equilibrium states Heat transfer: rates and temperature distributions Driving force: temperature difference Units: W (rate), W/m^2 (heat flux) Note: Equipment sizing needs rates, not just totals.","Thermodynamics vs Heat Transfer
+Thermodynamics: amounts of energy between equilibrium states
+Heat transfer: rates and temperature distributions
+Driving force: temperature difference
+Units: W (rate), W/m^2 (heat flux)
+Note:
+Equipment sizing needs rates, not just totals.",lec1,topic_map
+L01S03,HEAT,1,Introduction And Modes Of Heat Transfer,3,"Conduction Energy transfer through a medium by molecular activity Fourier's law: q'' = -k dT/dx k: thermal conductivity, W/(m·K) Heat flows from high to low temperature Note: The minus sign means heat flows down the temperature gradient.","Conduction
+Energy transfer through a medium by molecular activity
+Fourier's law: q'' = -k dT/dx
+k: thermal conductivity, W/(m·K)
+Heat flows from high to low temperature
+Note:
+The minus sign means heat flows down the temperature gradient.",lec1,topic_map
+L01S04,HEAT,1,Introduction And Modes Of Heat Transfer,4,"Thermal Conductivity of Materials Metals: copper ≈ 400, aluminum ≈ 237 W/(m·K) Insulators: foam ≈ 0.03 W/(m·K) Gases have low conductivity; air ≈ 0.026 k depends on temperature Note: Choosing materials by k is the first step in thermal design.","Thermal Conductivity of Materials
+Metals: copper ≈ 400, aluminum ≈ 237 W/(m·K)
+Insulators: foam ≈ 0.03 W/(m·K)
+Gases have low conductivity; air ≈ 0.026
+k depends on temperature
+Note:
+Choosing materials by k is the first step in thermal design.",lec1,topic_map
+L01S05,HEAT,1,Introduction And Modes Of Heat Transfer,5,"Convection Energy transfer between a surface and a moving fluid Newton's law of cooling: q = h A (T_s - T_inf) h: convection coefficient, W/(m^2·K) Forced vs natural (free) convection Note: h is not a material property; it depends on flow conditions.","Convection
+Energy transfer between a surface and a moving fluid
+Newton's law of cooling: q = h A (T_s - T_inf)
+h: convection coefficient, W/(m^2·K)
+Forced vs natural (free) convection
+Note:
+h is not a material property; it depends on flow conditions.",lec1,topic_map
+L01S06,HEAT,1,Introduction And Modes Of Heat Transfer,6,Typical Convection Coefficients Natural convection in air: 2-25 W/(m^2·K) Forced convection in air: 25-250 Forced convection in liquids: 100-20000 Boiling and condensation: 2500-100000 Note: Liquid cooling is far more effective than air cooling.,"Typical Convection Coefficients
+Natural convection in air: 2-25 W/(m^2·K)
+Forced convection in air: 25-250
+Forced convection in liquids: 100-20000
+Boiling and condensation: 2500-100000
+Note:
+Liquid cooling is far more effective than air cooling.",lec1,topic_map
+L01S07,HEAT,1,Introduction And Modes Of Heat Transfer,7,Radiation Electromagnetic emission from all surfaces above 0 K Stefan-Bolt z mann: E = epsilon sigma T^4 sigma = 5.67e-8 W/(m^2·K^4) Net exchange with surroundings: q = epsilon sigma A (T_s^4 - T_sur^4) Note: Radiation does not need a medium and dominates at high temperature.,"Radiation
+Electromagnetic emission from all surfaces above 0 K
+Stefan-Bolt z mann: E = epsilon sigma T^4
+sigma = 5.67e-8 W/(m^2·K^4)
+Net exchange with surroundings: q = epsilon sigma A (T_s^4 - T_sur^4)
+Note:
+Radiation does not need a medium and dominates at high temperature.",lec1,topic_map
+L01S08,HEAT,1,Introduction And Modes Of Heat Transfer,8,Radiation Heat Transfer Coefficient Linear ize radiation: h_r = epsilon sigma (T_s + T_sur)(T_s^2 + T_sur^2) Combine with convection: q = (h + h_r) A (T_s - T_inf) Useful when radiation and convection are comparable h_r ≈ 6 W/(m^2·K) near room temperature (epsilon ≈ 1) Note: Radiation matters even for warm electronics enclosures.,"Radiation Heat Transfer Coefficient
+Linear ize radiation: h_r = epsilon sigma (T_s +
+T_sur)(T_s^2 + T_sur^2)
+Combine with convection: q = (h + h_r) A (T_s - T_inf)
+Useful when radiation and convection are
+comparable
+h_r ≈ 6 W/(m^2·K) near room temperature (epsilon
+≈ 1)
+Note:
+Radiation matters even for warm electronics enclosures.",lec1,topic_map
+L01S09,HEAT,1,Introduction And Modes Of Heat Transfer,9,"Energy Conservation for a Control Volume E_in - E_out + E_gen = E_stored Rate form for transient problems E_gen: electrical, chemical or nuclear generation Steady state: E_stored = 0 Note: All heat transfer problems start with an energy balance.","Energy Conservation for a Control Volume
+E_in - E_out + E_gen = E_stored
+Rate form for transient problems
+E_gen: electrical, chemical or nuclear generation
+Steady state: E_stored = 0
+Note:
+All heat transfer problems start with an energy balance.",lec1,topic_map
+L01S10,HEAT,1,Introduction And Modes Of Heat Transfer,10,"Surface Energy Balance Surface has no mass, so no storage or generation Conduction in = convection out + radiation out Determines surface temperature Boundary condition for conduction problems Note: Surface balances link the modes together.","Surface Energy Balance
+Surface has no mass, so no storage or generation
+Conduction in = convection out + radiation out
+Determines surface temperature
+Boundary condition for conduction problems
+Note:
+Surface balances link the modes together.",lec1,topic_map
+L01S11,HEAT,1,Introduction And Modes Of Heat Transfer,11,Heat Transfer in Mecha tronic Systems Motor windings and power electronics generate heat Batteries need thermal management for life and safety Sensors drift with temperature Precision machines suffer thermal expansion Note: Thermal design is part of every mecha tronic product.,"Heat Transfer in Mecha tronic Systems
+Motor windings and power electronics generate heat
+Batteries need thermal management for life and
+safety
+Sensors drift with temperature
+Precision machines suffer thermal expansion
+Note:
+Thermal design is part of every mecha tronic product.",lec1,topic_map
+L01S12,HEAT,1,Introduction And Modes Of Heat Transfer,12,"Worked Example: Conduction Through a Wall Brick wall k = 0.72 W/(m·K), L = 0.25 m, A = 20 m^2 T1 = 20 °C, T2 = 0 °C q = 0.72 × 20 × 20 / 0.25 = 1152 W Insulation would greatly reduce this loss Note: Building heat loss calculations use this relation.","Worked Example: Conduction Through a Wall
+Brick wall k = 0.72 W/(m·K), L = 0.25 m, A = 20 m^2
+T1 = 20 °C, T2 = 0 °C
+q = 0.72 × 20 × 20 / 0.25 = 1152 W
+Insulation would greatly reduce this loss
+Note:
+Building heat loss calculations use this relation.",lec1,topic_map
+L01S13,HEAT,1,Introduction And Modes Of Heat Transfer,13,"Worked Example: Hot Plate Cooling Plate 0.5 × 0.5 m at 100 °C in 25 °C air, h = 15 W/(m^2·K) Convection q = 15 × 0.25 × 75 = 281 W Radiation (epsilon = 0.9, T_sur = 298 K): ≈ 152 W Total ≈ 433 W, radiation is a third of the total Note: Neglecting radiation would under predict cooling substantially.","Worked Example: Hot Plate Cooling
+Plate 0.5 × 0.5 m at 100 °C in 25 °C air, h = 15 W/(m^2·K)
+Convection q = 15 × 0.25 × 75 = 281 W
+Radiation (epsilon = 0.9, T_sur = 298 K): ≈ 152 W
+Total ≈ 433 W, radiation is a third of the total
+Note:
+Neglecting radiation would under predict cooling substantially.",lec1,topic_map
+L01S14,HEAT,1,Introduction And Modes Of Heat Transfer,14,"Problem-Solving Methodology Known: list given data Find: state the unknowns Schematic: draw the system with heat flows Assumptions, properties, analysis, comments Note: A disciplined method reduces errors in thermal analysis.","Problem-Solving Methodology
+Known: list given data
+Find: state the unknowns
+Schematic: draw the system with heat flows
+Assumptions, properties, analysis, comments
+Note:
+A disciplined method reduces errors in thermal analysis.",lec1,topic_map
+L01S15,HEAT,1,Introduction And Modes Of Heat Transfer,15,"Summary and Review Questions Conduction q'' = -k dT/dx Convection q = h A ΔT Radiation q = epsilon sigma A (T_s^4 - T_sur^4) Q: Why is h not a material property? References: [1] Bergman, T.L., La vine, A.S., In cr opera, F.P., De Witt, D.P. Fundamentals of Heat and Mass Transfer, 8th Ed. Wiley, 2017. [2] C engel, Y.A., G hajar, A.J. Heat and Mass Transfer: Fundamentals and Applications, 6th Ed. Mc Graw-Hill, 2020. [3] Holman, J.P. Heat Transfer, 10th Ed. Mc Graw-Hill, 2010. Note: Next: steady one-dimensional conduction.","Summary and Review Questions
+Conduction q'' = -k dT/dx
+Convection q = h A ΔT
+Radiation q = epsilon sigma A (T_s^4 - T_sur^4)
+Q: Why is h not a material property?
+References:
+[1] Bergman, T.L., La vine, A.S., In cr opera, F.P., De Witt, D.P. Fundamentals of Heat and Mass Transfer, 8th Ed. Wiley, 2017.
+[2] C engel, Y.A., G hajar, A.J. Heat and Mass Transfer: Fundamentals and Applications, 6th Ed. Mc Graw-Hill, 2020.
+[3] Holman, J.P. Heat Transfer, 10th Ed. Mc Graw-Hill, 2010.
+Note:
+Next: steady one-dimensional conduction.",lec1,topic_map
+L02S01,HEAT,2,Steady One Dimensional Conduction And Thermal Resistance,1,"HEAT TRANSFER | OF 7 Steady One-Dimensional Conduction and Thermal Resistance Lecture Overview and Objectives Derive the heat diffusion equation Solve steady conduction in plane walls, cylinders and spheres Use thermal resistance networks Include contact resistance and heat generation Note: Thermal resistance turns heat transfer into circuit analysis.","HEAT TRANSFER | LECTURE 2 OF 7
+Steady One-Dimensional Conduction and Thermal
+Resistance
+Lecture Overview and Objectives
+Derive the heat diffusion equation
+Solve steady conduction in plane walls, cylinders and spheres
+Use thermal resistance networks
+Include contact resistance and heat generation
+Note:
+Thermal resistance turns heat transfer into circuit analysis.",lec2,topic_map
+L02S02,HEAT,2,Steady One Dimensional Conduction And Thermal Resistance,2,"Heat Diffusion Equation From energy balance on a differential element General: rho c dT/dt = div(k grad T) + q_dot Steady, 1D, constant k, no generation: d^2T/dx^2 = 0 Thermal diffusivity alpha = k / (rho c) Note: Boundary and initial conditions complete the problem.","Heat Diffusion Equation
+From energy balance on a differential element
+General: rho c dT/dt = div(k grad T) + q_dot
+Steady, 1D, constant k, no generation: d^2T/dx^2 = 0
+Thermal diffusivity alpha = k / (rho c)
+Note:
+Boundary and initial conditions complete the problem.",lec2,topic_map
+L02S03,HEAT,2,Steady One Dimensional Conduction And Thermal Resistance,3,Boundary Conditions Specified temperature (Di rich let) Specified heat flux (Neumann); insulated surface q'' = 0 Convection: -k dT/dx = h (T_s - T_inf) Radiation and interface conditions Note: Correct boundary conditions are essential for valid solutions.,"Boundary Conditions
+Specified temperature (Di rich let)
+Specified heat flux (Neumann); insulated surface q'' = 0
+Convection: -k dT/dx = h (T_s - T_inf)
+Radiation and interface conditions
+Note:
+Correct boundary conditions are essential for valid solutions.",lec2,topic_map
+L02S04,HEAT,2,Steady One Dimensional Conduction And Thermal Resistance,4,Plane Wall Linear temperature profile q = k A (T1 - T2) / L Conduction resistance R_cond = L / (k A) Analogy to electrical resistance R = V / I Note: Larger resistance means larger temperature drop for the same q.,"Plane Wall
+Linear temperature profile
+q = k A (T1 - T2) / L
+Conduction resistance R_cond = L / (k A)
+Analogy to electrical resistance R = V / I
+Note:
+Larger resistance means larger temperature drop for the same q.",lec2,topic_map
+L02S05,HEAT,2,Steady One Dimensional Conduction And Thermal Resistance,5,Convection Resistance R_conv = 1 / (h A) Combined in series with conduction Total resistance: R_tot = sum of resistances Overall coefficient U = 1 / (R_tot A) Note: The largest resistance controls the heat flow.,"Convection Resistance
+R_conv = 1 / (h A)
+Combined in series with conduction
+Total resistance: R_tot = sum of resistances
+Overall coefficient U = 1 / (R_tot A)
+Note:
+The largest resistance controls the heat flow.",lec2,topic_map
+L02S06,HEAT,2,Steady One Dimensional Conduction And Thermal Resistance,6,Composite Walls Series layers: resistances add Parallel paths: conductance s add Insulation layer often dominates Approximation for 2D effects in parallel paths Note: Thermal bridges through studs bypass insulation.,"Composite Walls
+Series layers: resistances add
+Parallel paths: conductance s add
+Insulation layer often dominates
+Approximation for 2D effects in parallel paths
+Note:
+Thermal bridges through studs bypass insulation.",lec2,topic_map
+L02S07,HEAT,2,Steady One Dimensional Conduction And Thermal Resistance,7,"Contact Resistance Imperfect contact between surfaces creates a temperature jump R''_tc typically 1e-5 to 1e-3 m^2·K/W Reduced with pressure, smooth surfaces, thermal grease or pads Critical in electronics cooling Note: Thermal interface materials fill microscopic air gaps.","Contact Resistance
+Imperfect contact between surfaces creates a temperature jump
+R''_tc typically 1e-5 to 1e-3 m^2·K/W
+Reduced with pressure, smooth surfaces, thermal grease or pads
+Critical in electronics cooling
+Note:
+Thermal interface materials fill microscopic air gaps.",lec2,topic_map
+L02S08,HEAT,2,Steady One Dimensional Conduction And Thermal Resistance,8,"Cylindrical Walls Logarithmic temperature profile R_cyl = ln(r2 / r1) / (2 pi k L) Pipes, cables and insulated tubes Convection resistance on outer surface 1 / (h 2 pi r2 L) Note: Cylinders need log-mean geometry in resistance.","Cylindrical Walls
+Logarithmic temperature profile
+R_cyl = ln(r2 / r1) / (2 pi k L)
+Pipes, cables and insulated tubes
+Convection resistance on outer surface 1 / (h 2 pi r2 L)
+Note:
+Cylinders need log-mean geometry in resistance.",lec2,topic_map
+L02S09,HEAT,2,Steady One Dimensional Conduction And Thermal Resistance,9,Critical Radius of Insulation Adding insulation to a small cylinder may increase heat loss Critical radius r_cr = k / h Below r_cr: more insulation increases loss Useful for electrical wires (want more cooling) Note: Thin wire insulation can actually help cooling.,"Critical Radius of Insulation
+Adding insulation to a small cylinder may increase
+heat loss
+Critical radius r_cr = k / h
+Below r_cr: more insulation increases loss
+Useful for electrical wires (want more cooling)
+Note:
+Thin wire insulation can actually help cooling.",lec2,topic_map
+L02S10,HEAT,2,Steady One Dimensional Conduction And Thermal Resistance,10,Spherical Walls R_sph = (1/r1 - 1/r2) / (4 pi k) Tanks and pressure vessels Same series approach as other geometries Convection outside 1 / (h 4 pi r2^2) Note: Spherical tanks minimize surface per volume.,"Spherical Walls
+R_sph = (1/r1 - 1/r2) / (4 pi k)
+Tanks and pressure vessels
+Same series approach as other geometries
+Convection outside 1 / (h 4 pi r2^2)
+Note:
+Spherical tanks minimize surface per volume.",lec2,topic_map
+L02S11,HEAT,2,Steady One Dimensional Conduction And Thermal Resistance,11,"Conduction with Heat Generation Plane wall with uniform q_dot: parabolic profile T_max at center: T_s + q_dot L^2 / (2k) Cylinder: T_max = T_s + q_dot r0^2 / (4k) Wires, fuel rods, battery cells Note: Internal generation creates a hot spot at the center.","Conduction with Heat Generation
+Plane wall with uniform q_dot: parabolic profile
+T_max at center: T_s + q_dot L^2 / (2k)
+Cylinder: T_max = T_s + q_dot r0^2 / (4k)
+Wires, fuel rods, battery cells
+Note:
+Internal generation creates a hot spot at the center.",lec2,topic_map
+L02S12,HEAT,2,Steady One Dimensional Conduction And Thermal Resistance,12,"Thermal Resistance of Electronic Packages Junction-to-case R_jc, case-to-sink R_cs, sink-to-ambient R_sa T_j = T_a + P (R_jc + R_cs + R_sa) Data sheets give R_jc and R_ja Keep T_j below rated limit Note: The thermal circuit is the standard tool for electronics cooling.","Thermal Resistance of Electronic Packages
+Junction-to-case R_jc, case-to-sink R_cs,
+sink-to-ambient R_sa
+T_j = T_a + P (R_jc + R_cs + R_sa)
+Data sheets give R_jc and R_ja
+Keep T_j below rated limit
+Note:
+The thermal circuit is the standard tool for electronics cooling.",lec2,topic_map
+L02S13,HEAT,2,Steady One Dimensional Conduction And Thermal Resistance,13,"Worked Example: Insulated Pipe Steel pipe r1 = 50, r2 = 55 mm (k = 45); insulation to r3 = 85 mm (k = 0.05) R_steel per m ≈ 3.4e-4, R_ins per m ≈ 1.39 K·m/W Insulation dominates the total resistance Outer convection h = 10: R ≈ 0.19 K·m/W Note: Pipe wall resistance is negligible compared with insulation.","Worked Example: Insulated Pipe
+Steel pipe r1 = 50, r2 = 55 mm (k = 45); insulation to r3 = 85 mm (k = 0.05)
+R_steel per m ≈ 3.4e-4, R_ins per m ≈ 1.39 K·m/W
+Insulation dominates the total resistance
+Outer convection h = 10: R ≈ 0.19 K·m/W
+Note:
+Pipe wall resistance is negligible compared with insulation.",lec2,topic_map
+L02S14,HEAT,2,Steady One Dimensional Conduction And Thermal Resistance,14,Applications in Mechatronics Enclosure wall and insulation design Motor winding hot-spot estimation Battery cell thermal resistance networks PCB copper planes as heat spreaders Note: Thermal networks are quick first-pass design tools.,"Applications in Mechatronics
+Enclosure wall and insulation design
+Motor winding hot-spot estimation
+Battery cell thermal resistance networks
+PCB copper planes as heat spreaders
+Note:
+Thermal networks are quick first-pass design tools.",lec2,topic_map
+L02S15,HEAT,2,Steady One Dimensional Conduction And Thermal Resistance,15,"Summary and Review Questions R_cond = L / (k A); R_conv = 1 / (h A); R_cyl = ln(r2/r1) / (2 pi k L) Series resistances add Critical radius r_cr = k / h Q: Why can insulation increase heat loss from a thin wire? References: [1] Bergman, T.L., La vine, A.S., In cr opera, F.P., De Witt, D.P. Fundamentals of Heat and Mass Transfer, 8th Ed. Wiley, 2017. [2] C engel, Y.A., G hajar, A.J. Heat and Mass Transfer: Fundamentals and Applications, 6th Ed. Mc Graw-Hill, 2020. [3] Holman, J.P. Heat Transfer, 10th Ed. Mc Graw-Hill, 2010. Note: Next: fins and heat sinks.","Summary and Review Questions
+R_cond = L / (k A); R_conv = 1 / (h A); R_cyl = ln(r2/r1) / (2 pi k L)
+Series resistances add
+Critical radius r_cr = k / h
+Q: Why can insulation increase heat loss from a thin wire?
+References:
+[1] Bergman, T.L., La vine, A.S., In cr opera, F.P., De Witt, D.P. Fundamentals of Heat and Mass Transfer, 8th Ed. Wiley, 2017.
+[2] C engel, Y.A., G hajar, A.J. Heat and Mass Transfer: Fundamentals and Applications, 6th Ed. Mc Graw-Hill, 2020.
+[3] Holman, J.P. Heat Transfer, 10th Ed. Mc Graw-Hill, 2010.
+Note:
+Next: fins and heat sinks.",lec2,topic_map
+L03S01,HEAT,3,Extended Surfaces Fins And Heat Sinks,1,HEAT TRANSFER | OF 7 Extended Surfaces: Fins and Heat Sinks Lecture Overview and Objectives Explain why fins enhance heat transfer Derive the fin equation Use fin efficiency and effectiveness Design and select heat sinks Note: Fins increase area where convection is weak.,"HEAT TRANSFER | LECTURE 3 OF 7
+Extended Surfaces: Fins and Heat Sinks
+Lecture Overview and Objectives
+Explain why fins enhance heat transfer
+Derive the fin equation
+Use fin efficiency and effectiveness
+Design and select heat sinks
+Note:
+Fins increase area where convection is weak.",lec3,topic_map
+L03S02,HEAT,3,Extended Surfaces Fins And Heat Sinks,2,Why Fins? q = h A ΔT: increase A when h is limited Fins extend surface area into the fluid Fin temperature drops along its length Effective when h is low (gases) Note: Air-cooled electronics rely heavily on fins.,"Why Fins?
+q = h A ΔT: increase A when h is limited
+Fins extend surface area into the fluid
+Fin temperature drops along its length
+Effective when h is low (gases)
+Note:
+Air-cooled electronics rely heavily on fins.",lec3,topic_map
+L03S03,HEAT,3,Extended Surfaces Fins And Heat Sinks,3,"Fin Equation Energy balance on fin element: conduction and convection d^2theta/dx^2 - m^2 theta = 0, theta = T - T_inf m^2 = h P / (k A_c) P: perimeter, A_c: cross-section Note: Fin equation is a second-order ODE with exponential solutions.","Fin Equation
+Energy balance on fin element: conduction and convection
+d^2theta/dx^2 - m^2 theta = 0, theta = T - T_inf
+m^2 = h P / (k A_c)
+P: perimeter, A_c: cross-section
+Note:
+Fin equation is a second-order ODE with exponential solutions.",lec3,topic_map
+L03S04,HEAT,3,Extended Surfaces Fins And Heat Sinks,4,Fin Temperature Distributions Infinitely long fin: theta = theta_b exp(-m x) Adiabatic tip: theta / theta_b = cosh(m(L - x)) / cosh(mL) Convective tip: corrected length L_c = L + t/2 Temperature decays toward the tip Note: Long fins with large mL waste material near the tip.,"Fin Temperature Distributions
+Infinitely long fin: theta = theta_b exp(-m x)
+Adiabatic tip: theta / theta_b = cosh(m(L - x)) /
+cosh(mL)
+Convective tip: corrected length L_c = L + t/2
+Temperature decays toward the tip
+Note:
+Long fins with large mL waste material near the tip.",lec3,topic_map
+L03S05,HEAT,3,Extended Surfaces Fins And Heat Sinks,5,"Fin Heat Rate Infinite fin: q = sqrt(h P k A_c) theta_b Adiabatic tip: q = M tanh(mL), M = sqrt(h P k A_c) theta_b tanh(mL) ≈ 1 for mL > 2.5 Little benefit from lengthening beyond that Note: High-conductivity materials make fins effective.","Fin Heat Rate
+Infinite fin: q = sqrt(h P k A_c) theta_b
+Adiabatic tip: q = M tanh(mL), M = sqrt(h P k A_c) theta_b
+tanh(mL) ≈ 1 for mL > 2.5
+Little benefit from lengthening beyond that
+Note:
+High-conductivity materials make fins effective.",lec3,topic_map
+L03S06,HEAT,3,Extended Surfaces Fins And Heat Sinks,6,"Fin Efficiency eta_f = q_f / q_max, q_max = h A_f theta_b Adiabatic tip: eta_f = tanh(mL) / (mL) Decreases as mL increases Charts for annular and tapered fins Note: Typical fin designs operate around 60-90% efficiency.","Fin Efficiency
+eta_f = q_f / q_max, q_max = h A_f theta_b
+Adiabatic tip: eta_f = tanh(mL) / (mL)
+Decreases as mL increases
+Charts for annular and tapered fins
+Note:
+Typical fin designs operate around 60-90% efficiency.",lec3,topic_map
+L03S07,HEAT,3,Extended Surfaces Fins And Heat Sinks,7,"Fin Effectiveness epsilon_f = q_f / (h A_c theta_b) Fin justified if epsilon_f > 2 Favored by high k, low h, thin fins Fins are pointless with very high h (boiling) Note: Fins help most in gases, not in boiling liquids.","Fin Effectiveness
+epsilon_f = q_f / (h A_c theta_b)
+Fin justified if epsilon_f > 2
+Favored by high k, low h, thin fins
+Fins are pointless with very high h (boiling)
+Note:
+Fins help most in gases, not in boiling liquids.",lec3,topic_map
+L03S08,HEAT,3,Extended Surfaces Fins And Heat Sinks,8,"Overall Surface Efficiency Array of fins plus un finned base area eta_o = 1 - (N A_f / A_t)(1 - eta_f) q_t = eta_o h A_t theta_b Equivalent resistance R_t,o = 1 / (eta_o h A_t) Note: Heat sink resistance comes directly from this relation.","Overall Surface Efficiency
+Array of fins plus un finned base area
+eta_o = 1 - (N A_f / A_t)(1 - eta_f)
+q_t = eta_o h A_t theta_b
+Equivalent resistance R_t,o = 1 / (eta_o h A_t)
+Note:
+Heat sink resistance comes directly from this relation.",lec3,topic_map
+L03S09,HEAT,3,Extended Surfaces Fins And Heat Sinks,9,"Heat Sink Design Parameters Base thickness spreads heat to fins Fin spacing balances area and air flow resistance Material: aluminum (cheap, light), copper (high k) Orientation affects natural convection Note: Too many fins choke the air flow.","Heat Sink Design Parameters
+Base thickness spreads heat to fins
+Fin spacing balances area and air flow resistance
+Material: aluminum (cheap, light), copper (high k)
+Orientation affects natural convection
+Note:
+Too many fins choke the air flow.",lec3,topic_map
+L03S10,HEAT,3,Extended Surfaces Fins And Heat Sinks,10,"Natural vs Forced Convection Heat Sinks Natural convection: wider spacing, vertical fins Forced convection: dense fins with fan Fan curve vs heat sink pressure drop R_sa decreases with air flow velocity Note: Doubling air flow gives diminishing returns.","Natural vs Forced Convection Heat Sinks
+Natural convection: wider spacing, vertical fins
+Forced convection: dense fins with fan
+Fan curve vs heat sink pressure drop
+R_sa decreases with air flow velocity
+Note:
+Doubling air flow gives diminishing returns.",lec3,topic_map
+L03S11,HEAT,3,Extended Surfaces Fins And Heat Sinks,11,"Heat Spreaders and Heat Pipes Spreading resistance when source is smaller than base Copper spreaders and vapor chambers reduce hot spots Heat pipes: evaporation-condensation with very high effective k Used in laptops, LEDs and power modules Note: Heat pipes move heat with very small temperature drop.","Heat Spreaders and Heat Pipes
+Spreading resistance when source is smaller than base
+Copper spreaders and vapor chambers reduce hot spots
+Heat pipes: evaporation-condensation with very high effective k
+Used in laptops, LEDs and power modules
+Note:
+Heat pipes move heat with very small temperature drop.",lec3,topic_map
+L03S12,HEAT,3,Extended Surfaces Fins And Heat Sinks,12,"Thermal Interface Materials Greases, pads, phase-change materials, solders Reduce contact resistance between device and heat sink Thin bond line is critical Mounting pressure affects performance Note: A poor TIM layer can ruin a good heat sink.","Thermal Interface Materials
+Greases, pads, phase-change materials, solders
+Reduce contact resistance between device and heat sink
+Thin bond line is critical
+Mounting pressure affects performance
+Note:
+A poor TIM layer can ruin a good heat sink.",lec3,topic_map
+L03S13,HEAT,3,Extended Surfaces Fins And Heat Sinks,13,"Worked Example: Heat Sink Selection MOSFET dissipates 15 W; T_j,max = 125 °C; T_a = 40 °C R_jc = 1.0 K/W, R_cs = 0.5 K/W Required R_sa ≤ (125 - 40)/15 - 1.5 = 4.17 K/W Choose heat sink with R_sa ≈ 3.5 K/W for margin Note: Always leave margin for dust, aging and high ambient.","Worked Example: Heat Sink Selection
+MOSFET dissipates 15 W; T_j,max = 125 °C; T_a = 40 °C
+R_jc = 1.0 K/W, R_cs = 0.5 K/W
+Required R_sa ≤ (125 - 40)/15 - 1.5 = 4.17 K/W
+Choose heat sink with R_sa ≈ 3.5 K/W for margin
+Note:
+Always leave margin for dust, aging and high ambient.",lec3,topic_map
+L03S14,HEAT,3,Extended Surfaces Fins And Heat Sinks,14,Applications in Mechatronics Motor drive heat sinks LED and laser diode cooling Battery pack cooling plates CPU coolers in embedded controllers Note: Thermal limits often set the power rating of a drive.,"Applications in Mechatronics
+Motor drive heat sinks
+LED and laser diode cooling
+Battery pack cooling plates
+CPU coolers in embedded controllers
+Note:
+Thermal limits often set the power rating of a drive.",lec3,topic_map
+L03S15,HEAT,3,Extended Surfaces Fins And Heat Sinks,15,"Summary and Review Questions m = sqrt(h P / (k A_c)); eta_f = tanh(mL)/(mL) Fins justified if effectiveness > 2 Heat sink resistance R = 1 / (eta_o h A_t) Q: Why are fins ineffective in boiling liquids? References: [1] Bergman, T.L., La vine, A.S., In cr opera, F.P., De Witt, D.P. Fundamentals of Heat and Mass Transfer, 8th Ed. Wiley, 2017. [2] C engel, Y.A., G hajar, A.J. Heat and Mass Transfer: Fundamentals and Applications, 6th Ed. Mc Graw-Hill, 2020. [3] Holman, J.P. Heat Transfer, 10th Ed. Mc Graw-Hill, 2010. Note: Next: transient conduction.","Summary and Review Questions
+m = sqrt(h P / (k A_c)); eta_f = tanh(mL)/(mL)
+Fins justified if effectiveness > 2
+Heat sink resistance R = 1 / (eta_o h A_t)
+Q: Why are fins ineffective in boiling liquids?
+References:
+[1] Bergman, T.L., La vine, A.S., In cr opera, F.P., De Witt, D.P. Fundamentals of Heat and Mass Transfer, 8th Ed. Wiley, 2017.
+[2] C engel, Y.A., G hajar, A.J. Heat and Mass Transfer: Fundamentals and Applications, 6th Ed. Mc Graw-Hill, 2020.
+[3] Holman, J.P. Heat Transfer, 10th Ed. Mc Graw-Hill, 2010.
+Note:
+Next: transient conduction.",lec3,topic_map
+L04S01,HEAT,4,Transient Conduction,1,HEAT TRANSFER | OF 7 Transient Conduction Lecture Overview and Objectives Analyze time-dependent heating and cooling Apply the lumped capacitance method Use Biot and Fourier numbers Introduce one-term solutions and numerical methods Note: Many thermal problems involve warm-up and cool-down.,"HEAT TRANSFER | LECTURE 4 OF 7
+Transient Conduction
+Lecture Overview and Objectives
+Analyze time-dependent heating and cooling
+Apply the lumped capacitance method
+Use Biot and Fourier numbers
+Introduce one-term solutions and numerical methods
+Note:
+Many thermal problems involve warm-up and cool-down.",lec4,topic_map
+L04S02,HEAT,4,Transient Conduction,2,Lumped Capacitance Method Assumes uniform temperature inside the body Energy balance: -h A (T - T_inf) = rho V c dT/dt Solution: theta / theta_i = exp(-t / tau) Time constant tau = rho V c / (h A) Note: The same mathematics as an RC circuit.,"Lumped Capacitance Method
+Assumes uniform temperature inside the body
+Energy balance: -h A (T - T_inf) = rho V c dT/dt
+Solution: theta / theta_i = exp(-t / tau)
+Time constant tau = rho V c / (h A)
+Note:
+The same mathematics as an RC circuit.",lec4,topic_map
+L04S03,HEAT,4,Transient Conduction,3,"Biot Number Bi = h L_c / k, L_c = V / A_s Ratio of internal conduction to external convection resistance Lumped valid if Bi < 0.1 Large Bi: significant internal temperature gradients Note: Small metal parts in air are usually lumped.","Biot Number
+Bi = h L_c / k, L_c = V / A_s
+Ratio of internal conduction to external convection resistance
+Lumped valid if Bi < 0.1
+Large Bi: significant internal temperature gradients
+Note:
+Small metal parts in air are usually lumped.",lec4,topic_map
+L04S04,HEAT,4,Transient Conduction,4,Thermal Time Constant of Sensors Thermocouple response time depends on tau Smaller bead diameter gives faster response Higher h (moving fluid) speeds response 63.2% of step reached after one tau Note: Fine-wire thermocouples measure fast temperature changes.,"Thermal Time Constant of Sensors
+Thermocouple response time depends on tau
+Smaller bead diameter gives faster response
+Higher h (moving fluid) speeds response
+63.2% of step reached after one tau
+Note:
+Fine-wire thermocouples measure fast temperature changes.",lec4,topic_map
+L04S05,HEAT,4,Transient Conduction,5,Fourier Number Fo = alpha t / L_c^2 Dimensionless time Lumped solution: theta / theta_i = exp(-Bi Fo) Large Fo: approaching steady state Note: Bi and Fo together describe transient conduction.,"Fourier Number
+Fo = alpha t / L_c^2
+Dimensionless time
+Lumped solution: theta / theta_i = exp(-Bi Fo)
+Large Fo: approaching steady state
+Note:
+Bi and Fo together describe transient conduction.",lec4,topic_map
+L04S06,HEAT,4,Transient Conduction,6,"Spatial Effects: Plane Wall When Bi > 0.1, temperature varies inside Exact solution: infinite series One-term approximation valid for Fo > 0.2 theta* = C1 exp(-zeta1^2 Fo) cos(zeta1 x*) Note: H eisler charts present these solutions graphically.","Spatial Effects: Plane Wall
+When Bi > 0.1, temperature varies inside
+Exact solution: infinite series
+One-term approximation valid for Fo > 0.2
+theta* = C1 exp(-zeta1^2 Fo) cos(zeta1 x*)
+Note:
+H eisler charts present these solutions graphically.",lec4,topic_map
+L04S07,HEAT,4,Transient Conduction,7,Cylinders and Spheres Similar one-term solutions with Bessel and sine functions Center and surface temperatures differ Total energy transferred Q / Q0 Used for quenching and cooking calculations Note: Tables of zeta1 and C1 versus Bi are provided in textbooks.,"Cylinders and Spheres
+Similar one-term solutions with Bessel and sine functions
+Center and surface temperatures differ
+Total energy transferred Q / Q0
+Used for quenching and cooking calculations
+Note:
+Tables of zeta1 and C1 versus Bi are provided in textbooks.",lec4,topic_map
+L04S08,HEAT,4,Transient Conduction,8,Semi-Infinite Solid Body extending to infinity in one direction Surface temperature step: error function solution Penetration depth ~ sqrt(alpha t) Contact temperature of two touching bodies Note: Short-time heating of thick bodies behaves as semi-infinite.,"Semi-Infinite Solid
+Body extending to infinity in one direction
+Surface temperature step: error function solution
+Penetration depth ~ sqrt(alpha t)
+Contact temperature of two touching bodies
+Note:
+Short-time heating of thick bodies behaves as semi-infinite.",lec4,topic_map
+L04S09,HEAT,4,Transient Conduction,9,Contact Temperature Two semi-infinite bodies brought into contact T_s = (sqrt(k rho c)_A T_A + sqrt(k rho c)_B T_B) / sum Explains why metal feels colder than wood Thermal eff us iv it y e = sqrt(k rho c) Note: Eff us iv it y governs touch temperature.,"Contact Temperature
+Two semi-infinite bodies brought into contact
+T_s = (sqrt(k rho c)_A T_A + sqrt(k rho c)_B T_B) / sum
+Explains why metal feels colder than wood
+Thermal eff us iv it y e = sqrt(k rho c)
+Note:
+Eff us iv it y governs touch temperature.",lec4,topic_map
+L04S10,HEAT,4,Transient Conduction,10,Finite-Difference Methods Disc ret ize body into nodes Explicit scheme: T_new from neighbors Stability: Fo ≤ 1/2 for 1D explicit Implicit schemes are unconditionally stable Note: Numerical methods handle complex geometry and boundary conditions.,"Finite-Difference Methods
+Disc ret ize body into nodes
+Explicit scheme: T_new from neighbors
+Stability: Fo ≤ 1/2 for 1D explicit
+Implicit schemes are unconditionally stable
+Note:
+Numerical methods handle complex geometry and boundary conditions.",lec4,topic_map
+L04S11,HEAT,4,Transient Conduction,11,Thermal RC Networks Lumped nodes with capacitance s C = m c Resistances between nodes Analogous to electrical RC circuits Foster and Cauer models for power modules Note: Transient thermal impedance curves in data sheets come from such models.,"Thermal RC Networks
+Lumped nodes with capacitance s C = m c
+Resistances between nodes
+Analogous to electrical RC circuits
+Foster and Cauer models for power modules
+Note:
+Transient thermal impedance curves in data sheets come from such models.",lec4,topic_map
+L04S12,HEAT,4,Transient Conduction,12,Transient Thermal Impedance Z_th(t) gives temperature rise per watt over time Short pulses: lower effective resistance Used for pulsed loads in power electronics Approaches steady-state R_th for long times Note: Short overloads are tolerated because of thermal capacitance.,"Transient Thermal Impedance
+Z_th(t) gives temperature rise per watt over time
+Short pulses: lower effective resistance
+Used for pulsed loads in power electronics
+Approaches steady-state R_th for long times
+Note:
+Short overloads are tolerated because of thermal capacitance.",lec4,topic_map
+L04S13,HEAT,4,Transient Conduction,13,"Worked Example: Quenching a Steel Ball Steel ball D = 10 mm, k = 40, rho = 7800, c = 460; h = 200 L_c = D/6 = 1.67 mm; Bi = 200 × 0.00167 / 40 = 0.0083 (lumped OK) tau = 7800 × 460 × 0.00167 / 200 ≈ 30 s Time to cool 95% of initial difference: 3 tau ≈ 90 s Note: After 3 tau the remaining difference is 5%.","Worked Example: Quenching a Steel Ball
+Steel ball D = 10 mm, k = 40, rho = 7800, c = 460; h = 200
+L_c = D/6 = 1.67 mm; Bi = 200 × 0.00167 / 40 = 0.0083 (lumped OK)
+tau = 7800 × 460 × 0.00167 / 200 ≈ 30 s
+Time to cool 95% of initial difference: 3 tau ≈ 90 s
+Note:
+After 3 tau the remaining difference is 5%.",lec4,topic_map
+L04S14,HEAT,4,Transient Conduction,14,Applications in Mechatronics Sensor response time specification Motor overload capability (thermal time constant) Battery warm-up in cold climates Thermal cycling and fatigue of solder joints Note: Motor data sheets list a thermal time constant.,"Applications in Mechatronics
+Sensor response time specification
+Motor overload capability (thermal time constant)
+Battery warm-up in cold climates
+Thermal cycling and fatigue of solder joints
+Note:
+Motor data sheets list a thermal time constant.",lec4,topic_map
+L04S15,HEAT,4,Transient Conduction,15,"Summary and Review Questions Lumped: theta/theta_i = exp(-t/tau), valid for Bi < 0.1 Bi = h L_c / k; Fo = alpha t / L_c^2 Semi-infinite solids use the error function Q: Why does a smaller thermocouple respond faster? References: [1] Bergman, T.L., La vine, A.S., In cr opera, F.P., De Witt, D.P. Fundamentals of Heat and Mass Transfer, 8th Ed. Wiley, 2017. [2] C engel, Y.A., G hajar, A.J. Heat and Mass Transfer: Fundamentals and Applications, 6th Ed. Mc Graw-Hill, 2020. [3] Holman, J.P. Heat Transfer, 10th Ed. Mc Graw-Hill, 2010. Note: Next: convection.","Summary and Review Questions
+Lumped: theta/theta_i = exp(-t/tau), valid for Bi < 0.1
+Bi = h L_c / k; Fo = alpha t / L_c^2
+Semi-infinite solids use the error function
+Q: Why does a smaller thermocouple respond faster?
+References:
+[1] Bergman, T.L., La vine, A.S., In cr opera, F.P., De Witt, D.P. Fundamentals of Heat and Mass Transfer, 8th Ed. Wiley, 2017.
+[2] C engel, Y.A., G hajar, A.J. Heat and Mass Transfer: Fundamentals and Applications, 6th Ed. Mc Graw-Hill, 2020.
+[3] Holman, J.P. Heat Transfer, 10th Ed. Mc Graw-Hill, 2010.
+Note:
+Next: convection.",lec4,topic_map
+L05S01,HEAT,5,Convection Fundamentals And External Flow,1,"HEAT TRANSFER | OF 7 Convection Fundamentals and External Flow Lecture Overview and Objectives Describe velocity and thermal boundary layers Introduce dimensionless groups Re, Pr, Nu Use correlations for flat plates, cylinders and spheres Estimate convection coefficients Note: Convection analysis relies on correlations from experiments.","HEAT TRANSFER | LECTURE 5 OF 7
+Convection Fundamentals and External Flow
+Lecture Overview and Objectives
+Describe velocity and thermal boundary layers
+Introduce dimensionless groups Re, Pr, Nu
+Use correlations for flat plates, cylinders and spheres
+Estimate convection coefficients
+Note:
+Convection analysis relies on correlations from experiments.",lec5,topic_map
+L05S02,HEAT,5,Convection Fundamentals And External Flow,2,"Velocity Boundary Layer Fluid velocity zero at the wall (no slip) Thickness delta grows along the plate Laminar at first, transition near Re_x ≈ 5 × 10^5 Wall shear stress tau_s = mu du/dy Note: The boundary layer is where friction and heat transfer happen.","Velocity Boundary Layer
+Fluid velocity zero at the wall (no slip)
+Thickness delta grows along the plate
+Laminar at first, transition near Re_x ≈ 5 × 10^5
+Wall shear stress tau_s = mu du/dy
+Note:
+The boundary layer is where friction and heat transfer happen.",lec5,topic_map
+L05S03,HEAT,5,Convection Fundamentals And External Flow,3,Thermal Boundary Layer Temperature changes from T_s to T_inf Thickness delta_t Ratio delta / delta_t ≈ Pr^(1/3) Heat flux at wall q'' = -k_f dT/dy at y = 0 Note: h is determined by the temperature gradient at the wall.,"Thermal Boundary Layer
+Temperature changes from T_s to T_inf
+Thickness delta_t
+Ratio delta / delta_t ≈ Pr^(1/3)
+Heat flux at wall q'' = -k_f dT/dy at y = 0
+Note:
+h is determined by the temperature gradient at the wall.",lec5,topic_map
+L05S04,HEAT,5,Convection Fundamentals And External Flow,4,Dimensionless Groups Reynolds Re = rho V L / mu (inertia / viscous) Pr and tl Pr = nu / alpha (momentum / thermal diffusivity) Nuss el t Nu = h L / k_f (dimensionless h) Correlations: Nu = C Re^m Pr^n Note: Air Pr ≈ 0.7; water Pr ≈ 7; oils Pr ≫ 1.,"Dimensionless Groups
+Reynolds Re = rho V L / mu (inertia / viscous)
+Pr and tl Pr = nu / alpha (momentum / thermal diffusivity)
+Nuss el t Nu = h L / k_f (dimensionless h)
+Correlations: Nu = C Re^m Pr^n
+Note:
+Air Pr ≈ 0.7; water Pr ≈ 7; oils Pr ≫ 1.",lec5,topic_map
+L05S05,HEAT,5,Convection Fundamentals And External Flow,5,"Laminar and Turbulent Flow Laminar: smooth layers, lower h Turbulent: mixing, much higher h and friction Transition depends on Re and disturbances Turbulence promoters enhance heat transfer Note: Transition gives a sudden jump in local h.","Laminar and Turbulent Flow
+Laminar: smooth layers, lower h
+Turbulent: mixing, much higher h and friction
+Transition depends on Re and disturbances
+Turbulence promoters enhance heat transfer
+Note:
+Transition gives a sudden jump in local h.",lec5,topic_map
+L05S06,HEAT,5,Convection Fundamentals And External Flow,6,Flat Plate Correlations Laminar local: Nu_x = 0.332 Re_x^0.5 Pr^(1/3) Laminar average: Nu_L = 0.664 Re_L^0.5 Pr^(1/3) Turbulent local: Nu_x = 0.0296 Re_x^0.8 Pr^(1/3) Mixed: Nu_L = (0.037 Re_L^0.8 - 871) Pr^(1/3) Note: Use film temperature (T_s + T_inf)/2 for properties.,"Flat Plate Correlations
+Laminar local: Nu_x = 0.332 Re_x^0.5 Pr^(1/3)
+Laminar average: Nu_L = 0.664 Re_L^0.5 Pr^(1/3)
+Turbulent local: Nu_x = 0.0296 Re_x^0.8 Pr^(1/3)
+Mixed: Nu_L = (0.037 Re_L^0.8 - 871) Pr^(1/3)
+Note:
+Use film temperature (T_s + T_inf)/2 for properties.",lec5,topic_map
+L05S07,HEAT,5,Convection Fundamentals And External Flow,7,"Cylinders in Cross Flow Flow separation and wake Churchill-Bernstein or Hil pert correlations Nu_D = C Re_D^m Pr^(1/3) Wires, tubes, sensors Note: Hot-wire anemometers use this relation to measure velocity.","Cylinders in Cross Flow
+Flow separation and wake
+Churchill-Bernstein or Hil pert correlations
+Nu_D = C Re_D^m Pr^(1/3)
+Wires, tubes, sensors
+Note:
+Hot-wire anemometers use this relation to measure velocity.",lec5,topic_map
+L05S08,HEAT,5,Convection Fundamentals And External Flow,8,Spheres and Tube Banks Sphere: Nu_D = 2 + (0.4 Re^0.5 + 0.06 Re^(2/3)) Pr^0.4 (...) Nu = 2 at zero velocity (pure conduction) Tube banks: aligned vs staggered arrangements Used in heat exchanger design Note: Staggered banks usually give higher h.,"Spheres and Tube Banks
+Sphere: Nu_D = 2 + (0.4 Re^0.5 + 0.06 Re^(2/3)) Pr^0.4 (...)
+Nu = 2 at zero velocity (pure conduction)
+Tube banks: aligned vs staggered arrangements
+Used in heat exchanger design
+Note:
+Staggered banks usually give higher h.",lec5,topic_map
+L05S09,HEAT,5,Convection Fundamentals And External Flow,9,Reynolds Analogy Links friction and heat transfer St = h / (rho V c_p) = C_f / 2 (for Pr ≈ 1) Chilton-Colburn: St Pr^(2/3) = C_f / 2 Estimate h from friction data Note: Surfaces with high friction also have high heat transfer.,"Reynolds Analogy
+Links friction and heat transfer
+St = h / (rho V c_p) = C_f / 2 (for Pr ≈ 1)
+Chilton-Colburn: St Pr^(2/3) = C_f / 2
+Estimate h from friction data
+Note:
+Surfaces with high friction also have high heat transfer.",lec5,topic_map
+L05S10,HEAT,5,Convection Fundamentals And External Flow,10,Effect of Velocity on h Laminar: h ~ V^0.5 Turbulent: h ~ V^0.8 Fans increase h but cost power Diminishing returns at high velocity Note: Forced air at a few m/s greatly beats natural convection.,"Effect of Velocity on h
+Laminar: h ~ V^0.5
+Turbulent: h ~ V^0.8
+Fans increase h but cost power
+Diminishing returns at high velocity
+Note:
+Forced air at a few m/s greatly beats natural convection.",lec5,topic_map
+L05S11,HEAT,5,Convection Fundamentals And External Flow,11,Hot-Wire A nemo me try Heated wire cooled by flow King's law: E^2 = A + B V^n Fast response for turbulence measurement Constant-temperature mode with feedback Note: A direct application of cylinder convection correlations.,"Hot-Wire A nemo me try
+Heated wire cooled by flow
+King's law: E^2 = A + B V^n
+Fast response for turbulence measurement
+Constant-temperature mode with feedback
+Note:
+A direct application of cylinder convection correlations.",lec5,topic_map
+L05S12,HEAT,5,Convection Fundamentals And External Flow,12,"Worked Example: Plate in Air Flow Plate L = 0.5 m, air 5 m/s, nu = 1.6e-5, k = 0.026, Pr = 0.71 Re_L = 5 × 0.5 / 1.6e-5 = 1.56 × 10^5 (laminar) Nu = 0.664 × 395 × 0.892 ≈ 234 h = 234 × 0.026 / 0.5 ≈ 12.2 W/(m^2·K) Note: Check flow regime before choosing a correlation.","Worked Example: Plate in Air Flow
+Plate L = 0.5 m, air 5 m/s, nu = 1.6e-5, k = 0.026, Pr = 0.71
+Re_L = 5 × 0.5 / 1.6e-5 = 1.56 × 10^5 (laminar)
+Nu = 0.664 × 395 × 0.892 ≈ 234
+h = 234 × 0.026 / 0.5 ≈ 12.2 W/(m^2·K)
+Note:
+Check flow regime before choosing a correlation.",lec5,topic_map
+L05S13,HEAT,5,Convection Fundamentals And External Flow,13,"Correlation Selection Procedure Identify geometry and flow type Compute film temperature and properties Compute Re, check laminar/turbulent Select correlation, compute Nu, then h Note: Correlations typically have ±20% uncertainty.","Correlation Selection Procedure
+Identify geometry and flow type
+Compute film temperature and properties
+Compute Re, check laminar/turbulent
+Select correlation, compute Nu, then h
+Note:
+Correlations typically have ±20% uncertainty.",lec5,topic_map
+L05S14,HEAT,5,Convection Fundamentals And External Flow,14,Applications in Mechatronics Cooling fans for drives and enclosures Thermal flow sensors and anemometers Air-cooled motors with external fins Drone motor cooling by propeller air flow Note: Air flow design is part of mecha tronic packaging.,"Applications in Mechatronics
+Cooling fans for drives and enclosures
+Thermal flow sensors and anemometers
+Air-cooled motors with external fins
+Drone motor cooling by propeller air flow
+Note:
+Air flow design is part of mecha tronic packaging.",lec5,topic_map
+L05S15,HEAT,5,Convection Fundamentals And External Flow,15,"Summary and Review Questions Nu = h L / k; Re = V L / nu; Pr = nu / alpha Laminar flat plate: Nu = 0.664 Re^0.5 Pr^(1/3) Turbulent flow gives much higher h Q: Why does h increase with air velocity? References: [1] Bergman, T.L., La vine, A.S., In cr opera, F.P., De Witt, D.P. Fundamentals of Heat and Mass Transfer, 8th Ed. Wiley, 2017. [2] C engel, Y.A., G hajar, A.J. Heat and Mass Transfer: Fundamentals and Applications, 6th Ed. Mc Graw-Hill, 2020. [3] Holman, J.P. Heat Transfer, 10th Ed. Mc Graw-Hill, 2010. Note: Next: internal flow and natural convection.","Summary and Review Questions
+Nu = h L / k; Re = V L / nu; Pr = nu / alpha
+Laminar flat plate: Nu = 0.664 Re^0.5 Pr^(1/3)
+Turbulent flow gives much higher h
+Q: Why does h increase with air velocity?
+References:
+[1] Bergman, T.L., La vine, A.S., In cr opera, F.P., De Witt, D.P. Fundamentals of Heat and Mass Transfer, 8th Ed. Wiley, 2017.
+[2] C engel, Y.A., G hajar, A.J. Heat and Mass Transfer: Fundamentals and Applications, 6th Ed. Mc Graw-Hill, 2020.
+[3] Holman, J.P. Heat Transfer, 10th Ed. Mc Graw-Hill, 2010.
+Note:
+Next: internal flow and natural convection.",lec5,topic_map
+L06S01,HEAT,6,Internal Flow And Natural Convection,1,HEAT TRANSFER | OF 7 Internal Flow and Natural Convection Lecture Overview and Objectives Analyze convection in pipes and channels Use mean temperature and log-mean temperature difference Apply internal flow correlations Analyze natural convection Note: Liquid cooling loops and heat exchanger s rely on internal flow.,"HEAT TRANSFER | LECTURE 6 OF 7
+Internal Flow and Natural Convection
+Lecture Overview and Objectives
+Analyze convection in pipes and channels
+Use mean temperature and log-mean temperature difference
+Apply internal flow correlations
+Analyze natural convection
+Note:
+Liquid cooling loops and heat exchanger s rely on internal flow.",lec6,topic_map
+L06S02,HEAT,6,Internal Flow And Natural Convection,2,Internal Flow Basics Mean velocity u_m and mean temperature T_m Hydro dynamic and thermal entry lengths Fully developed flow: profile shape unchanged Re_D = u_m D / nu; laminar below about 2300 Note: Short tubes have higher average h due to entry effects.,"Internal Flow Basics
+Mean velocity u_m and mean temperature T_m
+Hydro dynamic and thermal entry lengths
+Fully developed flow: profile shape unchanged
+Re_D = u_m D / nu; laminar below about 2300
+Note:
+Short tubes have higher average h due to entry effects.",lec6,topic_map
+L06S03,HEAT,6,Internal Flow And Natural Convection,3,"Energy Balance for Tube Flow q = m_dot c_p (T_m,o - T_m,i) Constant surface heat flux: T_m rises linearly Constant surface temperature: exponential approach Log-mean temperature difference for constant T_s Note: The boundary condition determines the temperature profile.","Energy Balance for Tube Flow
+q = m_dot c_p (T_m,o - T_m,i)
+Constant surface heat flux: T_m rises linearly
+Constant surface temperature: exponential approach
+Log-mean temperature difference for constant T_s
+Note:
+The boundary condition determines the temperature profile.",lec6,topic_map
+L06S04,HEAT,6,Internal Flow And Natural Convection,4,Log-Mean Temperature Difference ΔT_lm = (ΔT_o - ΔT_i) / ln(ΔT_o / ΔT_i) q = h A_s ΔT_lm Used for tubes and heat exchanger s Arithmetic mean overestimates driving force Note: LMTD appears again in heat exchanger design.,"Log-Mean Temperature Difference
+ΔT_lm = (ΔT_o - ΔT_i) / ln(ΔT_o / ΔT_i)
+q = h A_s ΔT_lm
+Used for tubes and heat exchanger s
+Arithmetic mean overestimates driving force
+Note:
+LMTD appears again in heat exchanger design.",lec6,topic_map
+L06S05,HEAT,6,Internal Flow And Natural Convection,5,"Laminar Fully Developed Flow Circular tube, constant q'': Nu_D = 4.36 Constant T_s: Nu_D = 3.66 h independent of velocity in fully developed laminar flow Micro channels exploit small D for high h Note: Smaller diameter gives higher h in laminar flow.","Laminar Fully Developed Flow
+Circular tube, constant q'': Nu_D = 4.36
+Constant T_s: Nu_D = 3.66
+h independent of velocity in fully developed laminar flow
+Micro channels exploit small D for high h
+Note:
+Smaller diameter gives higher h in laminar flow.",lec6,topic_map
+L06S06,HEAT,6,Internal Flow And Natural Convection,6,"Turbulent Flow in Tubes D it tus-Boe lter: Nu_D = 0.023 Re^0.8 Pr^n n = 0.4 heating, 0.3 cooling G niel in ski correlation more accurate Valid for Re > 10000, 0.6 < Pr < 160 Note: Turbulent water flow gives very high h.","Turbulent Flow in Tubes
+D it tus-Boe lter: Nu_D = 0.023 Re^0.8 Pr^n
+n = 0.4 heating, 0.3 cooling
+G niel in ski correlation more accurate
+Valid for Re > 10000, 0.6 < Pr < 160
+Note:
+Turbulent water flow gives very high h.",lec6,topic_map
+L06S07,HEAT,6,Internal Flow And Natural Convection,7,Non-Circular Channels Hydraulic diameter D_h = 4 A_c / P Use with turbulent correlations Laminar Nu depends on aspect ratio Cold plates and rectangular channels Note: Cold plates for batteries use rectangular or serpentine channels.,"Non-Circular Channels
+Hydraulic diameter D_h = 4 A_c / P
+Use with turbulent correlations
+Laminar Nu depends on aspect ratio
+Cold plates and rectangular channels
+Note:
+Cold plates for batteries use rectangular or serpentine channels.",lec6,topic_map
+L06S08,HEAT,6,Internal Flow And Natural Convection,8,"Natural Convection Flow driven by buoyancy from density differences G rash of Gr = g beta ΔT L^3 / nu^2 Rayleigh Ra = Gr Pr Laminar for Ra < 10^9 on vertical plates Note: No fan needed, but h is low.","Natural Convection
+Flow driven by buoyancy from density differences
+G rash of Gr = g beta ΔT L^3 / nu^2
+Rayleigh Ra = Gr Pr
+Laminar for Ra < 10^9 on vertical plates
+Note:
+No fan needed, but h is low.",lec6,topic_map
+L06S09,HEAT,6,Internal Flow And Natural Convection,9,Natural Convection Correlations Vertical plate: Nu = 0.59 Ra^(1/4) (laminar) Turbulent: Nu = 0.10 Ra^(1/3) Horizontal plates: hot side up vs down differ Churchill-Chu correlation covers full range Note: Natural convection h in air is typically 3-8 W/(m^2·K).,"Natural Convection Correlations
+Vertical plate: Nu = 0.59 Ra^(1/4) (laminar)
+Turbulent: Nu = 0.10 Ra^(1/3)
+Horizontal plates: hot side up vs down differ
+Churchill-Chu correlation covers full range
+Note:
+Natural convection h in air is typically 3-8 W/(m^2·K).",lec6,topic_map
+L06S10,HEAT,6,Internal Flow And Natural Convection,10,Enclosures and Cavities Fluid between two surfaces at different temperatures Effective conductivity k_eff increases with Ra Double-glazed windows and electronics enclosures Conduction only below critical Ra Note: Gap width is chosen to suppress convection in windows.,"Enclosures and Cavities
+Fluid between two surfaces at different temperatures
+Effective conductivity k_eff increases with Ra
+Double-glazed windows and electronics enclosures
+Conduction only below critical Ra
+Note:
+Gap width is chosen to suppress convection in windows.",lec6,topic_map
+L06S11,HEAT,6,Internal Flow And Natural Convection,11,Mixed Convection Forced and natural convection both significant Gr / Re^2 ≈ 1 indicates mixed convection Gr / Re^2 ≪ 1: forced dominates Gr / Re^2 ≫ 1: natural dominates Note: Low-speed fans may operate in mixed regime.,"Mixed Convection
+Forced and natural convection both significant
+Gr / Re^2 ≈ 1 indicates mixed convection
+Gr / Re^2 ≪ 1: forced dominates
+Gr / Re^2 ≫ 1: natural dominates
+Note:
+Low-speed fans may operate in mixed regime.",lec6,topic_map
+L06S12,HEAT,6,Internal Flow And Natural Convection,12,"Worked Example: Water Cooling Tube Water 0.05 kg/s in D = 10 mm tube, mu = 8e-4, k = 0.6, Pr = 5.5 Re = 4 m_dot / (pi D mu) ≈ 7960 (turbulent, approx.) Nu = 0.023 × 7960^0.8 × 5.5^0.4 ≈ 61 h = 61 × 0.6 / 0.01 ≈ 3660 W/(m^2·K) Note: Water cooling is hundreds of times more effective than natural air convection.","Worked Example: Water Cooling Tube
+Water 0.05 kg/s in D = 10 mm tube, mu = 8e-4, k = 0.6, Pr = 5.5
+Re = 4 m_dot / (pi D mu) ≈ 7960 (turbulent, approx.)
+Nu = 0.023 × 7960^0.8 × 5.5^0.4 ≈ 61
+h = 61 × 0.6 / 0.01 ≈ 3660 W/(m^2·K)
+Note:
+Water cooling is hundreds of times more effective than natural air convection.",lec6,topic_map
+L06S13,HEAT,6,Internal Flow And Natural Convection,13,Applications in Mechatronics Liquid-cooled motor housings and inverter s Battery cold plates in electric vehicles Passive cooling of sealed enclosures Thermal management of laser and CNC spindles Note: Fan less designs depend on natural convection.,"Applications in Mechatronics
+Liquid-cooled motor housings and inverter s
+Battery cold plates in electric vehicles
+Passive cooling of sealed enclosures
+Thermal management of laser and CNC spindles
+Note:
+Fan less designs depend on natural convection.",lec6,topic_map
+L06S14,HEAT,6,Internal Flow And Natural Convection,14,Micro channel and Jet Impingement Cooling Micro channels: very small D gives very high h Large pressure drop and pumping power Jet impingement creates thin boundary layers Used for high-power chips and lasers Note: Cooling technology scales with heat flux density.,"Micro channel and Jet Impingement Cooling
+Micro channels: very small D gives very high h
+Large pressure drop and pumping power
+Jet impingement creates thin boundary layers
+Used for high-power chips and lasers
+Note:
+Cooling technology scales with heat flux density.",lec6,topic_map
+L06S15,HEAT,6,Internal Flow And Natural Convection,15,"Summary and Review Questions q = m_dot c_p ΔT_m; ΔT_lm for constant wall temperature Laminar Nu = 3.66 / 4.36; turbulent D it tus-Boe lter Natural convection uses Ra = Gr Pr Q: Why is h in fully developed laminar flow independent of velocity? References: [1] Bergman, T.L., La vine, A.S., In cr opera, F.P., De Witt, D.P. Fundamentals of Heat and Mass Transfer, 8th Ed. Wiley, 2017. [2] C engel, Y.A., G hajar, A.J. Heat and Mass Transfer: Fundamentals and Applications, 6th Ed. Mc Graw-Hill, 2020. [3] Holman, J.P. Heat Transfer, 10th Ed. Mc Graw-Hill, 2010. Note: Next: radiation and heat exchanger s.","Summary and Review Questions
+q = m_dot c_p ΔT_m; ΔT_lm for constant wall temperature
+Laminar Nu = 3.66 / 4.36; turbulent D it tus-Boe lter
+Natural convection uses Ra = Gr Pr
+Q: Why is h in fully developed laminar flow independent of velocity?
+References:
+[1] Bergman, T.L., La vine, A.S., In cr opera, F.P., De Witt, D.P. Fundamentals of Heat and Mass Transfer, 8th Ed. Wiley, 2017.
+[2] C engel, Y.A., G hajar, A.J. Heat and Mass Transfer: Fundamentals and Applications, 6th Ed. Mc Graw-Hill, 2020.
+[3] Holman, J.P. Heat Transfer, 10th Ed. Mc Graw-Hill, 2010.
+Note:
+Next: radiation and heat exchanger s.",lec6,topic_map
+L07S01,HEAT,7,Radiation And Heat Exchangers,1,HEAT TRANSFER | OF 7 Radiation and Heat Exchanger s Lecture Overview and Objectives Describe black body and real-surface radiation Use view factors and radiation networks Classify heat exchanger s Apply LMTD and effectiveness-NTU methods Note: Radiation and heat exchanger s complete the thermal toolkit.,"HEAT TRANSFER | LECTURE 7 OF 7
+Radiation and Heat Exchanger s
+Lecture Overview and Objectives
+Describe black body and real-surface radiation
+Use view factors and radiation networks
+Classify heat exchanger s
+Apply LMTD and effectiveness-NTU methods
+Note:
+Radiation and heat exchanger s complete the thermal toolkit.",lec7,topic_map
+L07S02,HEAT,7,Radiation And Heat Exchangers,2,Black body Radiation Ideal emitter and absorber Emissive power E_b = sigma T^4 Planck's law gives spectral distribution Wien's law: lambda_max T = 2898 µm·K Note: Hotter bodies emit more and at shorter wavelengths.,"Black body Radiation
+Ideal emitter and absorber
+Emissive power E_b = sigma T^4
+Planck's law gives spectral distribution
+Wien's law: lambda_max T = 2898 µm·K
+Note:
+Hotter bodies emit more and at shorter wavelengths.",lec7,topic_map
+L07S03,HEAT,7,Radiation And Heat Exchangers,3,"Real Surfaces Em is siv it y epsilon = E / E_b (0 to 1) Absorptivity alpha, reflectivity rho, trans miss iv it y tau alpha + rho + tau = 1 Kirchhoff: epsilon = alpha for gray surfaces Note: Polished metals have low em is siv it y; black paint is near 0.95.","Real Surfaces
+Em is siv it y epsilon = E / E_b (0 to 1)
+Absorptivity alpha, reflectivity rho, trans miss iv it y tau
+alpha + rho + tau = 1
+Kirchhoff: epsilon = alpha for gray surfaces
+Note:
+Polished metals have low em is siv it y; black paint is near 0.95.",lec7,topic_map
+L07S04,HEAT,7,Radiation And Heat Exchangers,4,View Factors F_ij: fraction of radiation leaving i that reaches j Reciprocity: A_i F_ij = A_j F_ji Summation: sum over j of F_ij = 1 Charts and formulas for common geometries Note: View factors depend only on geometry.,"View Factors
+F_ij: fraction of radiation leaving i that reaches j
+Reciprocity: A_i F_ij = A_j F_ji
+Summation: sum over j of F_ij = 1
+Charts and formulas for common geometries
+Note:
+View factors depend only on geometry.",lec7,topic_map
+L07S05,HEAT,7,Radiation And Heat Exchangers,5,Radiation Exchange Between Surfaces Two-surface enclosure network: surface and space resistances Large parallel plates: q = sigma A (T1^4 - T2^4) / (1/eps1 + 1/eps2 - 1) Small object in large enclosure: q = eps1 sigma A1 (T1^4 - T2^4) Radiation shields reduce exchange Note: Shields are used in cryogenics and thermal insulation.,"Radiation Exchange Between Surfaces
+Two-surface enclosure network: surface and space resistances
+Large parallel plates: q = sigma A (T1^4 - T2^4) / (1/eps1 + 1/eps2 - 1)
+Small object in large enclosure: q = eps1 sigma A1 (T1^4 - T2^4)
+Radiation shields reduce exchange
+Note:
+Shields are used in cryogenics and thermal insulation.",lec7,topic_map
+L07S06,HEAT,7,Radiation And Heat Exchangers,6,"Heat Exchanger Types Double-pipe: parallel flow or counter flow Shell-and-tube with baffles Cross-flow (finned, un mixed/mixed) Compact plate and plate-fin exchanger s Note: Car radiators are compact cross-flow exchanger s.","Heat Exchanger Types
+Double-pipe: parallel flow or counter flow
+Shell-and-tube with baffles
+Cross-flow (finned, un mixed/mixed)
+Compact plate and plate-fin exchanger s
+Note:
+Car radiators are compact cross-flow exchanger s.",lec7,topic_map
+L07S07,HEAT,7,Radiation And Heat Exchangers,7,Overall Heat Transfer Coefficient 1/(U A) = 1/(h_i A_i) + R_wall + 1/(h_o A_o) + fouling Fouling factors grow with time Thin wall: 1/U ≈ 1/h_i + 1/h_o Smallest h dominates U Note: Fins are added on the side with the lower h.,"Overall Heat Transfer Coefficient
+1/(U A) = 1/(h_i A_i) + R_wall + 1/(h_o A_o) + fouling
+Fouling factors grow with time
+Thin wall: 1/U ≈ 1/h_i + 1/h_o
+Smallest h dominates U
+Note:
+Fins are added on the side with the lower h.",lec7,topic_map
+L07S08,HEAT,7,Radiation And Heat Exchangers,8,LMTD Method q = U A ΔT_lm Counter flow gives larger ΔT_lm than parallel flow Correction factor F for multi-pass and cross-flow Used when inlet and outlet temperatures are known Note: Counter flow can heat the cold fluid above the hot outlet temperature.,"LMTD Method
+q = U A ΔT_lm
+Counter flow gives larger ΔT_lm than parallel flow
+Correction factor F for multi-pass and cross-flow
+Used when inlet and outlet temperatures are known
+Note:
+Counter flow can heat the cold fluid above the hot outlet temperature.",lec7,topic_map
+L07S09,HEAT,7,Radiation And Heat Exchangers,9,"Effectiveness-NTU Method Effectiveness epsilon = q / q_max q_max = C_min (T_h,i - T_c,i) NTU = U A / C_min; C_r = C_min / C_max Used when outlet temperatures are unknown Note: The NTU method avoids iteration in rating problems.","Effectiveness-NTU Method
+Effectiveness epsilon = q / q_max
+q_max = C_min (T_h,i - T_c,i)
+NTU = U A / C_min; C_r = C_min / C_max
+Used when outlet temperatures are unknown
+Note:
+The NTU method avoids iteration in rating problems.",lec7,topic_map
+L07S10,HEAT,7,Radiation And Heat Exchangers,10,Effectiveness Relations Counter flow: epsilon = (1 - exp(-NTU(1-C_r))) / (1 - C_r exp(-NTU(1-C_r))) Parallel flow: epsilon = (1 - exp(-NTU(1+C_r))) / (1 + C_r) C_r = 0 (condenser/evaporator): epsilon = 1 - exp(-NTU) Diminishing returns beyond NTU ≈ 3 Note: Counter flow is the most effective arrangement.,"Effectiveness Relations
+Counter flow: epsilon = (1 - exp(-NTU(1-C_r))) / (1 -
+C_r exp(-NTU(1-C_r)))
+Parallel flow: epsilon = (1 - exp(-NTU(1+C_r))) / (1 +
+C_r)
+C_r = 0 (condenser/evaporator): epsilon = 1 -
+exp(-NTU)
+Diminishing returns beyond NTU ≈ 3
+Note:
+Counter flow is the most effective arrangement.",lec7,topic_map
+L07S11,HEAT,7,Radiation And Heat Exchangers,11,"Worked Example: Oil Cooler Oil (C = 2 kW/K) cooled from 100 °C by water at 20 °C (C = 4 kW/K) Counter flow, U A = 3 kW/K: NTU = 1.5, C_r = 0.5 epsilon ≈ 0.68; q = 0.68 × 2 × 80 ≈ 109 kW Oil outlet ≈ 100 - 109/2 ≈ 45.6 °C Note: Effectiveness-NTU gives outlet temperatures directly.","Worked Example: Oil Cooler
+Oil (C = 2 kW/K) cooled from 100 °C by water at 20 °C (C = 4 kW/K)
+Counter flow, U A = 3 kW/K: NTU = 1.5, C_r = 0.5
+epsilon ≈ 0.68; q = 0.68 × 2 × 80 ≈ 109 kW
+Oil outlet ≈ 100 - 109/2 ≈ 45.6 °C
+Note:
+Effectiveness-NTU gives outlet temperatures directly.",lec7,topic_map
+L07S12,HEAT,7,Radiation And Heat Exchangers,12,Applications in Mechatronics Hydraulic oil coolers and spindle chillers Radiators in vehicles and robots Thermal imaging and IR temperature sensors Spacecraft radiators rely purely on radiation Note: IR thermometers measure emitted radiation and need correct em is siv it y.,"Applications in Mechatronics
+Hydraulic oil coolers and spindle chillers
+Radiators in vehicles and robots
+Thermal imaging and IR temperature sensors
+Spacecraft radiators rely purely on radiation
+Note:
+IR thermometers measure emitted radiation and need correct em is siv it y.",lec7,topic_map
+L07S13,HEAT,7,Radiation And Heat Exchangers,13,"Radiation in Electronics Enclosures Painted (high epsilon) surfaces radiate more heat An odi zed aluminum heat sinks: epsilon ≈ 0.8 Polished metal: epsilon ≈ 0.05, poor radiator Radiation can be 20-40% of natural cooling Note: Black an odi zing improves passive heat sinks.","Radiation in Electronics Enclosures
+Painted (high epsilon) surfaces radiate more heat
+An odi zed aluminum heat sinks: epsilon ≈ 0.8
+Polished metal: epsilon ≈ 0.05, poor radiator
+Radiation can be 20-40% of natural cooling
+Note:
+Black an odi zing improves passive heat sinks.",lec7,topic_map
+L07S14,HEAT,7,Radiation And Heat Exchangers,14,Fouling and Maintenance Deposits add thermal resistance over time Typical fouling factors 0.0001-0.0009 m^2·K/W Over sizing compensates for expected fouling Cleaning schedules restore performance Note: Neglecting fouling leads to undersized exchanger s.,"Fouling and Maintenance
+Deposits add thermal resistance over time
+Typical fouling factors 0.0001-0.0009 m^2·K/W
+Over sizing compensates for expected fouling
+Cleaning schedules restore performance
+Note:
+Neglecting fouling leads to undersized exchanger s.",lec7,topic_map
+L07S15,HEAT,7,Radiation And Heat Exchangers,15,"Summary and Review Questions E_b = sigma T^4; real surfaces use em is siv it y View factor reciprocity and summation rules q = U A F ΔT_lm or epsilon-NTU method Q: Why is counter flow more effective than parallel flow? References: [1] Bergman, T.L., La vine, A.S., In cr opera, F.P., De Witt, D.P. Fundamentals of Heat and Mass Transfer, 8th Ed. Wiley, 2017. [2] C engel, Y.A., G hajar, A.J. Heat and Mass Transfer: Fundamentals and Applications, 6th Ed. Mc Graw-Hill, 2020. [3] Holman, J.P. Heat Transfer, 10th Ed. Mc Graw-Hill, 2010. Note: Heat transfer analysis keeps mecha tronic systems within safe temperatures.","Summary and Review Questions
+E_b = sigma T^4; real surfaces use em is siv it y
+View factor reciprocity and summation rules
+q = U A F ΔT_lm or epsilon-NTU method
+Q: Why is counter flow more effective than parallel flow?
+References:
+[1] Bergman, T.L., La vine, A.S., In cr opera, F.P., De Witt, D.P. Fundamentals of Heat and Mass Transfer, 8th Ed. Wiley, 2017.
+[2] C engel, Y.A., G hajar, A.J. Heat and Mass Transfer: Fundamentals and Applications, 6th Ed. Mc Graw-Hill, 2020.
+[3] Holman, J.P. Heat Transfer, 10th Ed. Mc Graw-Hill, 2010.
+Note:
+Heat transfer analysis keeps mecha tronic systems within safe temperatures.",lec7,topic_map

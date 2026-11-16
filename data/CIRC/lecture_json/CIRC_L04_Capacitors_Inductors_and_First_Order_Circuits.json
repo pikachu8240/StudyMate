@@ -1,0 +1,224 @@
+{
+  "subject": "Electric Circuits",
+  "lecture_number": 4,
+  "lecture_title": "Capacitors, Inductors and First-Order Circuits",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Describe capacitor and inductor behavior",
+        "Compute stored energy",
+        "Analyze natural and step responses of RC and RL circuits",
+        "Use time constants in design"
+      ],
+      "note": "Energy storage elements give circuits memory.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Capacitors",
+      "bullets": [
+        "i = C dv/dt",
+        "Voltage cannot change instantaneously",
+        "Open circuit to DC in steady state",
+        "Energy w = C v^2 / 2"
+      ],
+      "note": "Capacitors smooth voltage changes.",
+      "equations": [
+        "i=C\\frac{dv}{dt},\\qquad w=\\frac{1}{2}Cv^2"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Inductors",
+      "bullets": [
+        "v = L di/dt",
+        "Current cannot change instantaneously",
+        "Short circuit to DC in steady state",
+        "Energy w = L i^2 / 2"
+      ],
+      "note": "Interrupting inductor current causes voltage spikes.",
+      "equations": [
+        "v=L\\frac{di}{dt},\\qquad w=\\frac{1}{2}Li^2"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Series and Parallel Combinations",
+      "bullets": [
+        "Capacitors in parallel add; in series combine like resistors in parallel",
+        "Inductors combine like resistors",
+        "C_eq,parallel = C1 + C2",
+        "L_eq,series = L1 + L2"
+      ],
+      "note": "Capacitors combine opposite to resistors.",
+      "equations": [
+        "C_{par}=C_1+C_2,\\qquad \\frac{1}{C_{ser}}=\\frac{1}{C_1}+\\frac{1}{C_2},\\qquad L_{ser}=L_1+L_2"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Source-Free RC Circuit",
+      "bullets": [
+        "Charged capacitor discharging through R",
+        "v(t) = V0 exp(−t/tau)",
+        "Time constant tau = R C",
+        "99% decayed after 5 tau"
+      ],
+      "note": "Time constant sets circuit speed.",
+      "equations": [
+        "v(t)=V_0e^{-t/RC},\\qquad \\tau=RC"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Source-Free RL Circuit",
+      "bullets": [
+        "i(t) = I0 exp(−t/tau)",
+        "tau = L / R",
+        "Energy dissipated in resistor",
+        "Flyback diodes provide a discharge path"
+      ],
+      "note": "Relay coils need flyback diodes.",
+      "equations": [
+        "i(t)=I_0e^{-tR/L},\\qquad \\tau=\\frac{L}{R}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Step Response of RC Circuits",
+      "bullets": [
+        "General: x(t) = x(inf) + [x(0) − x(inf)] exp(−t/tau)",
+        "Charging: v(t) = V_s (1 − exp(−t/RC))",
+        "63.2% after one tau",
+        "Same form for all first-order circuits"
+      ],
+      "note": "Find initial value, final value and tau, then write the answer.",
+      "equations": [
+        "x(t)=x(\\infty)+\\left[x(0)-x(\\infty)\\right]e^{-t/\\tau}"
+      ],
+      "figure": "plot | RC charging and discharging (τ = 1 ms) | time (ms) | voltage (V) | 0,5 | 5*(1-exp(-x)) ; charging to 5 V | 5*exp(-x) ; discharging from 5 V | 3.16+0*x ; 63.2 % at t = τ"
+    },
+    {
+      "slide_number": 8,
+      "title": "Step Response of RL Circuits",
+      "bullets": [
+        "i(t) = I_final (1 − exp(−t R/L))",
+        "Motor winding current rises with electrical time constant",
+        "Inductive loads delay current in PWM drives",
+        "Current ripple depends on L and switching frequency"
+      ],
+      "note": "Electrical time constant limits torque response.",
+      "equations": [],
+      "figure": "plot | RL current rise in a motor winding (L = 2 mH, R = 1 Ω, 12 V) | time (ms) | current (A) | 0,12 | 12*(1-exp(-x/2)) ; τ = L/R = 2 ms"
+    },
+    {
+      "slide_number": 9,
+      "title": "Initial and Final Conditions",
+      "bullets": [
+        "Before switching: capacitor voltage and inductor current",
+        "These are preserved at t = 0+",
+        "Final: capacitor open, inductor short",
+        "Then use the general first-order formula"
+      ],
+      "note": "Continuity of capacitor voltage and inductor current is the key.",
+      "equations": [],
+      "figure": "vchain | Find v_C(0−) or i_L(0−) > Use continuity at t = 0+ > Find final value at t → ∞ > Find τ (R_Th C or L/R_Th) > Write x(t)"
+    },
+    {
+      "slide_number": 10,
+      "title": "RC Circuits as Filters and Timers",
+      "bullets": [
+        "RC low-pass filter smooths PWM outputs",
+        "Debounce circuits for switches",
+        "555 timer uses RC charging",
+        "Power-on reset delays"
+      ],
+      "note": "RC filters convert PWM to analog voltage.",
+      "equations": [
+        "f_c=\\frac{1}{2\\pi RC},\\qquad t_{555}=0.693\\,RC"
+      ],
+      "figure": "circuit | rc_lowpass"
+    },
+    {
+      "slide_number": 11,
+      "title": "Switching Inductive Loads",
+      "bullets": [
+        "Opening a switch forces di/dt to be large",
+        "v = L di/dt produces high voltage spikes",
+        "Flyback diodes and snubbers protect switches",
+        "Essential for relays, solenoids and motors"
+      ],
+      "note": "Always add a flyback path for inductive loads.",
+      "equations": [],
+      "figure": "circuit | transistor_switch"
+    },
+    {
+      "slide_number": 12,
+      "title": "Capacitor Selection",
+      "bullets": [
+        "Ceramic: small, low ESR, decoupling",
+        "Electrolytic: large capacitance, polarized",
+        "Film: precise, low loss",
+        "Voltage rating and ESR matter"
+      ],
+      "note": "Decoupling capacitors near ICs suppress supply noise.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Capacitor Discharge",
+      "bullets": [
+        "100 µF charged to 10 V discharges through 10 kΩ",
+        "tau = 1 s",
+        "After 2 s: v = 10 exp(−2) ≈ 1.35 V",
+        "Energy initially stored = 0.5 × 100e-6 × 100 = 5 mJ"
+      ],
+      "note": "Bleeder resistors discharge capacitors for safety.",
+      "equations": [
+        "v(2)=10e^{-2}\\approx1.35\\ \\mathrm{V},\\qquad w_0=\\frac{1}{2}(100\\times10^{-6})(10^2)=5\\ \\mathrm{mJ}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "PWM-to-analog conversion with RC filters",
+        "Motor current dynamics in drives",
+        "Switch debouncing and reset circuits",
+        "Relay and solenoid driver protection"
+      ],
+      "note": "Time constants appear in every interface circuit.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "i = C dv/dt, v = L di/dt",
+        "First-order response: x(inf) + [x(0) − x(inf)] e^(−t/tau)",
+        "tau = RC or L/R",
+        "Q: Why must inductive loads have a flyback diode?"
+      ],
+      "note": "Next: second-order circuits.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Alexander, C.K., Sadiku, M.N.O. Fundamentals of Electric Circuits, 7th Ed. McGraw-Hill, 2021.",
+    "Nilsson, J.W., Riedel, S.A. Electric Circuits, 11th Ed. Pearson, 2019.",
+    "Hayt, W.H., Kemmerly, J.E., Phillips, J.D., Durbin, S.M. Engineering Circuit Analysis, 9th Ed. McGraw-Hill, 2019."
+  ]
+}

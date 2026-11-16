@@ -1,0 +1,211 @@
+{
+  "subject": "Robotics Engineering",
+  "lecture_number": 1,
+  "lecture_title": "Introduction to Robotics and Robot Anatomy",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Define robots and survey their history",
+        "Describe manipulator anatomy: links, joints, end-effectors",
+        "Classify robots by kinematic structure and application",
+        "Introduce key performance specifications"
+      ],
+      "note": "Robotics integrates mechanics, electronics, control and computing.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "What Is a Robot?",
+      "bullets": [
+        "ISO 8373 describes an industrial robot as an automatically controlled, reprogrammable, multipurpose manipulator programmable in three or more axes",
+        "Key features: sensing, programmability, physical action",
+        "Ranges from fixed industrial arms to mobile and humanoid robots",
+        "The word \"robot\" comes from Karel Capek's 1920 play R.U.R."
+      ],
+      "note": "Definitions vary, but programmability and physical interaction are common elements.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Historical Milestones",
+      "bullets": [
+        "1961: Unimate, the first industrial robot, installed at General Motors",
+        "1970s: Stanford Arm and PUMA established electrically driven arms",
+        "1990s-2000s: mobile robots, surgical robots (da Vinci system)",
+        "2010s onward: collaborative robots, legged robots, AI-enabled manipulation"
+      ],
+      "note": "Unimate was developed by George Devol and Joseph Engelberger.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Robot Anatomy",
+      "bullets": [
+        "Links: rigid bodies forming the arm",
+        "Joints: revolute (R) or prismatic (P) connect links",
+        "Base, wrist and end-effector (gripper or tool)",
+        "Actuators, transmissions, sensors and controller"
+      ],
+      "note": "The end-effector is the part of the robot that interacts with the task.",
+      "equations": [],
+      "figure": "chain | Base > Links + joints > Wrist > End-effector"
+    },
+    {
+      "slide_number": 5,
+      "title": "Degrees of Freedom (DOF)",
+      "bullets": [
+        "Number of independent parameters to specify configuration",
+        "Six DOF needed to position and orient a rigid body arbitrarily in 3D",
+        "Redundant robots have more DOF than the task requires (e.g., 7-DOF arms)",
+        "Grubler's formula computes mobility of mechanisms"
+      ],
+      "note": "Redundancy allows avoiding obstacles and singularities while performing the task.",
+      "equations": [
+        "DOF=6(n-1)-\\sum_{i=1}^{j}(6-f_i)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Common Manipulator Configurations",
+      "bullets": [
+        "Cartesian (PPP): gantry robots with linear axes",
+        "Cylindrical (RPP) and spherical (RRP)",
+        "SCARA (RRP with parallel vertical axes): fast planar assembly",
+        "Articulated (RRR): anthropomorphic arm, most common industrial type"
+      ],
+      "note": "Each configuration produces a different workspace shape.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Parallel Robots",
+      "bullets": [
+        "Multiple kinematic chains connect base to end-effector",
+        "Examples: Delta robot, Stewart-Gough platform",
+        "High stiffness, speed and accuracy; smaller workspace",
+        "Inverse kinematics usually easier than forward kinematics"
+      ],
+      "note": "Delta robots are widely used for high-speed pick-and-place in packaging.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Workspace",
+      "bullets": [
+        "Reachable workspace: points the end-effector can reach",
+        "Dexterous workspace: points reachable with any orientation",
+        "Determined by link lengths and joint limits",
+        "Workspace analysis guides robot selection and cell layout"
+      ],
+      "note": "The dexterous workspace is always a subset of the reachable workspace.",
+      "equations": [],
+      "figure": "arm2r | 1.0 | 0.7 | 35 | 50"
+    },
+    {
+      "slide_number": 9,
+      "title": "Performance Specifications",
+      "bullets": [
+        "Payload capacity and reach",
+        "Repeatability: ability to return to the same point (often +/- 0.02 to 0.1 mm for industrial arms)",
+        "Accuracy: ability to reach a commanded point in space",
+        "Speed, cycle time and stiffness"
+      ],
+      "note": "Repeatability is usually much better than absolute accuracy unless the robot is calibrated.",
+      "equations": [
+        "\\mathrm{Repeatability}=\\bar{l}+3\\sigma_l"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Robot Actuators and Drives",
+      "bullets": [
+        "Electric servo motors (brushless) with encoders dominate",
+        "Gear reducers: harmonic drives, cycloidal (RV) reducers, planetary gears",
+        "Hydraulic actuators for very high force applications",
+        "Pneumatic actuators for simple grippers"
+      ],
+      "note": "Harmonic drives provide high reduction ratios with near-zero backlash.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "End-Effectors",
+      "bullets": [
+        "Mechanical grippers: parallel-jaw, angular, multi-finger",
+        "Vacuum grippers for flat surfaces",
+        "Magnetic grippers for ferrous parts",
+        "Tools: welding torches, spray guns, screwdrivers, tool changers"
+      ],
+      "note": "End-effector design is often the most application-specific part of a robot cell.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Robot Sensors",
+      "bullets": [
+        "Internal: joint encoders, motor current, temperature",
+        "External: force/torque sensors, vision cameras, proximity sensors",
+        "Tactile sensors for grasping",
+        "Safety sensors: light curtains, laser scanners"
+      ],
+      "note": "Vision-guided robotics enables picking parts that are not precisely positioned.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Applications",
+      "bullets": [
+        "Manufacturing: welding, painting, assembly, material handling",
+        "Logistics: palletizing, picking, autonomous mobile robots",
+        "Medicine: surgery, rehabilitation, pharmacy automation",
+        "Field robotics: agriculture, inspection, space and underwater"
+      ],
+      "note": "Automotive manufacturing historically has been the largest user of industrial robots.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Course Roadmap",
+      "bullets": [
+        "Spatial descriptions and transformations",
+        "Forward and inverse kinematics",
+        "Velocity kinematics, Jacobian and statics",
+        "Dynamics, control, trajectory planning and safety"
+      ],
+      "note": "The mathematical tools build on each other throughout the course.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Robots consist of links, joints, actuators, sensors and controllers",
+        "Configuration determines workspace and suitable applications",
+        "Q1: Classify SCARA and articulated robots by joint types",
+        "Q2: Distinguish repeatability from accuracy"
+      ],
+      "note": "Next lecture introduces spatial descriptions and transformations.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017.",
+    "MIT OpenCourseWare 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/"
+  ]
+}

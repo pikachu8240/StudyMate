@@ -19,7 +19,7 @@ import config
 from core import figures
 
 COLAB_BASE = os.environ.get("STUDYMATE_COLAB_BASE", "https://colab.research.google.com/github/pikachu8240/StudyMate/blob/main/notebooks/")
-NOTEBOOKS = {"search": "StudyMate_Search_Models.ipynb", "image": "StudyMate_Image_Recognition.ipynb"}
+NOTEBOOKS = {"search": "StudyMate_Search_Models.ipynb", "image": "StudyMate_Image_Model_v2.ipynb"}
 KINDS = {"auto_metrics.json": "search", "topic_classifier.json": "topic", "image_metrics.json": "image", "figure_text.json": "figures", "search_test_metrics.json": "handtest"}
 MAX_FILE = 6 * 1024 * 1024
 SHORT_SLIDE = 150

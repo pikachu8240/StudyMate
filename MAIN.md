@@ -1,11 +1,11 @@
 # StudyMate — MAIN (master file of the whole project)
 
-> **Course Study Assistant — AI Lab Project 1E** · Benha University, Faculty of Engineering, Mechatronics · Ahmed Hallawa (Ahmed Esam Yahia)
+> **Course Study Assistant — AI Lab Project 1E** · Benha University, Faculty of Engineering, Mechatronics · Ahmed Hallawa (Ahmed Esam Yahia) — owner, © 2026 all rights reserved (LICENSE)
 > Live site: https://ahmedhallawa.pythonanywhere.com · Code: https://github.com/pikachu8240/StudyMate (private, branch `main`)
 > Defended on 15 Nov 2026. This file is the single overview of everything in the project: idea, data, models, every feature, how it evolved from the first plain Flask page to the last change, problems, open items and the full change log.
 > The Arabic illustrated version of this file is `docs/StudyMate_MAIN_AR.pdf`.
 
-**Last updated:** 2026-11-16 13:15 (Africa/Cairo)
+**Last updated:** 2026-11-16 15:07 (Africa/Cairo)
 
 ---
 
@@ -48,9 +48,11 @@
 | SQLite for the activity log (was Excel) | Excel rewrite on every visit made pages slow and blocked `git pull` |
 | Accounts with university code; doctors approved by hand; no guest | real users only |
 | Repository private; accounts/logs/uploads git-ignored | privacy of students' data |
-| Seven Mechatronics courses replace the AI + MAM336 data (15 Nov) | the lecturer's real program material; AI course kept hidden for tests |
+| Seven Mechatronics courses replace the AI + MAM336 data (15 Nov), then twenty (16 Nov, material v7) | the lecturer's real program material; AI course kept hidden for tests |
+| Model chosen by 5-fold CV on training questions, never on the test set (16 Nov) | honest numbers |
+| Image model = CNN + OCR fusion (16 Nov) | slides share one template: pixels alone cannot separate 140 lectures |
 
-**Numbers today:** 7 visible courses · 49 lectures · 735 slides · 2,940 bank questions · 108 automatic tests · 108+ commits · 3 Colab notebooks.
+**Numbers today:** 20 visible courses · 140 lectures · 2,100 slides · 8,400 bank questions · topic model 87.7 % · search Top-3 90.1 % · image model 90.0 % (140 lectures) · 112 automatic tests · 110+ commits · 4 Colab notebooks.
 
 ---
 
@@ -58,7 +60,7 @@
 
 | Chat File | Title | Created | Last Updated | Status | One-line Summary |
 |---|---|---|---|---|---|
-| `chats/2026-11-09_studymate-build.md` | StudyMate — build, deploy, defense (volumes 1–2) | 2026-11-09 | 2026-11-16 13:15 | In Progress | the whole project, from the first Flask page to the Mechatronics courses, Rafiq, My files and this MAIN file |
+| `chats/2026-11-09_studymate-build.md` | StudyMate — build, deploy, defense (volumes 1–2) | 2026-11-09 | 2026-11-16 15:07 | In Progress | the whole project, from the first Flask page to the Mechatronics courses, Rafiq, My files and this MAIN file |
 
 (Earlier work on the same project before 9 Nov — prototypes, design study, dataset preparation — is summarised in §12.)
 
@@ -66,8 +68,8 @@
 
 ## 3. The data
 
-### 3.1 Seven Mechatronics courses (since 15 Nov 2026)
-Built from the lecturer's folder `1E Course Study Assistant\Course Material` by `scripts/build_mechatronics.py`. Each course: 7 lectures × 15 slides, and a question bank of **420 questions** (37 multiple-choice + 23 true/false per lecture) with the correct answer and a short explanation.
+### 3.1 Twenty Mechatronics courses (7 since 15 Nov, 20 since 16 Nov — material v7)
+Built from the lecturer's folder `1E Course Study Assistant\Course Material` (`Mechatronics_Lectures_v7`, `Mechatronics_Question_Banks_v7`) by `scripts/build_mechatronics.py`. Each course: 7 lectures × 15 slides (PDF + structured JSON), and a question bank of **420 questions** (37 MCQ + 23 T/F per lecture) with answers and explanations. The official course-code Excel in that folder was rewritten with the 20 codes, names and results (copy in `docs/course_codes.xlsx`).
 
 | Code | Course | العربية | Lectures | Slides | Bank questions |
 |---|---|---|---|---|---|
@@ -78,13 +80,28 @@ Built from the lecturer's folder `1E Course Study Assistant\Course Material` by 
 | ROBO | Robotics Engineering | هندسة الروبوتات | 7 | 105 | 420 |
 | SENA | Sensors and Actuators | الحساسات والمشغلات | 7 | 105 | 420 |
 | EPLC | Embedded Systems and PLC Automation | النظم المدمجة وأتمتة المتحكمات المنطقية المبرمجة | 7 | 105 | 420 |
-| | **Total** | | **49** | **735** | **2,940** |
+| FLUD | Fluid Mechanics | ميكانيكا الموائع | 7 | 105 | 420 |
+| PELC | Power Electronics | إلكترونيات القدرة | 7 | 105 | 420 |
+| STAT | Statics | الاستاتيكا | 7 | 105 | 420 |
+| DYNA | Engineering Dynamics | الديناميكا الهندسية | 7 | 105 | 420 |
+| STRM | Strength of Materials | مقاومة المواد | 7 | 105 | 420 |
+| THRM | Engineering Thermodynamics | الديناميكا الحرارية | 7 | 105 | 420 |
+| HEAT | Heat Transfer | انتقال الحرارة | 7 | 105 | 420 |
+| MDSN | Machine Design | تصميم الآلات | 7 | 105 | 420 |
+| CIRC | Electric Circuits | الدوائر الكهربية | 7 | 105 | 420 |
+| EMCH | Electrical Machines | الآلات الكهربية | 7 | 105 | 420 |
+| DLOG | Digital Logic Design | التصميم المنطقي الرقمي | 7 | 105 | 420 |
+| SIGS | Signals and Systems | الإشارات والنظم | 7 | 105 | 420 |
+| MCNC | Manufacturing Processes and CNC | عمليات التصنيع والتحكم الرقمي CNC | 7 | 105 | 420 |
+| | **Total** | | **140** | **2,100** | **8,400** |
 
 Files per course (all in the repository):
 | File | Content |
 |---|---|
 | `data/<CODE>/course.json` | code, names EN/AR, doctor, `hidden` flag |
 | `data/<CODE>/lectures/*.pdf` | the lecture slides |
+| `data/<CODE>/lecture_json/*.json` | the slides as structured text (extra training text) |
+| `data/<CODE>/question_variants.csv` | training questions attached to their best slide (index expansion) |
 | `data/<CODE>/question_bank_source/*.pdf` | original banks (questions only, and with answers) |
 | `data/<CODE>/passages.csv` | one row per slide — the text search answers from |
 | `data/<CODE>/topics.csv`, `topic_map.csv` | one topic per lecture (EN/AR names, prerequisites) |
@@ -119,21 +136,45 @@ Files per course (all in the repository):
 | Password generator | trigram language model + `secrets` | `core/passgen.py` |
 
 ### 4.1 Results — Mechatronics (84 held-out questions per course, 80/20 stratified split, random_state 42)
-| Course | NB acc. | LR acc. | Macro-F1 (kept) | Search Top-1 / Top-3 | Off-topic refused |
-|---|---|---|---|---|---|
-| AUTO | 84.5 % | 79.8 % | 0.841 (NB) | 72.6 / 76.2 % | 19/20 |
-| AUTN | 89.3 % | **90.5 %** | 0.901 (LR) | 83.3 / 90.5 % | 18/20 |
-| BIOM | 88.1 % | 84.5 % | 0.881 (NB) | 70.2 / 75.0 % | 20/20 |
-| CTRL | 78.6 % | 82.1 % | 0.827 (LR) | 83.3 / 88.1 % | 17/20 |
-| ROBO | 79.8 % | 81.0 % | 0.806 (LR) | 56.0 / 70.2 % | 20/20 |
-| SENA | **91.7 %** | 88.1 % | 0.917 (NB) | 79.8 / 97.6 % | 18/20 |
-| EPLC | 76.2 % | 76.2 % | 0.761 (NB) | 71.4 / 79.8 % | 17/20 |
-| **Mean** | **84.0 %** | **83.2 %** | | | **129/140** |
+16 Nov round: slide JSON text added to training, NB + LR soft-vote ensemble, model chosen by 5-fold CV on training questions only, search index expanded with training questions (2-fold cross-fitted threshold). Before: 7 courses, mean NB 84.0 % / LR 83.2 %.
 
-Chance with 7 lectures = 14.3 %. Robotics has the lowest search Top-1 (formula-heavy slides, little text). Full tables and confusion matrices: `docs/TRAINING_RESULTS.md`.
+| Course | NB | LR | Ensemble | Kept (train-CV choice) | Search Top-1 / Top-3 | Off-topic refused |
+|---|---|---|---|---|---|---|
+| AUTO | 85.7% | 83.3% | 85.7% | 85.7% (Ens) | 73.8% / 81.0% | 19/20 |
+| AUTN | 88.1% | 88.1% | 89.3% | 88.1% (NB) | 78.6% / 90.5% | 20/20 |
+| BIOM | 91.7% | 89.3% | 91.7% | 91.7% (Ens) | 81.0% / 90.5% | 19/20 |
+| CTRL | 88.1% | 86.9% | 86.9% | 86.9% (Ens) | 77.4% / 88.1% | 16/20 |
+| ROBO | 77.4% | 78.6% | 77.4% | 78.6% (LR) | 71.4% / 85.7% | 20/20 |
+| SENA | 94.0% | 89.3% | 92.9% | 89.3% (LR) | 86.9% / 94.0% | 19/20 |
+| EPLC | 89.3% | 83.3% | 89.3% | 83.3% (LR) | 77.4% / 86.9% | 18/20 |
+| FLUD | 89.3% | 84.5% | 86.9% | 86.9% (Ens) | 82.1% / 92.9% | 19/20 |
+| PELC | 78.6% | 79.8% | 79.8% | 78.6% (NB) | 75.0% / 91.7% | 20/20 |
+| STAT | 84.5% | 86.9% | 86.9% | 86.9% (Ens) | 79.8% / 90.5% | 20/20 |
+| DYNA | 83.3% | 77.4% | 82.1% | 82.1% (Ens) | 84.5% / 92.9% | 20/20 |
+| STRM | 94.0% | 94.0% | 94.0% | 94.0% (LR) | 82.1% / 90.5% | 20/20 |
+| THRM | 81.0% | 78.6% | 81.0% | 81.0% (Ens) | 71.4% / 84.5% | 19/20 |
+| HEAT | 89.3% | 85.7% | 90.5% | 89.3% (NB) | 75.0% / 86.9% | 19/20 |
+| MDSN | 89.3% | 90.5% | 89.3% | 89.3% (Ens) | 88.1% / 94.0% | 20/20 |
+| CIRC | 96.4% | 92.9% | 96.4% | 96.4% (Ens) | 83.3% / 91.7% | 20/20 |
+| EMCH | 91.7% | 86.9% | 90.5% | 91.7% (NB) | 82.1% / 97.6% | 19/20 |
+| DLOG | 96.4% | 92.9% | 92.9% | 92.9% (Ens) | 79.8% / 92.9% | 19/20 |
+| SIGS | 88.1% | 84.5% | 85.7% | 88.1% (NB) | 78.6% / 89.3% | 20/20 |
+| MCNC | 91.7% | 88.1% | 92.9% | 92.9% (Ens) | 89.3% / 89.3% | 20/20 |
+| **Mean** | 88.4 % | 86.1 % | 88.1 % | **87.7 %** | 79.9 % / 90.1 % | 386/400 |
+
+### 4.1b Image model (16 Nov)
+2100 slides as images; 1478 train / 202 validation / **420 test phone-like photos**.
+| Model | Course (20) | Lecture (140) |
+|---|---|---|
+| November: CNN only, AI course (7 lectures, 250 pictures) | — | 26% |
+| CNN only (MobileNetV2 transfer learning) | 19.8% | 4.5% |
+| OCR + text model | 93.8% | 89.8% |
+| CNN + OCR combined (w = 0.1) | 93.6% | 90.0% |
+
+CNN = MobileNetV2 ImageNet transfer learning + softmax head (weights fetched from GitHub releases); OCR = Tesseract → TF-IDF → P(course)·P(lecture|course); fusion weight 0.1 chosen on validation. The site uses the text half after "Ask with a photo" (`core/photorouter.py`) to say which course/lecture a picture is from. Figures: `static/reports/image_model/`; script `scripts/train_image_model.py`; Colab `notebooks/StudyMate_Image_Model_v2.ipynb`.
 
 ### 4.2 Results — original AI course (November report)
-Logistic Regression **91.5 %** (macro-F1 0.913), NB 84.0 %, 5-fold CV 91.2 % · Search TF-IDF Top-1 **80.9 %**, BM25 Top-3 **90.4 %** · improvement round Top-1 75.5 → 80.9 % · off-topic 10/10 required + 22/25 unseen refused · typos 89.4 % · Arabic 10/10 · image CNN 26 % (chance 14 %, too few pictures) · ask with a photo 6/6.
+Logistic Regression **91.5 %** (macro-F1 0.913), NB 84.0 %, 5-fold CV 91.2 % · Search TF-IDF Top-1 **80.9 %**, BM25 Top-3 **90.4 %** · improvement round Top-1 75.5 → 80.9 % · off-topic 10/10 required + 22/25 unseen refused · typos 89.4 % · Arabic 10/10 · image CNN 26 % (chance 14 %, too few pictures; replaced on 16 Nov by the CNN + OCR model above) · ask with a photo 6/6.
 
 ### 4.3 Colab notebooks
 `notebooks/StudyMate_Search_Models.ipynb` (search + classifier, upload your PDFs) · `StudyMate_Image_Recognition.ipynb` (pictures → CNN → image search) · `StudyMate_Colab_Test.ipynb` (end-to-end). Results zip can be uploaded straight to the AI-models page (`/api/colab-upload` with the site token).
@@ -145,10 +186,10 @@ Logistic Regression **91.5 %** (macro-F1 0.913), NB 84.0 %, 5-fold CV 91.2 % · 
 | Feature | Route | What it does |
 |---|---|---|
 | Sign-in / register | `/start`, `/register/student` | username + password, university code required, remember me, 5 tries then 15-min lock with support pop-up, forgot password e-mails a strong password, eye button, strong-password generator |
-| Choose courses | `/my-courses` | the student picks his courses; each doctor sees only his own students |
+| Choose courses | `/my-courses` | the student picks his courses (20 cards, search box, Add / Added control, count); each doctor sees only his own students |
 | Home | `/home` | greeting, weekly activity chart, profile ring, week calendar, study plan, weak topics, continue where you stopped, recent questions/exams, course chips |
 | **Ask** | `/ask` | question in English, Arabic or Franco → detected topic + confidence, quick answer built only from retrieved slides, 3 best slides (lecture · slide) with slide image, best sentence + "show more", "was this helpful?", save the question |
-| Ask with a photo | `/ask/photo` | OCR (EN+AR) turns a picture of the question into text |
+| Ask with a photo | `/ask/photo` | OCR (EN+AR) turns a picture into text; the image model says which course / lecture it is from and offers to switch |
 | Not found | `/ask` | off-topic questions refused with a clear message |
 | **Practice** | `/practice` | questions per topic, two hints, every answer updates the topic level; **mistakes review mode** (`?mode=mistakes`) goes through questions whose last answer was wrong |
 | **Progress** | `/progress` | every topic red / amber / green; "study next" with reason; spaced reviews |
@@ -156,7 +197,7 @@ Logistic Regression **91.5 %** (macro-F1 0.913), NB 84.0 %, 5-fold CV 91.2 % · 
 | **Exam countdown** | home card, `/plan`, `POST /exam-date` | the student sets his own exam date per course (`data/exam_dates.json`, `core/examdate.py`) → days left; falls back to the exam the doctor scheduled |
 | Saved questions | `/saved` | starred questions and answers |
 | **Study Studio** | `/studio` | per lecture or all: quick quiz (topped up to 10 from the course question bank when the slides give fewer — `bank_quiz()` in `app.py`), mind map (export as image), videos (files + YouTube); shelf to Exams, Progress, Materials, My files; ask with a photo |
-| **My files** | `/my-files` | upload own notes/summaries/slides (PDF, Word, PowerPoint, text, photos; 15 files/course, 15 MB/file, 80 MB/student, OCR up to 10 pages) → summary report (pages, terms, review time, definitions), flash cards, quiz, mind map linking files to course lectures, search inside them, notes: topics not covered, weak topics present with pages to read |
+| **My files** | `/my-files` | after choosing files they are listed with **Read** and **Remove** buttons; upload own notes/summaries/slides (PDF, Word, PowerPoint, text, photos; 15 files/course, 15 MB/file, 80 MB/student, OCR up to 10 pages) → summary report (pages, terms, review time, definitions), flash cards, quiz, mind map linking files to course lectures, search inside them, notes: topics not covered, weak topics present with pages to read |
 | **Exams** | `/exams` | choose number of questions → random questions, timer = sum of their minutes, autosave + resume, automatic grading, result with mistakes, history; **closes by itself when time is over**: page locks, saves and hands in (clock counts to a fixed moment); a bar on every other page shows the time left and hands in at zero; reopening an expired exam grades the saved answers |
 | **Backups** | archive icon → `/backup` | his own data copied every day he visits (last 7 kept), copy now, download, full copy with his My-files uploads |
 | Materials | `/materials` | lecture PDFs, download all as zip |
@@ -188,8 +229,9 @@ Logistic Regression **91.5 %** (macro-F1 0.913), NB 84.0 %, 5-fold CV 91.2 % · 
 | Admin home | `/overview` | doctors, students (per course), traffic, courses, calendar, admins card |
 | Accounts | `/doctors`, `/admins`, `/students` | approve doctor requests, random doctor passwords, sub-admins with 9 permission ticks (select all), delete students (one / many, with all their data), exports |
 | Course codes | `/all-courses`, Content | official course-code list from an Excel upload; delete any course |
-| **AI models page** | `/evaluation` (second password) | automatic evaluation of every course: Top-1 / Top-3 / MRR of 4 search methods, off-topic test, confusion matrix, history after each upload, improvement advice, Colab notebooks + results upload, editable threshold |
-| **Site visitors** | `/visitors` | device (phone / tablet / laptop), system, browser, IP, country (inside / outside Egypt) and provider from the offline GeoIP2Fast database, busiest hours, latest visits with search |
+| **AI models page** | `/evaluation` (second password) | how the models work; training results of the course (NB/LR/ensemble, CV, 3 confusion matrices, F1/lecture, search); image model results + confusion matrices; automatic evaluation of every course: Top-1 / Top-3 / MRR of 4 search methods, off-topic test, confusion matrix, history after each upload, improvement advice, Colab notebooks + results upload, editable threshold |
+| **Site visitors** | `/visitors` | device, system, browser, IP, country and provider (offline GeoIP2Fast), busiest hours, latest visits with search — **10 per page, numbered pages**, page 1 refreshes itself every 20 s |
+| **Rafiq conversations** | `/rafiq-log` | every message to Rafiq + its answer kept permanently in `data/assistant_archive/` (user's "new chat" only clears his window): people, conversations, most asked requests, not-understood messages, Excel |
 | Activity log | `/audit` | every admin action, readable |
 | Support inbox | `/support-inbox` | messages, password reset shown once (unlocks the account) |
 | Announcements, badges admin | `/announcements`, `/badges-admin` | site-wide notices; badge creator |
@@ -204,7 +246,7 @@ Logistic Regression **91.5 %** (macro-F1 0.913), NB 84.0 %, 5-fold CV 91.2 % · 
 - **Layer 1 (built, free):** normalise Arabic (hamza, ة, "ال"), bag-of-words scoring with typo tolerance, Franco words; ~30 intents — students: ask, practice, exams, progress, plan, badges, saved, calendar, materials, my files, studio, chat, notifications, profile, my courses; staff: dashboard, report, content, exams manage, students, doctors, admins, announcements, badges admin, support inbox, visitors, audit, vault; both: support, help, dark mode, small talk ("who are you" → «أنا رفيق»).
 - **Permission gate:** a page the user cannot open is never offered.
 - **Fallback:** anything that is not a page request goes to the slide search and returns the best slide.
-- Every message logged in the `Assistant` table of `logs.db`.
+- Every message logged in the `Assistant` table of `logs.db`, and the full exchange (question + answer + request + page) archived per person for the main admin (`/rafiq-log`); a note in the panel says conversations are kept.
 - **Layer 2 (not built):** free LLM (Groq / Gemini) answering only from retrieved slides with sources, at `core/assistant.py: fallback()`.
 
 ## 9. Design system and interface
@@ -227,7 +269,7 @@ Browser (Jinja2 pages, kit.css, small JS)  ──►  Flask app.py (routes, role
 | Deep learning | TensorFlow / Keras, MobileNetV2 (Colab) |
 | Storage | SQLite `logs.db` (tables per old sheet + `Assistant`; one-time import of `logs.xlsx`; `log_to_excel` name kept), JSON files, joblib models |
 | Monitoring | GeoIP2Fast (offline) |
-| Quality | pytest (108 tests, isolated temp logs), Playwright screenshots |
+| Quality | pytest (112 tests, isolated temp logs), Playwright screenshots |
 | Hosting | GitHub (private) → PythonAnywhere free plan |
 
 ## 11. Security and privacy
@@ -258,6 +300,7 @@ Browser (Jinja2 pages, kit.css, small JS)  ──►  Flask app.py (routes, role
 | **Mechatronics** | 15 Nov | seven courses from the lecturer's material: 49 lectures, 2,940 questions, models trained and evaluated per course, confusion matrices, training data in the repo; README rewritten with dated change log |
 | **MAIN** | 16 Nov | this master file + the Arabic illustrated PDF |
 | **V9** | 16 Nov | exam countdown + plan spread to the exam, exams close by themselves at time-up (+ running-exam bar), studio quiz topped up from the bank, daily backups for the site and every person (archive icon, backup page per role, restore for the main admin) |
+| **V10** | 16 Nov | 20 courses (material v7), stronger models (87.7 % / Top-3 90.1 %), image model CNN + OCR (26 % → 90.0 %), Rafiq conversations page, visitors paging, new course cards, upload Read/Remove buttons, dark-mode and header-link fixes, LICENSE / AUTHORS / CITATION, commits under the owner's account |
 
 ## 13. Problems met and how they were solved
 | Problem | Solution |
@@ -285,7 +328,7 @@ git clone https://github.com/pikachu8240/StudyMate.git && cd StudyMate
 python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 python app.py                       # http://127.0.0.1:5000
-python -m pytest -q                 # 108 tests
+python -m pytest -q                 # 112 tests
 python scripts/build_mechatronics.py "<Course Material>"   # rebuild + retrain
 python scripts/write_training_report.py                    # docs/TRAINING_RESULTS.md
 ```
@@ -307,13 +350,15 @@ models/<CODE>/              classifier, search index, threshold
 static/reports/<CODE>/      metrics, confusion matrices, charts
 scripts/                    build_mechatronics.py, write_training_report.py, update_changelog.py, train.py, evaluate.py
 notebooks/                  Colab notebooks
-tests/test_studymate.py     108 tests
+tests/test_studymate.py     112 tests
 docs/                       MAIN AR PDF, TRAINING_RESULTS.md, defense/, DEPLOY.md, HANDOVER.md, USER_TEST.md, screenshots/
 ```
 
 ## 16. Documents delivered
 | Document | |
 |---|---|
+| `docs/1E_Course_Study_Assistant_Volume_1_and_2.md` | the full story, volume 1 and volume 2 |
+| `LICENSE`, `AUTHORS.md`, `CITATION.cff` | ownership: view and grading only without written permission |
 | `MAIN.md` (this file) + `docs/StudyMate_MAIN_AR.pdf` | master overview; Arabic illustrated version |
 | `README.md` | the repository's front page with the dated change log |
 | `docs/TRAINING_RESULTS.md` | data, training, results, every confusion matrix |
@@ -324,6 +369,8 @@ docs/                       MAIN AR PDF, TRAINING_RESULTS.md, defense/, DEPLOY.m
 
 ## 17. Open items and ideas (not done yet)
 **Pending**
+- Choose the new name, logo and colour palette (5 proposals sent on 16 Nov) → then rebrand the site, the presentation, the second PDF and the video.
+- PythonAnywhere: `pip install --user geoip2fast` (visitors show "Unknown" country without it).
 - PythonAnywhere: move aside old courses with the same codes (e.g. AUTO, BIOM) before the first pull of the new courses; install `python-pptx` for PowerPoint uploads; Tesseract for OCR.
 - Security: CSRF tokens, rotate `SECRET_KEY` and admin password.
 - Rafiq layer 2 (free LLM grounded in slides).
@@ -337,12 +384,14 @@ docs/                       MAIN AR PDF, TRAINING_RESULTS.md, defense/, DEPLOY.m
 
 ## 18. Global change log (every commit, newest first, Cairo time)
 
-109 changes in total.
+111 changes in total.
 
 ### Monday 16 November 2026
 
 | Time | Change |
 |---|---|
+| 15:07 | Twenty courses, stronger models (87.7 %), image model CNN + OCR (90 % of 140 lectures), Rafiq conversations page, visitors paging, UI fixes, licence and authorship |
+| 13:15 | Put back the AI-course files the test run had rewritten (passages, index, metrics) |
 | 13:15 | Exam countdown, exams close by themselves at time-up, studio quiz topped up from the question bank, daily backups for the site and every user |
 | 12:47 | MAIN.md: master file of the whole project, with its Arabic illustrated PDF (docs/StudyMate_MAIN_AR.pdf) |
 

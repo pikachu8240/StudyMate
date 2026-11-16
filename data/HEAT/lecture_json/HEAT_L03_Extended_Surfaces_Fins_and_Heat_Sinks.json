@@ -1,0 +1,224 @@
+{
+  "subject": "Heat Transfer",
+  "lecture_number": 3,
+  "lecture_title": "Extended Surfaces: Fins and Heat Sinks",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Explain why fins enhance heat transfer",
+        "Derive the fin equation",
+        "Use fin efficiency and effectiveness",
+        "Design and select heat sinks"
+      ],
+      "note": "Fins increase area where convection is weak.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Why Fins?",
+      "bullets": [
+        "q = h A ΔT: increase A when h is limited",
+        "Fins extend surface area into the fluid",
+        "Fin temperature drops along its length",
+        "Effective when h is low (gases)"
+      ],
+      "note": "Air-cooled electronics rely heavily on fins.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Fin Equation",
+      "bullets": [
+        "Energy balance on fin element: conduction and convection",
+        "d^2theta/dx^2 - m^2 theta = 0, theta = T - T_inf",
+        "m^2 = h P / (k A_c)",
+        "P: perimeter, A_c: cross-section"
+      ],
+      "note": "Fin equation is a second-order ODE with exponential solutions.",
+      "equations": [
+        "\\frac{d^2\\theta}{dx^2}-m^2\\theta=0,\\qquad m=\\sqrt{\\frac{hP}{kA_c}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Fin Temperature Distributions",
+      "bullets": [
+        "Infinitely long fin: theta = theta_b exp(-m x)",
+        "Adiabatic tip: theta / theta_b = cosh(m(L - x)) / cosh(mL)",
+        "Convective tip: corrected length L_c = L + t/2",
+        "Temperature decays toward the tip"
+      ],
+      "note": "Long fins with large mL waste material near the tip.",
+      "equations": [
+        "\\frac{\\theta}{\\theta_b}=\\frac{\\cosh m(L-x)}{\\cosh mL}"
+      ],
+      "figure": "plot | Fin temperature profile (adiabatic tip) | position x / L | θ / θb | 0,1 | cosh(0.5*(1-x))/cosh(0.5) ; mL = 0.5 | cosh(1*(1-x))/cosh(1) ; mL = 1 | cosh(2.5*(1-x))/cosh(2.5) ; mL = 2.5"
+    },
+    {
+      "slide_number": 5,
+      "title": "Fin Heat Rate",
+      "bullets": [
+        "Infinite fin: q = sqrt(h P k A_c) theta_b",
+        "Adiabatic tip: q = M tanh(mL), M = sqrt(h P k A_c) theta_b",
+        "tanh(mL) ≈ 1 for mL > 2.5",
+        "Little benefit from lengthening beyond that"
+      ],
+      "note": "High-conductivity materials make fins effective.",
+      "equations": [
+        "q_f=\\sqrt{hPkA_c}\\,\\theta_b\\tanh(mL)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Fin Efficiency",
+      "bullets": [
+        "eta_f = q_f / q_max, q_max = h A_f theta_b",
+        "Adiabatic tip: eta_f = tanh(mL) / (mL)",
+        "Decreases as mL increases",
+        "Charts for annular and tapered fins"
+      ],
+      "note": "Typical fin designs operate around 60-90% efficiency.",
+      "equations": [
+        "\\eta_f=\\frac{\\tanh mL}{mL}"
+      ],
+      "figure": "plot | Fin efficiency vs mL (straight fin, adiabatic tip) | mL | fin efficiency η_f | 0.05,4 | tanh(x)/x ; η = tanh(mL)/mL"
+    },
+    {
+      "slide_number": 7,
+      "title": "Fin Effectiveness",
+      "bullets": [
+        "epsilon_f = q_f / (h A_c theta_b)",
+        "Fin justified if epsilon_f > 2",
+        "Favored by high k, low h, thin fins",
+        "Fins are pointless with very high h (boiling)"
+      ],
+      "note": "Fins help most in gases, not in boiling liquids.",
+      "equations": [
+        "\\varepsilon_f=\\frac{q_f}{hA_{c}\\theta_b}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Overall Surface Efficiency",
+      "bullets": [
+        "Array of fins plus unfinned base area",
+        "eta_o = 1 - (N A_f / A_t)(1 - eta_f)",
+        "q_t = eta_o h A_t theta_b",
+        "Equivalent resistance R_t,o = 1 / (eta_o h A_t)"
+      ],
+      "note": "Heat sink resistance comes directly from this relation.",
+      "equations": [
+        "\\eta_o=1-\\frac{NA_f}{A_t}(1-\\eta_f),\\qquad R_{t,o}=\\frac{1}{\\eta_ohA_t}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Heat Sink Design Parameters",
+      "bullets": [
+        "Base thickness spreads heat to fins",
+        "Fin spacing balances area and airflow resistance",
+        "Material: aluminum (cheap, light), copper (high k)",
+        "Orientation affects natural convection"
+      ],
+      "note": "Too many fins choke the airflow.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Natural vs Forced Convection Heat Sinks",
+      "bullets": [
+        "Natural convection: wider spacing, vertical fins",
+        "Forced convection: dense fins with fan",
+        "Fan curve vs heat sink pressure drop",
+        "R_sa decreases with airflow velocity"
+      ],
+      "note": "Doubling airflow gives diminishing returns.",
+      "equations": [],
+      "figure": "plot | Heat sink resistance vs airflow velocity (typical) | air velocity (m/s) | R_sa (K/W) | 0.2,5 | 0.3+1.2/(1+1.8*x) ; forced convection heat sink"
+    },
+    {
+      "slide_number": 11,
+      "title": "Heat Spreaders and Heat Pipes",
+      "bullets": [
+        "Spreading resistance when source is smaller than base",
+        "Copper spreaders and vapor chambers reduce hot spots",
+        "Heat pipes: evaporation-condensation with very high effective k",
+        "Used in laptops, LEDs and power modules"
+      ],
+      "note": "Heat pipes move heat with very small temperature drop.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Thermal Interface Materials",
+      "bullets": [
+        "Greases, pads, phase-change materials, solders",
+        "Reduce contact resistance between device and heat sink",
+        "Thin bond line is critical",
+        "Mounting pressure affects performance"
+      ],
+      "note": "A poor TIM layer can ruin a good heat sink.",
+      "equations": [
+        "R_{TIM}=\\frac{t_{BL}}{k_{TIM}A}+R_{c1}+R_{c2}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Heat Sink Selection",
+      "bullets": [
+        "MOSFET dissipates 15 W; T_j,max = 125 °C; T_a = 40 °C",
+        "R_jc = 1.0 K/W, R_cs = 0.5 K/W",
+        "Required R_sa ≤ (125 - 40)/15 - 1.5 = 4.17 K/W",
+        "Choose heat sink with R_sa ≈ 3.5 K/W for margin"
+      ],
+      "note": "Always leave margin for dust, aging and high ambient.",
+      "equations": [
+        "R_{sa}\\le\\frac{T_{j,max}-T_a}{P}-R_{jc}-R_{cs}=\\frac{85}{15}-1.5\\approx4.17\\ \\mathrm{K/W}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Motor drive heat sinks",
+        "LED and laser diode cooling",
+        "Battery pack cooling plates",
+        "CPU coolers in embedded controllers"
+      ],
+      "note": "Thermal limits often set the power rating of a drive.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "m = sqrt(h P / (k A_c)); eta_f = tanh(mL)/(mL)",
+        "Fins justified if effectiveness > 2",
+        "Heat sink resistance R = 1 / (eta_o h A_t)",
+        "Q: Why are fins ineffective in boiling liquids?"
+      ],
+      "note": "Next: transient conduction.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Bergman, T.L., Lavine, A.S., Incropera, F.P., DeWitt, D.P. Fundamentals of Heat and Mass Transfer, 8th Ed. Wiley, 2017.",
+    "Cengel, Y.A., Ghajar, A.J. Heat and Mass Transfer: Fundamentals and Applications, 6th Ed. McGraw-Hill, 2020.",
+    "Holman, J.P. Heat Transfer, 10th Ed. McGraw-Hill, 2010."
+  ]
+}

@@ -4,6 +4,52 @@
 {% block content %}
 {{ page_head('🧮', t('mdl_title'), t('mdl_sub')) }}
 <form method="post" action="{{ url_for('models_lock') }}" style="margin:0 0 14px"><button class="btn ghost" type="submit">{{ icon('lock') }}{{ t('mdl_lock') }}</button></form>
+<div class="card ev-how" style="margin-bottom:16px" id="how">
+  <h2>{{ icon('bulb') }}{{ t('evh_title') }}</h2>
+  <ol class="ev-steps">
+    <li><b>{{ t('evh_1t') }}</b><span>{{ t('evh_1') }}</span></li>
+    <li><b>{{ t('evh_2t') }}</b><span>{{ t('evh_2') }}</span></li>
+    <li><b>{{ t('evh_3t') }}</b><span>{{ t('evh_3') }}</span></li>
+    <li><b>{{ t('evh_4t') }}</b><span>{{ t('evh_4') }}</span></li>
+    <li><b>{{ t('evh_5t') }}</b><span>{{ t('evh_5') }}</span></li>
+  </ol>
+</div>
+{% if tm %}
+<div class="card" style="margin-bottom:16px" id="training">
+  <h2>{{ icon('chart') }}{{ t('evt_title', c=course_code) }}</h2>
+  <p class="muted">{{ t('evt_sub', tr=tm.train_questions, te=tm.test_questions, s=tm.slides, x=tm.slide_texts_added_to_training) }}</p>
+  <div class="table-wrap"><table>
+    <tr><th>{{ t('ev_model') }}</th><th class="num">{{ t('ev_acc') }}</th><th class="num">{{ t('ev_mf') }}</th><th class="num">{{ t('ev_mp') }}</th><th class="num">{{ t('ev_mr') }}</th><th class="num">{{ t('evt_cv') }}</th></tr>
+    {% for k, nm in [('nb', 'Naive Bayes'), ('logreg', 'Logistic Regression'), ('ens', 'Ensemble NB + LR')] if tm.classifier[k] %}{% set m = tm.classifier[k] %}
+    <tr><td>{{ nm }}{% if k == tm.best_model %} <span class="tag green">{{ t('ev_used') }}</span>{% endif %}</td>
+      <td class="num"><b>{{ '%.1f'|format(m.accuracy * 100) }}%</b></td><td class="num">{{ '%.3f'|format(m.macro_f1) }}</td><td class="num">{{ '%.3f'|format(m.macro_precision) }}</td>
+      <td class="num">{{ '%.3f'|format(m.macro_recall) }}</td><td class="num">{{ '%.1f'|format(m.cv5_accuracy * 100) }}% ± {{ '%.1f'|format(m.cv5_std * 100) }}</td></tr>{% endfor %}
+  </table></div>
+  <div class="ev-cms">
+    {% for k in ['nb', 'logreg', 'ens'] if tm.classifier[k] %}<figure><img class="report" src="{{ url_for('static', filename=rep_url + '/confusion_matrix_' + k + '.png') }}" alt="confusion matrix {{ k }}" loading="lazy"></figure>{% endfor %}
+    <figure><img class="report" src="{{ url_for('static', filename=rep_url + '/per_class_f1.png') }}" alt="F1 per lecture" loading="lazy"></figure>
+  </div>
+  <h3>{{ t('evt_search') }}</h3>
+  <div class="kpis ev-kpis">
+    <div class="kpi"><div class="v">{{ (tm.search.test_top1 * 100)|round|int }}%</div><div class="l">{{ t('evt_top1') }}</div></div>
+    <div class="kpi"><div class="v">{{ (tm.search.test_top3 * 100)|round|int }}%</div><div class="l">{{ t('evt_top3') }}</div></div>
+    <div class="kpi"><div class="v">{{ tm.search.offtopic_refused }}/{{ tm.search.offtopic_total }}</div><div class="l">{{ t('ev_off') }}</div></div>
+    <div class="kpi"><div class="v">{{ tm.search.test_refused }}/{{ tm.search.test_questions }}</div><div class="l">{{ t('evt_refused') }}</div></div>
+  </div>
+</div>
+{% endif %}
+{% if img %}
+<div class="card" style="margin-bottom:16px" id="image-model">
+  <h2>{{ icon('image') }}{{ t('evi_title') }}</h2>
+  <p class="muted">{{ t('evi_sub', n=img.slides, c=img.courses, l=img.lectures, t=img.test) }}</p>
+  <div class="table-wrap"><table>
+    <tr><th>{{ t('evi_model') }}</th><th class="num">{{ t('evi_course') }}</th><th class="num">{{ t('evi_lecture') }}</th></tr>
+    {% for row in img.table %}<tr><td>{{ row.name }}{% if row.used %} <span class="tag green">{{ t('ev_used') }}</span>{% endif %}</td><td class="num">{{ row.course }}</td><td class="num">{{ row.lecture }}</td></tr>{% endfor %}
+  </table></div>
+  <div class="ev-cms">{% for f in img.figures %}<figure><img class="report" src="{{ url_for('static', filename='reports/image_model/' + f) }}" alt="{{ f }}" loading="lazy"></figure>{% endfor %}</div>
+  <p class="muted small">{{ t('evi_note') }}</p>
+</div>
+{% endif %}
 <div class="card" style="margin-bottom:16px" id="advice">
   <h2>{{ t('adv_title') }}</h2>
   <ul class="adv">{% for lvl, key, args in advice %}<li class="{{ lvl }}">{{ {'bad':'🔴','warn':'🟠','info':'🔵','ok':'🟢'}[lvl] }} {{ t(key, **args) }}{% if key == 'adv_no_notebook' %} <a href="#colab">{{ t('nbr_go') }}</a>{% endif %}</li>{% endfor %}</ul>

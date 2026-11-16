@@ -1,0 +1,218 @@
+{
+  "subject": "Control Systems Engineering",
+  "lecture_number": 5,
+  "lecture_title": "PID Control and Compensator Design",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Explain proportional, integral and derivative actions",
+        "Present PID forms and practical modifications",
+        "Apply tuning methods: Ziegler-Nichols and model-based",
+        "Design lead and lag compensators in the frequency domain"
+      ],
+      "note": "PID is by far the most widely used controller in industry.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "PID Control Law",
+      "bullets": [
+        "u(t) = Kp e(t) + Ki integral of e dt + Kd de/dt",
+        "Transfer function: C(s) = Kp + Ki/s + Kd s",
+        "Standard (ISA) form: Kp (1 + 1/(Ti s) + Td s)",
+        "Ti integral time, Td derivative time"
+      ],
+      "note": "Astrom and Hagglund note that PID-type control dominates industrial loops.",
+      "equations": [
+        "u(t)=K_pe(t)+K_i\\int_0^te(\\tau)\\,d\\tau+K_d\\frac{de(t)}{dt}"
+      ],
+      "figure": "block | r | y | Plant | Sensor | PID"
+    },
+    {
+      "slide_number": 3,
+      "title": "Proportional Action",
+      "bullets": [
+        "Control effort proportional to current error",
+        "Increasing Kp speeds response and reduces steady-state error",
+        "Too high Kp causes overshoot, oscillation or instability",
+        "Type 0 plants keep nonzero steady-state error with P control alone"
+      ],
+      "note": "P control acts like a spring pulling the output toward the reference.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Integral Action",
+      "bullets": [
+        "Accumulates past error",
+        "Eliminates steady-state error for step references and constant disturbances",
+        "Adds phase lag, which may reduce stability",
+        "Integrator windup when actuator saturates"
+      ],
+      "note": "Integral action is needed in most regulation tasks for zero offset.",
+      "equations": [],
+      "figure": "plot | Effect of integral action on a step response | time (s) | output | 0,10 | 0.8*(1-exp(-x)) ; P only (offset) | 1-exp(-0.8*x)*(cos(1.2*x)+0.67*sin(1.2*x)) ; PI (zero offset)"
+    },
+    {
+      "slide_number": 5,
+      "title": "Derivative Action",
+      "bullets": [
+        "Responds to rate of change of error, predicting future error",
+        "Adds damping and phase lead",
+        "Amplifies high-frequency noise",
+        "Implemented with a filter: Kd s / (Tf s + 1)"
+      ],
+      "note": "A derivative filter time constant around Td/N with N about 5-20 is typical.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Practical PID Modifications",
+      "bullets": [
+        "Derivative on measurement to avoid derivative kick from setpoint steps",
+        "Setpoint weighting on proportional term",
+        "Anti-windup: clamping or back-calculation",
+        "Bumpless transfer between manual and automatic modes"
+      ],
+      "note": "These modifications often matter more in practice than precise tuning values.",
+      "equations": [
+        "D(s)=\\frac{K_ds}{1+sK_d/(NK_p)}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Ziegler-Nichols Ultimate Gain Method",
+      "bullets": [
+        "Increase P gain until sustained oscillation: ultimate gain Ku, period Pu",
+        "Classical PID settings: Kp = 0.6 Ku, Ti = 0.5 Pu, Td = 0.125 Pu",
+        "Gives aggressive response with roughly quarter-amplitude decay",
+        "Requires driving the process to the stability limit"
+      ],
+      "note": "Ziegler and Nichols published their tuning rules in 1942.",
+      "equations": [
+        "K_p=0.6K_u,\\quad T_i=0.5P_u,\\quad T_d=0.125P_u"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Step Response (Reaction Curve) Methods",
+      "bullets": [
+        "Fit first-order plus dead time (FOPDT) model: K e^(-L s) / (T s + 1)",
+        "Ziegler-Nichols open-loop rules from K, L, T",
+        "Cohen-Coon and SIMC (Skogestad) rules",
+        "Lambda tuning sets closed-loop time constant explicitly"
+      ],
+      "note": "SIMC rules are popular for robust tuning in process industries.",
+      "equations": [],
+      "figure": "plot | Reaction curve (open-loop step test) | time (s) | process output | 0,20 | where(x<2,0,1-exp(-(x-2)/4)) ; process | where((x>2)&(x<6),(x-2)/4,nan) ; tangent: L = 2 s, T = 4 s"
+    },
+    {
+      "slide_number": 9,
+      "title": "Model-Based and Automatic Tuning",
+      "bullets": [
+        "Pole placement for low-order models",
+        "Internal Model Control (IMC) tuning",
+        "Relay autotuning finds Ku and Pu safely",
+        "Optimization of performance indices (IAE, ITAE) with robustness constraints"
+      ],
+      "note": "Relay feedback by Astrom and Hagglund is widely used in commercial autotuners.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Lead Compensator Design (Frequency Domain)",
+      "bullets": [
+        "C(s) = K (T s + 1) / (alpha T s + 1), alpha < 1",
+        "Maximum phase lead: sin(phi_max) = (1 - alpha) / (1 + alpha)",
+        "Occurs at omega_max = 1 / (T sqrt(alpha))",
+        "Place omega_max at the new crossover frequency"
+      ],
+      "note": "Lead compensation increases phase margin and bandwidth.",
+      "equations": [
+        "\\phi_{max}=\\sin^{-1}\\frac{1-\\alpha}{1+\\alpha},\\quad \\omega_m=\\frac{1}{T\\sqrt{\\alpha}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Lag Compensator Design",
+      "bullets": [
+        "C(s) = (T s + 1) / (beta T s + 1), beta > 1",
+        "Increases low-frequency gain by factor beta",
+        "Place corner frequencies well below crossover (about one decade)",
+        "Improves steady-state accuracy with little effect on margins"
+      ],
+      "note": "Lag compensation is the frequency-domain counterpart of PI control.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Lead-Lag and Cascade Control",
+      "bullets": [
+        "Lead-lag combines transient and steady-state improvements",
+        "Cascade control: inner fast loop (e.g., current) and outer slow loop (e.g., speed, position)",
+        "Inner loop bandwidth typically several times faster than outer loop",
+        "Common in motor drives and process plants"
+      ],
+      "note": "Motor drives typically use current, velocity and position loops in cascade.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Feedforward Control",
+      "bullets": [
+        "Uses reference or measured disturbance to act before error appears",
+        "Ideal feedforward approximates inverse plant dynamics",
+        "Combined with feedback for robustness",
+        "Improves tracking in motion control"
+      ],
+      "note": "Feedforward does not affect stability since it is outside the feedback loop.",
+      "equations": [
+        "u=u_{fb}+G_p^{-1}(s)\\,r"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Case Study: DC Motor Position Servo",
+      "bullets": [
+        "Plant: K / (s (tau s + 1))",
+        "PD or lead controller adds damping",
+        "Integral added if load torque disturbances must be rejected",
+        "Validate with step tests and disturbance tests"
+      ],
+      "note": "This case appears in nearly every mechatronics laboratory course.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "PID combines present, past and predicted error",
+        "Tuning methods and practical modifications determine real-world performance",
+        "Q1: Apply Ziegler-Nichols given Ku = 8 and Pu = 2 s",
+        "Q2: Design a lead compensator to add 40 degrees of phase"
+      ],
+      "note": "Next lecture covers state-space methods.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010.",
+    "Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019.",
+    "Astrom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021."
+  ]
+}

@@ -3,7 +3,7 @@
  "name_ar": "هندسة نظم التحكم",
  "full": false,
  "curated": true,
- "source": "Mechatronics course material + question bank v5",
+ "source": "Mechatronics course material + question bank (Mechatronics_Question_Banks_v7)",
  "examples_en": [
   "A zero at s = −10 contributes how much phase at ω = 10 rad/s?",
   "Motor drives typically use which cascade loops?"

@@ -1,0 +1,13 @@
+{
+ "name_en": "Manufacturing Processes and CNC",
+ "name_ar": "عمليات التصنيع والتحكم الرقمي CNC",
+ "full": false,
+ "curated": true,
+ "source": "Mechatronics course material + question bank (Mechatronics_Question_Banks_v7)",
+ "examples_en": [
+  "Machining belongs to which process category?",
+  "Which tool material is toughest?",
+  "Which tool material is hardest?"
+ ],
+ "examples_ar": []
+}

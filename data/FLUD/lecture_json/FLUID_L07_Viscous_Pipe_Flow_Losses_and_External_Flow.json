@@ -1,0 +1,222 @@
+{
+  "subject": "Fluid Mechanics",
+  "lecture_number": 7,
+  "lecture_title": "Viscous Pipe Flow, Losses and External Flow",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Distinguish laminar and turbulent pipe flow",
+        "Compute major and minor head losses",
+        "Analyze pipe networks with pumps",
+        "Introduce boundary layers, drag and lift"
+      ],
+      "note": "Losses determine pump size and energy cost of fluid systems.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Laminar and Turbulent Flow",
+      "bullets": [
+        "Re = rho V D / mu = V D / nu",
+        "Laminar below about 2300; turbulent above about 4000",
+        "Turbulent flow has eddies, mixing and flatter velocity profiles",
+        "Entrance length: laminar ≈ 0.06 Re D"
+      ],
+      "note": "Most industrial pipe flows are turbulent.",
+      "equations": [],
+      "figure": "plot | Laminar vs turbulent velocity profiles | u / Umax | r / R | 0,1.05 | param:1-cos(3*t)**2,cos(3*t) ; laminar (parabolic) | param:(1-abs(cos(3*t)))**(1/7),cos(3*t) ; turbulent (1/7 power law)"
+    },
+    {
+      "slide_number": 3,
+      "title": "Fully Developed Laminar Flow",
+      "bullets": [
+        "Parabolic velocity profile; V_max = 2 V_avg",
+        "Hagen-Poiseuille: Q = pi D^4 Δp / (128 mu L)",
+        "Darcy friction factor f = 64 / Re",
+        "Head loss proportional to velocity"
+      ],
+      "note": "Flow rate is extremely sensitive to diameter (fourth power).",
+      "equations": [
+        "u(r)=U_{max}\\left(1-\\frac{r^2}{R^2}\\right),\\qquad Q=\\frac{\\pi R^4\\Delta p}{8\\mu L}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Darcy-Weisbach Equation",
+      "bullets": [
+        "h_L = f (L / D) V^2 / (2g)",
+        "Wall shear stress tau_w = Δp D / (4 L)",
+        "Valid for laminar and turbulent flow",
+        "Friction factor from Re and relative roughness epsilon/D"
+      ],
+      "note": "Darcy-Weisbach is the standard major-loss equation.",
+      "equations": [
+        "h_f=f\\frac{L}{D}\\frac{V^2}{2g},\\qquad f_{lam}=\\frac{64}{Re}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Turbulent Friction Factor",
+      "bullets": [
+        "Colebrook equation (implicit) and Haaland approximation",
+        "Moody chart: f versus Re and epsilon/D",
+        "Fully rough regime: f depends only on epsilon/D",
+        "Smooth pipes: Blasius f ≈ 0.316 Re^-0.25 (Re < 1e5)"
+      ],
+      "note": "Pipe aging increases roughness and losses.",
+      "equations": [
+        "\\frac{1}{\\sqrt f}=-2.0\\log_{10}\\left(\\frac{\\varepsilon/D}{3.7}+\\frac{2.51}{Re\\sqrt f}\\right)"
+      ],
+      "figure": "plot | Moody chart (selected curves) | Reynolds number Re | friction factor f | 600,100000000,logx,logy,0.008:0.1 | where(x<2300,64/x,nan) ; laminar 64/Re | where(x>4000,0.25/log10(5.74/x**0.9)**2,nan) ; smooth pipe | where(x>4000,0.25/log10(0.001/3.7+5.74/x**0.9)**2,nan) ; ε/D = 0.001 | where(x>4000,0.25/log10(0.01/3.7+5.74/x**0.9)**2,nan) ; ε/D = 0.01"
+    },
+    {
+      "slide_number": 6,
+      "title": "Minor Losses",
+      "bullets": [
+        "h_L = K V^2 / (2g) for fittings, valves, bends",
+        "Sharp entrance K ≈ 0.5; rounded entrance ≈ 0.03",
+        "Exit to tank K = 1; partially closed valves have large K",
+        "Equivalent length method: L_eq = K D / f"
+      ],
+      "note": "In compact systems minor losses can exceed pipe friction.",
+      "equations": [
+        "h_m=K\\frac{V^2}{2g}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Non-Circular Ducts and Pipe Networks",
+      "bullets": [
+        "Hydraulic diameter D_h = 4 A / P",
+        "Series pipes: same flow, losses add",
+        "Parallel pipes: same head loss, flows add",
+        "Networks solved iteratively (Hardy Cross, numerical solvers)"
+      ],
+      "note": "Cooling plates and manifolds are small pipe networks.",
+      "equations": [
+        "D_h=\\frac{4A}{P}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "System Curves and Pump Selection",
+      "bullets": [
+        "System curve: h = static head + k Q^2",
+        "Pump curve from manufacturer data",
+        "Operating point at their intersection",
+        "Pumps in series add head; in parallel add flow"
+      ],
+      "note": "Select pumps near their best efficiency point.",
+      "equations": [],
+      "figure": "plot | Pump and system curves: operating point | flow rate Q (L/s) | head H (m) | 0,30 | 40-0.035*x**2 ; pump curve | 12+0.025*x**2 ; system curve (static + losses) | pts:21.6,23.67 ; operating point"
+    },
+    {
+      "slide_number": 9,
+      "title": "Boundary Layers",
+      "bullets": [
+        "Thin viscous region near surfaces (Prandtl)",
+        "Laminar flat plate: delta ≈ 5 x / sqrt(Re_x)",
+        "Transition near Re_x ≈ 5 × 10^5",
+        "Turbulent boundary layers are thicker with higher wall shear"
+      ],
+      "note": "Outside the boundary layer, inviscid theory applies.",
+      "equations": [
+        "\\frac{\\delta_{lam}}{x}=\\frac{5.0}{\\sqrt{Re_x}},\\qquad \\frac{\\delta_{turb}}{x}\\approx\\frac{0.37}{Re_x^{1/5}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Flow Separation",
+      "bullets": [
+        "Adverse pressure gradient decelerates near-wall flow",
+        "Boundary layer detaches, creating a wake",
+        "Increases pressure drag and can cause stall",
+        "Turbulent boundary layers resist separation better"
+      ],
+      "note": "Streamlining delays separation and reduces drag.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Drag on Bodies",
+      "bullets": [
+        "Total drag = friction drag + pressure (form) drag",
+        "F_D = C_D (0.5 rho V^2) A",
+        "Sphere C_D ≈ 0.47 subcritical; streamlined bodies much lower",
+        "Stokes drag F = 3 pi mu V D for Re < 1"
+      ],
+      "note": "Golf-ball dimples trigger turbulence and reduce drag.",
+      "equations": [
+        "F_D=\\frac{1}{2}\\rho V^2C_DA"
+      ],
+      "figure": "plot | Aerodynamic drag force vs speed (car) | speed (km/h) | drag force (N) | 0,160 | 0.5*1.2*(x/3.6)**2*0.30*2.2 ; Cd = 0.30, A = 2.2 m² | 0.5*1.2*(x/3.6)**2*0.40*2.6 ; Cd = 0.40, A = 2.6 m²"
+    },
+    {
+      "slide_number": 12,
+      "title": "Lift and Airfoils",
+      "bullets": [
+        "Lift perpendicular to free stream: F_L = C_L (0.5 rho V^2) A",
+        "Lift grows with angle of attack until stall",
+        "Circulation and pressure difference generate lift",
+        "Flaps and slats raise maximum C_L"
+      ],
+      "note": "Drone and wind-turbine blades rely on airfoil lift.",
+      "equations": [],
+      "figure": "plot | Typical airfoil lift curve | angle of attack α (deg) | lift coefficient CL | -5,20 | where(x<14,0.11*(x+2),0.11*16-0.12*(x-14)**1.3) ; stall above ~14°"
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Pipe Loss",
+      "bullets": [
+        "Water 0.01 m^3/s in 50 m of 50 mm pipe, f = 0.02",
+        "V = 0.01 / 0.00196 ≈ 5.1 m/s",
+        "h_L = 0.02 × (50/0.05) × 5.1^2 / 19.62 ≈ 26.5 m",
+        "Doubling diameter would cut losses about 32 times"
+      ],
+      "note": "Undersized pipes waste large amounts of pumping energy.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Liquid cooling of motors, inverters and battery packs",
+        "Hydraulic line sizing for actuators",
+        "Drag estimation for vehicles, drones and AUVs",
+        "Flow measurement and control valves in process automation"
+      ],
+      "note": "Fluid losses translate directly into power and thermal budgets.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Darcy-Weisbach and minor losses quantify pipe energy losses",
+        "Boundary layers and separation govern drag and lift",
+        "Q1: Find h_L for 100 m of 25 mm pipe at 1 m/s laminar oil (nu = 1e-4 m^2/s)",
+        "Q2: Estimate drag on a car with C_D = 0.3, A = 2.2 m^2 at 30 m/s"
+      ],
+      "note": "This completes the Fluid Mechanics lecture series.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Munson, B.R., Okiishi, T.H., Huebsch, W.W., Rothmayer, A.P. Fundamentals of Fluid Mechanics, 8th Ed. Wiley, 2016.",
+    "Çengel, Y.A., Cimbala, J.M. Fluid Mechanics: Fundamentals and Applications, 4th Ed. McGraw-Hill, 2018.",
+    "White, F.M. Fluid Mechanics, 8th Ed. McGraw-Hill, 2016."
+  ]
+}

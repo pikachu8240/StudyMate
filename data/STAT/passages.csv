@@ -1,0 +1,785 @@
+﻿passage_id,course,lecture,lecture_title,slide,text,display,topic,topic_source
+L01S01,STAT,1,Introduction To Statics Units And Force Vectors,1,"STATICS | OF 7 Introduction to Statics, Units and Force Vectors Lecture Overview and Objectives Introduce mechanics, statics and idealization s Review units, prefixes and significant figures Represent forces as vectors in 2D and 3D Use dot products and position vectors Note: Statics is the foundation of mechanical and structural design.","STATICS | LECTURE 1 OF 7
+Introduction to Statics, Units and Force Vectors
+Lecture Overview and Objectives
+Introduce mechanics, statics and idealization s
+Review units, prefixes and significant figures
+Represent forces as vectors in 2D and 3D
+Use dot products and position vectors
+Note:
+Statics is the foundation of mechanical and structural design.",lec1,topic_map
+L01S02,STAT,1,Introduction To Statics Units And Force Vectors,2,"Mechanics and Statics Mechanics: rigid bodies, de formable bodies, fluids Statics: bodies at rest or moving with constant velocity Dynamics: accelerating bodies Applications: machine frames, robot arms, structures Note: Equilibrium analysis comes before stress and deflection analysis.","Mechanics and Statics
+Mechanics: rigid bodies, de formable bodies, fluids
+Statics: bodies at rest or moving with constant velocity
+Dynamics: accelerating bodies
+Applications: machine frames, robot arms, structures
+Note:
+Equilibrium analysis comes before stress and deflection analysis.",lec1,topic_map
+L01S03,STAT,1,Introduction To Statics Units And Force Vectors,3,"Idealization s Particle: size neglected, mass at a point Rigid body: no deformation Concentrated force: load acting at a point Free-body diagram isolates the body of interest Note: Good models capture essential behavior simply.","Idealization s
+Particle: size neglected, mass at a point
+Rigid body: no deformation
+Concentrated force: load acting at a point
+Free-body diagram isolates the body of interest
+Note:
+Good models capture essential behavior simply.",lec1,topic_map
+L01S04,STAT,1,Introduction To Statics Units And Force Vectors,4,Newton's Laws First law: equilibrium if no unbalanced force Second law: F = m a Third law: action and reaction are equal and opposite Gravitational attraction: weight W = m g Note: Third-law pairs act on different bodies.,"Newton's Laws
+First law: equilibrium if no unbalanced force
+Second law: F = m a
+Third law: action and reaction are equal and opposite
+Gravitational attraction: weight W = m g
+Note:
+Third-law pairs act on different bodies.",lec1,topic_map
+L01S05,STAT,1,Introduction To Statics Units And Force Vectors,5,"Units and Calculations SI: meter, kilogram, second; force in newtons Prefixes: kilo (10^3), mega (10^6), milli (10^-3) Report answers to about three significant figures Keep units consistent and dimensionally homogeneous Note: Unit errors are among the most common mistakes.","Units and Calculations
+SI: meter, kilogram, second; force in newtons
+Prefixes: kilo (10^3), mega (10^6), milli (10^-3)
+Report answers to about three significant figures
+Keep units consistent and dimensionally homogeneous
+Note:
+Unit errors are among the most common mistakes.",lec1,topic_map
+L01S06,STAT,1,Introduction To Statics Units And Force Vectors,6,"Scalars and Vectors Scalars: magnitude only (mass, time, temperature) Vectors: magnitude and direction (force, velocity) Parallelogram and triangle laws of addition Law of sines and cosines for force triangles Note: Forces must be added as vectors, not scalars.","Scalars and Vectors
+Scalars: magnitude only (mass, time, temperature)
+Vectors: magnitude and direction (force, velocity)
+Parallelogram and triangle laws of addition
+Law of sines and cosines for force triangles
+Note:
+Forces must be added as vectors, not scalars.",lec1,topic_map
+L01S07,STAT,1,Introduction To Statics Units And Force Vectors,7,"Rectangular Components in 2D F = Fx i + Fy j Fx = F cos(theta), Fy = F sin(theta) Resultant: Rx = sum Fx, Ry = sum Fy Magnitude sqrt(Rx^2 + Ry^2), direction atan(Ry/Rx) Note: Component addition is the most reliable method.","Rectangular Components in 2D
+F = Fx i + Fy j
+Fx = F cos(theta), Fy = F sin(theta)
+Resultant: Rx = sum Fx, Ry = sum Fy
+Magnitude sqrt(Rx^2 + Ry^2), direction atan(Ry/Rx)
+Note:
+Component addition is the most reliable method.",lec1,topic_map
+L01S08,STAT,1,Introduction To Statics Units And Force Vectors,8,"Cartesian Vectors in 3D F = Fx i + Fy j + Fz k Magnitude F = sqrt(Fx^2 + Fy^2 + Fz^2) Direction cosines: cos(alpha) = Fx / F, etc. cos^2(alpha) + cos^2(beta) + cos^2(gamma) = 1 Note: 3D problems appear in cranes, towers and robot links.","Cartesian Vectors in 3D
+F = Fx i + Fy j + Fz k
+Magnitude F = sqrt(Fx^2 + Fy^2 + Fz^2)
+Direction cosines: cos(alpha) = Fx / F, etc.
+cos^2(alpha) + cos^2(beta) + cos^2(gamma) = 1
+Note:
+3D problems appear in cranes, towers and robot links.",lec1,topic_map
+L01S09,STAT,1,Introduction To Statics Units And Force Vectors,9,"Position Vectors and Forces Along Lines Position vector r_AB = r_B − r_A Unit vector u = r_AB / |r_AB| Force along a cable: F = F u Example: cable from (0,0,0) to (3,4,12) has length 13 Note: Cable and strut forces are written this way in 3D.","Position Vectors and Forces Along Lines
+Position vector r_AB = r_B − r_A
+Unit vector u = r_AB / |r_AB|
+Force along a cable: F = F u
+Example: cable from (0,0,0) to (3,4,12) has length 13
+Note:
+Cable and strut forces are written this way in 3D.",lec1,topic_map
+L01S10,STAT,1,Introduction To Statics Units And Force Vectors,10,Dot Product A · B = |A||B| cos(theta) A · B = Ax Bx + Ay By + Az Bz Angle between vectors and projection of a force onto a line Perpendicular vectors have zero dot product Note: Projections find force components along members.,"Dot Product
+A · B = |A||B| cos(theta)
+A · B = Ax Bx + Ay By + Az Bz
+Angle between vectors and projection of a force onto a line
+Perpendicular vectors have zero dot product
+Note:
+Projections find force components along members.",lec1,topic_map
+L01S11,STAT,1,Introduction To Statics Units And Force Vectors,11,"Cross Product Preview A × B is perpendicular to A and B Magnitude |A||B| sin(theta) i × j = k, j × k = i, k × i = j Used for moments in the next lectures Note: The right-hand rule gives the direction.","Cross Product Preview
+A × B is perpendicular to A and B
+Magnitude |A||B| sin(theta)
+i × j = k, j × k = i, k × i = j
+Used for moments in the next lectures
+Note:
+The right-hand rule gives the direction.",lec1,topic_map
+L01S12,STAT,1,Introduction To Statics Units And Force Vectors,12,Concurrent and Co planar Force Systems Concurrent forces pass through one point Co planar forces lie in one plane Colli near forces lie along one line Trans miss i bil it y: forces may slide along their line of action Note: Classification guides the solution method.,"Concurrent and Co planar Force Systems
+Concurrent forces pass through one point
+Co planar forces lie in one plane
+Colli near forces lie along one line
+Trans miss i bil it y: forces may slide along their line of action
+Note:
+Classification guides the solution method.",lec1,topic_map
+L01S13,STAT,1,Introduction To Statics Units And Force Vectors,13,"Worked Example: Resultant Force F1 = 100 N at 30°, F2 = 80 N at 120° Rx = 86.6 − 40 = 46.6 N; Ry = 50 + 69.3 = 119.3 N R = sqrt(46.6^2 + 119.3^2) ≈ 128 N Direction ≈ 68.7° from the x-axis Note: Tabulate components to avoid sign errors.","Worked Example: Resultant Force
+F1 = 100 N at 30°, F2 = 80 N at 120°
+Rx = 86.6 − 40 = 46.6 N; Ry = 50 + 69.3 = 119.3 N
+R = sqrt(46.6^2 + 119.3^2) ≈ 128 N
+Direction ≈ 68.7° from the x-axis
+Note:
+Tabulate components to avoid sign errors.",lec1,topic_map
+L01S14,STAT,1,Introduction To Statics Units And Force Vectors,14,Applications in Mechatronics Loads on robot gripper s and end-effect or s Cable-driven mechanisms and tendons Sensor mount and bracket loading Force sensor calibration and decomposition Note: Force vectors describe every mechanical interface.,"Applications in Mechatronics
+Loads on robot gripper s and end-effect or s
+Cable-driven mechanisms and tendons
+Sensor mount and bracket loading
+Force sensor calibration and decomposition
+Note:
+Force vectors describe every mechanical interface.",lec1,topic_map
+L01S15,STAT,1,Introduction To Statics Units And Force Vectors,15,"Summary and Review Questions Forces are vectors described by components or unit vectors Dot products give angles and projections Q1: Find the resultant of 200 N at 45° and 150 N at 160° Q2: Express a 500 N cable force from A(0,0,6) to B(2,3,0) as a vector References: [1] Hi b be ler, R.C. Engineering Mechanics: Statics, 14th Ed. Pearson, 2016. [2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Statics, 9th Ed. Wiley, 2018. [3] Beer, F.P., Johnston, E.R., Mazurek, D.F. Vector Mechanics for Engineers: Statics, 12th Ed. Mc Graw-Hill, 2019. Note: Next lecture covers equilibrium of a particle.","Summary and Review Questions
+Forces are vectors described by components or unit vectors
+Dot products give angles and projections
+Q1: Find the resultant of 200 N at 45° and 150 N at 160°
+Q2: Express a 500 N cable force from A(0,0,6) to B(2,3,0) as a vector
+References:
+[1] Hi b be ler, R.C. Engineering Mechanics: Statics, 14th Ed. Pearson, 2016.
+[2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Statics, 9th Ed. Wiley, 2018.
+[3] Beer, F.P., Johnston, E.R., Mazurek, D.F. Vector Mechanics for Engineers: Statics, 12th Ed. Mc Graw-Hill, 2019.
+Note:
+Next lecture covers equilibrium of a particle.",lec1,topic_map
+L02S01,STAT,2,Equilibrium Of A Particle,1,"STATICS | OF 7 Equilibrium of a Particle Lecture Overview and Objectives State equilibrium conditions for a particle Draw free-body diagrams correctly Model cables, springs and pulleys Solve 2D and 3D particle equilibrium problems Note: Particle equilibrium is the first complete statics method.","STATICS | LECTURE 2 OF 7
+Equilibrium of a Particle
+Lecture Overview and Objectives
+State equilibrium conditions for a particle
+Draw free-body diagrams correctly
+Model cables, springs and pulleys
+Solve 2D and 3D particle equilibrium problems
+Note:
+Particle equilibrium is the first complete statics method.",lec2,topic_map
+L02S02,STAT,2,Equilibrium Of A Particle,2,"Condition for Equilibrium Sum of forces F = 0 2D: sum Fx = 0, sum Fy = 0 3D: sum Fx = 0, sum Fy = 0, sum Fz = 0 Constant velocity is also equilibrium Note: Concurrent forces produce no net moment.","Condition for Equilibrium
+Sum of forces F = 0
+2D: sum Fx = 0, sum Fy = 0
+3D: sum Fx = 0, sum Fy = 0, sum Fz = 0
+Constant velocity is also equilibrium
+Note:
+Concurrent forces produce no net moment.",lec2,topic_map
+L02S03,STAT,2,Equilibrium Of A Particle,3,"Free-Body Diagrams Isolate the particle from its surroundings Show all external forces: weights, tensions, reactions Label known magnitudes and unknown directions Include a coordinate system Note: Most errors come from incomplete FBDs.","Free-Body Diagrams
+Isolate the particle from its surroundings
+Show all external forces: weights, tensions, reactions
+Label known magnitudes and unknown directions
+Include a coordinate system
+Note:
+Most errors come from incomplete FBDs.",lec2,topic_map
+L02S04,STAT,2,Equilibrium Of A Particle,4,"Cables and Pulleys Cables carry tension only, directed along the cable Ideal pulley changes direction, not magnitude of tension Continuous cable over pulleys has equal tension Cable weight usually neglected Note: Cables cannot push.","Cables and Pulleys
+Cables carry tension only, directed along the cable
+Ideal pulley changes direction, not magnitude of tension
+Continuous cable over pulleys has equal tension
+Cable weight usually neglected
+Note:
+Cables cannot push.",lec2,topic_map
+L02S05,STAT,2,Equilibrium Of A Particle,5,Springs Linear spring force F = k s Deformation s = L − L0 Stiffness k in N/m Equilibrium deflection under weight: s = m g / k Note: Springs model compliance in mechanisms and mounts.,"Springs
+Linear spring force F = k s
+Deformation s = L − L0
+Stiffness k in N/m
+Equilibrium deflection under weight: s = m g / k
+Note:
+Springs model compliance in mechanisms and mounts.",lec2,topic_map
+L02S06,STAT,2,Equilibrium Of A Particle,6,Smooth Contact and Supports Smooth surface reaction acts normal to the surface Collar on smooth rod: reaction perpendicular to rod Two-force members carry forces along their axis Assume directions; negative results reverse them Note: Correct reaction directions simplify the solution.,"Smooth Contact and Supports
+Smooth surface reaction acts normal to the surface
+Collar on smooth rod: reaction perpendicular to rod
+Two-force members carry forces along their axis
+Assume directions; negative results reverse them
+Note:
+Correct reaction directions simplify the solution.",lec2,topic_map
+L02S07,STAT,2,Equilibrium Of A Particle,7,2D Equilibrium Procedure Draw the FBD Resolve forces into x and y components Write sum Fx = 0 and sum Fy = 0 Solve for at most two unknowns Note: Choose axes to minimize simultaneous equations.,"2D Equilibrium Procedure
+Draw the FBD
+Resolve forces into x and y components
+Write sum Fx = 0 and sum Fy = 0
+Solve for at most two unknowns
+Note:
+Choose axes to minimize simultaneous equations.",lec2,topic_map
+L02S08,STAT,2,Equilibrium Of A Particle,8,Example: Hanging Weight 100 N weight on two symmetric cables at 30° from horizontal 2 T sin(30°) = 100 gives T = 100 N At 45°: T ≈ 70.7 N Flatter cables need much higher tension Note: Shallow cable angles greatly amplify tension.,"Example: Hanging Weight
+100 N weight on two symmetric cables at 30° from
+horizontal
+2 T sin(30°) = 100 gives T = 100 N
+At 45°: T ≈ 70.7 N
+Flatter cables need much higher tension
+Note:
+Shallow cable angles greatly amplify tension.",lec2,topic_map
+L02S09,STAT,2,Equilibrium Of A Particle,9,Inclined Planes Resolve weight into components along and normal to the plane Along plane: W sin(theta); normal: W cos(theta) Smooth plane: holding force = W sin(theta) (parallel to plane) Friction added in a later lecture Note: Choose axes along and perpendicular to the plane.,"Inclined Planes
+Resolve weight into components along and normal to the plane
+Along plane: W sin(theta); normal: W cos(theta)
+Smooth plane: holding force = W sin(theta) (parallel to plane)
+Friction added in a later lecture
+Note:
+Choose axes along and perpendicular to the plane.",lec2,topic_map
+L02S10,STAT,2,Equilibrium Of A Particle,10,Lami's Theorem and Force Polygons Three concurrent forces in equilibrium Each force proportional to the sine of the opposite angle Force polygon closes for equilibrium Useful for quick graphical checks Note: Lami's theorem applies only to exactly three forces.,"Lami's Theorem and Force Polygons
+Three concurrent forces in equilibrium
+Each force proportional to the sine of the opposite angle
+Force polygon closes for equilibrium
+Useful for quick graphical checks
+Note:
+Lami's theorem applies only to exactly three forces.",lec2,topic_map
+L02S11,STAT,2,Equilibrium Of A Particle,11,"3D Particle Equilibrium Express each force as a Cartesian vector Use position vectors for cable directions Three scalar equations, three unknowns Typical: tripods, cable-supported loads Note: Vector notation keeps 3D problems organized.","3D Particle Equilibrium
+Express each force as a Cartesian vector
+Use position vectors for cable directions
+Three scalar equations, three unknowns
+Typical: tripods, cable-supported loads
+Note:
+Vector notation keeps 3D problems organized.",lec2,topic_map
+L02S12,STAT,2,Equilibrium Of A Particle,12,Statically Determinate Problems Unknowns equal independent equations: solvable by statics More unknowns: statically indeterminate Indeterminate problems need deformation compatibility Redundant supports increase stiffness and safety Note: Recognize de termina cy before solving.,"Statically Determinate Problems
+Unknowns equal independent equations: solvable by statics
+More unknowns: statically indeterminate
+Indeterminate problems need deformation compatibility
+Redundant supports increase stiffness and safety
+Note:
+Recognize de termina cy before solving.",lec2,topic_map
+L02S13,STAT,2,Equilibrium Of A Particle,13,Worked Example: 3D Cable Support Weight 600 N held by three cables to points on the ceiling Write unit vectors from the weight to each anchor Solve sum F = 0 for the three tensions Check that all tensions are positive Note: A negative tension means the configuration cannot work with cables.,"Worked Example: 3D Cable Support
+Weight 600 N held by three cables to points on the ceiling
+Write unit vectors from the weight to each anchor
+Solve sum F = 0 for the three tensions
+Check that all tensions are positive
+Note:
+A negative tension means the configuration cannot work with cables.",lec2,topic_map
+L02S14,STAT,2,Equilibrium Of A Particle,14,"Applications in Mechatronics Cable-driven parallel robots Hanging sensors, cameras and lighting rigs Spring pre loads in mechanisms Pulley systems in lifts and actuators Note: Cable robots require all tensions to remain positive.","Applications in Mechatronics
+Cable-driven parallel robots
+Hanging sensors, cameras and lighting rigs
+Spring pre loads in mechanisms
+Pulley systems in lifts and actuators
+Note:
+Cable robots require all tensions to remain positive.",lec2,topic_map
+L02S15,STAT,2,Equilibrium Of A Particle,15,"Summary and Review Questions Particle equilibrium requires the vector sum of forces to be zero FBDs, cables, springs and pulleys are the main modeling tools Q1: Find cable tensions for a 500 N lamp held by cables at 40° and 60° Q2: A spring with k = 800 N/m supports 20 kg; find its stretch References: [1] Hi b be ler, R.C. Engineering Mechanics: Statics, 14th Ed. Pearson, 2016. [2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Statics, 9th Ed. Wiley, 2018. [3] Beer, F.P., Johnston, E.R., Mazurek, D.F. Vector Mechanics for Engineers: Statics, 12th Ed. Mc Graw-Hill, 2019. Note: Next lecture covers moments and equivalent force systems.","Summary and Review Questions
+Particle equilibrium requires the vector sum of forces to be zero
+FBDs, cables, springs and pulleys are the main modeling tools
+Q1: Find cable tensions for a 500 N lamp held by cables at 40° and 60°
+Q2: A spring with k = 800 N/m supports 20 kg; find its stretch
+References:
+[1] Hi b be ler, R.C. Engineering Mechanics: Statics, 14th Ed. Pearson, 2016.
+[2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Statics, 9th Ed. Wiley, 2018.
+[3] Beer, F.P., Johnston, E.R., Mazurek, D.F. Vector Mechanics for Engineers: Statics, 12th Ed. Mc Graw-Hill, 2019.
+Note:
+Next lecture covers moments and equivalent force systems.",lec2,topic_map
+L03S01,STAT,3,Moments And Equivalent Force Systems,1,STATICS | OF 7 Moments and Equivalent Force Systems Lecture Overview and Objectives Compute moments of forces in 2D and 3D Apply Var ign on's theorem Understand couples and force-couple systems Reduce force systems to simple resultants Note: Moments describe the turning effect of forces.,"STATICS | LECTURE 3 OF 7
+Moments and Equivalent Force Systems
+Lecture Overview and Objectives
+Compute moments of forces in 2D and 3D
+Apply Var ign on's theorem
+Understand couples and force-couple systems
+Reduce force systems to simple resultants
+Note:
+Moments describe the turning effect of forces.",lec3,topic_map
+L03S02,STAT,3,Moments And Equivalent Force Systems,2,Moment of a Force: Scalar Form M_O = F d (d is the perpendicular distance) Units: N·m Counterclockwise positive by convention Maximum when the force is perpendicular to the lever arm Note: A wrench works because of the lever arm.,"Moment of a Force: Scalar Form
+M_O = F d (d is the perpendicular distance)
+Units: N·m
+Counterclockwise positive by convention
+Maximum when the force is perpendicular to the lever arm
+Note:
+A wrench works because of the lever arm.",lec3,topic_map
+L03S03,STAT,3,Moments And Equivalent Force Systems,3,Moment of a Force: Vector Form M_O = r × F r from O to any point on the line of action Determinant method for computation Direction from the right-hand rule Note: The vector form handles 3D problems systematically.,"Moment of a Force: Vector Form
+M_O = r × F
+r from O to any point on the line of action
+Determinant method for computation
+Direction from the right-hand rule
+Note:
+The vector form handles 3D problems systematically.",lec3,topic_map
+L03S04,STAT,3,Moments And Equivalent Force Systems,4,Var ign on's Theorem Moment of a force equals the sum of moments of its components Often easier than finding perpendicular distance M_O = x Fy − y Fx in 2D Applies to any system of concurrent forces Note: Resolve forces at convenient points.,"Var ign on's Theorem
+Moment of a force equals the sum of moments of its components
+Often easier than finding perpendicular distance
+M_O = x Fy − y Fx in 2D
+Applies to any system of concurrent forces
+Note:
+Resolve forces at convenient points.",lec3,topic_map
+L03S05,STAT,3,Moments And Equivalent Force Systems,5,Moment About an Axis M_a = u_a · (r × F) Scalar triple product Zero if the force is parallel to or intersects the axis Example: torque on a shaft or hinge Note: Axis moments determine rotation about bearings.,"Moment About an Axis
+M_a = u_a · (r × F)
+Scalar triple product
+Zero if the force is parallel to or intersects the axis
+Example: torque on a shaft or hinge
+Note:
+Axis moments determine rotation about bearings.",lec3,topic_map
+L03S06,STAT,3,Moments And Equivalent Force Systems,6,"Couples Two equal, opposite, parallel forces separated by distance d Couple moment M = F d Resultant force is zero Couple moment is a free vector (same about any point) Note: Motors apply couples to shafts.","Couples
+Two equal, opposite, parallel forces separated by distance d
+Couple moment M = F d
+Resultant force is zero
+Couple moment is a free vector (same about any point)
+Note:
+Motors apply couples to shafts.",lec3,topic_map
+L03S07,STAT,3,Moments And Equivalent Force Systems,7,Equivalent Systems Same resultant force and same resultant moment Moving a force parallel requires adding a couple M = F d Any system reduces to a force-couple at a chosen point Useful for simplifying load cases Note: Equivalent systems have identical external effects on rigid bodies.,"Equivalent Systems
+Same resultant force and same resultant moment
+Moving a force parallel requires adding a couple M = F d
+Any system reduces to a force-couple at a chosen point
+Useful for simplifying load cases
+Note:
+Equivalent systems have identical external effects on rigid bodies.",lec3,topic_map
+L03S08,STAT,3,Moments And Equivalent Force Systems,8,Resultants of Co planar Systems F_R = sum F M_RO = sum M_O Locate a single resultant at d = M_RO / F_R Parallel force systems: x = sum(x F) / sum F Note: The single resultant line of action reproduces the moment.,"Resultants of Co planar Systems
+F_R = sum F
+M_RO = sum M_O
+Locate a single resultant at d = M_RO / F_R
+Parallel force systems: x = sum(x F) / sum F
+Note:
+The single resultant line of action reproduces the moment.",lec3,topic_map
+L03S09,STAT,3,Moments And Equivalent Force Systems,9,Wrench Reduction in 3D General 3D systems reduce to a force and a colli near couple Called a wrench or screw Simplifies to a single force when F_R is perpendicular to M_R Used in robotics for force/torque sensing Note: Force/torque sensors measure wrenches.,"Wrench Reduction in 3D
+General 3D systems reduce to a force and a colli near couple
+Called a wrench or screw
+Simplifies to a single force when F_R is perpendicular to M_R
+Used in robotics for force/torque sensing
+Note:
+Force/torque sensors measure wrenches.",lec3,topic_map
+L03S10,STAT,3,Moments And Equivalent Force Systems,10,"Example: Parallel Loads on a Beam 100 N at x = 0 and 200 N at x = 3 m, both downward Resultant = 300 N Location x = (0 × 100 + 3 × 200) / 300 = 2 m Moment about origin = 600 N·m Note: Resultant placement preserves the moment.","Example: Parallel Loads on a Beam
+100 N at x = 0 and 200 N at x = 3 m, both downward
+Resultant = 300 N
+Location x = (0 × 100 + 3 × 200) / 300 = 2 m
+Moment about origin = 600 N·m
+Note:
+Resultant placement preserves the moment.",lec3,topic_map
+L03S11,STAT,3,Moments And Equivalent Force Systems,11,"Example: 3D Moment F = (0, 10, 0) N acting at r = (2, 0, 0) m M_O = r × F = (0, 0, 20) N·m Rotation about the positive z-axis Check with scalar form: 10 N × 2 m = 20 N·m Note: Always verify sign and direction with the right-hand rule.","Example: 3D Moment
+F = (0, 10, 0) N acting at r = (2, 0, 0) m
+M_O = r × F = (0, 0, 20) N·m
+Rotation about the positive z-axis
+Check with scalar form: 10 N × 2 m = 20 N·m
+Note:
+Always verify sign and direction with the right-hand rule.",lec3,topic_map
+L03S12,STAT,3,Moments And Equivalent Force Systems,12,"Lever Mechanisms Mechanical advantage = effort arm / load arm Classes of levers: first, second and third class Examples: pliers, wheelbarrow, forearm Robot links act as levers for joint torques Note: Joint torque requirements come from moment calculations.","Lever Mechanisms
+Mechanical advantage = effort arm / load arm
+Classes of levers: first, second and third class
+Examples: pliers, wheelbarrow, forearm
+Robot links act as levers for joint torques
+Note:
+Joint torque requirements come from moment calculations.",lec3,topic_map
+L03S13,STAT,3,Moments And Equivalent Force Systems,13,Worked Example: Robot Arm Joint Torque Horizontal link 0.5 m long with 2 kg payload at the tip Link weight 20 N at its midpoint Torque = 0.5 × 19.62 + 0.25 × 20 ≈ 14.8 N·m Motor and gearbox must exceed this with margin Note: Static torque sets minimum actuator sizing.,"Worked Example: Robot Arm Joint Torque
+Horizontal link 0.5 m long with 2 kg payload at the tip
+Link weight 20 N at its midpoint
+Torque = 0.5 × 19.62 + 0.25 × 20 ≈ 14.8 N·m
+Motor and gearbox must exceed this with margin
+Note:
+Static torque sets minimum actuator sizing.",lec3,topic_map
+L03S14,STAT,3,Moments And Equivalent Force Systems,14,Applications in Mechatronics Motor torque sizing for joints and hinges Torque wrenches and fastener tightening Force/torque sensor calibration Balancing loads to reduce actuator effort Note: Counterbalancing reduces required joint torques.,"Applications in Mechatronics
+Motor torque sizing for joints and hinges
+Torque wrenches and fastener tightening
+Force/torque sensor calibration
+Balancing loads to reduce actuator effort
+Note:
+Counterbalancing reduces required joint torques.",lec3,topic_map
+L03S15,STAT,3,Moments And Equivalent Force Systems,15,"Summary and Review Questions Moments are computed as F d or r × F Couples and force-couple systems simplify loading Q1: Find the moment of 250 N at 60° applied 0.4 m from a pivot Q2: Replace three parallel loads on a beam with a single resultant References: [1] Hi b be ler, R.C. Engineering Mechanics: Statics, 14th Ed. Pearson, 2016. [2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Statics, 9th Ed. Wiley, 2018. [3] Beer, F.P., Johnston, E.R., Mazurek, D.F. Vector Mechanics for Engineers: Statics, 12th Ed. Mc Graw-Hill, 2019. Note: Next lecture covers equilibrium of rigid bodies.","Summary and Review Questions
+Moments are computed as F d or r × F
+Couples and force-couple systems simplify loading
+Q1: Find the moment of 250 N at 60° applied 0.4 m from a pivot
+Q2: Replace three parallel loads on a beam with a single resultant
+References:
+[1] Hi b be ler, R.C. Engineering Mechanics: Statics, 14th Ed. Pearson, 2016.
+[2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Statics, 9th Ed. Wiley, 2018.
+[3] Beer, F.P., Johnston, E.R., Mazurek, D.F. Vector Mechanics for Engineers: Statics, 12th Ed. Mc Graw-Hill, 2019.
+Note:
+Next lecture covers equilibrium of rigid bodies.",lec3,topic_map
+L04S01,STAT,4,Equilibrium Of Rigid Bodies,1,STATICS | OF 7 Equilibrium of Rigid Bodies Lecture Overview and Objectives State rigid-body equilibrium conditions Model common supports and their reactions Solve 2D and 3D rigid-body problems Recognize de termina cy and proper constraints Note: Rigid-body equilibrium gives support reactions for design.,"STATICS | LECTURE 4 OF 7
+Equilibrium of Rigid Bodies
+Lecture Overview and Objectives
+State rigid-body equilibrium conditions
+Model common supports and their reactions
+Solve 2D and 3D rigid-body problems
+Recognize de termina cy and proper constraints
+Note:
+Rigid-body equilibrium gives support reactions for design.",lec4,topic_map
+L04S02,STAT,4,Equilibrium Of Rigid Bodies,2,"Conditions for Equilibrium Sum F = 0 and sum M = 0 2D: three equations (sum Fx, sum Fy, sum M) 3D: six equations Moment point can be chosen freely Note: Choose moment points that eliminate unknowns.","Conditions for Equilibrium
+Sum F = 0 and sum M = 0
+2D: three equations (sum Fx, sum Fy, sum M)
+3D: six equations
+Moment point can be chosen freely
+Note:
+Choose moment points that eliminate unknowns.",lec4,topic_map
+L04S03,STAT,4,Equilibrium Of Rigid Bodies,3,2D Supports and Reactions Roller or smooth surface: one force normal to surface Pin: two force components Fixed support: two forces and one moment Cable or link: one force along its axis Note: Each support replaces a constraint with reactions.,"2D Supports and Reactions
+Roller or smooth surface: one force normal to surface
+Pin: two force components
+Fixed support: two forces and one moment
+Cable or link: one force along its axis
+Note:
+Each support replaces a constraint with reactions.",lec4,topic_map
+L04S04,STAT,4,Equilibrium Of Rigid Bodies,4,Free-Body Diagram of a Rigid Body Remove supports and show reactions Include applied loads and weights at centers of gravity Show dimensions needed for moments Keep internal forces out of the FBD Note: A correct FBD is the core of every statics solution.,"Free-Body Diagram of a Rigid Body
+Remove supports and show reactions
+Include applied loads and weights at centers of gravity
+Show dimensions needed for moments
+Keep internal forces out of the FBD
+Note:
+A correct FBD is the core of every statics solution.",lec4,topic_map
+L04S05,STAT,4,Equilibrium Of Rigid Bodies,5,"Two- and Three-Force Members Two-force member: forces equal, opposite, colli near Three-force member: forces concurrent or parallel Identifying them reduces unknowns Common in linkages and truss elements Note: Links in mechanisms are often two-force members.","Two- and Three-Force Members
+Two-force member: forces equal, opposite, colli near
+Three-force member: forces concurrent or parallel
+Identifying them reduces unknowns
+Common in linkages and truss elements
+Note:
+Links in mechanisms are often two-force members.",lec4,topic_map
+L04S06,STAT,4,Equilibrium Of Rigid Bodies,6,"Example: Simply Supported Beam Span 10 m, 1000 N load at 2 m from the left support Sum M_A: R_B × 10 = 1000 × 2, so R_B = 200 N Sum Fy: R_A = 800 N Check with moments about B Note: Larger reaction is at the support closer to the load.","Example: Simply Supported Beam
+Span 10 m, 1000 N load at 2 m from the left support
+Sum M_A: R_B × 10 = 1000 × 2, so R_B = 200 N
+Sum Fy: R_A = 800 N
+Check with moments about B
+Note:
+Larger reaction is at the support closer to the load.",lec4,topic_map
+L04S07,STAT,4,Equilibrium Of Rigid Bodies,7,"Example: Cantilever Beam Length 2 m, 500 N tip load Vertical reaction 500 N Fixed-end moment 1000 N·m Distributed loads replaced by resultants for reactions Note: Cantilevers model robot links and shelves.","Example: Cantilever Beam
+Length 2 m, 500 N tip load
+Vertical reaction 500 N
+Fixed-end moment 1000 N·m
+Distributed loads replaced by resultants for reactions
+Note:
+Cantilevers model robot links and shelves.",lec4,topic_map
+L04S08,STAT,4,Equilibrium Of Rigid Bodies,8,3D Supports and Reactions Ball-and-socket: three forces Journal bearing and hinge: forces (and possibly moments) Fixed support: three forces and three moments Use proper alignment assumptions Note: 3D support modeling affects reaction results.,"3D Supports and Reactions
+Ball-and-socket: three forces
+Journal bearing and hinge: forces (and possibly moments)
+Fixed support: three forces and three moments
+Use proper alignment assumptions
+Note:
+3D support modeling affects reaction results.",lec4,topic_map
+L04S09,STAT,4,Equilibrium Of Rigid Bodies,9,"3D Rigid-Body Equilibrium Write forces and moments as Cartesian vectors Six scalar equations: sum F = 0, sum M = 0 Take moments about axes through unknowns Examples: shafts, signposts, robot bases Note: Axis moments simplify 3D solutions.","3D Rigid-Body Equilibrium
+Write forces and moments as Cartesian vectors
+Six scalar equations: sum F = 0, sum M = 0
+Take moments about axes through unknowns
+Examples: shafts, signposts, robot bases
+Note:
+Axis moments simplify 3D solutions.",lec4,topic_map
+L04S10,STAT,4,Equilibrium Of Rigid Bodies,10,De termina cy and Constraints Statically indeterminate: more reactions than equations Improper constraints: reactions concurrent or parallel Partial constraints allow motion Proper design ensures stability and de termina cy Note: Indeterminate structures need deformation analysis.,"De termina cy and Constraints
+Statically indeterminate: more reactions than equations
+Improper constraints: reactions concurrent or parallel
+Partial constraints allow motion
+Proper design ensures stability and de termina cy
+Note:
+Indeterminate structures need deformation analysis.",lec4,topic_map
+L04S11,STAT,4,Equilibrium Of Rigid Bodies,11,Levers and Mechanical Advantage Sum of moments about the fulcrum is zero Mechanical advantage = effort arm / load arm Example: 600 N at 1 m balances 200 N at 3 m Basis of gripper s and clamps Note: Lever geometry multiplies force or displacement.,"Levers and Mechanical Advantage
+Sum of moments about the fulcrum is zero
+Mechanical advantage = effort arm / load arm
+Example: 600 N at 1 m balances 200 N at 3 m
+Basis of gripper s and clamps
+Note:
+Lever geometry multiplies force or displacement.",lec4,topic_map
+L04S12,STAT,4,Equilibrium Of Rigid Bodies,12,Ladders and Contact Problems Smooth wall gives horizontal reaction Floor provides normal and friction forces Weight acts at the ladder's center Friction lecture extends this analysis Note: Ladder problems combine supports and friction.,"Ladders and Contact Problems
+Smooth wall gives horizontal reaction
+Floor provides normal and friction forces
+Weight acts at the ladder's center
+Friction lecture extends this analysis
+Note:
+Ladder problems combine supports and friction.",lec4,topic_map
+L04S13,STAT,4,Equilibrium Of Rigid Bodies,13,"Worked Example: Beam With Cable Uniform 4 m beam, 200 N, pinned at A, vertical cable at B Sum M_A: T × 4 = 200 × 2, so T = 100 N Pin reaction vertical 100 N, horizontal 0 Add payloads by superposition Note: Uniform weight acts at the midpoint.","Worked Example: Beam With Cable
+Uniform 4 m beam, 200 N, pinned at A, vertical cable at B
+Sum M_A: T × 4 = 200 × 2, so T = 100 N
+Pin reaction vertical 100 N, horizontal 0
+Add payloads by superposition
+Note:
+Uniform weight acts at the midpoint.",lec4,topic_map
+L04S14,STAT,4,Equilibrium Of Rigid Bodies,14,Applications in Mechatronics Reaction forces on machine bases and mounts Bearing loads on shafts Robot base anchoring and tipping Sizing fasteners and brackets Note: Reactions are the inputs for stress and bolt design.,"Applications in Mechatronics
+Reaction forces on machine bases and mounts
+Bearing loads on shafts
+Robot base anchoring and tipping
+Sizing fasteners and brackets
+Note:
+Reactions are the inputs for stress and bolt design.",lec4,topic_map
+L04S15,STAT,4,Equilibrium Of Rigid Bodies,15,"Summary and Review Questions Rigid-body equilibrium needs force and moment balance Correct support modeling is essential Q1: Find reactions of a 6 m beam with 3 kN at 2 m and 2 kN at 5 m Q2: Find the fixed-end reactions of a 1.5 m cantilever with 800 N at the tip References: [1] Hi b be ler, R.C. Engineering Mechanics: Statics, 14th Ed. Pearson, 2016. [2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Statics, 9th Ed. Wiley, 2018. [3] Beer, F.P., Johnston, E.R., Mazurek, D.F. Vector Mechanics for Engineers: Statics, 12th Ed. Mc Graw-Hill, 2019. Note: Next lecture covers trusses, frames and machines.","Summary and Review Questions
+Rigid-body equilibrium needs force and moment balance
+Correct support modeling is essential
+Q1: Find reactions of a 6 m beam with 3 kN at 2 m and 2 kN at 5 m
+Q2: Find the fixed-end reactions of a 1.5 m cantilever with 800 N at the tip
+References:
+[1] Hi b be ler, R.C. Engineering Mechanics: Statics, 14th Ed. Pearson, 2016.
+[2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Statics, 9th Ed. Wiley, 2018.
+[3] Beer, F.P., Johnston, E.R., Mazurek, D.F. Vector Mechanics for Engineers: Statics, 12th Ed. Mc Graw-Hill, 2019.
+Note:
+Next lecture covers trusses, frames and machines.",lec4,topic_map
+L05S01,STAT,5,Structural Analysis Trusses Frames And Machines,1,"STATICS | OF 7 Structural Analysis: Trusses, Frames and Machines Lecture Overview and Objectives Define simple trusses and their assumptions Apply the method of joints and method of sections Identify zero-force members Analyze frames and machines Note: Structural analysis finds forces inside connected members.","STATICS | LECTURE 5 OF 7
+Structural Analysis: Trusses, Frames and Machines
+Lecture Overview and Objectives
+Define simple trusses and their assumptions
+Apply the method of joints and method of sections
+Identify zero-force members
+Analyze frames and machines
+Note:
+Structural analysis finds forces inside connected members.",lec5,topic_map
+L05S02,STAT,5,Structural Analysis Trusses Frames And Machines,2,Simple Trusses Members connected by pins at joints Loads applied at joints; member weight neglected Members are two-force members (tension or compression) Triangles form rigid units Note: Real trusses use gusset plates but behave nearly ideally.,"Simple Trusses
+Members connected by pins at joints
+Loads applied at joints; member weight neglected
+Members are two-force members (tension or compression)
+Triangles form rigid units
+Note:
+Real trusses use gusset plates but behave nearly ideally.",lec5,topic_map
+L05S03,STAT,5,Structural Analysis Trusses Frames And Machines,3,De termina cy of Plane Trusses m + r = 2j for determinate trusses m + r > 2j: statically indeterminate m + r < 2j: unstable mechanism Geometry must also prevent collapse Note: The count is necessary but not sufficient for stability.,"De termina cy of Plane Trusses
+m + r = 2j for determinate trusses
+m + r > 2j: statically indeterminate
+m + r < 2j: unstable mechanism
+Geometry must also prevent collapse
+Note:
+The count is necessary but not sufficient for stability.",lec5,topic_map
+L05S04,STAT,5,Structural Analysis Trusses Frames And Machines,4,"Method of Joints Find support reactions first Each joint gives two equations (sum Fx, sum Fy) Start at joints with at most two unknowns Assume tension; negative results mean compression Note: Work joint by joint through the truss.","Method of Joints
+Find support reactions first
+Each joint gives two equations (sum Fx, sum Fy)
+Start at joints with at most two unknowns
+Assume tension; negative results mean compression
+Note:
+Work joint by joint through the truss.",lec5,topic_map
+L05S05,STAT,5,Structural Analysis Trusses Frames And Machines,5,"Zero-Force Members Two non-colli near members at an unloaded joint: both zero Three members, two colli near, unloaded: third is zero Provide stability and reduce buckling length May carry load under other load cases Note: Identifying zero-force members saves time.","Zero-Force Members
+Two non-colli near members at an unloaded joint: both zero
+Three members, two colli near, unloaded: third is zero
+Provide stability and reduce buckling length
+May carry load under other load cases
+Note:
+Identifying zero-force members saves time.",lec5,topic_map
+L05S06,STAT,5,Structural Analysis Trusses Frames And Machines,6,Method of Sections Cut through at most three members with unknown forces Apply three equilibrium equations to one part Take moments at intersections of unknown lines Efficient for finding specific member forces Note: Sections give answers without solving every joint.,"Method of Sections
+Cut through at most three members with unknown forces
+Apply three equilibrium equations to one part
+Take moments at intersections of unknown lines
+Efficient for finding specific member forces
+Note:
+Sections give answers without solving every joint.",lec5,topic_map
+L05S07,STAT,5,Structural Analysis Trusses Frames And Machines,7,"Common Truss Types Pratt: diagonals in tension under gravity loads Howe: diagonals in compression Warren: alternating diagonals, no verticals K-truss reduces buckling lengths Note: Truss type is chosen for span, material and loads.","Common Truss Types
+Pratt: diagonals in tension under gravity loads
+Howe: diagonals in compression
+Warren: alternating diagonals, no verticals
+K-truss reduces buckling lengths
+Note:
+Truss type is chosen for span, material and loads.",lec5,topic_map
+L05S08,STAT,5,Structural Analysis Trusses Frames And Machines,8,"Space Trusses Basic unit: tetrahedron Ball-and-socket joints, two-force members Three equations per joint Used in towers, roofs and satellite structures Note: Space frames are lightweight and stiff.","Space Trusses
+Basic unit: tetrahedron
+Ball-and-socket joints, two-force members
+Three equations per joint
+Used in towers, roofs and satellite structures
+Note:
+Space frames are lightweight and stiff.",lec5,topic_map
+L05S09,STAT,5,Structural Analysis Trusses Frames And Machines,9,Frames and Machines Contain at least one multi-force member Frames are stationary; machines transmit forces with moving parts Disassemble into members with equal and opposite pin forces Identify two-force members first Note: Frames carry bending; trusses do not.,"Frames and Machines
+Contain at least one multi-force member
+Frames are stationary; machines transmit forces with moving parts
+Disassemble into members with equal and opposite pin forces
+Identify two-force members first
+Note:
+Frames carry bending; trusses do not.",lec5,topic_map
+L05S10,STAT,5,Structural Analysis Trusses Frames And Machines,10,Frame Analysis Procedure Analyze the whole structure for external reactions Draw FBDs of individual members Apply Newton's third law at connections Solve member by member Note: Consistent force directions at pins avoid sign errors.,"Frame Analysis Procedure
+Analyze the whole structure for external reactions
+Draw FBDs of individual members
+Apply Newton's third law at connections
+Solve member by member
+Note:
+Consistent force directions at pins avoid sign errors.",lec5,topic_map
+L05S11,STAT,5,Structural Analysis Trusses Frames And Machines,11,Machines: Pliers and Clamps Mechanical advantage from lever arms around the pin Pliers: jaw force = grip force × handle arm / jaw arm Example: 50 N × 100/20 = 250 N Toggle clamps give high force near alignment Note: Machine analysis predicts output force for a given input.,"Machines: Pliers and Clamps
+Mechanical advantage from lever arms around the pin
+Pliers: jaw force = grip force × handle arm / jaw arm
+Example: 50 N × 100/20 = 250 N
+Toggle clamps give high force near alignment
+Note:
+Machine analysis predicts output force for a given input.",lec5,topic_map
+L05S12,STAT,5,Structural Analysis Trusses Frames And Machines,12,Compression Members and Buckling Truss compression members may buckle before yielding Slender members need bracing Tension members are more efficient Design checks follow equilibrium analysis Note: Statics finds forces; strength checks size members.,"Compression Members and Buckling
+Truss compression members may buckle before
+yielding
+Slender members need bracing
+Tension members are more efficient
+Design checks follow equilibrium analysis
+Note:
+Statics finds forces; strength checks size members.",lec5,topic_map
+L05S13,STAT,5,Structural Analysis Trusses Frames And Machines,13,"Worked Example: Simple Truss Triangular truss: span 4 m, height 2 m, 10 kN at apex Reactions 5 kN each by symmetry Each inclined member: F = 5 / sin(45°) ≈ 7.07 kN compression Bottom chord: 5 kN tension Note: Symmetry halves the work.","Worked Example: Simple Truss
+Triangular truss: span 4 m, height 2 m, 10 kN at apex
+Reactions 5 kN each by symmetry
+Each inclined member: F = 5 / sin(45°) ≈ 7.07 kN
+compression
+Bottom chord: 5 kN tension
+Note:
+Symmetry halves the work.",lec5,topic_map
+L05S14,STAT,5,Structural Analysis Trusses Frames And Machines,14,Applications in Mechatronics Machine frames and gantry structures Robot gripper s and linkage mechanisms Lightweight drone frames Lifting and clamping machines Note: Linkage forces determine actuator and pin sizing.,"Applications in Mechatronics
+Machine frames and gantry structures
+Robot gripper s and linkage mechanisms
+Lightweight drone frames
+Lifting and clamping machines
+Note:
+Linkage forces determine actuator and pin sizing.",lec5,topic_map
+L05S15,STAT,5,Structural Analysis Trusses Frames And Machines,15,"Summary and Review Questions Trusses carry axial forces; frames and machines carry bending Joints, sections and member FBDs solve internal forces Q1: Identify zero-force members in a given Pratt truss Q2: Find jaw force of pliers with 120 mm handle, 25 mm jaw, 60 N grip References: [1] Hi b be ler, R.C. Engineering Mechanics: Statics, 14th Ed. Pearson, 2016. [2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Statics, 9th Ed. Wiley, 2018. [3] Beer, F.P., Johnston, E.R., Mazurek, D.F. Vector Mechanics for Engineers: Statics, 12th Ed. Mc Graw-Hill, 2019. Note: Next lecture covers distributed loads and centro ids.","Summary and Review Questions
+Trusses carry axial forces; frames and machines carry bending
+Joints, sections and member FBDs solve internal forces
+Q1: Identify zero-force members in a given Pratt truss
+Q2: Find jaw force of pliers with 120 mm handle, 25 mm jaw, 60 N grip
+References:
+[1] Hi b be ler, R.C. Engineering Mechanics: Statics, 14th Ed. Pearson, 2016.
+[2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Statics, 9th Ed. Wiley, 2018.
+[3] Beer, F.P., Johnston, E.R., Mazurek, D.F. Vector Mechanics for Engineers: Statics, 12th Ed. Mc Graw-Hill, 2019.
+Note:
+Next lecture covers distributed loads and centro ids.",lec5,topic_map
+L06S01,STAT,6,Distributed Loads Centroids And Centers Of Gravity,1,"STATICS | OF 7 Distributed Loads, Centro ids and Centers of Gravity Lecture Overview and Objectives Define center of gravity, center of mass and centro id Compute centro ids by integration and composite parts Replace distributed loads with resultants Apply Pappu s-Gul dinu s theorems Note: Centro ids locate resultants of distributed quantities.","STATICS | LECTURE 6 OF 7
+Distributed Loads, Centro ids and Centers of Gravity
+Lecture Overview and Objectives
+Define center of gravity, center of mass and centro id
+Compute centro ids by integration and composite parts
+Replace distributed loads with resultants
+Apply Pappu s-Gul dinu s theorems
+Note:
+Centro ids locate resultants of distributed quantities.",lec6,topic_map
+L06S02,STAT,6,Distributed Loads Centroids And Centers Of Gravity,2,Center of Gravity and Center of Mass Center of gravity: point where resultant weight acts x_G = sum(x W) / sum W Center of mass equals CG in uniform gravity Homogeneous bodies: CG equals volume centro id Note: CG location affects stability and balance.,"Center of Gravity and Center of Mass
+Center of gravity: point where resultant weight acts
+x_G = sum(x W) / sum W
+Center of mass equals CG in uniform gravity
+Homogeneous bodies: CG equals volume centro id
+Note:
+CG location affects stability and balance.",lec6,topic_map
+L06S03,STAT,6,Distributed Loads Centroids And Centers Of Gravity,3,"Centro ids of Areas and Lines x_c = ∫x dA / A, y_c = ∫y dA / A Lines: x_c = ∫x dL / L Centro id lies on any axis of symmetry May lie outside the material (L-shapes, arcs) Note: Symmetry is the fastest centro id tool.","Centro ids of Areas and Lines
+x_c = ∫x dA / A, y_c = ∫y dA / A
+Lines: x_c = ∫x dL / L
+Centro id lies on any axis of symmetry
+May lie outside the material (L-shapes, arcs)
+Note:
+Symmetry is the fastest centro id tool.",lec6,topic_map
+L06S04,STAT,6,Distributed Loads Centroids And Centers Of Gravity,4,Standard Centro ids Rectangle: center; triangle: h/3 from base Semicircle: 4r / (3 pi) from diameter Quarter circle: 4r / (3 pi) from each edge Solid cone: h/4 from base; hemisphere: 3r/8 from flat face Note: Tables of standard shapes speed up composite calculations.,"Standard Centro ids
+Rectangle: center; triangle: h/3 from base
+Semicircle: 4r / (3 pi) from diameter
+Quarter circle: 4r / (3 pi) from each edge
+Solid cone: h/4 from base; hemisphere: 3r/8 from flat face
+Note:
+Tables of standard shapes speed up composite calculations.",lec6,topic_map
+L06S05,STAT,6,Distributed Loads Centroids And Centers Of Gravity,5,"Composite Bodies Divide into simple shapes with known centro ids x_c = sum(x_i A_i) / sum A_i Treat holes as negative areas Use weights for multi-material bodies Note: Tabulate parts, areas and moments.","Composite Bodies
+Divide into simple shapes with known centro ids
+x_c = sum(x_i A_i) / sum A_i
+Treat holes as negative areas
+Use weights for multi-material bodies
+Note:
+Tabulate parts, areas and moments.",lec6,topic_map
+L06S06,STAT,6,Distributed Loads Centroids And Centers Of Gravity,6,"Centro ids by Integration Choose differential strips or elements Express x, y and dA in one variable Integrate over the boundaries Check with symmetry or known results Note: Element choice simplifies integration.","Centro ids by Integration
+Choose differential strips or elements
+Express x, y and dA in one variable
+Integrate over the boundaries
+Check with symmetry or known results
+Note:
+Element choice simplifies integration.",lec6,topic_map
+L06S07,STAT,6,Distributed Loads Centroids And Centers Of Gravity,7,Distributed Loads on Beams Load intensity w(x) in N/m Resultant = area under the load diagram Acts through the centro id of the load area Uniform load: wL at L/2 Note: Replace loads by resultants only for external reactions.,"Distributed Loads on Beams
+Load intensity w(x) in N/m
+Resultant = area under the load diagram
+Acts through the centro id of the load area
+Uniform load: wL at L/2
+Note:
+Replace loads by resultants only for external reactions.",lec6,topic_map
+L06S08,STAT,6,Distributed Loads Centroids And Centers Of Gravity,8,Triangular and Trapezoidal Loads Triangle: resultant wL/2 at 2L/3 from the zero end Trapezoid: split into rectangle and triangle Hydrostatic pressure produces triangular loads Self-weight of beams is a uniform load Note: Superposition handles complex load shapes.,"Triangular and Trapezoidal Loads
+Triangle: resultant wL/2 at 2L/3 from the zero end
+Trapezoid: split into rectangle and triangle
+Hydrostatic pressure produces triangular loads
+Self-weight of beams is a uniform load
+Note:
+Superposition handles complex load shapes.",lec6,topic_map
+L06S09,STAT,6,Distributed Loads Centroids And Centers Of Gravity,9,"Pappu s-Gul dinu s Theorems Surface area of revolution: A = theta r_c L Volume of revolution: V = theta r_c A r_c = distance of centro id from axis Useful for tanks, pulleys and rings Note: Pappu s avoids difficult integrals.","Pappu s-Gul dinu s Theorems
+Surface area of revolution: A = theta r_c L
+Volume of revolution: V = theta r_c A
+r_c = distance of centro id from axis
+Useful for tanks, pulleys and rings
+Note:
+Pappu s avoids difficult integrals.",lec6,topic_map
+L06S10,STAT,6,Distributed Loads Centroids And Centers Of Gravity,10,First Moment of Area Q_x = ∫y dA = y_c A Zero about centro i dal axes Used to locate neutral axes in bending Appears in shear stress formulas Note: First moments connect centro ids to strength analysis.,"First Moment of Area
+Q_x = ∫y dA = y_c A
+Zero about centro i dal axes
+Used to locate neutral axes in bending
+Appears in shear stress formulas
+Note:
+First moments connect centro ids to strength analysis.",lec6,topic_map
+L06S11,STAT,6,Distributed Loads Centroids And Centers Of Gravity,11,Stability and Tipping Low CG increases tipping resistance Tipping occurs when the weight line passes outside the support base Mobile robots and vehicles need CG within the support polygon Payload changes shift the CG Note: Robot stability depends on CG location.,"Stability and Tipping
+Low CG increases tipping resistance
+Tipping occurs when the weight line passes outside
+the support base
+Mobile robots and vehicles need CG within the
+support polygon
+Payload changes shift the CG
+Note:
+Robot stability depends on CG location.",lec6,topic_map
+L06S12,STAT,6,Distributed Loads Centroids And Centers Of Gravity,12,"Experimental CG Determination Weighing at multiple supports Tilting or suspension methods Used for vehicles, aircraft and robots CAD models estimate CG during design Note: Measure CG when mass distribution is uncertain.","Experimental CG Determination
+Weighing at multiple supports
+Tilting or suspension methods
+Used for vehicles, aircraft and robots
+CAD models estimate CG during design
+Note:
+Measure CG when mass distribution is uncertain.",lec6,topic_map
+L06S13,STAT,6,Distributed Loads Centroids And Centers Of Gravity,13,Worked Example: Composite Area 10 × 10 square with a 5 × 5 square removed from one corner Area = 100 − 25 = 75 x_c = (100 × 5 − 25 × 7.5) / 75 ≈ 4.17 y_c ≈ 4.17 by symmetry Note: Holes shift the centro id away from them.,"Worked Example: Composite Area
+10 × 10 square with a 5 × 5 square removed from one corner
+Area = 100 − 25 = 75
+x_c = (100 × 5 − 25 × 7.5) / 75 ≈ 4.17
+y_c ≈ 4.17 by symmetry
+Note:
+Holes shift the centro id away from them.",lec6,topic_map
+L06S14,STAT,6,Distributed Loads Centroids And Centers Of Gravity,14,Applications in Mechatronics Payload placement and counterbalancing in robots Load modeling of conveyors and shelves Stability of mobile robots and AGVs Center of mass estimation for drones Note: CG location affects control and safety.,"Applications in Mechatronics
+Payload placement and counterbalancing in robots
+Load modeling of conveyors and shelves
+Stability of mobile robots and AGVs
+Center of mass estimation for drones
+Note:
+CG location affects control and safety.",lec6,topic_map
+L06S15,STAT,6,Distributed Loads Centroids And Centers Of Gravity,15,"Summary and Review Questions Centro ids locate resultants of distributed quantities Distributed loads reduce to resultants at their centro id Q1: Find the resultant of a load rising from 0 to 4 kN/m over 6 m Q2: Find the centro id of a T-section 100 × 20 flange and 20 × 80 web References: [1] Hi b be ler, R.C. Engineering Mechanics: Statics, 14th Ed. Pearson, 2016. [2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Statics, 9th Ed. Wiley, 2018. [3] Beer, F.P., Johnston, E.R., Mazurek, D.F. Vector Mechanics for Engineers: Statics, 12th Ed. Mc Graw-Hill, 2019. Note: Next lecture covers friction and area moments of inertia.","Summary and Review Questions
+Centro ids locate resultants of distributed quantities
+Distributed loads reduce to resultants at their centro id
+Q1: Find the resultant of a load rising from 0 to 4 kN/m over 6 m
+Q2: Find the centro id of a T-section 100 × 20 flange and 20 × 80 web
+References:
+[1] Hi b be ler, R.C. Engineering Mechanics: Statics, 14th Ed. Pearson, 2016.
+[2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Statics, 9th Ed. Wiley, 2018.
+[3] Beer, F.P., Johnston, E.R., Mazurek, D.F. Vector Mechanics for Engineers: Statics, 12th Ed. Mc Graw-Hill, 2019.
+Note:
+Next lecture covers friction and area moments of inertia.",lec6,topic_map
+L07S01,STAT,7,Friction And Area Moments Of Inertia,1,"STATICS | OF 7 Friction and Area Moments of Inertia Lecture Overview and Objectives Apply Coulomb friction laws Analyze wedges, screws and belts Define area moments of inertia Use the parallel-axis theorem and composite areas Note: Friction and inertia properties complete the statics toolkit.","STATICS | LECTURE 7 OF 7
+Friction and Area Moments of Inertia
+Lecture Overview and Objectives
+Apply Coulomb friction laws
+Analyze wedges, screws and belts
+Define area moments of inertia
+Use the parallel-axis theorem and composite areas
+Note:
+Friction and inertia properties complete the statics toolkit.",lec7,topic_map
+L07S02,STAT,7,Friction And Area Moments Of Inertia,2,Coulomb Dry Friction Static friction up to F_max = mu_s N Kinetic friction F_k = mu_k N (mu_k slightly less than mu_s) Independent of apparent contact area Friction opposes impending or relative motion Note: Friction adjusts to maintain equilibrium until slip.,"Coulomb Dry Friction
+Static friction up to F_max = mu_s N
+Kinetic friction F_k = mu_k N (mu_k slightly less than
+mu_s)
+Independent of apparent contact area
+Friction opposes impending or relative motion
+Note:
+Friction adjusts to maintain equilibrium until slip.",lec7,topic_map
+L07S03,STAT,7,Friction And Area Moments Of Inertia,3,"Friction Problem Types Check equilibrium without slipping Impending motion at all contact points Tipping versus slipping Assume the case, then verify Note: Check whether the friction needed exceeds mu_s N.","Friction Problem Types
+Check equilibrium without slipping
+Impending motion at all contact points
+Tipping versus slipping
+Assume the case, then verify
+Note:
+Check whether the friction needed exceeds mu_s N.",lec7,topic_map
+L07S04,STAT,7,Friction And Area Moments Of Inertia,4,"Angle of Friction and Inclines tan(phi_s) = mu_s Block slips when incline angle exceeds phi_s Angle of repose of granular materials Example: 100 N block, mu_s = 0.4: 40 N to start sliding Note: The angle of repose is a quick experimental measure of mu_s.","Angle of Friction and Inclines
+tan(phi_s) = mu_s
+Block slips when incline angle exceeds phi_s
+Angle of repose of granular materials
+Example: 100 N block, mu_s = 0.4: 40 N to start sliding
+Note:
+The angle of repose is a quick experimental measure of mu_s.",lec7,topic_map
+L07S05,STAT,7,Friction And Area Moments Of Inertia,5,Wedges Small force raises or positions large loads Equilibrium with friction on all contact faces Self-locking when friction keeps the wedge in place Used for alignment and machine leveling Note: Wedge problems require FBDs of each block.,"Wedges
+Small force raises or positions large loads
+Equilibrium with friction on all contact faces
+Self-locking when friction keeps the wedge in place
+Used for alignment and machine leveling
+Note:
+Wedge problems require FBDs of each block.",lec7,topic_map
+L07S06,STAT,7,Friction And Area Moments Of Inertia,6,Screws Square thread: inclined plane wrapped around a cylinder Lead angle theta_l = atan(L / (2 pi r)) Torque to raise M = W r tan(theta_l + phi_s) Self-locking when phi_s > theta_l Note: Screw jacks and lead screws rely on self-locking.,"Screws
+Square thread: inclined plane wrapped around a cylinder
+Lead angle theta_l = atan(L / (2 pi r))
+Torque to raise M = W r tan(theta_l + phi_s)
+Self-locking when phi_s > theta_l
+Note:
+Screw jacks and lead screws rely on self-locking.",lec7,topic_map
+L07S07,STAT,7,Friction And Area Moments Of Inertia,7,"Belt Friction Capstan equation T2 = T1 e^(mu beta) beta in radians, T2 > T1 Belt drives transmit torque via tension difference Rope around a post multiplies holding force Note: Tension ratio grows exponentially with wrap angle.","Belt Friction
+Capstan equation T2 = T1 e^(mu beta)
+beta in radians, T2 > T1
+Belt drives transmit torque via tension difference
+Rope around a post multiplies holding force
+Note:
+Tension ratio grows exponentially with wrap angle.",lec7,topic_map
+L07S08,STAT,7,Friction And Area Moments Of Inertia,8,Other Friction Types Rolling resistance from deformation Journal bearing friction circle Disk friction in clutches and brakes Lubrication reduces friction and wear Note: Brakes and clutches need predictable friction.,"Other Friction Types
+Rolling resistance from deformation
+Journal bearing friction circle
+Disk friction in clutches and brakes
+Lubrication reduces friction and wear
+Note:
+Brakes and clutches need predictable friction.",lec7,topic_map
+L07S09,STAT,7,Friction And Area Moments Of Inertia,9,"Area Moment of Inertia I_x = ∫y^2 dA, I_y = ∫x^2 dA (units m^4) Measures resistance to bending Polar moment J = I_x + I_y Radius of gyration k = sqrt(I / A) Note: Bending stiffness of beams depends on I.","Area Moment of Inertia
+I_x = ∫y^2 dA, I_y = ∫x^2 dA (units m^4)
+Measures resistance to bending
+Polar moment J = I_x + I_y
+Radius of gyration k = sqrt(I / A)
+Note:
+Bending stiffness of beams depends on I.",lec7,topic_map
+L07S10,STAT,7,Friction And Area Moments Of Inertia,10,Standard Shapes Rectangle about centro id: b h^3 / 12 Rectangle about base: b h^3 / 3 Circle about diameter: pi r^4 / 4; J = pi r^4 / 2 Triangle about centro id: b h^3 / 36 Note: Depth matters most because of the cubic term.,"Standard Shapes
+Rectangle about centro id: b h^3 / 12
+Rectangle about base: b h^3 / 3
+Circle about diameter: pi r^4 / 4; J = pi r^4 / 2
+Triangle about centro id: b h^3 / 36
+Note:
+Depth matters most because of the cubic term.",lec7,topic_map
+L07S11,STAT,7,Friction And Area Moments Of Inertia,11,Parallel-Axis Theorem I = I_c + A d^2 Minimum I is about the centro i dal axis Used to shift inertia s in composite sections Applies to J and products of inertia similarly Note: Always start from centro i dal values.,"Parallel-Axis Theorem
+I = I_c + A d^2
+Minimum I is about the centro i dal axis
+Used to shift inertia s in composite sections
+Applies to J and products of inertia similarly
+Note:
+Always start from centro i dal values.",lec7,topic_map
+L07S12,STAT,7,Friction And Area Moments Of Inertia,12,Composite Sections Divide into rectangles and circles Locate the composite centro id first Sum I_c + A d^2 of each part I-beams place material far from the neutral axis Note: Efficient sections maximize I per unit area.,"Composite Sections
+Divide into rectangles and circles
+Locate the composite centro id first
+Sum I_c + A d^2 of each part
+I-beams place material far from the neutral axis
+Note:
+Efficient sections maximize I per unit area.",lec7,topic_map
+L07S13,STAT,7,Friction And Area Moments Of Inertia,13,"Products of Inertia and Principal Axes I_xy = ∫x y dA Zero if either axis is an axis of symmetry Principal axes: maximum and minimum I, zero I_xy Mohr's circle computes principal values and orientation Note: Un symmetric sections bend about principal axes.","Products of Inertia and Principal Axes
+I_xy = ∫x y dA
+Zero if either axis is an axis of symmetry
+Principal axes: maximum and minimum I, zero I_xy
+Mohr's circle computes principal values and orientation
+Note:
+Un symmetric sections bend about principal axes.",lec7,topic_map
+L07S14,STAT,7,Friction And Area Moments Of Inertia,14,"Worked Example: Rectangular Section b = 50 mm, h = 100 mm I_x = 50 × 100^3 / 12 ≈ 4.17 × 10^6 mm^4 Rotated (b = 100, h = 50): I ≈ 1.04 × 10^6 mm^4 Same area, four times more bending stiffness when tall Note: Orient beams with their depth in the bending plane.","Worked Example: Rectangular Section
+b = 50 mm, h = 100 mm
+I_x = 50 × 100^3 / 12 ≈ 4.17 × 10^6 mm^4
+Rotated (b = 100, h = 50): I ≈ 1.04 × 10^6 mm^4
+Same area, four times more bending stiffness when
+tall
+Note:
+Orient beams with their depth in the bending plane.",lec7,topic_map
+L07S15,STAT,7,Friction And Area Moments Of Inertia,15,"Summary and Review Questions Coulomb friction, wedges, screws and belts follow from friction laws Area moments of inertia quantify bending resistance Q1: Find the force to start a 300 N box sliding on a floor with mu_s = 0.35 Q2: Compute I of a hollow rectangular tube 60 × 100 mm with 5 mm walls References: [1] Hi b be ler, R.C. Engineering Mechanics: Statics, 14th Ed. Pearson, 2016. [2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Statics, 9th Ed. Wiley, 2018. [3] Beer, F.P., Johnston, E.R., Mazurek, D.F. Vector Mechanics for Engineers: Statics, 12th Ed. Mc Graw-Hill, 2019. Note: This completes the Statics lecture series.","Summary and Review Questions
+Coulomb friction, wedges, screws and belts follow from friction laws
+Area moments of inertia quantify bending resistance
+Q1: Find the force to start a 300 N box sliding on a floor with mu_s = 0.35
+Q2: Compute I of a hollow rectangular tube 60 × 100 mm with 5 mm walls
+References:
+[1] Hi b be ler, R.C. Engineering Mechanics: Statics, 14th Ed. Pearson, 2016.
+[2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Statics, 9th Ed. Wiley, 2018.
+[3] Beer, F.P., Johnston, E.R., Mazurek, D.F. Vector Mechanics for Engineers: Statics, 12th Ed. Mc Graw-Hill, 2019.
+Note:
+This completes the Statics lecture series.",lec7,topic_map

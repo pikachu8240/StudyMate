@@ -1,672 +1,812 @@
 ﻿passage_id,course,lecture,lecture_title,slide,text,display,topic,topic_source
-L01S01,EPLC,1,Introduction To Embedded Systems And Microcontroller Archite,1,"EMBEDDED SYSTEMS AND PLC AUTOMATION | OF 7 Introduction to Embedded Systems and Microcontroller Architecture Lecture Overview and Objectives Define embedded systems and their characteristics Compare microprocessors, microcontrollers and So Cs Describe CPU architecture, memory and buses Survey popular microcontroller families Note: Embedded systems are the computing core of nearly every mecha tronic product.","EMBEDDED SYSTEMS AND PLC AUTOMATION | LECTURE 1 OF 7
-Introduction to Embedded Systems and Microcontroller
-Architecture
+L01S01,EPLC,1,Introduction To Embedded Systems And Microcontroller Architecture,1,"EMBEDDED SYSTEMS AND PLC AUTOMATION | OF 7 Introduction to Embedded Systems and Microcontroller Architecture Lecture Overview and Objectives Define embedded systems and their characteristics Compare microprocessors, microcontrollers and So Cs Describe CPU architecture, memory and buses Survey popular microcontroller families Note: Embedded systems are the computing core of nearly every mecha tronic product.","EMBEDDED SYSTEMS AND PLC AUTOMATION | LECTURE 1 OF 7
+Introduction to Embedded Systems and
+Microcontroller Architecture
 Lecture Overview and Objectives
-• Define embedded systems and their characteristics
-• Compare microprocessors, microcontrollers and So Cs
-• Describe CPU architecture, memory and buses
-• Survey popular microcontroller families
-Note: Embedded systems are the computing core of nearly every mecha tronic product.",lec1,topic_map
-L01S02,EPLC,1,Introduction To Embedded Systems And Microcontroller Archite,2,"What Is an Embedded System? Computer system dedicated to a specific function within a larger system Constraints: cost, power, size, real-time response, reliability Often no general-purpose user interface Examples: washing machine controller, ABS ECU, drone flight controller Note: Most processors manufactured are used in embedded systems, not PCs.","What Is an Embedded System?
-• Computer system dedicated to a specific function within a larger system
-• Constraints: cost, power, size, real-time response, reliability
-• Often no general-purpose user interface
-• Examples: washing machine controller, ABS ECU, drone flight controller
-Note: Most processors manufactured are used in embedded systems, not PCs.",lec1,topic_map
-L01S03,EPLC,1,Introduction To Embedded Systems And Microcontroller Archite,3,"Microprocessor vs Microcontroller Microprocessor: CPU only; memory and I/O are external Microcontroller: CPU, memory (flash, RAM) and peripherals on one chip System-on-Chip (SoC): complex integration including GPUs, DSPs, radios MCUs favor low cost and power; MPUs favor performance Note: Microcontrollers typically run bare-metal code or a small RTOS rather than a full OS.","Microprocessor vs Microcontroller
-• Microprocessor: CPU only; memory and I/O are external
-• Microcontroller: CPU, memory (flash, RAM) and peripherals on one chip
-• System-on-Chip (SoC): complex integration including GPUs, DSPs, radios
-• MCUs favor low cost and power; MPUs favor performance
-Note: Microcontrollers typically run bare-metal code or a small RTOS rather than a full OS.",lec1,topic_map
-L01S04,EPLC,1,Introduction To Embedded Systems And Microcontroller Archite,4,"CPU Architecture Basics Register file, ALU, control unit, program counter Instruction cycle: fetch, decode, execute Pipe lining increases instruction throughput Word size: 8-bit, 16-bit, 32-bit Note: The ARM Cortex-M3 uses a three-stage pipeline.","CPU Architecture Basics
-• Register file, ALU, control unit, program counter
-• Instruction cycle: fetch, decode, execute
-• Pipe lining increases instruction throughput
-• Word size: 8-bit, 16-bit, 32-bit
-Note: The ARM Cortex-M3 uses a three-stage pipeline.",lec1,topic_map
-L01S05,EPLC,1,Introduction To Embedded Systems And Microcontroller Archite,5,Von Neumann vs Harvard Architecture Von Neumann: shared memory and bus for instructions and data Harvard: separate buses for program and data Harvard allows simultaneous instruction fetch and data access 8051 uses Harvard memory organization; Cortex-M uses modified Harvard buses Note: Separate buses remove the instruction-data bottleneck.,"Von Neumann vs Harvard Architecture
-• Von Neumann: shared memory and bus for instructions and data
-• Harvard: separate buses for program and data
-• Harvard allows simultaneous instruction fetch and data access
-• 8051 uses Harvard memory organization; Cortex-M uses modified Harvard buses
-Note: Separate buses remove the instruction-data bottleneck.",lec1,topic_map
-L01S06,EPLC,1,Introduction To Embedded Systems And Microcontroller Archite,6,"RISC vs CISC RISC: simple instructions, load/store architecture, many registers CISC: complex instructions, variable length, memory operands ARM, RISC-V and AVR are RISC; 8051 and x86 are CISC Compiler technology made RISC dominant in embedded systems Note: RISC-V is an open instruction set architecture gaining wide adoption.","RISC vs CISC
-• RISC: simple instructions, load/store architecture, many registers
-• CISC: complex instructions, variable length, memory operands
-• ARM, RISC-V and AVR are RISC; 8051 and x86 are CISC
-• Compiler technology made RISC dominant in embedded systems
-Note: RISC-V is an open instruction set architecture gaining wide adoption.",lec1,topic_map
-L01S07,EPLC,1,Introduction To Embedded Systems And Microcontroller Archite,7,"Memory Types Flash: non-volatile program storage SRAM: fast volatile data memory EEPROM: byte-erasable non-volatile parameter storage Memory-mapped peripherals accessed through registers Note: Flash has limited erase cycles, typically on the order of 10,000 to 100,000.","Memory Types
-• Flash: non-volatile program storage
-• SRAM: fast volatile data memory
-• EEPROM: byte-erasable non-volatile parameter storage
-• Memory-mapped peripherals accessed through registers
-Note: Flash has limited erase cycles, typically on the order of 10,000 to 100,000.",lec1,topic_map
-L01S08,EPLC,1,Introduction To Embedded Systems And Microcontroller Archite,8,"The 8051 Microcontroller 8-bit CISC MCU introduced by Intel in 1980 4 KB on-chip ROM, 128 bytes RAM, 4 I/O ports, 2 timers, serial port (original 8051) Still used widely in derivatives from many vendors Classic platform for learning registers and assembly programming Note: The AT89C51 is a popular flash-based 8051 derivative used in education.","The 8051 Microcontroller
-• 8-bit CISC MCU introduced by Intel in 1980
-• 4 KB on-chip ROM, 128 bytes RAM, 4 I/O ports, 2 timers, serial port (original 8051)
-• Still used widely in derivatives from many vendors
-• Classic platform for learning registers and assembly programming
-Note: The AT89C51 is a popular flash-based 8051 derivative used in education.",lec1,topic_map
-L01S09,EPLC,1,Introduction To Embedded Systems And Microcontroller Archite,9,"ARM Cortex-M Family Cortex-M0/M0+: low power, low cost Cortex-M3/M4: mainstream, M4 adds DSP instructions and optional FPU Cortex-M7 and M33/M55: higher performance and security (Trust Zone on v8-M) Common core enables portable software (CMSIS) Note: STM32, NXP LPC/Ki net is and Nordic nRF are examples built on Cortex-M cores.","ARM Cortex-M Family
-• Cortex-M0/M0+: low power, low cost
-• Cortex-M3/M4: mainstream, M4 adds DSP instructions and optional FPU
-• Cortex-M7 and M33/M55: higher performance and security (Trust Zone on v8-M)
-• Common core enables portable software (CMSIS)
-Note: STM32, NXP LPC/Ki net is and Nordic nRF are examples built on Cortex-M cores.",lec1,topic_map
-L01S10,EPLC,1,Introduction To Embedded Systems And Microcontroller Archite,10,"Other Microcontroller Families AVR (AT mega328P in Ard ui no Uno) PIC microcontrollers from Microchip ESP32 with integrated Wi-Fi and Bluetooth TI MSP430 for ultra-low power and C2000 for motor control Note: Choice depends on peripherals, power, ecosystem and cost.","Other Microcontroller Families
-• AVR (AT mega328P in Ard ui no Uno)
-• PIC microcontrollers from Microchip
-• ESP32 with integrated Wi-Fi and Bluetooth
-• TI MSP430 for ultra-low power and C2000 for motor control
-Note: Choice depends on peripherals, power, ecosystem and cost.",lec1,topic_map
-L01S11,EPLC,1,Introduction To Embedded Systems And Microcontroller Archite,11,"Clock and Reset System Clock sources: internal RC, external crystal, PLL multipliers Higher clock increases performance and power consumption Reset sources: power-on, brown-out, watchdog, external pin Startup code initializes stack, memory and clocks before main() Note: Brown-out reset prevents erratic behavior when supply voltage drops.","Clock and Reset System
-• Clock sources: internal RC, external crystal, PLL multipliers
-• Higher clock increases performance and power consumption
-• Reset sources: power-on, brown-out, watchdog, external pin
-• Startup code initializes stack, memory and clocks before main()
-Note: Brown-out reset prevents erratic behavior when supply voltage drops.",lec1,topic_map
-L01S12,EPLC,1,Introduction To Embedded Systems And Microcontroller Archite,12,Power Management Dynamic power proportional to C V^2 f Sleep modes stop clocks to save energy Wake-up from interrupts or timers Battery-powered devices spend most time sleeping Note: Duty cycling allows coin-cell devices to run for years.,"Power Management
-• Dynamic power proportional to C V^2 f
-• Sleep modes stop clocks to save energy
-• Wake-up from interrupts or timers
-• Battery-powered devices spend most time sleeping
-Note: Duty cycling allows coin-cell devices to run for years.",lec1,topic_map
-L01S13,EPLC,1,Introduction To Embedded Systems And Microcontroller Archite,13,"Development Tools IDEs: STM32Cube IDE, Keil MDK, MPLAB X, Ard ui no IDE, Platform IO Compilers (GCC, ARMCC), linker s and debuggers JTAG/SWD debug probes for breakpoints and stepping Simulators like Proteus for virtual prototyping Note: SWD uses only two signal wires for debugging Cortex-M devices.","Development Tools
-• IDEs: STM32Cube IDE, Keil MDK, MPLAB X, Ard ui no IDE, Platform IO
-• Compilers (GCC, ARMCC), linker s and debuggers
-• JTAG/SWD debug probes for breakpoints and stepping
-• Simulators like Proteus for virtual prototyping
-Note: SWD uses only two signal wires for debugging Cortex-M devices.",lec1,topic_map
-L01S14,EPLC,1,Introduction To Embedded Systems And Microcontroller Archite,14,"Embedded System Design Process Requirements and specification Hardware and software partitioning Implementation, integration and testing Certification and maintenance (e.g., firmware updates) Note: Early hardware-software co-design avoids costly late changes.","Embedded System Design Process
-• Requirements and specification
-• Hardware and software partitioning
-• Implementation, integration and testing
-• Certification and maintenance (e.g., firmware updates)
-Note: Early hardware-software co-design avoids costly late changes.",lec1,topic_map
-L01S15,EPLC,1,Introduction To Embedded Systems And Microcontroller Archite,15,"Summary and Review Questions Embedded systems are dedicated, constrained computers Microcontrollers integrate CPU, memory and peripherals Q1: Compare Harvard and von Neumann architectures Q2: List the main on-chip resources of the original 8051 Note: Next lecture covers embedded C programming, GPIO, interrupts and timers. References: [1] Maz idi, M.A., Maz idi, J.G., Mc Kin lay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006. [2] Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014.","Summary and Review Questions
-• Embedded systems are dedicated, constrained computers
-• Microcontrollers integrate CPU, memory and peripherals
-• Q1: Compare Harvard and von Neumann architectures
-• Q2: List the main on-chip resources of the original 8051
-Note: Next lecture covers embedded C programming, GPIO, interrupts and timers.
+Define embedded systems and their characteristics
+Compare microprocessors, microcontrollers and So Cs
+Describe CPU architecture, memory and buses
+Survey popular microcontroller families
+Note:
+Embedded systems are the computing core of nearly every mecha tronic product.",lec1,topic_map
+L01S02,EPLC,1,Introduction To Embedded Systems And Microcontroller Architecture,2,"What Is an Embedded System? Computer system dedicated to a specific function within a larger system Constraints: cost, power, size, real-time response, reliability Often no general-purpose user interface Examples: washing machine controller, ABS ECU, drone flight controller Note: Most processors manufactured are used in embedded systems, not PCs.","What Is an Embedded System?
+Computer system dedicated to a specific function
+within a larger system
+Constraints: cost, power, size, real-time response,
+reliability
+Often no general-purpose user interface
+Examples: washing machine controller, ABS ECU,
+drone flight controller
+Note:
+Most processors manufactured are used in embedded systems, not PCs.",lec1,topic_map
+L01S03,EPLC,1,Introduction To Embedded Systems And Microcontroller Architecture,3,"Microprocessor vs Microcontroller Microprocessor: CPU only; memory and I/O are external Microcontroller: CPU, memory (flash, RAM) and peripherals on one chip System-on-Chip (SoC): complex integration including GPUs, DSPs, radios MCUs favor low cost and power; MPUs favor performance Note: Microcontrollers typically run bare-metal code or a small RTOS rather than a full OS.","Microprocessor vs Microcontroller
+Microprocessor: CPU only; memory and I/O are external
+Microcontroller: CPU, memory (flash, RAM) and peripherals on one chip
+System-on-Chip (SoC): complex integration including GPUs, DSPs, radios
+MCUs favor low cost and power; MPUs favor performance
+Note:
+Microcontrollers typically run bare-metal code or a small RTOS rather than a full OS.",lec1,topic_map
+L01S04,EPLC,1,Introduction To Embedded Systems And Microcontroller Architecture,4,"CPU Architecture Basics Register file, ALU, control unit, program counter Instruction cycle: fetch, decode, execute Pipe lining increases instruction throughput Word size: 8-bit, 16-bit, 32-bit Note: The ARM Cortex-M3 uses a three-stage pipeline.","CPU Architecture Basics
+Register file, ALU, control unit, program counter
+Instruction cycle: fetch, decode, execute
+Pipe lining increases instruction throughput
+Word size: 8-bit, 16-bit, 32-bit
+Note:
+The ARM Cortex-M3 uses a three-stage pipeline.",lec1,topic_map
+L01S05,EPLC,1,Introduction To Embedded Systems And Microcontroller Architecture,5,Von Neumann vs Harvard Architecture Von Neumann: shared memory and bus for instructions and data Harvard: separate buses for program and data Harvard allows simultaneous instruction fetch and data access 8051 uses Harvard memory organization; Cortex-M uses modified Harvard buses Note: Separate buses remove the instruction-data bottleneck.,"Von Neumann vs Harvard Architecture
+Von Neumann: shared memory and bus for
+instructions and data
+Harvard: separate buses for program and data
+Harvard allows simultaneous instruction fetch and
+data access
+8051 uses Harvard memory organization; Cortex-M
+uses modified Harvard buses
+Note:
+Separate buses remove the instruction-data bottleneck.",lec1,topic_map
+L01S06,EPLC,1,Introduction To Embedded Systems And Microcontroller Architecture,6,"RISC vs CISC RISC: simple instructions, load/store architecture, many registers CISC: complex instructions, variable length, memory operands ARM, RISC-V and AVR are RISC; 8051 and x86 are CISC Compiler technology made RISC dominant in embedded systems Note: RISC-V is an open instruction set architecture gaining wide adoption.","RISC vs CISC
+RISC: simple instructions, load/store architecture, many registers
+CISC: complex instructions, variable length, memory operands
+ARM, RISC-V and AVR are RISC; 8051 and x86 are CISC
+Compiler technology made RISC dominant in embedded systems
+Note:
+RISC-V is an open instruction set architecture gaining wide adoption.",lec1,topic_map
+L01S07,EPLC,1,Introduction To Embedded Systems And Microcontroller Architecture,7,"Memory Types Flash: non-volatile program storage SRAM: fast volatile data memory EEPROM: byte-erasable non-volatile parameter storage Memory-mapped peripherals accessed through registers Note: Flash has limited erase cycles, typically on the order of 10,000 to 100,000.","Memory Types
+Flash: non-volatile program storage
+SRAM: fast volatile data memory
+EEPROM: byte-erasable non-volatile parameter storage
+Memory-mapped peripherals accessed through registers
+Note:
+Flash has limited erase cycles, typically on the order of 10,000 to 100,000.",lec1,topic_map
+L01S08,EPLC,1,Introduction To Embedded Systems And Microcontroller Architecture,8,"The 8051 Microcontroller 8-bit CISC MCU introduced by Intel in 1980 4 KB on-chip ROM, 128 bytes RAM, 4 I/O ports, 2 timers, serial port (original 8051) Still used widely in derivatives from many vendors Classic platform for learning registers and assembly programming Note: The AT89C51 is a popular flash-based 8051 derivative used in education.","The 8051 Microcontroller
+8-bit CISC MCU introduced by Intel in 1980
+4 KB on-chip ROM, 128 bytes RAM, 4 I/O ports, 2 timers, serial port (original 8051)
+Still used widely in derivatives from many vendors
+Classic platform for learning registers and assembly programming
+Note:
+The AT89C51 is a popular flash-based 8051 derivative used in education.",lec1,topic_map
+L01S09,EPLC,1,Introduction To Embedded Systems And Microcontroller Architecture,9,"ARM Cortex-M Family Cortex-M0/M0+: low power, low cost Cortex-M3/M4: mainstream, M4 adds DSP instructions and optional FPU Cortex-M7 and M33/M55: higher performance and security (Trust Zone on v8-M) Common core enables portable software (CMSIS) Note: STM32, NXP LPC/Ki net is and Nordic nRF are examples built on Cortex-M cores.","ARM Cortex-M Family
+Cortex-M0/M0+: low power, low cost
+Cortex-M3/M4: mainstream, M4 adds DSP instructions and optional FPU
+Cortex-M7 and M33/M55: higher performance and security (Trust Zone on v8-M)
+Common core enables portable software (CMSIS)
+Note:
+STM32, NXP LPC/Ki net is and Nordic nRF are examples built on Cortex-M cores.",lec1,topic_map
+L01S10,EPLC,1,Introduction To Embedded Systems And Microcontroller Architecture,10,"Other Microcontroller Families AVR (AT mega328P in Ard ui no Uno) PIC microcontrollers from Microchip ESP32 with integrated Wi-Fi and Bluetooth TI MSP430 for ultra-low power and C2000 for motor control Note: Choice depends on peripherals, power, ecosystem and cost.","Other Microcontroller Families
+AVR (AT mega328P in Ard ui no Uno)
+PIC microcontrollers from Microchip
+ESP32 with integrated Wi-Fi and Bluetooth
+TI MSP430 for ultra-low power and C2000 for motor control
+Note:
+Choice depends on peripherals, power, ecosystem and cost.",lec1,topic_map
+L01S11,EPLC,1,Introduction To Embedded Systems And Microcontroller Architecture,11,"Clock and Reset System Clock sources: internal RC, external crystal, PLL multipliers Higher clock increases performance and power consumption Reset sources: power-on, brown-out, watchdog, external pin Startup code initializes stack, memory and clocks before main() Note: Brown-out reset prevents erratic behavior when supply voltage drops.","Clock and Reset System
+Clock sources: internal RC, external crystal, PLL multipliers
+Higher clock increases performance and power consumption
+Reset sources: power-on, brown-out, watchdog, external pin
+Startup code initializes stack, memory and clocks before main()
+Note:
+Brown-out reset prevents erratic behavior when supply voltage drops.",lec1,topic_map
+L01S12,EPLC,1,Introduction To Embedded Systems And Microcontroller Architecture,12,Power Management Dynamic power proportional to C V^2 f Sleep modes stop clocks to save energy Wake-up from interrupts or timers Battery-powered devices spend most time sleeping Note: Duty cycling allows coin-cell devices to run for years.,"Power Management
+Dynamic power proportional to C V^2 f
+Sleep modes stop clocks to save energy
+Wake-up from interrupts or timers
+Battery-powered devices spend most time sleeping
+Note:
+Duty cycling allows coin-cell devices to run for years.",lec1,topic_map
+L01S13,EPLC,1,Introduction To Embedded Systems And Microcontroller Architecture,13,"Development Tools IDEs: STM32Cube IDE, Keil MDK, MPLAB X, Ard ui no IDE, Platform IO Compilers (GCC, ARMCC), linker s and debuggers JTAG/SWD debug probes for breakpoints and stepping Simulators like Proteus for virtual prototyping Note: SWD uses only two signal wires for debugging Cortex-M devices.","Development Tools
+IDEs: STM32Cube IDE, Keil MDK, MPLAB X, Ard ui no IDE, Platform IO
+Compilers (GCC, ARMCC), linker s and debuggers
+JTAG/SWD debug probes for breakpoints and stepping
+Simulators like Proteus for virtual prototyping
+Note:
+SWD uses only two signal wires for debugging Cortex-M devices.",lec1,topic_map
+L01S14,EPLC,1,Introduction To Embedded Systems And Microcontroller Architecture,14,"Embedded System Design Process Requirements and specification Hardware and software partitioning Implementation, integration and testing Certification and maintenance (e.g., firmware updates) Note: Early hardware-software co-design avoids costly late changes.","Embedded System Design Process
+Requirements and specification
+Hardware and software partitioning
+Implementation, integration and testing
+Certification and maintenance (e.g., firmware
+updates)
+Note:
+Early hardware-software co-design avoids costly late changes.",lec1,topic_map
+L01S15,EPLC,1,Introduction To Embedded Systems And Microcontroller Architecture,15,"Summary and Review Questions Embedded systems are dedicated, constrained computers Microcontrollers integrate CPU, memory and peripherals Q1: Compare Harvard and von Neumann architectures Q2: List the main on-chip resources of the original 8051 References: [1] Maz idi, M.A., Maz idi, J.G., Mc Kin lay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006. [2] Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014. Note: Next lecture covers embedded C programming, GPIO, interrupts and timers.","Summary and Review Questions
+Embedded systems are dedicated, constrained computers
+Microcontrollers integrate CPU, memory and peripherals
+Q1: Compare Harvard and von Neumann architectures
+Q2: List the main on-chip resources of the original 8051
 References:
 [1] Maz idi, M.A., Maz idi, J.G., Mc Kin lay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006.
-[2] Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014.",lec1,topic_map
+[2] Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014.
+Note:
+Next lecture covers embedded C programming, GPIO, interrupts and timers.",lec1,topic_map
 L02S01,EPLC,2,Embedded C Programming Gpio Interrupts And Timers,1,"EMBEDDED SYSTEMS AND PLC AUTOMATION | OF 7 Embedded C Programming, GPIO, Interrupts and Timers Lecture Overview and Objectives Apply C language features for embedded programming Configure and use GPIO pins Understand interrupts and interrupt service routines Use hardware timers for timing and PWM Note: These are the basic building blocks of nearly every firmware project.","EMBEDDED SYSTEMS AND PLC AUTOMATION | LECTURE 2 OF 7
 Embedded C Programming, GPIO, Interrupts and
 Timers
 Lecture Overview and Objectives
-• Apply C language features for embedded programming
-• Configure and use GPIO pins
-• Understand interrupts and interrupt service routines
-• Use hardware timers for timing and PWM
-Note: These are the basic building blocks of nearly every firmware project.",lec2,topic_map
+Apply C language features for embedded programming
+Configure and use GPIO pins
+Understand interrupts and interrupt service routines
+Use hardware timers for timing and PWM
+Note:
+These are the basic building blocks of nearly every firmware project.",lec2,topic_map
 L02S02,EPLC,2,Embedded C Programming Gpio Interrupts And Timers,2,"Embedded C Essentials Fixed-width integer types: uint8_t, int16_t, uint32_t (st dint.h) Bitwise operators for register manipulation: &, |, ^, ~, <<, >> volatile keyword for hardware registers and shared variables const for data placed in flash Note: Without volatile, the compiler may optimize away repeated register reads.","Embedded C Essentials
-• Fixed-width integer types: uint8_t, int16_t, uint32_t (st dint.h)
-• Bitwise operators for register manipulation: &, |, ^, ~, <<, >>
-• volatile keyword for hardware registers and shared variables
-• const for data placed in flash
-Note: Without volatile, the compiler may optimize away repeated register reads.",lec2,topic_map
+Fixed-width integer types: uint8_t, int16_t, uint32_t (st dint.h)
+Bitwise operators for register manipulation: &, |, ^, ~, <<, >>
+volatile keyword for hardware registers and shared variables
+const for data placed in flash
+Note:
+Without volatile, the compiler may optimize away repeated register reads.",lec2,topic_map
 L02S03,EPLC,2,Embedded C Programming Gpio Interrupts And Timers,3,Register-Level Programming Peripherals controlled by memory-mapped registers Set bit: REG |= (1 << n); clear bit: REG &= ~(1 << n) Toggle bit: REG ^= (1 << n); test bit: (REG >> n) & 1 Vendor headers define register addresses and bit names Note: Read-modify-write sequences can be unsafe if interrupts modify the same register.,"Register-Level Programming
-• Peripherals controlled by memory-mapped registers
-• Set bit: REG |= (1 << n); clear bit: REG &= ~(1 << n)
-• Toggle bit: REG ^= (1 << n); test bit: (REG >> n) & 1
-• Vendor headers define register addresses and bit names
-Note: Read-modify-write sequences can be unsafe if interrupts modify the same register.",lec2,topic_map
+Peripherals controlled by memory-mapped registers
+Set bit: REG |= (1 << n); clear bit: REG &= ~(1 << n)
+Toggle bit: REG ^= (1 << n); test bit: (REG >> n) & 1
+Vendor headers define register addresses and bit names
+Note:
+Read-modify-write sequences can be unsafe if interrupts modify the same register.",lec2,topic_map
 L02S04,EPLC,2,Embedded C Programming Gpio Interrupts And Timers,4,"GPIO Configuration Direction: input or output Output type: push-pull or open-drain Input options: pull-up, pull-down, floating Alternate functions route pins to peripherals (UART, SPI, PWM) Note: Open-drain outputs allow multiple devices to share a line, as in I2C.","GPIO Configuration
-• Direction: input or output
-• Output type: push-pull or open-drain
-• Input options: pull-up, pull-down, floating
-• Alternate functions route pins to peripherals (UART, SPI, PWM)
-Note: Open-drain outputs allow multiple devices to share a line, as in I2C.",lec2,topic_map
+Direction: input or output
+Output type: push-pull or open-drain
+Input options: pull-up, pull-down, floating
+Alternate functions route pins to peripherals (UART, SPI, PWM)
+Note:
+Open-drain outputs allow multiple devices to share a line, as in I2C.",lec2,topic_map
 L02S05,EPLC,2,Embedded C Programming Gpio Interrupts And Timers,5,"Digital Input Handling Switch bounce produces multiple transitions over a few milliseconds De bouncing in hardware (RC filter, Schmitt trigger) or software (delay/sampling) Pull-up resistors define idle level Input protection against over voltage and ESD Note: Software de bouncing commonly samples the input and waits for a stable state.","Digital Input Handling
-• Switch bounce produces multiple transitions over a few milliseconds
-• De bouncing in hardware (RC filter, Schmitt trigger) or software (delay/sampling)
-• Pull-up resistors define idle level
-• Input protection against over voltage and ESD
-Note: Software de bouncing commonly samples the input and waits for a stable state.",lec2,topic_map
+Switch bounce produces multiple transitions over a
+few milliseconds
+De bouncing in hardware (RC filter, Schmitt trigger) or
+software (delay/sampling)
+Pull-up resistors define idle level
+Input protection against over voltage and ESD
+Note:
+Software de bouncing commonly samples the input and waits for a stable state.",lec2,topic_map
 L02S06,EPLC,2,Embedded C Programming Gpio Interrupts And Timers,6,Driving Loads from GPIO GPIO current limits typically a few mA to around 20 mA per pin Use transistors or MOSFET s for higher currents Fly back diodes protect against inductive kickback from relays and motors Level shifting between 3.3 V and 5 V logic Note: Exceeding pin current ratings can permanently damage the microcontroller.,"Driving Loads from GPIO
-• GPIO current limits typically a few mA to around 20 mA per pin
-• Use transistors or MOSFET s for higher currents
-• Fly back diodes protect against inductive kickback from relays and motors
-• Level shifting between 3.3 V and 5 V logic
-Note: Exceeding pin current ratings can permanently damage the microcontroller.",lec2,topic_map
+GPIO current limits typically a few mA to around 20
+mA per pin
+Use transistors or MOSFET s for higher currents
+Fly back diodes protect against inductive kickback
+from relays and motors
+Level shifting between 3.3 V and 5 V logic
+Note:
+Exceeding pin current ratings can permanently damage the microcontroller.",lec2,topic_map
 L02S07,EPLC,2,Embedded C Programming Gpio Interrupts And Timers,7,Polling vs Interrupts Polling: CPU repeatedly checks a status flag Interrupts: hardware signals the CPU when an event occurs Interrupts give faster response and allow sleep between events Polling is simpler and deterministic for some tasks Note: Combining interrupts with low-power modes is key for energy efficiency.,"Polling vs Interrupts
-• Polling: CPU repeatedly checks a status flag
-• Interrupts: hardware signals the CPU when an event occurs
-• Interrupts give faster response and allow sleep between events
-• Polling is simpler and deterministic for some tasks
-Note: Combining interrupts with low-power modes is key for energy efficiency.",lec2,topic_map
+Polling: CPU repeatedly checks a status flag
+Interrupts: hardware signals the CPU when an event occurs
+Interrupts give faster response and allow sleep between events
+Polling is simpler and deterministic for some tasks
+Note:
+Combining interrupts with low-power modes is key for energy efficiency.",lec2,topic_map
 L02S08,EPLC,2,Embedded C Programming Gpio Interrupts And Timers,8,Interrupt Mechanism Event sets interrupt flag; CPU finishes current instruction Context saved and program jumps to ISR via vector table ISR clears the flag and handles the event Return restores context and resumes main program Note: Cortex-M hardware automatically stacks key registers on interrupt entry.,"Interrupt Mechanism
-• Event sets interrupt flag; CPU finishes current instruction
-• Context saved and program jumps to ISR via vector table
-• ISR clears the flag and handles the event
-• Return restores context and resumes main program
-Note: Cortex-M hardware automatically stacks key registers on interrupt entry.",lec2,topic_map
+Event sets interrupt flag; CPU finishes current
+instruction
+Context saved and program jumps to ISR via vector
+table
+ISR clears the flag and handles the event
+Return restores context and resumes main program
+Note:
+Cortex-M hardware automatically stacks key registers on interrupt entry.",lec2,topic_map
 L02S09,EPLC,2,Embedded C Programming Gpio Interrupts And Timers,9,Interrupt Priorities and NVIC Nested Vectored Interrupt Controller (NVIC) on Cortex-M Programmable priorities and nesting Interrupt latency of about 12 cycles on Cortex-M3/M4 Critical sections disable interrupts briefly to protect shared data Note: Keep ISRs short and defer longer work to the main loop or RTOS tasks.,"Interrupt Priorities and NVIC
-• Nested Vectored Interrupt Controller (NVIC) on Cortex-M
-• Programmable priorities and nesting
-• Interrupt latency of about 12 cycles on Cortex-M3/M4
-• Critical sections disable interrupts briefly to protect shared data
-Note: Keep ISRs short and defer longer work to the main loop or RTOS tasks.",lec2,topic_map
+Nested Vectored Interrupt Controller (NVIC) on Cortex-M
+Programmable priorities and nesting
+Interrupt latency of about 12 cycles on Cortex-M3/M4
+Critical sections disable interrupts briefly to protect shared data
+Note:
+Keep ISRs short and defer longer work to the main loop or RTOS tasks.",lec2,topic_map
 L02S10,EPLC,2,Embedded C Programming Gpio Interrupts And Timers,10,ISR Best Practices Keep ISR execution time minimal Avoid blocking calls and long loops inside ISRs Use volatile flags or ring buffers to communicate with main code Beware of race conditions on multi-byte variables Note: Ring buffers are a common pattern for UART receive interrupts.,"ISR Best Practices
-• Keep ISR execution time minimal
-• Avoid blocking calls and long loops inside ISRs
-• Use volatile flags or ring buffers to communicate with main code
-• Beware of race conditions on multi-byte variables
-Note: Ring buffers are a common pattern for UART receive interrupts.",lec2,topic_map
+Keep ISR execution time minimal
+Avoid blocking calls and long loops inside ISRs
+Use volatile flags or ring buffers to communicate with main code
+Beware of race conditions on multi-byte variables
+Note:
+Ring buffers are a common pattern for UART receive interrupts.",lec2,topic_map
 L02S11,EPLC,2,Embedded C Programming Gpio Interrupts And Timers,11,"Hardware Timers Counter increments with a pre scaled clock Timer period: T = (pre scale r + 1) * (ARR + 1) / f_clk Modes: overflow interrupt, input capture, output compare Sys Tick timer on Cortex-M provides a periodic system tick Note: ARR is the auto-reload register value in STM32 terminology.","Hardware Timers
-• Counter increments with a pre scaled clock
-• Timer period: T = (pre scale r + 1) * (ARR + 1) / f_clk
-• Modes: overflow interrupt, input capture, output compare
-• Sys Tick timer on Cortex-M provides a periodic system tick
-Note: ARR is the auto-reload register value in STM32 terminology.",lec2,topic_map
+Counter increments with a pre scaled clock
+Timer period: T = (pre scale r + 1) * (ARR + 1) / f_clk
+Modes: overflow interrupt, input capture, output compare
+Sys Tick timer on Cortex-M provides a periodic system tick
+Note:
+ARR is the auto-reload register value in STM32 terminology.",lec2,topic_map
 L02S12,EPLC,2,Embedded C Programming Gpio Interrupts And Timers,12,"PWM Generation Output compare mode toggles pin at compare match Duty cycle = CCR / (ARR + 1) Used for motor speed, LED brightness, servo control Center-aligned PWM reduces harmonics in motor drives Note: Hobby servo PWM usually has a 20 ms period with 1-2 ms pulses.","PWM Generation
-• Output compare mode toggles pin at compare match
-• Duty cycle = CCR / (ARR + 1)
-• Used for motor speed, LED brightness, servo control
-• Center-aligned PWM reduces harmonics in motor drives
-Note: Hobby servo PWM usually has a 20 ms period with 1-2 ms pulses.",lec2,topic_map
+Output compare mode toggles pin at compare match
+Duty cycle = CCR / (ARR + 1)
+Used for motor speed, LED brightness, servo control
+Center-aligned PWM reduces harmonics in motor
+drives
+Note:
+Hobby servo PWM usually has a 20 ms period with 1-2 ms pulses.",lec2,topic_map
 L02S13,EPLC,2,Embedded C Programming Gpio Interrupts And Timers,13,"Input Capture and Frequency Measurement Captures timer value at an input edge Measures period, pulse width and frequency Used for ultrasonic sensors, encoders, RPM measurement Quadrature encoder interface mode on many timers Note: Many STM32 timers can decode quadrature encoders directly in hardware.","Input Capture and Frequency Measurement
-• Captures timer value at an input edge
-• Measures period, pulse width and frequency
-• Used for ultrasonic sensors, encoders, RPM measurement
-• Quadrature encoder interface mode on many timers
-Note: Many STM32 timers can decode quadrature encoders directly in hardware.",lec2,topic_map
+Captures timer value at an input edge
+Measures period, pulse width and frequency
+Used for ultrasonic sensors, encoders, RPM measurement
+Quadrature encoder interface mode on many timers
+Note:
+Many STM32 timers can decode quadrature encoders directly in hardware.",lec2,topic_map
 L02S14,EPLC,2,Embedded C Programming Gpio Interrupts And Timers,14,Watchdog Timer Resets the MCU if software stops servicing it Recovers from software hangs Independent watchdog vs window watchdog Must be refreshed at appropriate points in the program Note: Refreshing the watchdog inside a timer ISR alone can hide main-loop lockups.,"Watchdog Timer
-• Resets the MCU if software stops servicing it
-• Recovers from software hangs
-• Independent watchdog vs window watchdog
-• Must be refreshed at appropriate points in the program
-Note: Refreshing the watchdog inside a timer ISR alone can hide main-loop lockups.",lec2,topic_map
-L02S15,EPLC,2,Embedded C Programming Gpio Interrupts And Timers,15,"Summary and Review Questions Bit manipulation and volatile are essential for register access Interrupts and timers enable responsive, time-accurate firmware Q1: Compute the timer settings for a 1 k Hz interrupt at 72 MHz Q2: Explain why shared variables between ISR and main need special care Note: Next lecture covers peripherals and communication interfaces. References: [2] Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014. [3] V alva no, J.W. Embedded Systems: Introduction to ARM Cortex-M Microcontrollers. Self-published, 5th Ed., 2014.","Summary and Review Questions
-• Bit manipulation and volatile are essential for register access
-• Interrupts and timers enable responsive, time-accurate firmware
-• Q1: Compute the timer settings for a 1 k Hz interrupt at 72 MHz
-• Q2: Explain why shared variables between ISR and main need special care
-Note: Next lecture covers peripherals and communication interfaces.
-References:
-[2] Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014.
-[3] V alva no, J.W. Embedded Systems: Introduction to ARM Cortex-M Microcontrollers. Self-published, 5th Ed., 2014.",lec2,topic_map
-L03S01,EPLC,3,Peripherals And Communication Interfaces,1,"EMBEDDED SYSTEMS AND PLC AUTOMATION | OF 7 Peripherals and Communication Interfaces Lecture Overview and Objectives Use ADC and DAC peripherals Explain UART serial communication Compare SPI and I2C buses Introduce CAN, USB and wireless interfaces Note: Communication peripherals connect the MCU to sensors, actuators and other systems.","EMBEDDED SYSTEMS AND PLC AUTOMATION | LECTURE 3 OF 7
-Peripherals and Communication Interfaces
-Lecture Overview and Objectives
-• Use ADC and DAC peripherals
-• Explain UART serial communication
-• Compare SPI and I2C buses
-• Introduce CAN, USB and wireless interfaces
-Note: Communication peripherals connect the MCU to sensors, actuators and other systems.",lec3,topic_map
-L03S02,EPLC,3,Peripherals And Communication Interfaces,2,On-Chip ADC Typically 10- to 16-bit SAR converters Multiple channels via analog multiplexer Sampling time must allow input capacitor to charge DMA transfers samples without CPU intervention Note: High source impedance requires longer sampling time for accurate conversion.,"On-Chip ADC
-• Typically 10- to 16-bit SAR converters
-• Multiple channels via analog multiplexer
-• Sampling time must allow input capacitor to charge
-• DMA transfers samples without CPU intervention
-Note: High source impedance requires longer sampling time for accurate conversion.",lec3,topic_map
-L03S03,EPLC,3,Peripherals And Communication Interfaces,3,"ADC Usage Patterns Single conversion, continuous and scan modes Timer-triggered conversions for fixed sampling rate Oversampling and averaging improve effective resolution Calibration of offset and gain Note: Timer-triggered sampling avoids j it ter caused by software timing.","ADC Usage Patterns
-• Single conversion, continuous and scan modes
-• Timer-triggered conversions for fixed sampling rate
-• Oversampling and averaging improve effective resolution
-• Calibration of offset and gain
-Note: Timer-triggered sampling avoids j it ter caused by software timing.",lec3,topic_map
-L03S04,EPLC,3,Peripherals And Communication Interfaces,4,"DMA Controller Moves data between peripherals and memory without the CPU Reduces CPU load for high-rate data streams Circular buffers and half-transfer interrupts Common with ADC, UART, SPI Note: DMA lets the CPU process one half of a buffer while the other half fills.","DMA Controller
-• Moves data between peripherals and memory without the CPU
-• Reduces CPU load for high-rate data streams
-• Circular buffers and half-transfer interrupts
-• Common with ADC, UART, SPI
-Note: DMA lets the CPU process one half of a buffer while the other half fills.",lec3,topic_map
-L03S05,EPLC,3,Peripherals And Communication Interfaces,5,"UART Serial Communication Asynchronous: start bit, data bits, optional parity, stop bits Baud rate agreed by both sides (e.g., 9600, 115200) Full duplex with TX and RX lines Physical layers: TTL, RS-232, RS-485 Note: 8N1 framing uses 10 bits per byte, so 115200 baud carries about 11.5 kB/s.","UART Serial Communication
-• Asynchronous: start bit, data bits, optional parity, stop bits
-• Baud rate agreed by both sides (e.g., 9600, 115200)
-• Full duplex with TX and RX lines
-• Physical layers: TTL, RS-232, RS-485
-Note: 8N1 framing uses 10 bits per byte, so 115200 baud carries about 11.5 kB/s.",lec3,topic_map
-L03S06,EPLC,3,Peripherals And Communication Interfaces,6,"RS-485 and Mod bus RS-485: differential, multi-drop, long distances (up to about 1200 m) Half-duplex with direction control Mod bus RTU: master-slave protocol widely used in industry Function codes for reading and writing coils and registers Note: Mod bus is simple and open, which explains its long-lasting popularity.","RS-485 and Mod bus
-• RS-485: differential, multi-drop, long distances (up to about 1200 m)
-• Half-duplex with direction control
-• Mod bus RTU: master-slave protocol widely used in industry
-• Function codes for reading and writing coils and registers
-Note: Mod bus is simple and open, which explains its long-lasting popularity.",lec3,topic_map
-L03S07,EPLC,3,Peripherals And Communication Interfaces,7,"SPI Bus Synchronous, full-duplex: SCLK, MOSI, MISO, CS (chip select) Master generates clock; one CS line per slave High speed (tens of MHz) Clock polarity and phase modes (CPOL, CPHA) Note: SPI is common for displays, SD cards, fast ADCs and flash memories.","SPI Bus
-• Synchronous, full-duplex: SCLK, MOSI, MISO, CS (chip select)
-• Master generates clock; one CS line per slave
-• High speed (tens of MHz)
-• Clock polarity and phase modes (CPOL, CPHA)
-Note: SPI is common for displays, SD cards, fast ADCs and flash memories.",lec3,topic_map
-L03S08,EPLC,3,Peripherals And Communication Interfaces,8,"I2C Bus Two wires: SDA (data) and SCL (clock) with pull-up resistors Addressed devices (7-bit addresses typical) Speeds: 100 k Hz standard, 400 k Hz fast, 1 MHz fast-plus Start, address, ACK/NACK, data, stop sequence Note: Pull-up resistor values trade off speed against power consumption.","I2C Bus
-• Two wires: SDA (data) and SCL (clock) with pull-up resistors
-• Addressed devices (7-bit addresses typical)
-• Speeds: 100 k Hz standard, 400 k Hz fast, 1 MHz fast-plus
-• Start, address, ACK/NACK, data, stop sequence
-Note: Pull-up resistor values trade off speed against power consumption.",lec3,topic_map
-L03S09,EPLC,3,Peripherals And Communication Interfaces,9,"Comparing UART, SPI and I2C UART: point-to-point, asynchronous, simple SPI: fastest, more pins, no addressing protocol I2C: fewest pins, multiple devices, slower Choice depends on speed, distance and pin availability Note: Many sensors offer both SPI and I2C interfaces.","Comparing UART, SPI and I2C
-• UART: point-to-point, asynchronous, simple
-• SPI: fastest, more pins, no addressing protocol
-• I2C: fewest pins, multiple devices, slower
-• Choice depends on speed, distance and pin availability
-Note: Many sensors offer both SPI and I2C interfaces.",lec3,topic_map
-L03S10,EPLC,3,Peripherals And Communication Interfaces,10,"CAN in Embedded Systems Many MCUs integrate CAN or CAN FD controllers External transceiver converts logic levels to differential bus Message filtering in hardware reduces CPU load Used in vehicles, robots and industrial machines Note: CAN open and J1939 are higher-layer protocols built on CAN.","CAN in Embedded Systems
-• Many MCUs integrate CAN or CAN FD controllers
-• External transceiver converts logic levels to differential bus
-• Message filtering in hardware reduces CPU load
-• Used in vehicles, robots and industrial machines
-Note: CAN open and J1939 are higher-layer protocols built on CAN.",lec3,topic_map
-L03S11,EPLC,3,Peripherals And Communication Interfaces,11,"USB and Ethernet USB device classes: CDC (virtual COM port), HID, mass storage USB provides power and high data rates Ethernet with TCP/IP stacks (e.g., lwIP) for networked devices Industrial Ethernet protocols build on Ethernet hardware Note: USB CDC is convenient for debugging and data logging to a PC.","USB and Ethernet
-• USB device classes: CDC (virtual COM port), HID, mass storage
-• USB provides power and high data rates
-• Ethernet with TCP/IP stacks (e.g., lwIP) for networked devices
-• Industrial Ethernet protocols build on Ethernet hardware
-Note: USB CDC is convenient for debugging and data logging to a PC.",lec3,topic_map
-L03S12,EPLC,3,Peripherals And Communication Interfaces,12,"Wireless Interfaces Bluetooth Low Energy for low-power short-range links Wi-Fi for higher bandwidth IoT connectivity Lo Ra/Lo RaWAN for long-range, low-data-rate sensors Zig bee and Thread for mesh networks Note: ESP32 combines Wi-Fi and Bluetooth in a low-cost module.","Wireless Interfaces
-• Bluetooth Low Energy for low-power short-range links
-• Wi-Fi for higher bandwidth IoT connectivity
-• Lo Ra/Lo RaWAN for long-range, low-data-rate sensors
-• Zig bee and Thread for mesh networks
-Note: ESP32 combines Wi-Fi and Bluetooth in a low-cost module.",lec3,topic_map
-L03S13,EPLC,3,Peripherals And Communication Interfaces,13,Display and Human Interface Character LCDs (HD44780 controller) with 4- or 8-bit interface Graphic OLED/TFT displays over SPI or I2C Keypad scanning by rows and columns Touch sensing with capacitive peripherals Note: A 16x2 HD44780 LCD and 4x4 keypad are classic interfaces in microcontroller labs.,"Display and Human Interface
-• Character LCDs (HD44780 controller) with 4- or 8-bit interface
-• Graphic OLED/TFT displays over SPI or I2C
-• Keypad scanning by rows and columns
-• Touch sensing with capacitive peripherals
-Note: A 16x2 HD44780 LCD and 4x4 keypad are classic interfaces in microcontroller labs.",lec3,topic_map
-L03S14,EPLC,3,Peripherals And Communication Interfaces,14,Interfacing Example: Sensor Node I2C temperature/humidity sensor read periodically Data processed and averaged in firmware Transmitted via UART or BLE Sleep between measurements to save power Note: This simple pattern underlies many IoT devices.,"Interfacing Example: Sensor Node
-• I2C temperature/humidity sensor read periodically
-• Data processed and averaged in firmware
-• Transmitted via UART or BLE
-• Sleep between measurements to save power
-Note: This simple pattern underlies many IoT devices.",lec3,topic_map
-L03S15,EPLC,3,Peripherals And Communication Interfaces,15,"Summary and Review Questions ADC, DMA and serial buses are core peripherals UART, SPI, I2C and CAN suit different communication needs Q1: Compute bytes per second over UART at 9600 baud 8N1 Q2: Draw the I2C transaction for reading one register Note: Next lecture covers real-time operating systems and software design. References: [1] Maz idi, M.A., Maz idi, J.G., Mc Kin lay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006. [2] Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014. [3] V alva no, J.W. Embedded Systems: Introduction to ARM Cortex-M Microcontrollers. Self-published, 5th Ed., 2014.","Summary and Review Questions
-• ADC, DMA and serial buses are core peripherals
-• UART, SPI, I2C and CAN suit different communication needs
-• Q1: Compute bytes per second over UART at 9600 baud 8N1
-• Q2: Draw the I2C transaction for reading one register
-Note: Next lecture covers real-time operating systems and software design.
+Resets the MCU if software stops servicing it
+Recovers from software hangs
+Independent watchdog vs window watchdog
+Must be refreshed at appropriate points in the program
+Note:
+Refreshing the watchdog inside a timer ISR alone can hide main-loop lockups.",lec2,topic_map
+L02S15,EPLC,2,Embedded C Programming Gpio Interrupts And Timers,15,"Summary and Review Questions Bit manipulation and volatile are essential for register access Interrupts and timers enable responsive, time-accurate firmware Q1: Compute the timer settings for a 1 k Hz interrupt at 72 MHz Q2: Explain why shared variables between ISR and main need special care References: [1] Maz idi, M.A., Maz idi, J.G., Mc Kin lay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006. [2] Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014. Note: Next lecture covers peripherals and communication interfaces.","Summary and Review Questions
+Bit manipulation and volatile are essential for register access
+Interrupts and timers enable responsive, time-accurate firmware
+Q1: Compute the timer settings for a 1 k Hz interrupt at 72 MHz
+Q2: Explain why shared variables between ISR and main need special care
 References:
 [1] Maz idi, M.A., Maz idi, J.G., Mc Kin lay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006.
 [2] Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014.
-[3] V alva no, J.W. Embedded Systems: Introduction to ARM Cortex-M Microcontrollers. Self-published, 5th Ed., 2014.",lec3,topic_map
-L04S01,EPLC,4,Real Time Operating Systems And Embedded Software Design,1,"EMBEDDED SYSTEMS AND PLC AUTOMATION | OF 7 Real-Time Operating Systems and Embedded Software Design Lecture Overview and Objectives Define real-time systems and timing constraints Compare super-loop and RTOS-based architectures Explain tasks, scheduling and inter-task communication Apply embedded software engineering practices Note: Complex firmware needs structure to meet timing and reliability requirements.","EMBEDDED SYSTEMS AND PLC AUTOMATION | LECTURE 4 OF 7
-Real-Time Operating Systems and Embedded Software
-Design
+Note:
+Next lecture covers peripherals and communication interfaces.",lec2,topic_map
+L03S01,EPLC,3,Peripherals And Communication Interfaces,1,"EMBEDDED SYSTEMS AND PLC AUTOMATION | OF 7 Peripherals and Communication Interfaces Lecture Overview and Objectives Use ADC and DAC peripherals Explain UART serial communication Compare SPI and I2C buses Introduce CAN, USB and wireless interfaces Note: Communication peripherals connect the MCU to sensors, actuators and other systems.","EMBEDDED SYSTEMS AND PLC AUTOMATION | LECTURE 3 OF 7
+Peripherals and Communication Interfaces
 Lecture Overview and Objectives
-• Define real-time systems and timing constraints
-• Compare super-loop and RTOS-based architectures
-• Explain tasks, scheduling and inter-task communication
-• Apply embedded software engineering practices
-Note: Complex firmware needs structure to meet timing and reliability requirements.",lec4,topic_map
-L04S02,EPLC,4,Real Time Operating Systems And Embedded Software Design,2,"Real-Time Systems Correctness depends on both result and timing Hard real-time: missing a deadline is a failure (e.g., airbag) Soft real-time: occasional misses degrade quality (e.g., audio) Determinism is more important than average speed Note: Real-time does not necessarily mean fast; it means predictable.","Real-Time Systems
-• Correctness depends on both result and timing
-• Hard real-time: missing a deadline is a failure (e.g., airbag)
-• Soft real-time: occasional misses degrade quality (e.g., audio)
-• Determinism is more important than average speed
-Note: Real-time does not necessarily mean fast; it means predictable.",lec4,topic_map
-L04S03,EPLC,4,Real Time Operating Systems And Embedded Software Design,3,Super-Loop Architecture Infinite while(1) loop calls functions in sequence Interrupts handle urgent events Simple and low overhead Becomes hard to maintain as timing requirements grow Note: Most small 8-bit projects use super-loop designs.,"Super-Loop Architecture
-• Infinite while(1) loop calls functions in sequence
-• Interrupts handle urgent events
-• Simple and low overhead
-• Becomes hard to maintain as timing requirements grow
-Note: Most small 8-bit projects use super-loop designs.",lec4,topic_map
-L04S04,EPLC,4,Real Time Operating Systems And Embedded Software Design,4,Time-Triggered Cooperative Scheduling Tasks run at fixed periods from a timer tick Each task runs to completion Highly predictable and easy to analyze Long tasks must be split to avoid delaying others Note: Michael Pont popularized time-triggered patterns for embedded systems.,"Time-Triggered Cooperative Scheduling
-• Tasks run at fixed periods from a timer tick
-• Each task runs to completion
-• Highly predictable and easy to analyze
-• Long tasks must be split to avoid delaying others
-Note: Michael Pont popularized time-triggered patterns for embedded systems.",lec4,topic_map
-L04S05,EPLC,4,Real Time Operating Systems And Embedded Software Design,5,RTOS Concepts Tasks (threads) with own stack and priority Kernel scheduler decides which task runs Preemptive priority-based scheduling is most common Tick interrupt drives time management Note: Free RTOS is one of the most widely used open-source RTOS kernels.,"RTOS Concepts
-• Tasks (threads) with own stack and priority
-• Kernel scheduler decides which task runs
-• Preemptive priority-based scheduling is most common
-• Tick interrupt drives time management
-Note: Free RTOS is one of the most widely used open-source RTOS kernels.",lec4,topic_map
-L04S06,EPLC,4,Real Time Operating Systems And Embedded Software Design,6,"Task States Running, Ready, Blocked, Suspended Blocked tasks wait for time delays or events Scheduler switches context to highest-priority ready task Idle task runs when nothing else is ready Note: Blocking instead of busy-waiting frees CPU time for other tasks.","Task States
-• Running, Ready, Blocked, Suspended
-• Blocked tasks wait for time delays or events
-• Scheduler switches context to highest-priority ready task
-• Idle task runs when nothing else is ready
-Note: Blocking instead of busy-waiting frees CPU time for other tasks.",lec4,topic_map
-L04S07,EPLC,4,Real Time Operating Systems And Embedded Software Design,7,Scheduling Theory Rate monotonic scheduling (RMS): shorter period gets higher priority Liu and Lay land bound: U <= n (2^(1/n) - 1) guarantees s ched ul ability for RMS Bound approaches about 69% for large n Earliest Deadline First (EDF) can reach 100% utilization Note: Utilization U is the sum of execution time divided by period over all tasks.,"Scheduling Theory
-• Rate monotonic scheduling (RMS): shorter period gets higher priority
-• Liu and Lay land bound: U <= n (2^(1/n) - 1) guarantees s ched ul ability for RMS
-• Bound approaches about 69% for large n
-• Earliest Deadline First (EDF) can reach 100% utilization
-Note: Utilization U is the sum of execution time divided by period over all tasks.",lec4,topic_map
-L04S08,EPLC,4,Real Time Operating Systems And Embedded Software Design,8,Inter-Task Communication Queues pass data between tasks safely Semaphores signal events or count resources Mut exes protect shared resources Event groups and task notifications Note: Queues de couple producer and consumer tasks running at different rates.,"Inter-Task Communication
-• Queues pass data between tasks safely
-• Semaphores signal events or count resources
-• Mut exes protect shared resources
-• Event groups and task notifications
-Note: Queues de couple producer and consumer tasks running at different rates.",lec4,topic_map
-L04S09,EPLC,4,Real Time Operating Systems And Embedded Software Design,9,"Priority Inversion Low-priority task holds a mutex needed by high-priority task Medium-priority task preempts the low-priority one, delaying the high-priority task Solution: priority inheritance or priority ceiling protocols Famous case: Mars Pathfinder resets in 1997 Note: Pathfinder engineers fixed the issue by enabling priority inheritance remotely.","Priority Inversion
-• Low-priority task holds a mutex needed by high-priority task
-• Medium-priority task preempts the low-priority one, delaying the high-priority task
-• Solution: priority inheritance or priority ceiling protocols
-• Famous case: Mars Pathfinder resets in 1997
-Note: Pathfinder engineers fixed the issue by enabling priority inheritance remotely.",lec4,topic_map
-L04S10,EPLC,4,Real Time Operating Systems And Embedded Software Design,10,Memory Management Static allocation preferred in safety-critical code Dynamic heap allocation risks fragmentation Stack sizing per task; overflow detection MPU (memory protection unit) isolates tasks Note: MISRA C guidelines discourage dynamic memory allocation.,"Memory Management
-• Static allocation preferred in safety-critical code
-• Dynamic heap allocation risks fragmentation
-• Stack sizing per task; overflow detection
-• MPU (memory protection unit) isolates tasks
-Note: MISRA C guidelines discourage dynamic memory allocation.",lec4,topic_map
-L04S11,EPLC,4,Real Time Operating Systems And Embedded Software Design,11,"Embedded Software Architecture Layered: hardware abstraction layer (HAL), drivers, middle ware, application State machines for control logic Event-driven design with active objects Separation enables portability and testing Note: CMSIS provides a standard HAL interface for Cortex-M devices.","Embedded Software Architecture
-• Layered: hardware abstraction layer (HAL), drivers, middle ware, application
-• State machines for control logic
-• Event-driven design with active objects
-• Separation enables portability and testing
-Note: CMSIS provides a standard HAL interface for Cortex-M devices.",lec4,topic_map
-L04S12,EPLC,4,Real Time Operating Systems And Embedded Software Design,12,"Finite State Machines States, events, transitions and actions Implement with switch-case or state tables Clear documentation with state diagrams Avoids complex nested flags Note: State machines make behavior explicit and testable.","Finite State Machines
-• States, events, transitions and actions
-• Implement with switch-case or state tables
-• Clear documentation with state diagrams
-• Avoids complex nested flags
-Note: State machines make behavior explicit and testable.",lec4,topic_map
-L04S13,EPLC,4,Real Time Operating Systems And Embedded Software Design,13,"Coding Standards and Quality MISRA C for safety-critical C code Static analysis tools detect defects early Unit testing on host and target (e.g., Unity, Cee dling) Version control and code reviews Note: Automotive and medical domains often require compliance with coding standards.","Coding Standards and Quality
-• MISRA C for safety-critical C code
-• Static analysis tools detect defects early
-• Unit testing on host and target (e.g., Unity, Cee dling)
-• Version control and code reviews
-Note: Automotive and medical domains often require compliance with coding standards.",lec4,topic_map
-L04S14,EPLC,4,Real Time Operating Systems And Embedded Software Design,14,"Debugging and Testing Breakpoints, watch variables, trace via SWO/ETM Logic analyzers and oscilloscopes for timing verification Measure execution time by toggling GPIO pins Hardware-in-the-loop testing for integration Note: Toggling a pin at task start and end makes timing visible on an oscilloscope.","Debugging and Testing
-• Breakpoints, watch variables, trace via SWO/ETM
-• Logic analyzers and oscilloscopes for timing verification
-• Measure execution time by toggling GPIO pins
-• Hardware-in-the-loop testing for integration
-Note: Toggling a pin at task start and end makes timing visible on an oscilloscope.",lec4,topic_map
-L04S15,EPLC,4,Real Time Operating Systems And Embedded Software Design,15,"Summary and Review Questions Real-time systems require predictable timing RTOS provides tasks, scheduling and synchronization primitives Q1: Check RMS s ched ul ability for three given tasks Q2: Explain priority inversion and how priority inheritance solves it Note: Next lecture introduces programmable logic controllers. References: [2] Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014. [4] Barry, R. Mastering the Free RTOS Real Time Kernel. Real Time Engineers Ltd. https://www.free rtos.org","Summary and Review Questions
-• Real-time systems require predictable timing
-• RTOS provides tasks, scheduling and synchronization primitives
-• Q1: Check RMS s ched ul ability for three given tasks
-• Q2: Explain priority inversion and how priority inheritance solves it
-Note: Next lecture introduces programmable logic controllers.
+Use ADC and DAC peripherals
+Explain UART serial communication
+Compare SPI and I2C buses
+Introduce CAN, USB and wireless interfaces
+Note:
+Communication peripherals connect the MCU to sensors, actuators and other systems.",lec3,topic_map
+L03S02,EPLC,3,Peripherals And Communication Interfaces,2,On-Chip ADC Typically 10- to 16-bit SAR converters Multiple channels via analog multiplexer Sampling time must allow input capacitor to charge DMA transfers samples without CPU intervention Note: High source impedance requires longer sampling time for accurate conversion.,"On-Chip ADC
+Typically 10- to 16-bit SAR converters
+Multiple channels via analog multiplexer
+Sampling time must allow input capacitor to charge
+DMA transfers samples without CPU intervention
+Note:
+High source impedance requires longer sampling time for accurate conversion.",lec3,topic_map
+L03S03,EPLC,3,Peripherals And Communication Interfaces,3,"ADC Usage Patterns Single conversion, continuous and scan modes Timer-triggered conversions for fixed sampling rate Oversampling and averaging improve effective resolution Calibration of offset and gain Note: Timer-triggered sampling avoids j it ter caused by software timing.","ADC Usage Patterns
+Single conversion, continuous and scan modes
+Timer-triggered conversions for fixed sampling rate
+Oversampling and averaging improve effective resolution
+Calibration of offset and gain
+Note:
+Timer-triggered sampling avoids j it ter caused by software timing.",lec3,topic_map
+L03S04,EPLC,3,Peripherals And Communication Interfaces,4,"DMA Controller Moves data between peripherals and memory without the CPU Reduces CPU load for high-rate data streams Circular buffers and half-transfer interrupts Common with ADC, UART, SPI Note: DMA lets the CPU process one half of a buffer while the other half fills.","DMA Controller
+Moves data between peripherals and memory without the CPU
+Reduces CPU load for high-rate data streams
+Circular buffers and half-transfer interrupts
+Common with ADC, UART, SPI
+Note:
+DMA lets the CPU process one half of a buffer while the other half fills.",lec3,topic_map
+L03S05,EPLC,3,Peripherals And Communication Interfaces,5,"UART Serial Communication Asynchronous: start bit, data bits, optional parity, stop bits Baud rate agreed by both sides (e.g., 9600, 115200) Full duplex with TX and RX lines Physical layers: TTL, RS-232, RS-485 Note: 8N1 framing uses 10 bits per byte, so 115200 baud carries about 11.5 kB/s.","UART Serial Communication
+Asynchronous: start bit, data bits, optional parity,
+stop bits
+Baud rate agreed by both sides (e.g., 9600, 115200)
+Full duplex with TX and RX lines
+Physical layers: TTL, RS-232, RS-485
+Note:
+8N1 framing uses 10 bits per byte, so 115200 baud carries about 11.5 kB/s.",lec3,topic_map
+L03S06,EPLC,3,Peripherals And Communication Interfaces,6,"RS-485 and Mod bus RS-485: differential, multi-drop, long distances (up to about 1200 m) Half-duplex with direction control Mod bus RTU: master-slave protocol widely used in industry Function codes for reading and writing coils and registers Note: Mod bus is simple and open, which explains its long-lasting popularity.","RS-485 and Mod bus
+RS-485: differential, multi-drop, long distances (up to about 1200 m)
+Half-duplex with direction control
+Mod bus RTU: master-slave protocol widely used in industry
+Function codes for reading and writing coils and registers
+Note:
+Mod bus is simple and open, which explains its long-lasting popularity.",lec3,topic_map
+L03S07,EPLC,3,Peripherals And Communication Interfaces,7,"SPI Bus Synchronous, full-duplex: SCLK, MOSI, MISO, CS (chip select) Master generates clock; one CS line per slave High speed (tens of MHz) Clock polarity and phase modes (CPOL, CPHA) Note: SPI is common for displays, SD cards, fast ADCs and flash memories.","SPI Bus
+Synchronous, full-duplex: SCLK, MOSI, MISO, CS (chip
+select)
+Master generates clock; one CS line per slave
+High speed (tens of MHz)
+Clock polarity and phase modes (CPOL, CPHA)
+Note:
+SPI is common for displays, SD cards, fast ADCs and flash memories.",lec3,topic_map
+L03S08,EPLC,3,Peripherals And Communication Interfaces,8,"I2C Bus Two wires: SDA (data) and SCL (clock) with pull-up resistors Addressed devices (7-bit addresses typical) Speeds: 100 k Hz standard, 400 k Hz fast, 1 MHz fast-plus Start, address, ACK/NACK, data, stop sequence Note: Pull-up resistor values trade off speed against power consumption.","I2C Bus
+Two wires: SDA (data) and SCL (clock) with pull-up
+resistors
+Addressed devices (7-bit addresses typical)
+Speeds: 100 k Hz standard, 400 k Hz fast, 1 MHz
+fast-plus
+Start, address, ACK/NACK, data, stop sequence
+Note:
+Pull-up resistor values trade off speed against power consumption.",lec3,topic_map
+L03S09,EPLC,3,Peripherals And Communication Interfaces,9,"Comparing UART, SPI and I2C UART: point-to-point, asynchronous, simple SPI: fastest, more pins, no addressing protocol I2C: fewest pins, multiple devices, slower Choice depends on speed, distance and pin availability Note: Many sensors offer both SPI and I2C interfaces.","Comparing UART, SPI and I2C
+UART: point-to-point, asynchronous, simple
+SPI: fastest, more pins, no addressing protocol
+I2C: fewest pins, multiple devices, slower
+Choice depends on speed, distance and pin availability
+Note:
+Many sensors offer both SPI and I2C interfaces.",lec3,topic_map
+L03S10,EPLC,3,Peripherals And Communication Interfaces,10,"CAN in Embedded Systems Many MCUs integrate CAN or CAN FD controllers External transceiver converts logic levels to differential bus Message filtering in hardware reduces CPU load Used in vehicles, robots and industrial machines Note: CAN open and J1939 are higher-layer protocols built on CAN.","CAN in Embedded Systems
+Many MCUs integrate CAN or CAN FD controllers
+External transceiver converts logic levels to differential bus
+Message filtering in hardware reduces CPU load
+Used in vehicles, robots and industrial machines
+Note:
+CAN open and J1939 are higher-layer protocols built on CAN.",lec3,topic_map
+L03S11,EPLC,3,Peripherals And Communication Interfaces,11,"USB and Ethernet USB device classes: CDC (virtual COM port), HID, mass storage USB provides power and high data rates Ethernet with TCP/IP stacks (e.g., lwIP) for networked devices Industrial Ethernet protocols build on Ethernet hardware Note: USB CDC is convenient for debugging and data logging to a PC.","USB and Ethernet
+USB device classes: CDC (virtual COM port), HID, mass storage
+USB provides power and high data rates
+Ethernet with TCP/IP stacks (e.g., lwIP) for networked devices
+Industrial Ethernet protocols build on Ethernet hardware
+Note:
+USB CDC is convenient for debugging and data logging to a PC.",lec3,topic_map
+L03S12,EPLC,3,Peripherals And Communication Interfaces,12,"Wireless Interfaces Bluetooth Low Energy for low-power short-range links Wi-Fi for higher bandwidth IoT connectivity Lo Ra/Lo RaWAN for long-range, low-data-rate sensors Zig bee and Thread for mesh networks Note: ESP32 combines Wi-Fi and Bluetooth in a low-cost module.","Wireless Interfaces
+Bluetooth Low Energy for low-power short-range links
+Wi-Fi for higher bandwidth IoT connectivity
+Lo Ra/Lo RaWAN for long-range, low-data-rate sensors
+Zig bee and Thread for mesh networks
+Note:
+ESP32 combines Wi-Fi and Bluetooth in a low-cost module.",lec3,topic_map
+L03S13,EPLC,3,Peripherals And Communication Interfaces,13,Display and Human Interface Character LCDs (HD44780 controller) with 4- or 8-bit interface Graphic OLED/TFT displays over SPI or I2C Keypad scanning by rows and columns Touch sensing with capacitive peripherals Note: A 16x2 HD44780 LCD and 4x4 keypad are classic interfaces in microcontroller labs.,"Display and Human Interface
+Character LCDs (HD44780 controller) with 4- or 8-bit interface
+Graphic OLED/TFT displays over SPI or I2C
+Keypad scanning by rows and columns
+Touch sensing with capacitive peripherals
+Note:
+A 16x2 HD44780 LCD and 4x4 keypad are classic interfaces in microcontroller labs.",lec3,topic_map
+L03S14,EPLC,3,Peripherals And Communication Interfaces,14,Interfacing Example: Sensor Node I2C temperature/humidity sensor read periodically Data processed and averaged in firmware Transmitted via UART or BLE Sleep between measurements to save power Note: This simple pattern underlies many IoT devices.,"Interfacing Example: Sensor Node
+I2C temperature/humidity sensor read periodically
+Data processed and averaged in firmware
+Transmitted via UART or BLE
+Sleep between measurements to save power
+Note:
+This simple pattern underlies many IoT devices.",lec3,topic_map
+L03S15,EPLC,3,Peripherals And Communication Interfaces,15,"Summary and Review Questions ADC, DMA and serial buses are core peripherals UART, SPI, I2C and CAN suit different communication needs Q1: Compute bytes per second over UART at 9600 baud 8N1 Q2: Draw the I2C transaction for reading one register References: [1] Maz idi, M.A., Maz idi, J.G., Mc Kin lay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006. [2] Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014. Note: Next lecture covers real-time operating systems and software design.","Summary and Review Questions
+ADC, DMA and serial buses are core peripherals
+UART, SPI, I2C and CAN suit different communication needs
+Q1: Compute bytes per second over UART at 9600 baud 8N1
+Q2: Draw the I2C transaction for reading one register
 References:
+[1] Maz idi, M.A., Maz idi, J.G., Mc Kin lay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006.
 [2] Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014.
-[4] Barry, R. Mastering the Free RTOS Real Time Kernel. Real Time Engineers Ltd. https://www.free rtos.org",lec4,topic_map
+Note:
+Next lecture covers real-time operating systems and software design.",lec3,topic_map
+L04S01,EPLC,4,Real Time Operating Systems And Embedded Software Design,1,"EMBEDDED SYSTEMS AND PLC AUTOMATION | OF 7 Real-Time Operating Systems and Embedded Software Design Lecture Overview and Objectives Define real-time systems and timing constraints Compare super-loop and RTOS-based architectures Explain tasks, scheduling and inter-task communication Apply embedded software engineering practices Note: Complex firmware needs structure to meet timing and reliability requirements.","EMBEDDED SYSTEMS AND PLC AUTOMATION | LECTURE 4 OF 7
+Real-Time Operating Systems and Embedded
+Software Design
+Lecture Overview and Objectives
+Define real-time systems and timing constraints
+Compare super-loop and RTOS-based architectures
+Explain tasks, scheduling and inter-task communication
+Apply embedded software engineering practices
+Note:
+Complex firmware needs structure to meet timing and reliability requirements.",lec4,topic_map
+L04S02,EPLC,4,Real Time Operating Systems And Embedded Software Design,2,"Real-Time Systems Correctness depends on both result and timing Hard real-time: missing a deadline is a failure (e.g., airbag) Soft real-time: occasional misses degrade quality (e.g., audio) Determinism is more important than average speed Note: Real-time does not necessarily mean fast; it means predictable.","Real-Time Systems
+Correctness depends on both result and timing
+Hard real-time: missing a deadline is a failure (e.g., airbag)
+Soft real-time: occasional misses degrade quality (e.g., audio)
+Determinism is more important than average speed
+Note:
+Real-time does not necessarily mean fast; it means predictable.",lec4,topic_map
+L04S03,EPLC,4,Real Time Operating Systems And Embedded Software Design,3,Super-Loop Architecture Infinite while(1) loop calls functions in sequence Interrupts handle urgent events Simple and low overhead Becomes hard to maintain as timing requirements grow Note: Most small 8-bit projects use super-loop designs.,"Super-Loop Architecture
+Infinite while(1) loop calls functions in sequence
+Interrupts handle urgent events
+Simple and low overhead
+Becomes hard to maintain as timing requirements grow
+Note:
+Most small 8-bit projects use super-loop designs.",lec4,topic_map
+L04S04,EPLC,4,Real Time Operating Systems And Embedded Software Design,4,Time-Triggered Cooperative Scheduling Tasks run at fixed periods from a timer tick Each task runs to completion Highly predictable and easy to analyze Long tasks must be split to avoid delaying others Note: Michael Pont popularized time-triggered patterns for embedded systems.,"Time-Triggered Cooperative Scheduling
+Tasks run at fixed periods from a timer tick
+Each task runs to completion
+Highly predictable and easy to analyze
+Long tasks must be split to avoid delaying others
+Note:
+Michael Pont popularized time-triggered patterns for embedded systems.",lec4,topic_map
+L04S05,EPLC,4,Real Time Operating Systems And Embedded Software Design,5,RTOS Concepts Tasks (threads) with own stack and priority Kernel scheduler decides which task runs Preemptive priority-based scheduling is most common Tick interrupt drives time management Note: Free RTOS is one of the most widely used open-source RTOS kernels.,"RTOS Concepts
+Tasks (threads) with own stack and priority
+Kernel scheduler decides which task runs
+Preemptive priority-based scheduling is most common
+Tick interrupt drives time management
+Note:
+Free RTOS is one of the most widely used open-source RTOS kernels.",lec4,topic_map
+L04S06,EPLC,4,Real Time Operating Systems And Embedded Software Design,6,"Task States Running, Ready, Blocked, Suspended Blocked tasks wait for time delays or events Scheduler switches context to highest-priority ready task Idle task runs when nothing else is ready Note: Blocking instead of busy-waiting frees CPU time for other tasks.","Task States
+Running, Ready, Blocked, Suspended
+Blocked tasks wait for time delays or events
+Scheduler switches context to highest-priority ready
+task
+Idle task runs when nothing else is ready
+Note:
+Blocking instead of busy-waiting frees CPU time for other tasks.",lec4,topic_map
+L04S07,EPLC,4,Real Time Operating Systems And Embedded Software Design,7,Scheduling Theory Rate monotonic scheduling (RMS): shorter period gets higher priority Liu and Lay land bound: U <= n (2^(1/n) - 1) guarantees s ched ul ability for RMS Bound approaches about 69% for large n Earliest Deadline First (EDF) can reach 100% utilization Note: Utilization U is the sum of execution time divided by period over all tasks.,"Scheduling Theory
+Rate monotonic scheduling (RMS): shorter period
+gets higher priority
+Liu and Lay land bound: U <= n (2^(1/n) - 1)
+guarantees s ched ul ability for RMS
+Bound approaches about 69% for large n
+Earliest Deadline First (EDF) can reach 100%
+utilization
+Note:
+Utilization U is the sum of execution time divided by period over all tasks.",lec4,topic_map
+L04S08,EPLC,4,Real Time Operating Systems And Embedded Software Design,8,Inter-Task Communication Queues pass data between tasks safely Semaphores signal events or count resources Mut exes protect shared resources Event groups and task notifications Note: Queues de couple producer and consumer tasks running at different rates.,"Inter-Task Communication
+Queues pass data between tasks safely
+Semaphores signal events or count resources
+Mut exes protect shared resources
+Event groups and task notifications
+Note:
+Queues de couple producer and consumer tasks running at different rates.",lec4,topic_map
+L04S09,EPLC,4,Real Time Operating Systems And Embedded Software Design,9,"Priority Inversion Low-priority task holds a mutex needed by high-priority task Medium-priority task preempts the low-priority one, delaying the high-priority task Solution: priority inheritance or priority ceiling protocols Famous case: Mars Pathfinder resets in 1997 Note: Pathfinder engineers fixed the issue by enabling priority inheritance remotely.","Priority Inversion
+Low-priority task holds a mutex needed by
+high-priority task
+Medium-priority task preempts the low-priority one,
+delaying the high-priority task
+Solution: priority inheritance or priority ceiling
+protocols
+Famous case: Mars Pathfinder resets in 1997
+Note:
+Pathfinder engineers fixed the issue by enabling priority inheritance remotely.",lec4,topic_map
+L04S10,EPLC,4,Real Time Operating Systems And Embedded Software Design,10,Memory Management Static allocation preferred in safety-critical code Dynamic heap allocation risks fragmentation Stack sizing per task; overflow detection MPU (memory protection unit) isolates tasks Note: MISRA C guidelines discourage dynamic memory allocation.,"Memory Management
+Static allocation preferred in safety-critical code
+Dynamic heap allocation risks fragmentation
+Stack sizing per task; overflow detection
+MPU (memory protection unit) isolates tasks
+Note:
+MISRA C guidelines discourage dynamic memory allocation.",lec4,topic_map
+L04S11,EPLC,4,Real Time Operating Systems And Embedded Software Design,11,"Embedded Software Architecture Layered: hardware abstraction layer (HAL), drivers, middle ware, application State machines for control logic Event-driven design with active objects Separation enables portability and testing Note: CMSIS provides a standard HAL interface for Cortex-M devices.","Embedded Software Architecture
+Layered: hardware abstraction layer (HAL), drivers, middle ware, application
+State machines for control logic
+Event-driven design with active objects
+Separation enables portability and testing
+Note:
+CMSIS provides a standard HAL interface for Cortex-M devices.",lec4,topic_map
+L04S12,EPLC,4,Real Time Operating Systems And Embedded Software Design,12,"Finite State Machines States, events, transitions and actions Implement with switch-case or state tables Clear documentation with state diagrams Avoids complex nested flags Note: State machines make behavior explicit and testable.","Finite State Machines
+States, events, transitions and actions
+Implement with switch-case or state tables
+Clear documentation with state diagrams
+Avoids complex nested flags
+Note:
+State machines make behavior explicit and testable.",lec4,topic_map
+L04S13,EPLC,4,Real Time Operating Systems And Embedded Software Design,13,"Coding Standards and Quality MISRA C for safety-critical C code Static analysis tools detect defects early Unit testing on host and target (e.g., Unity, Cee dling) Version control and code reviews Note: Automotive and medical domains often require compliance with coding standards.","Coding Standards and Quality
+MISRA C for safety-critical C code
+Static analysis tools detect defects early
+Unit testing on host and target (e.g., Unity, Cee dling)
+Version control and code reviews
+Note:
+Automotive and medical domains often require compliance with coding standards.",lec4,topic_map
+L04S14,EPLC,4,Real Time Operating Systems And Embedded Software Design,14,"Debugging and Testing Breakpoints, watch variables, trace via SWO/ETM Logic analyzers and oscilloscopes for timing verification Measure execution time by toggling GPIO pins Hardware-in-the-loop testing for integration Note: Toggling a pin at task start and end makes timing visible on an oscilloscope.","Debugging and Testing
+Breakpoints, watch variables, trace via SWO/ETM
+Logic analyzers and oscilloscopes for timing verification
+Measure execution time by toggling GPIO pins
+Hardware-in-the-loop testing for integration
+Note:
+Toggling a pin at task start and end makes timing visible on an oscilloscope.",lec4,topic_map
+L04S15,EPLC,4,Real Time Operating Systems And Embedded Software Design,15,"Summary and Review Questions Real-time systems require predictable timing RTOS provides tasks, scheduling and synchronization primitives Q1: Check RMS s ched ul ability for three given tasks Q2: Explain priority inversion and how priority inheritance solves it References: [1] Maz idi, M.A., Maz idi, J.G., Mc Kin lay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006. [2] Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014. Note: Next lecture introduces programmable logic controllers.","Summary and Review Questions
+Real-time systems require predictable timing
+RTOS provides tasks, scheduling and synchronization primitives
+Q1: Check RMS s ched ul ability for three given tasks
+Q2: Explain priority inversion and how priority inheritance solves it
+References:
+[1] Maz idi, M.A., Maz idi, J.G., Mc Kin lay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006.
+[2] Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014.
+Note:
+Next lecture introduces programmable logic controllers.",lec4,topic_map
 L05S01,EPLC,5,Programmable Logic Controller Fundamentals,1,EMBEDDED SYSTEMS AND PLC AUTOMATION | OF 7 Programmable Logic Controller Fundamentals Lecture Overview and Objectives Describe PLC history and role in industrial automation Explain PLC hardware architecture Understand the scan cycle and I/O addressing Compare PLCs with microcontrollers and PCs Note: PLCs are the workhorses of factory automation.,"EMBEDDED SYSTEMS AND PLC AUTOMATION | LECTURE 5 OF 7
 Programmable Logic Controller Fundamentals
 Lecture Overview and Objectives
-• Describe PLC history and role in industrial automation
-• Explain PLC hardware architecture
-• Understand the scan cycle and I/O addressing
-• Compare PLCs with microcontrollers and PCs
-Note: PLCs are the workhorses of factory automation.",lec5,topic_map
+Describe PLC history and role in industrial automation
+Explain PLC hardware architecture
+Understand the scan cycle and I/O addressing
+Compare PLCs with microcontrollers and PCs
+Note:
+PLCs are the workhorses of factory automation.",lec5,topic_map
 L05S02,EPLC,5,Programmable Logic Controller Fundamentals,2,"History of PLCs Developed in late 1960s to replace relay logic panels General Motors specified requirements in 1968 Mod icon 084, associated with Dick Morley, is considered the first commercial PLC Ladder logic chosen to resemble relay diagrams familiar to electricians Note: Reprogramming replaced costly rewiring of relay panels.","History of PLCs
-• Developed in late 1960s to replace relay logic panels
-• General Motors specified requirements in 1968
-• Mod icon 084, associated with Dick Morley, is considered the first commercial PLC
-• Ladder logic chosen to resemble relay diagrams familiar to electricians
-Note: Reprogramming replaced costly rewiring of relay panels.",lec5,topic_map
+Developed in late 1960s to replace relay logic panels
+General Motors specified requirements in 1968
+Mod icon 084, associated with Dick Morley, is considered the first commercial PLC
+Ladder logic chosen to resemble relay diagrams familiar to electricians
+Note:
+Reprogramming replaced costly rewiring of relay panels.",lec5,topic_map
 L05S03,EPLC,5,Programmable Logic Controller Fundamentals,3,"Why PLCs? Rugged design for industrial environments (temperature, vibration, noise) Reliable deterministic operation Easy modification of logic Standard I/O modules and diagnostics Note: PLC hardware typically operates for many years in harsh conditions.","Why PLCs?
-• Rugged design for industrial environments (temperature, vibration, noise)
-• Reliable deterministic operation
-• Easy modification of logic
-• Standard I/O modules and diagnostics
-Note: PLC hardware typically operates for many years in harsh conditions.",lec5,topic_map
+Rugged design for industrial environments (temperature, vibration, noise)
+Reliable deterministic operation
+Easy modification of logic
+Standard I/O modules and diagnostics
+Note:
+PLC hardware typically operates for many years in harsh conditions.",lec5,topic_map
 L05S04,EPLC,5,Programmable Logic Controller Fundamentals,4,PLC Hardware Architecture CPU module with processor and memory Power supply module (commonly 24 V DC systems) Input and output modules (digital and analog) Communication modules and rack/back plane Note: Modular PLCs allow I/O expansion as machine requirements grow.,"PLC Hardware Architecture
-• CPU module with processor and memory
-• Power supply module (commonly 24 V DC systems)
-• Input and output modules (digital and analog)
-• Communication modules and rack/back plane
-Note: Modular PLCs allow I/O expansion as machine requirements grow.",lec5,topic_map
+CPU module with processor and memory
+Power supply module (commonly 24 V DC systems)
+Input and output modules (digital and analog)
+Communication modules and rack/back plane
+Note:
+Modular PLCs allow I/O expansion as machine requirements grow.",lec5,topic_map
 L05S05,EPLC,5,Programmable Logic Controller Fundamentals,5,"PLC Form Factors Compact (fixed I/O) PLCs for small machines Modular PLCs for medium and large systems Rack-based systems with remote I/O Soft PLCs running on industrial PCs Note: Examples include Siemens S7-1200/1500, Allen-Bradley Compact Logix/Control Logix.","PLC Form Factors
-• Compact (fixed I/O) PLCs for small machines
-• Modular PLCs for medium and large systems
-• Rack-based systems with remote I/O
-• Soft PLCs running on industrial PCs
-Note: Examples include Siemens S7-1200/1500, Allen-Bradley Compact Logix/Control Logix.",lec5,topic_map
+Compact (fixed I/O) PLCs for small machines
+Modular PLCs for medium and large systems
+Rack-based systems with remote I/O
+Soft PLCs running on industrial PCs
+Note:
+Examples include Siemens S7-1200/1500, Allen-Bradley Compact Logix/Control Logix.",lec5,topic_map
 L05S06,EPLC,5,Programmable Logic Controller Fundamentals,6,"Digital Input Modules Accept signals from switches, push buttons, proximity sensors Sinking vs sourcing (NPN vs PNP sensor compatibility) Optical isolation protects the CPU Input filtering delays to reject noise Note: In Europe PNP (sourcing) sensors are more common; in Asia NPN is more common.","Digital Input Modules
-• Accept signals from switches, push buttons, proximity sensors
-• Sinking vs sourcing (NPN vs PNP sensor compatibility)
-• Optical isolation protects the CPU
-• Input filtering delays to reject noise
-Note: In Europe PNP (sourcing) sensors are more common; in Asia NPN is more common.",lec5,topic_map
+Accept signals from switches, push buttons,
+proximity sensors
+Sinking vs sourcing (NPN vs PNP sensor compatibility)
+Optical isolation protects the CPU
+Input filtering delays to reject noise
+Note:
+In Europe PNP (sourcing) sensors are more common; in Asia NPN is more common.",lec5,topic_map
 L05S07,EPLC,5,Programmable Logic Controller Fundamentals,7,"Digital Output Modules Relay outputs: AC or DC loads, slower, limited life Transistor outputs: fast DC switching Triac outputs for AC loads Fuses and current ratings per channel Note: Relay outputs are versatile but wear out after many switching cycles.","Digital Output Modules
-• Relay outputs: AC or DC loads, slower, limited life
-• Transistor outputs: fast DC switching
-• Triac outputs for AC loads
-• Fuses and current ratings per channel
-Note: Relay outputs are versatile but wear out after many switching cycles.",lec5,topic_map
+Relay outputs: AC or DC loads, slower, limited life
+Transistor outputs: fast DC switching
+Triac outputs for AC loads
+Fuses and current ratings per channel
+Note:
+Relay outputs are versatile but wear out after many switching cycles.",lec5,topic_map
 L05S08,EPLC,5,Programmable Logic Controller Fundamentals,8,"Analog I/O Modules Standard signals: 4-20 mA, 0-10 V, thermocouple and RTD inputs Resolution commonly 12-16 bits Scaling raw counts to engineering units Analog outputs drive valves and variable speed drives Note: Scaling: value = (raw - raw_min) * (EU_max - EU_min) / (raw_max - raw_min) + EU_min.","Analog I/O Modules
-• Standard signals: 4-20 mA, 0-10 V, thermocouple and RTD inputs
-• Resolution commonly 12-16 bits
-• Scaling raw counts to engineering units
-• Analog outputs drive valves and variable speed drives
-Note: Scaling: value = (raw - raw_min) * (EU_max - EU_min) / (raw_max - raw_min) + EU_min.",lec5,topic_map
+Standard signals: 4-20 mA, 0-10 V, thermocouple and
+RTD inputs
+Resolution commonly 12-16 bits
+Scaling raw counts to engineering units
+Analog outputs drive valves and variable speed
+drives
+Note:
+Scaling: value = (raw - raw_min) * (EU_max - EU_min) / (raw_max - raw_min) + EU_min.",lec5,topic_map
 L05S09,EPLC,5,Programmable Logic Controller Fundamentals,9,The PLC Scan Cycle Read inputs into input image table Execute user program Write output image table to outputs Housekeeping: communication and diagnostics Note: Typical scan times range from about 1 ms to tens of ms depending on program size.,"The PLC Scan Cycle
-• Read inputs into input image table
-• Execute user program
-• Write output image table to outputs
-• Housekeeping: communication and diagnostics
-Note: Typical scan times range from about 1 ms to tens of ms depending on program size.",lec5,topic_map
+Read inputs into input image table
+Execute user program
+Write output image table to outputs
+Housekeeping: communication and diagnostics
+Note:
+Typical scan times range from about 1 ms to tens of ms depending on program size.",lec5,topic_map
 L05S10,EPLC,5,Programmable Logic Controller Fundamentals,10,Implications of the Scan Cycle Inputs shorter than the scan time may be missed Output changes take effect at end of scan Program order matters for logic results Fast events need interrupts or high-speed counters Note: High-speed counter modules capture encoder pulses independent of the scan.,"Implications of the Scan Cycle
-• Inputs shorter than the scan time may be missed
-• Output changes take effect at end of scan
-• Program order matters for logic results
-• Fast events need interrupts or high-speed counters
-Note: High-speed counter modules capture encoder pulses independent of the scan.",lec5,topic_map
+Inputs shorter than the scan time may be missed
+Output changes take effect at end of scan
+Program order matters for logic results
+Fast events need interrupts or high-speed counters
+Note:
+High-speed counter modules capture encoder pulses independent of the scan.",lec5,topic_map
 L05S11,EPLC,5,Programmable Logic Controller Fundamentals,11,"I/O Addressing IEC 61131-3 direct addresses: %I (input), %Q (output), %M (memory) Examples: %IX0.0 input bit, %QW2 output word Vendor-specific notation (e.g., I0.0, Q0.0 in Siemens; tags in Rockwell) Symbolic tags improve readability Note: Modern PLC programming emphasizes symbolic tags over raw addresses.","I/O Addressing
-• IEC 61131-3 direct addresses: %I (input), %Q (output), %M (memory)
-• Examples: %IX0.0 input bit, %QW2 output word
-• Vendor-specific notation (e.g., I0.0, Q0.0 in Siemens; tags in Rockwell)
-• Symbolic tags improve readability
-Note: Modern PLC programming emphasizes symbolic tags over raw addresses.",lec5,topic_map
+IEC 61131-3 direct addresses: %I (input), %Q (output), %M (memory)
+Examples: %IX0.0 input bit, %QW2 output word
+Vendor-specific notation (e.g., I0.0, Q0.0 in Siemens; tags in Rockwell)
+Symbolic tags improve readability
+Note:
+Modern PLC programming emphasizes symbolic tags over raw addresses.",lec5,topic_map
 L05S12,EPLC,5,Programmable Logic Controller Fundamentals,12,"Memory and Data Types BOOL, INT, DINT, REAL, TIME, STRING Retentive memory keeps values after power loss Data blocks or structures for organizing data IEC 61131-3 defines standard elementary data types Note: Standard data types improve portability between compliant systems.","Memory and Data Types
-• BOOL, INT, DINT, REAL, TIME, STRING
-• Retentive memory keeps values after power loss
-• Data blocks or structures for organizing data
-• IEC 61131-3 defines standard elementary data types
-Note: Standard data types improve portability between compliant systems.",lec5,topic_map
+BOOL, INT, DINT, REAL, TIME, STRING
+Retentive memory keeps values after power loss
+Data blocks or structures for organizing data
+IEC 61131-3 defines standard elementary data types
+Note:
+Standard data types improve portability between compliant systems.",lec5,topic_map
 L05S13,EPLC,5,Programmable Logic Controller Fundamentals,13,"PLC Programming Software and Diagnostics Vendor environments: Siemens TIA Portal, Rockwell Studio 5000, CODES YS-based tools Online monitoring shows live contact states and values during operation Forcing I/O for testing must be used with great care Diagnostic buffers and status LEDs locate hardware and program faults Note: CODES YS is a vendor-independent IEC 61131-3 environment used by many hardware manufacturers.","PLC Programming Software and Diagnostics
-• Vendor environments: Siemens TIA Portal, Rockwell Studio 5000, CODES YS-based tools
-• Online monitoring shows live contact states and values during operation
-• Forcing I/O for testing must be used with great care
-• Diagnostic buffers and status LEDs locate hardware and program faults
-Note: CODES YS is a vendor-independent IEC 61131-3 environment used by many hardware manufacturers.",lec5,topic_map
+Vendor environments: Siemens TIA Portal, Rockwell Studio 5000, CODES YS-based tools
+Online monitoring shows live contact states and values during operation
+Forcing I/O for testing must be used with great care
+Diagnostic buffers and status LEDs locate hardware and program faults
+Note:
+CODES YS is a vendor-independent IEC 61131-3 environment used by many hardware manufacturers.",lec5,topic_map
 L05S14,EPLC,5,Programmable Logic Controller Fundamentals,14,"PLC vs Microcontroller vs PC PLC: rugged, certified, easy maintenance, higher cost per I/O Microcontroller: low cost, custom hardware, requires electronics design Industrial PC: high computing power, less deterministic unless real-time OS Selection based on volume, environment and maintainability Note: Machine builders favor PLCs because technicians can maintain them in the field.","PLC vs Microcontroller vs PC
-• PLC: rugged, certified, easy maintenance, higher cost per I/O
-• Microcontroller: low cost, custom hardware, requires electronics design
-• Industrial PC: high computing power, less deterministic unless real-time OS
-• Selection based on volume, environment and maintainability
-Note: Machine builders favor PLCs because technicians can maintain them in the field.",lec5,topic_map
-L05S15,EPLC,5,Programmable Logic Controller Fundamentals,15,"Summary and Review Questions PLCs replaced relays with programmable, rugged controllers The scan cycle governs how inputs and outputs are processed Q1: Explain the steps of the PLC scan cycle Q2: Scale a 4-20 mA signal to a 0-10 bar pressure value Note: Next lecture covers PLC programming languages. References: [5] Petru zella, F.D. Programmable Logic Controllers, 5th Ed. Mc Graw-Hill, 2016. [6] John, K.-H., Tie gel kam p, M. IEC 61131-3: Programming Industrial Automation Systems, 2nd Ed. Springer, 2010.","Summary and Review Questions
-• PLCs replaced relays with programmable, rugged controllers
-• The scan cycle governs how inputs and outputs are processed
-• Q1: Explain the steps of the PLC scan cycle
-• Q2: Scale a 4-20 mA signal to a 0-10 bar pressure value
-Note: Next lecture covers PLC programming languages.
+PLC: rugged, certified, easy maintenance, higher cost per I/O
+Microcontroller: low cost, custom hardware, requires electronics design
+Industrial PC: high computing power, less deterministic unless real-time OS
+Selection based on volume, environment and maintainability
+Note:
+Machine builders favor PLCs because technicians can maintain them in the field.",lec5,topic_map
+L05S15,EPLC,5,Programmable Logic Controller Fundamentals,15,"Summary and Review Questions PLCs replaced relays with programmable, rugged controllers The scan cycle governs how inputs and outputs are processed Q1: Explain the steps of the PLC scan cycle Q2: Scale a 4-20 mA signal to a 0-10 bar pressure value References: [1] Maz idi, M.A., Maz idi, J.G., Mc Kin lay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006. [2] Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014. Note: Next lecture covers PLC programming languages.","Summary and Review Questions
+PLCs replaced relays with programmable, rugged controllers
+The scan cycle governs how inputs and outputs are processed
+Q1: Explain the steps of the PLC scan cycle
+Q2: Scale a 4-20 mA signal to a 0-10 bar pressure value
 References:
-[5] Petru zella, F.D. Programmable Logic Controllers, 5th Ed. Mc Graw-Hill, 2016.
-[6] John, K.-H., Tie gel kam p, M. IEC 61131-3: Programming Industrial Automation Systems, 2nd Ed. Springer, 2010.",lec5,topic_map
+[1] Maz idi, M.A., Maz idi, J.G., Mc Kin lay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006.
+[2] Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014.
+Note:
+Next lecture covers PLC programming languages.",lec5,topic_map
 L06S01,EPLC,6,Plc Programming With Iec 61131 3,1,"EMBEDDED SYSTEMS AND PLC AUTOMATION | OF 7 PLC Programming with IEC 61131-3 Lecture Overview and Objectives Describe the five IEC 61131-3 languages Program ladder logic with contacts, coils, timers and counters Use structured text and function blocks Design sequences with sequential function charts Note: IEC 61131-3 is the international standard for PLC programming languages.","EMBEDDED SYSTEMS AND PLC AUTOMATION | LECTURE 6 OF 7
 PLC Programming with IEC 61131-3
 Lecture Overview and Objectives
-• Describe the five IEC 61131-3 languages
-• Program ladder logic with contacts, coils, timers and counters
-• Use structured text and function blocks
-• Design sequences with sequential function charts
-Note: IEC 61131-3 is the international standard for PLC programming languages.",lec6,topic_map
+Describe the five IEC 61131-3 languages
+Program ladder logic with contacts, coils, timers and counters
+Use structured text and function blocks
+Design sequences with sequential function charts
+Note:
+IEC 61131-3 is the international standard for PLC programming languages.",lec6,topic_map
 L06S02,EPLC,6,Plc Programming With Iec 61131 3,2,"IEC 61131-3 Overview Part 3 of the IEC 61131 series for programmable controllers Defines common elements and programming languages Graphical: Ladder Diagram (LD), Function Block Diagram (FBD) Textual: Structured Text (ST), Instruction List (IL); plus Sequential Function Chart (SFC) Note: The 3rd edition (2013) deprecated IL and added object-oriented features.","IEC 61131-3 Overview
-• Part 3 of the IEC 61131 series for programmable controllers
-• Defines common elements and programming languages
-• Graphical: Ladder Diagram (LD), Function Block Diagram (FBD)
-• Textual: Structured Text (ST), Instruction List (IL); plus Sequential Function Chart (SFC)
-Note: The 3rd edition (2013) deprecated IL and added object-oriented features.",lec6,topic_map
+Part 3 of the IEC 61131 series for programmable controllers
+Defines common elements and programming languages
+Graphical: Ladder Diagram (LD), Function Block Diagram (FBD)
+Textual: Structured Text (ST), Instruction List (IL); plus Sequential Function Chart (SFC)
+Note:
+The 3rd edition (2013) deprecated IL and added object-oriented features.",lec6,topic_map
 L06S03,EPLC,6,Plc Programming With Iec 61131 3,3,"Program Organization Units (POUs) Programs: top-level executed by tasks Function blocks: have internal memory (instances) Functions: no internal state, return a value Tasks configure cyclic or event-driven execution Note: Function blocks like timers keep state between scans.","Program Organization Units (POUs)
-• Programs: top-level executed by tasks
-• Function blocks: have internal memory (instances)
-• Functions: no internal state, return a value
-• Tasks configure cyclic or event-driven execution
-Note: Function blocks like timers keep state between scans.",lec6,topic_map
+Programs: top-level executed by tasks
+Function blocks: have internal memory (instances)
+Functions: no internal state, return a value
+Tasks configure cyclic or event-driven execution
+Note:
+Function blocks like timers keep state between scans.",lec6,topic_map
 L06S04,EPLC,6,Plc Programming With Iec 61131 3,4,"Ladder Diagram Basics Rungs between two power rails Normally open contact -| |- and normally closed contact -|/|- Output coil -( )- Series contacts implement AND; parallel contacts implement OR Note: Ladder resembles relay circuits, easing adoption by electricians.","Ladder Diagram Basics
-• Rungs between two power rails
-• Normally open contact -| |- and normally closed contact -|/|-
-• Output coil -( )-
-• Series contacts implement AND; parallel contacts implement OR
-Note: Ladder resembles relay circuits, easing adoption by electricians.",lec6,topic_map
+Rungs between two power rails
+Normally open contact -| |- and normally closed contact -|/|-
+Output coil -( )-
+Series contacts implement AND; parallel contacts implement OR
+Note:
+Ladder resembles relay circuits, easing adoption by electricians.",lec6,topic_map
 L06S05,EPLC,6,Plc Programming With Iec 61131 3,5,"Start-Stop Seal-In Circuit Start push button (NO) in parallel with motor output contact Stop push button wired NC and programmed as a closed contact in series Output stays on after Start is released (latching) Stop or overload breaks the rung Note: Wiring stop buttons NC makes a broken wire stop the machine, a fail-safe practice.","Start-Stop Seal-In Circuit
-• Start push button (NO) in parallel with motor output contact
-• Stop push button wired NC and programmed as a closed contact in series
-• Output stays on after Start is released (latching)
-• Stop or overload breaks the rung
-Note: Wiring stop buttons NC makes a broken wire stop the machine, a fail-safe practice.",lec6,topic_map
+Start push button (NO) in parallel with motor output
+contact
+Stop push button wired NC and programmed as a
+closed contact in series
+Output stays on after Start is released (latching)
+Stop or overload breaks the rung
+Note:
+Wiring stop buttons NC makes a broken wire stop the machine, a fail-safe practice.",lec6,topic_map
 L06S06,EPLC,6,Plc Programming With Iec 61131 3,6,Set/Reset and Edge Detection Set (latch) and reset (unlatch) coils SR and RS bistable function blocks define priority Rising (R_TRIG) and falling (F_TRIG) edge detection Edges trigger one-scan actions such as counting Note: Edge detection prevents an action from repeating every scan while a button is held.,"Set/Reset and Edge Detection
-• Set (latch) and reset (unlatch) coils
-• SR and RS bistable function blocks define priority
-• Rising (R_TRIG) and falling (F_TRIG) edge detection
-• Edges trigger one-scan actions such as counting
-Note: Edge detection prevents an action from repeating every scan while a button is held.",lec6,topic_map
+Set (latch) and reset (unlatch) coils
+SR and RS bistable function blocks define priority
+Rising (R_TRIG) and falling (F_TRIG) edge detection
+Edges trigger one-scan actions such as counting
+Note:
+Edge detection prevents an action from repeating every scan while a button is held.",lec6,topic_map
 L06S07,EPLC,6,Plc Programming With Iec 61131 3,7,"Timers TON: on-delay timer TOF: off-delay timer TP: pulse timer Parameters: IN, PT (preset time); outputs Q, ET (elapsed time) Note: A TON with PT = T#5s sets Q true after the input has been on for 5 seconds.","Timers
-• TON: on-delay timer
-• TOF: off-delay timer
-• TP: pulse timer
-• Parameters: IN, PT (preset time); outputs Q, ET (elapsed time)
-Note: A TON with PT = T#5s sets Q true after the input has been on for 5 seconds.",lec6,topic_map
+TON: on-delay timer
+TOF: off-delay timer
+TP: pulse timer
+Parameters: IN, PT (preset time); outputs Q, ET
+(elapsed time)
+Note:
+A TON with PT = T#5s sets Q true after the input has been on for 5 seconds.",lec6,topic_map
 L06S08,EPLC,6,Plc Programming With Iec 61131 3,8,"Counters CTU: count up; CTD: count down; CTUD: up/down Inputs: CU/CD, R (reset), LD (load), PV (preset value) Output Q when count reaches preset; CV current value Used for batching, part counting, cycle counting Note: Counters usually count rising edges of their count input.","Counters
-• CTU: count up; CTD: count down; CTUD: up/down
-• Inputs: CU/CD, R (reset), LD (load), PV (preset value)
-• Output Q when count reaches preset; CV current value
-• Used for batching, part counting, cycle counting
-Note: Counters usually count rising edges of their count input.",lec6,topic_map
+CTU: count up; CTD: count down; CTUD: up/down
+Inputs: CU/CD, R (reset), LD (load), PV (preset value)
+Output Q when count reaches preset; CV current value
+Used for batching, part counting, cycle counting
+Note:
+Counters usually count rising edges of their count input.",lec6,topic_map
 L06S09,EPLC,6,Plc Programming With Iec 61131 3,9,"Data Handling Instructions Move (MOVE) copies values between variables Comparison instructions: EQ, NE, GT, GE, LT, LE Math instructions: ADD, SUB, MUL, DIV and type conversions Analog scaling and limit (LIMIT) functions for sensor values Note: Data handling instructions turn PLCs from pure logic controllers into general-purpose controllers.","Data Handling Instructions
-• Move (MOVE) copies values between variables
-• Comparison instructions: EQ, NE, GT, GE, LT, LE
-• Math instructions: ADD, SUB, MUL, DIV and type conversions
-• Analog scaling and limit (LIMIT) functions for sensor values
-Note: Data handling instructions turn PLCs from pure logic controllers into general-purpose controllers.",lec6,topic_map
+Move (MOVE) copies values between variables
+Comparison instructions: EQ, NE, GT, GE, LT, LE
+Math instructions: ADD, SUB, MUL, DIV and type conversions
+Analog scaling and limit (LIMIT) functions for sensor values
+Note:
+Data handling instructions turn PLCs from pure logic controllers into general-purpose controllers.",lec6,topic_map
 L06S10,EPLC,6,Plc Programming With Iec 61131 3,10,Function Block Diagram Graphical interconnection of function blocks Data flows from left to right Suitable for continuous control and signal processing PID function blocks commonly used in FBD Note: FBD resembles signal flow diagrams familiar to control engineers.,"Function Block Diagram
-• Graphical interconnection of function blocks
-• Data flows from left to right
-• Suitable for continuous control and signal processing
-• PID function blocks commonly used in FBD
-Note: FBD resembles signal flow diagrams familiar to control engineers.",lec6,topic_map
+Graphical interconnection of function blocks
+Data flows from left to right
+Suitable for continuous control and signal processing
+PID function blocks commonly used in FBD
+Note:
+FBD resembles signal flow diagrams familiar to control engineers.",lec6,topic_map
 L06S11,EPLC,6,Plc Programming With Iec 61131 3,11,"Structured Text High-level Pascal-like language IF/THEN/ELSE, CASE, FOR, WHILE statements Suited for math, data handling and complex algorithms Example: IF Level > High Limit THEN Pump := FALSE; END_IF; Note: ST is increasingly popular for complex logic and reusable libraries.","Structured Text
-• High-level Pascal-like language
-• IF/THEN/ELSE, CASE, FOR, WHILE statements
-• Suited for math, data handling and complex algorithms
-• Example: IF Level > High Limit THEN Pump := FALSE; END_IF;
-Note: ST is increasingly popular for complex logic and reusable libraries.",lec6,topic_map
+High-level Pascal-like language
+IF/THEN/ELSE, CASE, FOR, WHILE statements
+Suited for math, data handling and complex algorithms
+Example: IF Level > High Limit THEN Pump := FALSE; END_IF;
+Note:
+ST is increasingly popular for complex logic and reusable libraries.",lec6,topic_map
 L06S12,EPLC,6,Plc Programming With Iec 61131 3,12,"Sequential Function Chart Steps, transitions and actions describe sequences Based on Graf cet (IEC 60848) Supports parallel and alternative branches Clear representation of machine sequences Note: SFC makes state-based machine behavior easy to visualize and troubleshoot.","Sequential Function Chart
-• Steps, transitions and actions describe sequences
-• Based on Graf cet (IEC 60848)
-• Supports parallel and alternative branches
-• Clear representation of machine sequences
-Note: SFC makes state-based machine behavior easy to visualize and troubleshoot.",lec6,topic_map
+Steps, transitions and actions describe sequences
+Based on Graf cet (IEC 60848)
+Supports parallel and alternative branches
+Clear representation of machine sequences
+Note:
+SFC makes state-based machine behavior easy to visualize and troubleshoot.",lec6,topic_map
 L06S13,EPLC,6,Plc Programming With Iec 61131 3,13,"Example: Traffic Light or Tank Filling Sequence Define steps: fill, mix, heat, drain Transitions from sensors and timers Actions control valves, mixer and heater Implement in SFC or ladder with state bits Note: Modeling the sequence first as a state diagram simplifies programming.","Example: Traffic Light or Tank Filling Sequence
-• Define steps: fill, mix, heat, drain
-• Transitions from sensors and timers
-• Actions control valves, mixer and heater
-• Implement in SFC or ladder with state bits
-Note: Modeling the sequence first as a state diagram simplifies programming.",lec6,topic_map
+Define steps: fill, mix, heat, drain
+Transitions from sensors and timers
+Actions control valves, mixer and heater
+Implement in SFC or ladder with state bits
+Note:
+Modeling the sequence first as a state diagram simplifies programming.",lec6,topic_map
 L06S14,EPLC,6,Plc Programming With Iec 61131 3,14,Good PLC Programming Practices Use meaningful tag names and comments Modular structure with reusable function blocks Interlocks for safety and equipment protection Simulation and testing before commissioning Note: PLC open provides guidelines and standard function block libraries.,"Good PLC Programming Practices
-• Use meaningful tag names and comments
-• Modular structure with reusable function blocks
-• Interlocks for safety and equipment protection
-• Simulation and testing before commissioning
-Note: PLC open provides guidelines and standard function block libraries.",lec6,topic_map
-L06S15,EPLC,6,Plc Programming With Iec 61131 3,15,"Summary and Review Questions IEC 61131-3 defines LD, FBD, ST, IL and SFC Timers, counters and latches are core building blocks Q1: Draw a ladder rung for start-stop motor control with overload Q2: Write ST code for a tank level alarm with hysteresis Note: Final lecture covers industrial networks, SCADA and Industry 4.0. References: [5] Petru zella, F.D. Programmable Logic Controllers, 5th Ed. Mc Graw-Hill, 2016. [6] John, K.-H., Tie gel kam p, M. IEC 61131-3: Programming Industrial Automation Systems, 2nd Ed. Springer, 2010. [7] IEC 61131-3:2013 Programmable controllers - Part 3: Programming languages. International Electrotechnical Commission. [8] Control.com, PLC Programming: Overview of IEC 61131-3 in Industrial Automation Systems. https://control.com/technical-articles/an-overview-of-iec-61131-3-industrial-automation-systems/","Summary and Review Questions
-• IEC 61131-3 defines LD, FBD, ST, IL and SFC
-• Timers, counters and latches are core building blocks
-• Q1: Draw a ladder rung for start-stop motor control with overload
-• Q2: Write ST code for a tank level alarm with hysteresis
-Note: Final lecture covers industrial networks, SCADA and Industry 4.0.
+Use meaningful tag names and comments
+Modular structure with reusable function blocks
+Interlocks for safety and equipment protection
+Simulation and testing before commissioning
+Note:
+PLC open provides guidelines and standard function block libraries.",lec6,topic_map
+L06S15,EPLC,6,Plc Programming With Iec 61131 3,15,"Summary and Review Questions IEC 61131-3 defines LD, FBD, ST, IL and SFC Timers, counters and latches are core building blocks Q1: Draw a ladder rung for start-stop motor control with overload Q2: Write ST code for a tank level alarm with hysteresis References: [1] Maz idi, M.A., Maz idi, J.G., Mc Kin lay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006. [2] Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014. Note: Final lecture covers industrial networks, SCADA and Industry 4.0.","Summary and Review Questions
+IEC 61131-3 defines LD, FBD, ST, IL and SFC
+Timers, counters and latches are core building blocks
+Q1: Draw a ladder rung for start-stop motor control with overload
+Q2: Write ST code for a tank level alarm with hysteresis
 References:
-[5] Petru zella, F.D. Programmable Logic Controllers, 5th Ed. Mc Graw-Hill, 2016.
-[6] John, K.-H., Tie gel kam p, M. IEC 61131-3: Programming Industrial Automation Systems, 2nd Ed. Springer, 2010.
-[7] IEC 61131-3:2013 Programmable controllers - Part 3: Programming languages. International Electrotechnical Commission.
-[8] Control.com, PLC Programming: Overview of IEC 61131-3 in Industrial Automation Systems. https://control.com/technical-articles/an-overview-of-iec-61131-3-industrial-automation-systems/",lec6,topic_map
+[1] Maz idi, M.A., Maz idi, J.G., Mc Kin lay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006.
+[2] Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014.
+Note:
+Final lecture covers industrial networks, SCADA and Industry 4.0.",lec6,topic_map
 L07S01,EPLC,7,Industrial Networks Scada Safety And Industry 4 0,1,"EMBEDDED SYSTEMS AND PLC AUTOMATION | OF 7 Industrial Networks, SCADA, Safety and Industry 4.0 Lecture Overview and Objectives Describe the automation pyramid Compare field buses and industrial Ethernet protocols Explain HMI and SCADA systems Introduce machine safety, IIoT and Industry 4.0 Note: Modern automation connects machines from sensors up to enterprise systems.","EMBEDDED SYSTEMS AND PLC AUTOMATION | LECTURE 7 OF 7
 Industrial Networks, SCADA, Safety and Industry 4.0
 Lecture Overview and Objectives
-• Describe the automation pyramid
-• Compare field buses and industrial Ethernet protocols
-• Explain HMI and SCADA systems
-• Introduce machine safety, IIoT and Industry 4.0
-Note: Modern automation connects machines from sensors up to enterprise systems.",lec7,topic_map
+Describe the automation pyramid
+Compare field buses and industrial Ethernet protocols
+Explain HMI and SCADA systems
+Introduce machine safety, IIoT and Industry 4.0
+Note:
+Modern automation connects machines from sensors up to enterprise systems.",lec7,topic_map
 L07S02,EPLC,7,Industrial Networks Scada Safety And Industry 4 0,2,"Automation Pyramid Level 0: field devices (sensors, actuators) Level 1: control (PLCs, drives) Level 2: supervisory (HMI, SCADA) Level 3-4: MES (manufacturing execution) and ERP (enterprise) Note: ISA-95 defines models for integrating enterprise and control systems.","Automation Pyramid
-• Level 0: field devices (sensors, actuators)
-• Level 1: control (PLCs, drives)
-• Level 2: supervisory (HMI, SCADA)
-• Level 3-4: MES (manufacturing execution) and ERP (enterprise)
-Note: ISA-95 defines models for integrating enterprise and control systems.",lec7,topic_map
+Level 0: field devices (sensors, actuators)
+Level 1: control (PLCs, drives)
+Level 2: supervisory (HMI, SCADA)
+Level 3-4: MES (manufacturing execution) and ERP
+(enterprise)
+Note:
+ISA-95 defines models for integrating enterprise and control systems.",lec7,topic_map
 L07S03,EPLC,7,Industrial Networks Scada Safety And Industry 4 0,3,Field bus Systems PROF I BUS DP: fast cyclic I/O exchange over RS-485 Device Net and CAN open based on CAN Mod bus RTU over serial lines AS-Interface for simple binary sensors and actuators Note: Field buses replaced point-to-point wiring of every sensor to the controller.,"Field bus Systems
-• PROF I BUS DP: fast cyclic I/O exchange over RS-485
-• Device Net and CAN open based on CAN
-• Mod bus RTU over serial lines
-• AS-Interface for simple binary sensors and actuators
-Note: Field buses replaced point-to-point wiring of every sensor to the controller.",lec7,topic_map
+PROF I BUS DP: fast cyclic I/O exchange over RS-485
+Device Net and CAN open based on CAN
+Mod bus RTU over serial lines
+AS-Interface for simple binary sensors and actuators
+Note:
+Field buses replaced point-to-point wiring of every sensor to the controller.",lec7,topic_map
 L07S04,EPLC,7,Industrial Networks Scada Safety And Industry 4 0,4,"Industrial Ethernet PROF IN ET (Siemens and PI organization) Ether Net/IP (ODVA, used by Rockwell) Ether CAT (Beck hoff): processing on the fly, very fast cycles Mod bus TCP and POWER LINK Note: Ether CAT achieves cycle times well below 1 ms for distributed I/O.","Industrial Ethernet
-• PROF IN ET (Siemens and PI organization)
-• Ether Net/IP (ODVA, used by Rockwell)
-• Ether CAT (Beck hoff): processing on the fly, very fast cycles
-• Mod bus TCP and POWER LINK
-Note: Ether CAT achieves cycle times well below 1 ms for distributed I/O.",lec7,topic_map
+PROF IN ET (Siemens and PI organization)
+Ether Net/IP (ODVA, used by Rockwell)
+Ether CAT (Beck hoff): processing on the fly, very fast cycles
+Mod bus TCP and POWER LINK
+Note:
+Ether CAT achieves cycle times well below 1 ms for distributed I/O.",lec7,topic_map
 L07S05,EPLC,7,Industrial Networks Scada Safety And Industry 4 0,5,Real-Time Requirements Process control: 10-100 ms cycles often sufficient Factory automation: about 1-10 ms Motion control: below 1 ms with low j it ter Time-Sensitive Networking (TSN) brings determinism to standard Ethernet Note: TSN aims to converge IT and OT traffic on one network.,"Real-Time Requirements
-• Process control: 10-100 ms cycles often sufficient
-• Factory automation: about 1-10 ms
-• Motion control: below 1 ms with low j it ter
-• Time-Sensitive Networking (TSN) brings determinism to standard Ethernet
-Note: TSN aims to converge IT and OT traffic on one network.",lec7,topic_map
+Process control: 10-100 ms cycles often sufficient
+Factory automation: about 1-10 ms
+Motion control: below 1 ms with low j it ter
+Time-Sensitive Networking (TSN) brings determinism to standard Ethernet
+Note:
+TSN aims to converge IT and OT traffic on one network.",lec7,topic_map
 L07S06,EPLC,7,Industrial Networks Scada Safety And Industry 4 0,6,"Human-Machine Interface (HMI) Touch panels display machine status and accept operator commands Alarms, trends and recipes Good design follows ISA-101 HMI guidelines Connected to PLC via industrial protocols Note: High-performance HMI design uses grey backgrounds with color reserved for abnormal conditions.","Human-Machine Interface (HMI)
-• Touch panels display machine status and accept operator commands
-• Alarms, trends and recipes
-• Good design follows ISA-101 HMI guidelines
-• Connected to PLC via industrial protocols
-Note: High-performance HMI design uses grey backgrounds with color reserved for abnormal conditions.",lec7,topic_map
+Touch panels display machine status and accept operator commands
+Alarms, trends and recipes
+Good design follows ISA-101 HMI guidelines
+Connected to PLC via industrial protocols
+Note:
+High-performance HMI design uses grey backgrounds with color reserved for abnormal conditions.",lec7,topic_map
 L07S07,EPLC,7,Industrial Networks Scada Safety And Industry 4 0,7,"SCADA Systems Supervisory Control and Data Acquisition for large distributed processes Components: HMI, servers, historians, RTUs and PLCs, communications Applications: power grids, water networks, oil and gas Historian databases store time-series process data Note: SCADA usually supervises rather than performing fast closed-loop control.","SCADA Systems
-• Supervisory Control and Data Acquisition for large distributed processes
-• Components: HMI, servers, historians, RTUs and PLCs, communications
-• Applications: power grids, water networks, oil and gas
-• Historian databases store time-series process data
-Note: SCADA usually supervises rather than performing fast closed-loop control.",lec7,topic_map
+Supervisory Control and Data Acquisition for large
+distributed processes
+Components: HMI, servers, historians, RTUs and
+PLCs, communications
+Applications: power grids, water networks, oil and
+gas
+Historian databases store time-series process data
+Note:
+SCADA usually supervises rather than performing fast closed-loop control.",lec7,topic_map
 L07S08,EPLC,7,Industrial Networks Scada Safety And Industry 4 0,8,"OPC UA Platform-independent, service-oriented communication standard (IEC 62541) Information modeling with rich semantics Built-in security: authentication, encryption, signing Enables vendor-neutral data exchange from field to cloud Note: OPC UA is a key interoperability standard for Industry 4.0.","OPC UA
-• Platform-independent, service-oriented communication standard (IEC 62541)
-• Information modeling with rich semantics
-• Built-in security: authentication, encryption, signing
-• Enables vendor-neutral data exchange from field to cloud
-Note: OPC UA is a key interoperability standard for Industry 4.0.",lec7,topic_map
+Platform-independent, service-oriented communication standard (IEC 62541)
+Information modeling with rich semantics
+Built-in security: authentication, encryption, signing
+Enables vendor-neutral data exchange from field to cloud
+Note:
+OPC UA is a key interoperability standard for Industry 4.0.",lec7,topic_map
 L07S09,EPLC,7,Industrial Networks Scada Safety And Industry 4 0,9,"Machine Safety Fundamentals Risk assessment per ISO 12100 Safety functions: emergency stop, guard interlocking, light curtains ISO 13849-1 performance levels (PL a-e) IEC 62061 safety integrity levels (SIL) for machinery Note: Emergency stop is a complementary measure and not a substitute for proper safeguarding.","Machine Safety Fundamentals
-• Risk assessment per ISO 12100
-• Safety functions: emergency stop, guard interlocking, light curtains
-• ISO 13849-1 performance levels (PL a-e)
-• IEC 62061 safety integrity levels (SIL) for machinery
-Note: Emergency stop is a complementary measure and not a substitute for proper safeguarding.",lec7,topic_map
+Risk assessment per ISO 12100
+Safety functions: emergency stop, guard interlocking,
+light curtains
+ISO 13849-1 performance levels (PL a-e)
+IEC 62061 safety integrity levels (SIL) for machinery
+Note:
+Emergency stop is a complementary measure and not a substitute for proper safeguarding.",lec7,topic_map
 L07S10,EPLC,7,Industrial Networks Scada Safety And Industry 4 0,10,"Safety PLCs and Safety Networks Redundant processors with cross-checking Certified safety function blocks Safety protocols: PROF I safe, CIP Safety, FSoE (Safety over Ether CAT) Black channel principle: safety layer independent of the transport network Note: Safety PLCs allow integrating safety and standard logic in one system.","Safety PLCs and Safety Networks
-• Redundant processors with cross-checking
-• Certified safety function blocks
-• Safety protocols: PROF I safe, CIP Safety, FSoE (Safety over Ether CAT)
-• Black channel principle: safety layer independent of the transport network
-Note: Safety PLCs allow integrating safety and standard logic in one system.",lec7,topic_map
+Redundant processors with cross-checking
+Certified safety function blocks
+Safety protocols: PROF I safe, CIP Safety, FSoE (Safety over Ether CAT)
+Black channel principle: safety layer independent of the transport network
+Note:
+Safety PLCs allow integrating safety and standard logic in one system.",lec7,topic_map
 L07S11,EPLC,7,Industrial Networks Scada Safety And Industry 4 0,11,"Industrial Cyber security OT networks increasingly connected to IT and internet Incidents such as S tux net targeted PLCs IEC 62443 series defines security for industrial automation Defense in depth: segmentation, firewalls, patching, access control Note: S tux net, discovered in 2010, manipulated Siemens PLCs controlling centrifuges.","Industrial Cyber security
-• OT networks increasingly connected to IT and internet
-• Incidents such as S tux net targeted PLCs
-• IEC 62443 series defines security for industrial automation
-• Defense in depth: segmentation, firewalls, patching, access control
-Note: S tux net, discovered in 2010, manipulated Siemens PLCs controlling centrifuges.",lec7,topic_map
+OT networks increasingly connected to IT and internet
+Incidents such as S tux net targeted PLCs
+IEC 62443 series defines security for industrial automation
+Defense in depth: segmentation, firewalls, patching, access control
+Note:
+S tux net, discovered in 2010, manipulated Siemens PLCs controlling centrifuges.",lec7,topic_map
 L07S12,EPLC,7,Industrial Networks Scada Safety And Industry 4 0,12,"Motion Control Integration Servo drives connected to PLCs over industrial Ethernet PLC open Motion Control function blocks (e.g., MC_Power, MC_Move Absolute) Electronic gearing and cam ming replace mechanical linkages Coordinated multi-axis motion in packaging and assembly machines Note: PLC open motion blocks provide a standardized motion programming interface across vendors.","Motion Control Integration
-• Servo drives connected to PLCs over industrial Ethernet
-• PLC open Motion Control function blocks (e.g., MC_Power, MC_Move Absolute)
-• Electronic gearing and cam ming replace mechanical linkages
-• Coordinated multi-axis motion in packaging and assembly machines
-Note: PLC open motion blocks provide a standardized motion programming interface across vendors.",lec7,topic_map
+Servo drives connected to PLCs over industrial Ethernet
+PLC open Motion Control function blocks (e.g., MC_Power, MC_Move Absolute)
+Electronic gearing and cam ming replace mechanical linkages
+Coordinated multi-axis motion in packaging and assembly machines
+Note:
+PLC open motion blocks provide a standardized motion programming interface across vendors.",lec7,topic_map
 L07S13,EPLC,7,Industrial Networks Scada Safety And Industry 4 0,13,Industry 4.0 and IIoT Cyber-physical systems and connected machines Edge computing near machines; cloud analytics Digital twins for simulation and optimization Predictive maintenance using sensor data and machine learning Note: Industry 4.0 originated as a German government high-tech strategy initiative around 2011.,"Industry 4.0 and IIoT
-• Cyber-physical systems and connected machines
-• Edge computing near machines; cloud analytics
-• Digital twins for simulation and optimization
-• Predictive maintenance using sensor data and machine learning
-Note: Industry 4.0 originated as a German government high-tech strategy initiative around 2011.",lec7,topic_map
+Cyber-physical systems and connected machines
+Edge computing near machines; cloud analytics
+Digital twins for simulation and optimization
+Predictive maintenance using sensor data and machine learning
+Note:
+Industry 4.0 originated as a German government high-tech strategy initiative around 2011.",lec7,topic_map
 L07S14,EPLC,7,Industrial Networks Scada Safety And Industry 4 0,14,Digital Twins and Virtual Commissioning Virtual model of the machine connected to real PLC code Test logic before physical machine exists Reduce commissioning time and errors Tools integrate PLC simulation with 3D mechanical models Note: Virtual commissioning catches logic errors that would otherwise appear on site.,"Digital Twins and Virtual Commissioning
-• Virtual model of the machine connected to real PLC code
-• Test logic before physical machine exists
-• Reduce commissioning time and errors
-• Tools integrate PLC simulation with 3D mechanical models
-Note: Virtual commissioning catches logic errors that would otherwise appear on site.",lec7,topic_map
-L07S15,EPLC,7,Industrial Networks Scada Safety And Industry 4 0,15,"Summary and Review Questions Automation spans field, control, supervisory and enterprise levels Industrial Ethernet, OPC UA and safety standards enable connected safe systems Q1: Compare PROF IN ET, Ether Net/IP and Ether CAT Q2: Explain the difference between ISO 13849 PL and IEC 62061 SIL Note: This completes the embedded systems and PLC automation course. References: [5] Petru zella, F.D. Programmable Logic Controllers, 5th Ed. Mc Graw-Hill, 2016. [6] John, K.-H., Tie gel kam p, M. IEC 61131-3: Programming Industrial Automation Systems, 2nd Ed. Springer, 2010.","Summary and Review Questions
-• Automation spans field, control, supervisory and enterprise levels
-• Industrial Ethernet, OPC UA and safety standards enable connected safe systems
-• Q1: Compare PROF IN ET, Ether Net/IP and Ether CAT
-• Q2: Explain the difference between ISO 13849 PL and IEC 62061 SIL
-Note: This completes the embedded systems and PLC automation course.
+Virtual model of the machine connected to real PLC
+code
+Test logic before physical machine exists
+Reduce commissioning time and errors
+Tools integrate PLC simulation with 3D mechanical
+models
+Note:
+Virtual commissioning catches logic errors that would otherwise appear on site.",lec7,topic_map
+L07S15,EPLC,7,Industrial Networks Scada Safety And Industry 4 0,15,"Summary and Review Questions Automation spans field, control, supervisory and enterprise levels Industrial Ethernet, OPC UA and safety standards enable connected safe systems Q1: Compare PROF IN ET, Ether Net/IP and Ether CAT Q2: Explain the difference between ISO 13849 PL and IEC 62061 SIL References: [1] Maz idi, M.A., Maz idi, J.G., Mc Kin lay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006. [2] Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014. Note: This completes the embedded systems and PLC automation course.","Summary and Review Questions
+Automation spans field, control, supervisory and enterprise levels
+Industrial Ethernet, OPC UA and safety standards enable connected safe systems
+Q1: Compare PROF IN ET, Ether Net/IP and Ether CAT
+Q2: Explain the difference between ISO 13849 PL and IEC 62061 SIL
 References:
-[5] Petru zella, F.D. Programmable Logic Controllers, 5th Ed. Mc Graw-Hill, 2016.
-[6] John, K.-H., Tie gel kam p, M. IEC 61131-3: Programming Industrial Automation Systems, 2nd Ed. Springer, 2010.",lec7,topic_map
+[1] Maz idi, M.A., Maz idi, J.G., Mc Kin lay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006.
+[2] Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014.
+Note:
+This completes the embedded systems and PLC automation course.",lec7,topic_map

@@ -1,0 +1,209 @@
+{
+  "subject": "Embedded Systems and PLC Automation",
+  "lecture_number": 4,
+  "lecture_title": "Real-Time Operating Systems and Embedded Software Design",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Define real-time systems and timing constraints",
+        "Compare super-loop and RTOS-based architectures",
+        "Explain tasks, scheduling and inter-task communication",
+        "Apply embedded software engineering practices"
+      ],
+      "note": "Complex firmware needs structure to meet timing and reliability requirements.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Real-Time Systems",
+      "bullets": [
+        "Correctness depends on both result and timing",
+        "Hard real-time: missing a deadline is a failure (e.g., airbag)",
+        "Soft real-time: occasional misses degrade quality (e.g., audio)",
+        "Determinism is more important than average speed"
+      ],
+      "note": "Real-time does not necessarily mean fast; it means predictable.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Super-Loop Architecture",
+      "bullets": [
+        "Infinite while(1) loop calls functions in sequence",
+        "Interrupts handle urgent events",
+        "Simple and low overhead",
+        "Becomes hard to maintain as timing requirements grow"
+      ],
+      "note": "Most small 8-bit projects use super-loop designs.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Time-Triggered Cooperative Scheduling",
+      "bullets": [
+        "Tasks run at fixed periods from a timer tick",
+        "Each task runs to completion",
+        "Highly predictable and easy to analyze",
+        "Long tasks must be split to avoid delaying others"
+      ],
+      "note": "Michael Pont popularized time-triggered patterns for embedded systems.",
+      "equations": [],
+      "figure": "plot | Time-triggered schedule (1 ms tick) | time (ms) | task | 0,10,-0.5:3.5 | where(sq(x,0.3,1)>0,3,nan) ; Task A every 1 ms | where(sq(x-0.3,0.2,2)>0,2,nan) ; Task B every 2 ms | where(sq(x-0.5,0.3,5)>0,1,nan) ; Task C every 5 ms"
+    },
+    {
+      "slide_number": 5,
+      "title": "RTOS Concepts",
+      "bullets": [
+        "Tasks (threads) with own stack and priority",
+        "Kernel scheduler decides which task runs",
+        "Preemptive priority-based scheduling is most common",
+        "Tick interrupt drives time management"
+      ],
+      "note": "FreeRTOS is one of the most widely used open-source RTOS kernels.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Task States",
+      "bullets": [
+        "Running, Ready, Blocked, Suspended",
+        "Blocked tasks wait for time delays or events",
+        "Scheduler switches context to highest-priority ready task",
+        "Idle task runs when nothing else is ready"
+      ],
+      "note": "Blocking instead of busy-waiting frees CPU time for other tasks.",
+      "equations": [],
+      "figure": "chain | Ready > Running > Blocked > Suspended"
+    },
+    {
+      "slide_number": 7,
+      "title": "Scheduling Theory",
+      "bullets": [
+        "Rate monotonic scheduling (RMS): shorter period gets higher priority",
+        "Liu and Layland bound: U <= n (2^(1/n) - 1) guarantees schedulability for RMS",
+        "Bound approaches about 69% for large n",
+        "Earliest Deadline First (EDF) can reach 100% utilization"
+      ],
+      "note": "Utilization U is the sum of execution time divided by period over all tasks.",
+      "equations": [
+        "U=\\sum_{i=1}^{n}\\frac{C_i}{T_i}\\le n\\left(2^{1/n}-1\\right)"
+      ],
+      "figure": "plot | Rate-monotonic utilization bound | number of tasks n | bound U | 1,20 | x*(2**(1/x)-1) ; Liu-Layland bound | 0.693+0*x ; ln 2 limit"
+    },
+    {
+      "slide_number": 8,
+      "title": "Inter-Task Communication",
+      "bullets": [
+        "Queues pass data between tasks safely",
+        "Semaphores signal events or count resources",
+        "Mutexes protect shared resources",
+        "Event groups and task notifications"
+      ],
+      "note": "Queues decouple producer and consumer tasks running at different rates.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Priority Inversion",
+      "bullets": [
+        "Low-priority task holds a mutex needed by high-priority task",
+        "Medium-priority task preempts the low-priority one, delaying the high-priority task",
+        "Solution: priority inheritance or priority ceiling protocols",
+        "Famous case: Mars Pathfinder resets in 1997"
+      ],
+      "note": "Pathfinder engineers fixed the issue by enabling priority inheritance remotely.",
+      "equations": [],
+      "figure": "vchain | Low task locks mutex > High task blocks on mutex > Medium task preempts Low > Fix: priority inheritance"
+    },
+    {
+      "slide_number": 10,
+      "title": "Memory Management",
+      "bullets": [
+        "Static allocation preferred in safety-critical code",
+        "Dynamic heap allocation risks fragmentation",
+        "Stack sizing per task; overflow detection",
+        "MPU (memory protection unit) isolates tasks"
+      ],
+      "note": "MISRA C guidelines discourage dynamic memory allocation.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Embedded Software Architecture",
+      "bullets": [
+        "Layered: hardware abstraction layer (HAL), drivers, middleware, application",
+        "State machines for control logic",
+        "Event-driven design with active objects",
+        "Separation enables portability and testing"
+      ],
+      "note": "CMSIS provides a standard HAL interface for Cortex-M devices.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Finite State Machines",
+      "bullets": [
+        "States, events, transitions and actions",
+        "Implement with switch-case or state tables",
+        "Clear documentation with state diagrams",
+        "Avoids complex nested flags"
+      ],
+      "note": "State machines make behavior explicit and testable.",
+      "equations": [],
+      "figure": "chain | IDLE > FILLING (level < high) > HEATING (temp < set) > DRAINING > IDLE"
+    },
+    {
+      "slide_number": 13,
+      "title": "Coding Standards and Quality",
+      "bullets": [
+        "MISRA C for safety-critical C code",
+        "Static analysis tools detect defects early",
+        "Unit testing on host and target (e.g., Unity, Ceedling)",
+        "Version control and code reviews"
+      ],
+      "note": "Automotive and medical domains often require compliance with coding standards.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Debugging and Testing",
+      "bullets": [
+        "Breakpoints, watch variables, trace via SWO/ETM",
+        "Logic analyzers and oscilloscopes for timing verification",
+        "Measure execution time by toggling GPIO pins",
+        "Hardware-in-the-loop testing for integration"
+      ],
+      "note": "Toggling a pin at task start and end makes timing visible on an oscilloscope.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Real-time systems require predictable timing",
+        "RTOS provides tasks, scheduling and synchronization primitives",
+        "Q1: Check RMS schedulability for three given tasks",
+        "Q2: Explain priority inversion and how priority inheritance solves it"
+      ],
+      "note": "Next lecture introduces programmable logic controllers.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Mazidi, M.A., Mazidi, J.G., McKinlay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006.",
+    "Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014."
+  ]
+}

@@ -934,8 +934,8 @@ def test_any_course_can_be_deleted_even_all_and_the_codes_list_feeds_the_dropdow
     root = tmp_path / "site"
     (root / "static").mkdir(parents=True)
     shutil.copytree(config.BASE_DIR / "data", root / "data", ignore=shutil.ignore_patterns("ocr_cache"))
-    for extra in ("AUTO", "AUTN", "BIOM", "ROBO", "SENA", "EPLC"):            # keep two courses: AI and CTRL
-        shutil.rmtree(root / "data" / extra, ignore_errors=True)
+    for extra in [p.name for p in (root / "data").iterdir() if (p / "course.json").exists() and p.name not in ("AI", "CTRL")]:
+        shutil.rmtree(root / "data" / extra, ignore_errors=True)                # keep two courses: AI and CTRL
     shutil.copytree(config.BASE_DIR / "models", root / "models")
     shutil.copytree(config.BASE_DIR / "static" / "reports", root / "static" / "reports")
     for k, v in (("BASE_DIR", root), ("MODELS_DIR", root / "models"), ("REPORTS_DIR", root / "static" / "reports")):
@@ -968,7 +968,7 @@ def test_any_course_can_be_deleted_even_all_and_the_codes_list_feeds_the_dropdow
     st = A.app.test_client()
     as_student(st, "Nocourse")
     st.post("/my-courses", data={"course": ["CTRL"]})
-    assert config.default_course() == "CTRL" and st.get("/home").status_code == 200   # the site falls back to another course
+    assert config.default_course() == min(c["code"] for c in config.list_courses()) and st.get("/home").status_code == 200   # the site falls back to another course
     # delete the last course: nothing crashes, students see "no courses yet", the admin can add a new one
     admin.get("/course/CTRL")
     admin.post("/admin", data={"action": "delete_course", "confirm": "CTRL"})
@@ -2027,3 +2027,59 @@ def test_main_admin_sees_and_makes_site_backups(tmp_path, monkeypatch):
     r = admin.post("/backup/now", data={"what": "site"})
     assert r.status_code == 302
     assert admin.post("/backup/site", data={"act": "restore", "name": "site_2026-11-16_1200_manual.zip", "password": "wrong"}).status_code == 302
+
+
+# ------------------------------------------------------------------ visitors pages, Rafiq record, photo router, course cards
+def test_visitors_ten_per_page_with_numbered_pages(tmp_path, monkeypatch):
+    import app as A
+    from core import doctors
+    rows = [{"t": f"2026-11-16 10:{i:02d}:00", "ip": "41.33.1.%d" % (i % 9), "who": "", "page": "/p%d" % i, "dev": "computer", "os": "Windows", "br": "Chrome"} for i in range(35)]
+    monkeypatch.setattr(A.visitors, "read", lambda days=None: rows)
+    monkeypatch.setattr(A.visitors, "geo", lambda ips: {ip: {"cc": "EG", "country": "Egypt", "net": "TE Data"} for ip in ips})
+    c = A.app.test_client()
+    with c.session_transaction() as s:
+        s["lecturer"] = True; s["admin_id"] = doctors.MASTER; s["course"] = "CTRL"
+    p1 = c.get("/visitors?p=all").get_data(as_text=True)
+    assert p1.count("<tr>") == 10 + 1 and 'class="pager"' in p1 and 'id="visRecent" data-live="1"' in p1
+    p4 = c.get("/visitors?p=all&pg=4").get_data(as_text=True)
+    assert p4.count("<tr>") == 5 + 1 and 'data-live="0"' in p4
+    part = c.get("/visitors?p=all&part=recent").get_data(as_text=True)
+    assert "<html" not in part and part.count("<tr>") == 10 + 1
+    assert A._page_list(10, 20) == [1, None, 8, 9, 10, 11, 12, None, 20]
+
+
+def test_rafiq_conversations_are_kept_for_the_main_admin(tmp_path, monkeypatch):
+    import app as A
+    from core import assistant, doctors
+    monkeypatch.setattr(assistant, "_arch_dir", lambda: tmp_path / "arch")
+    A.app.config["TESTING"] = True
+    st = A.app.test_client()
+    as_student(st, "Rafiqlog")
+    st.post("/assistant", json={"q": "I need exams", "page": "/home"})
+    st.post("/assistant", json={"q": "blorf zzqx", "page": "/home"})
+    st.post("/assistant/clear")                                    # the student empties his window...
+    people = assistant.archive_people()
+    assert len(people) == 1 and people[0]["n"] == 2              # ...the record stays
+    adm = A.app.test_client()
+    with adm.session_transaction() as s:
+        s["lecturer"] = True; s["admin_id"] = doctors.MASTER; s["course"] = "CTRL"
+    page = adm.get("/rafiq-log?u=" + people[0]["file"]).get_data(as_text=True)
+    assert "I need exams" in page and "blorf zzqx" in page
+    assert adm.get("/rafiq-log.xlsx").status_code == 200
+    assert st.get("/rafiq-log").status_code in (302, 403)
+
+
+def test_photo_router_finds_the_course_and_lecture_of_slide_text():
+    from core import photorouter
+    g = photorouter.guess("Routh array gives the stability condition on the gain K of the characteristic equation")
+    assert g and g["course"] == "CTRL" and g["lecture"] == 3
+    assert photorouter.guess("") is None
+
+
+def test_my_courses_cards_have_search_and_add_state():
+    import app as A
+    A.app.config["TESTING"] = True
+    c = A.app.test_client()
+    as_student(c, "Cards")
+    page = c.get("/my-courses").get_data(as_text=True)
+    assert 'id="ccFind"' in page and 'class="cc-state"' in page and page.count('class="ccard') >= 20

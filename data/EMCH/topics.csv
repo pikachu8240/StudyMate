@@ -1,0 +1,8 @@
+topic,name,name_ar,prerequisites,why
+lec1,L1: Magnetic Circuits and Electromechanical Energy Conversion,م1: الدوائر المغناطيسية وتحويل الطاقة الكهروميكانيكي,,the introduction of the course
+lec2,L2: Transformers,م2: المحولات,lec1,lecture 2 builds on lecture 1
+lec3,L3: DC Machines: Construction and Generators,م3: آلات التيار المستمر: التركيب والمولدات,lec2,lecture 3 builds on lecture 2
+lec4,L4: DC Motors and Speed Control,م4: محركات التيار المستمر والتحكم في السرعة,lec3,lecture 4 builds on lecture 3
+lec5,L5: Three-Phase Induction Motors,م5: المحركات الحثية ثلاثية الأوجه,lec4,lecture 5 builds on lecture 4
+lec6,L6: Synchronous Machines,م6: الآلات التزامنية,lec5,lecture 6 builds on lecture 5
+lec7,"L7: Special Machines: BLDC, Stepper, Servo and Motor Selection",م7: الآلات الخاصة: BLDC والخطوية والسيرفو واختيار المحرك,lec6,lecture 7 builds on lecture 6

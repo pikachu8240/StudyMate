@@ -1,0 +1,230 @@
+{
+  "subject": "Heat Transfer",
+  "lecture_number": 2,
+  "lecture_title": "Steady One-Dimensional Conduction and Thermal Resistance",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Derive the heat diffusion equation",
+        "Solve steady conduction in plane walls, cylinders and spheres",
+        "Use thermal resistance networks",
+        "Include contact resistance and heat generation"
+      ],
+      "note": "Thermal resistance turns heat transfer into circuit analysis.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Heat Diffusion Equation",
+      "bullets": [
+        "From energy balance on a differential element",
+        "General: rho c dT/dt = div(k grad T) + q_dot",
+        "Steady, 1D, constant k, no generation: d^2T/dx^2 = 0",
+        "Thermal diffusivity alpha = k / (rho c)"
+      ],
+      "note": "Boundary and initial conditions complete the problem.",
+      "equations": [
+        "\\frac{\\partial^2T}{\\partial x^2}+\\frac{\\dot q}{k}=\\frac{1}{\\alpha}\\frac{\\partial T}{\\partial t},\\qquad \\alpha=\\frac{k}{\\rho c}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Boundary Conditions",
+      "bullets": [
+        "Specified temperature (Dirichlet)",
+        "Specified heat flux (Neumann); insulated surface q'' = 0",
+        "Convection: -k dT/dx = h (T_s - T_inf)",
+        "Radiation and interface conditions"
+      ],
+      "note": "Correct boundary conditions are essential for valid solutions.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Plane Wall",
+      "bullets": [
+        "Linear temperature profile",
+        "q = k A (T1 - T2) / L",
+        "Conduction resistance R_cond = L / (k A)",
+        "Analogy to electrical resistance R = V / I"
+      ],
+      "note": "Larger resistance means larger temperature drop for the same q.",
+      "equations": [
+        "R_{cond}=\\frac{L}{kA},\\qquad q=\\frac{T_1-T_2}{R}"
+      ],
+      "figure": "plot | Temperature profile across a composite wall | position x (mm) | temperature (°C) | 0,120 | where(x<20,60-0.25*x,where(x<100,55-0.5*(x-20),15-0.25*(x-100))) ; brick / insulation / plaster (schematic)"
+    },
+    {
+      "slide_number": 5,
+      "title": "Convection Resistance",
+      "bullets": [
+        "R_conv = 1 / (h A)",
+        "Combined in series with conduction",
+        "Total resistance: R_tot = sum of resistances",
+        "Overall coefficient U = 1 / (R_tot A)"
+      ],
+      "note": "The largest resistance controls the heat flow.",
+      "equations": [
+        "R_{conv}=\\frac{1}{hA},\\qquad q=\\frac{T_{\\infty,1}-T_{\\infty,2}}{R_{tot}}=UA\\Delta T"
+      ],
+      "figure": "chain | T∞,1 > 1/(h₁A) > L/(kA) > 1/(h₂A) > T∞,2"
+    },
+    {
+      "slide_number": 6,
+      "title": "Composite Walls",
+      "bullets": [
+        "Series layers: resistances add",
+        "Parallel paths: conductances add",
+        "Insulation layer often dominates",
+        "Approximation for 2D effects in parallel paths"
+      ],
+      "note": "Thermal bridges through studs bypass insulation.",
+      "equations": [
+        "R_{series}=\\sum R_i,\\qquad \\frac{1}{R_{par}}=\\sum\\frac{1}{R_i}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Contact Resistance",
+      "bullets": [
+        "Imperfect contact between surfaces creates a temperature jump",
+        "R''_tc typically 1e-5 to 1e-3 m^2·K/W",
+        "Reduced with pressure, smooth surfaces, thermal grease or pads",
+        "Critical in electronics cooling"
+      ],
+      "note": "Thermal interface materials fill microscopic air gaps.",
+      "equations": [
+        "R_{tc}=\\frac{R''_{tc}}{A}=\\frac{T_A-T_B}{q}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Cylindrical Walls",
+      "bullets": [
+        "Logarithmic temperature profile",
+        "R_cyl = ln(r2 / r1) / (2 pi k L)",
+        "Pipes, cables and insulated tubes",
+        "Convection resistance on outer surface 1 / (h 2 pi r2 L)"
+      ],
+      "note": "Cylinders need log-mean geometry in resistance.",
+      "equations": [
+        "R_{cyl}=\\frac{\\ln(r_2/r_1)}{2\\pi kL}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Critical Radius of Insulation",
+      "bullets": [
+        "Adding insulation to a small cylinder may increase heat loss",
+        "Critical radius r_cr = k / h",
+        "Below r_cr: more insulation increases loss",
+        "Useful for electrical wires (want more cooling)"
+      ],
+      "note": "Thin wire insulation can actually help cooling.",
+      "equations": [
+        "r_{cr}=\\frac{k_{ins}}{h}"
+      ],
+      "figure": "plot | Heat loss from an insulated wire vs insulation radius | outer radius r (mm) | heat loss per length (relative) | 1,40 | 1/(log(x/1)/0.2+1/(10*x*1e-3)/1)/10 ; k = 0.2 W/m·K, h = 10 W/m²·K (r_cr = 20 mm)"
+    },
+    {
+      "slide_number": 10,
+      "title": "Spherical Walls",
+      "bullets": [
+        "R_sph = (1/r1 - 1/r2) / (4 pi k)",
+        "Tanks and pressure vessels",
+        "Same series approach as other geometries",
+        "Convection outside 1 / (h 4 pi r2^2)"
+      ],
+      "note": "Spherical tanks minimize surface per volume.",
+      "equations": [
+        "R_{sph}=\\frac{1}{4\\pi k}\\left(\\frac{1}{r_1}-\\frac{1}{r_2}\\right)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Conduction with Heat Generation",
+      "bullets": [
+        "Plane wall with uniform q_dot: parabolic profile",
+        "T_max at center: T_s + q_dot L^2 / (2k)",
+        "Cylinder: T_max = T_s + q_dot r0^2 / (4k)",
+        "Wires, fuel rods, battery cells"
+      ],
+      "note": "Internal generation creates a hot spot at the center.",
+      "equations": [
+        "T_{max}=T_s+\\frac{\\dot qL^2}{2k}\\ (\\mathrm{wall}),\\qquad T_{max}=T_s+\\frac{\\dot qr_0^2}{4k}\\ (\\mathrm{cylinder})"
+      ],
+      "figure": "plot | Temperature in a wall with uniform heat generation | position x / L | (T − Ts) / (q̇L²/2k) | -1,1 | 1-x**2 ; parabolic profile"
+    },
+    {
+      "slide_number": 12,
+      "title": "Thermal Resistance of Electronic Packages",
+      "bullets": [
+        "Junction-to-case R_jc, case-to-sink R_cs, sink-to-ambient R_sa",
+        "T_j = T_a + P (R_jc + R_cs + R_sa)",
+        "Datasheets give R_jc and R_ja",
+        "Keep T_j below rated limit"
+      ],
+      "note": "The thermal circuit is the standard tool for electronics cooling.",
+      "equations": [
+        "T_j=T_a+P\\,(R_{jc}+R_{cs}+R_{sa})"
+      ],
+      "figure": "chain | Junction T_j > R_jc > Case > R_cs (TIM) > Heat sink > R_sa > Ambient T_a"
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Insulated Pipe",
+      "bullets": [
+        "Steel pipe r1 = 50, r2 = 55 mm (k = 45); insulation to r3 = 85 mm (k = 0.05)",
+        "R_steel per m ≈ 3.4e-4, R_ins per m ≈ 1.39 K·m/W",
+        "Insulation dominates the total resistance",
+        "Outer convection h = 10: R ≈ 0.19 K·m/W"
+      ],
+      "note": "Pipe wall resistance is negligible compared with insulation.",
+      "equations": [
+        "R'_{ins}=\\frac{\\ln(85/55)}{2\\pi(0.05)}\\approx1.39\\ \\mathrm{K\\cdot m/W}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Enclosure wall and insulation design",
+        "Motor winding hot-spot estimation",
+        "Battery cell thermal resistance networks",
+        "PCB copper planes as heat spreaders"
+      ],
+      "note": "Thermal networks are quick first-pass design tools.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "R_cond = L / (k A); R_conv = 1 / (h A); R_cyl = ln(r2/r1) / (2 pi k L)",
+        "Series resistances add",
+        "Critical radius r_cr = k / h",
+        "Q: Why can insulation increase heat loss from a thin wire?"
+      ],
+      "note": "Next: fins and heat sinks.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Bergman, T.L., Lavine, A.S., Incropera, F.P., DeWitt, D.P. Fundamentals of Heat and Mass Transfer, 8th Ed. Wiley, 2017.",
+    "Cengel, Y.A., Ghajar, A.J. Heat and Mass Transfer: Fundamentals and Applications, 6th Ed. McGraw-Hill, 2020.",
+    "Holman, J.P. Heat Transfer, 10th Ed. McGraw-Hill, 2010."
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "subject": "Engineering Dynamics",
+  "lecture_number": 7,
+  "lecture_title": "Mechanical Vibrations",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Model single-degree-of-freedom vibration",
+        "Analyze free undamped and damped vibration",
+        "Study forced vibration and resonance",
+        "Apply vibration isolation and measurement"
+      ],
+      "note": "Vibration limits accuracy, comfort and fatigue life.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Free Undamped Vibration",
+      "bullets": [
+        "Mass-spring: m x'' + k x = 0",
+        "Natural frequency omega_n = sqrt(k / m)",
+        "Solution x = A sin(omega_n t + phi)",
+        "Period tau = 2 pi / omega_n"
+      ],
+      "note": "Stiffer or lighter systems vibrate faster.",
+      "equations": [
+        "m\\ddot x+kx=0,\\qquad \\omega_n=\\sqrt{\\frac{k}{m}},\\qquad f_n=\\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Energy Method and Pendulum",
+      "bullets": [
+        "Conservation of energy gives equation of motion",
+        "Simple pendulum: omega_n = sqrt(g / L) for small angles",
+        "Compound pendulum: omega_n = sqrt(m g d / I_O)",
+        "Static deflection: omega_n = sqrt(g / delta_st)"
+      ],
+      "note": "Measuring static deflection gives a quick estimate of natural frequency.",
+      "equations": [
+        "\\omega_n=\\sqrt{\\frac{g}{L}},\\qquad \\omega_n=\\sqrt{\\frac{g}{\\delta_{st}}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Viscous Damping",
+      "bullets": [
+        "Equation m x'' + c x' + k x = 0",
+        "Damping ratio zeta = c / (2 sqrt(k m))",
+        "Underdamped (zeta < 1), critically damped (zeta = 1), overdamped (zeta > 1)",
+        "Damped frequency omega_d = omega_n sqrt(1 - zeta^2)"
+      ],
+      "note": "Critical damping returns fastest without oscillation.",
+      "equations": [
+        "m\\ddot x+c\\dot x+kx=0,\\qquad \\zeta=\\frac{c}{2\\sqrt{km}},\\qquad \\omega_d=\\omega_n\\sqrt{1-\\zeta^2}"
+      ],
+      "figure": "plot | Free vibration response, x0 = 1, ωn = 2 rad/s | time (s) | displacement x | 0,10 | exp(-0.1*2*x)*cos(2*sqrt(0.99)*x) ; ζ = 0.1 | exp(-0.5*2*x)*(cos(2*sqrt(0.75)*x)+0.5/sqrt(0.75)*sin(2*sqrt(0.75)*x)) ; ζ = 0.5 | exp(-2*x)*(1+2*x) ; ζ = 1 (critical)"
+    },
+    {
+      "slide_number": 5,
+      "title": "Logarithmic Decrement",
+      "bullets": [
+        "delta = ln(x1 / x2) between successive peaks",
+        "zeta = delta / sqrt(4 pi^2 + delta^2)",
+        "Measured from a free-decay test",
+        "Common method for identifying damping"
+      ],
+      "note": "Light damping gives many slowly decaying peaks.",
+      "equations": [
+        "\\delta=\\ln\\frac{x_1}{x_2},\\qquad \\zeta=\\frac{\\delta}{\\sqrt{4\\pi^2+\\delta^2}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Forced Vibration",
+      "bullets": [
+        "m x'' + c x' + k x = F0 sin(omega t)",
+        "Steady-state amplitude X = (F0 / k) × magnification factor",
+        "Phase lag grows from 0 to 180 degrees through resonance",
+        "Transient response decays with damping"
+      ],
+      "note": "Near resonance, amplitude is limited only by damping.",
+      "equations": [
+        "\\frac{X}{F_0/k}=\\frac{1}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}},\\qquad r=\\frac{\\omega}{\\omega_n}"
+      ],
+      "figure": "plot | Magnification factor vs frequency ratio | frequency ratio r = ω/ωn | X / (F0/k) | 0,3,0:6 | 1/sqrt((1-x**2)**2+(2*0.05*x)**2) ; ζ = 0.05 | 1/sqrt((1-x**2)**2+(2*0.2*x)**2) ; ζ = 0.2 | 1/sqrt((1-x**2)**2+(2*0.5*x)**2) ; ζ = 0.5"
+    },
+    {
+      "slide_number": 7,
+      "title": "Resonance",
+      "bullets": [
+        "Occurs when forcing frequency approaches natural frequency",
+        "Peak magnification about 1 / (2 zeta)",
+        "Causes noise, fatigue and failures",
+        "Avoid by changing stiffness, mass or operating speed"
+      ],
+      "note": "Machines often accelerate quickly through resonance during start-up.",
+      "equations": [
+        "\\left(\\frac{X}{F_0/k}\\right)_{max}\\approx\\frac{1}{2\\zeta}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Rotating Unbalance",
+      "bullets": [
+        "Unbalance m e rotating at omega creates force m e omega^2",
+        "Amplitude grows with speed squared",
+        "Balancing reduces vibration at the source",
+        "Common in fans, pumps and motors"
+      ],
+      "note": "Balance grades (ISO 21940) specify allowable unbalance.",
+      "equations": [
+        "F=m_0\\,e\\,\\omega^2"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Base Excitation and Isolation",
+      "bullets": [
+        "Transmissibility TR = transmitted / input amplitude",
+        "Isolation only when r > sqrt(2)",
+        "Soft mounts lower omega_n and improve isolation",
+        "Damping helps at resonance but hurts at high frequency"
+      ],
+      "note": "Isolation mounts must be soft enough to place r well above sqrt(2).",
+      "equations": [
+        "TR=\\sqrt{\\frac{1+(2\\zeta r)^2}{(1-r^2)^2+(2\\zeta r)^2}}"
+      ],
+      "figure": "plot | Transmissibility of a vibration isolator | frequency ratio r | transmissibility TR | 0.1,5,logy | sqrt((1+(2*0.05*x)**2)/((1-x**2)**2+(2*0.05*x)**2)) ; ζ = 0.05 | sqrt((1+(2*0.3*x)**2)/((1-x**2)**2+(2*0.3*x)**2)) ; ζ = 0.3 | vline:1.414 ; r = √2"
+    },
+    {
+      "slide_number": 10,
+      "title": "Two-Degree-of-Freedom Systems",
+      "bullets": [
+        "Two masses give two natural frequencies and mode shapes",
+        "Mass and stiffness matrices: M x'' + K x = 0",
+        "Eigenvalue problem det(K - omega^2 M) = 0",
+        "Tuned mass dampers use a second mass to absorb vibration"
+      ],
+      "note": "Tall buildings and wind turbines use tuned mass dampers.",
+      "equations": [
+        "\\det\\left(K-\\omega^2M\\right)=0"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Equivalent Stiffness",
+      "bullets": [
+        "Springs in parallel: k = k1 + k2",
+        "Springs in series: 1/k = 1/k1 + 1/k2",
+        "Cantilever beam tip: k = 3 E I / L^3",
+        "Shafts in torsion: k_t = G J / L"
+      ],
+      "note": "Structures are reduced to equivalent springs for quick estimates.",
+      "equations": [
+        "k_{par}=k_1+k_2,\\qquad \\frac{1}{k_{ser}}=\\frac{1}{k_1}+\\frac{1}{k_2},\\qquad k_{cant}=\\frac{3EI}{L^3}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Vibration Measurement",
+      "bullets": [
+        "Accelerometers (piezoelectric or MEMS)",
+        "FFT analysis shows frequency content",
+        "Modal testing with impact hammer",
+        "Condition monitoring detects bearing faults early"
+      ],
+      "note": "Predictive maintenance relies on vibration trends.",
+      "equations": [],
+      "figure": "plot | Vibration spectrum of a motor with unbalance | frequency (Hz) | amplitude (mm/s) | 0,200 | 4*exp(-(x-25)**2/2)+1.2*exp(-(x-50)**2/2)+0.6*exp(-(x-150)**2/4)+0.1 ; 1× peak at 25 Hz shaft speed"
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Motor on Mounts",
+      "bullets": [
+        "Motor mass 50 kg on mounts with total k = 200 kN/m",
+        "omega_n = sqrt(200000 / 50) = 63.2 rad/s (10.1 Hz)",
+        "Running at 1500 rpm = 25 Hz gives r ≈ 2.5",
+        "TR ≈ 1 / (r^2 - 1) ≈ 0.19 (81% isolation, low damping)"
+      ],
+      "note": "Softer mounts would improve isolation further.",
+      "equations": [
+        "f_n=\\frac{1}{2\\pi}\\sqrt{\\frac{200000}{50}}\\approx10.1\\ \\mathrm{Hz},\\quad r\\approx2.5,\\quad TR\\approx0.19"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Machine tool chatter limits cutting accuracy",
+        "Robot arm flexibility causes end-effector oscillation",
+        "Input shaping cancels residual vibration in fast moves",
+        "Vibration sensors enable predictive maintenance"
+      ],
+      "note": "Controllers must respect structural resonances.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "omega_n = sqrt(k / m); zeta = c / (2 sqrt(k m))",
+        "Resonance peak about 1 / (2 zeta)",
+        "Isolation requires r > sqrt(2)",
+        "Q: Why can extra damping worsen isolation at high frequencies?"
+      ],
+      "note": "Vibration analysis connects dynamics to machine reliability.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Hibbeler, R.C. Engineering Mechanics: Dynamics, 14th Ed. Pearson, 2016.",
+    "Meriam, J.L., Kraige, L.G., Bolton, J.N. Engineering Mechanics: Dynamics, 9th Ed. Wiley, 2020.",
+    "Beer, F.P., Johnston, E.R., Cornwell, P.J. Vector Mechanics for Engineers: Dynamics, 12th Ed. McGraw-Hill, 2019.",
+    "Rao, S.S. Mechanical Vibrations, 6th Ed. Pearson, 2017."
+  ]
+}

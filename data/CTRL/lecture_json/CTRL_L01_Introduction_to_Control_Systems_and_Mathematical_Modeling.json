@@ -1,0 +1,224 @@
+{
+  "subject": "Control Systems Engineering",
+  "lecture_number": 1,
+  "lecture_title": "Introduction to Control Systems and Mathematical Modeling",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Define open-loop and closed-loop control systems",
+        "Model mechanical and electrical systems with differential equations",
+        "Apply the Laplace transform to obtain transfer functions",
+        "Use block diagram algebra"
+      ],
+      "note": "Modeling is the first step in every control design.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "What Is a Control System?",
+      "bullets": [
+        "Plant: the system to be controlled",
+        "Controller: computes the input to achieve a desired output",
+        "Sensor measures the output; actuator applies the control input",
+        "Reference (setpoint), disturbance and noise are external signals"
+      ],
+      "note": "Examples include cruise control, room temperature regulation and robot joint servos.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Open-Loop vs Closed-Loop Control",
+      "bullets": [
+        "Open-loop: input computed without measuring output",
+        "Closed-loop: output measured and fed back to compare with reference",
+        "Feedback reduces sensitivity to disturbances and parameter variations",
+        "Feedback can destabilize a system if poorly designed"
+      ],
+      "note": "A toaster with a timer is open-loop; a thermostat-controlled oven is closed-loop.",
+      "equations": [],
+      "figure": "block | r | y | Plant G(s) | Sensor H(s) | Controller C(s)"
+    },
+    {
+      "slide_number": 4,
+      "title": "Benefits of Feedback",
+      "bullets": [
+        "Disturbance rejection",
+        "Robustness to modeling errors",
+        "Ability to stabilize unstable plants",
+        "Shaping of dynamic response (speed, damping)"
+      ],
+      "note": "The cost of feedback is the need for sensors and the risk of instability or noise amplification.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Modeling Mechanical Systems",
+      "bullets": [
+        "Mass-spring-damper: m x'' + c x' + k x = F",
+        "Rotational system: J theta'' + b theta' + k theta = T",
+        "Newton's laws or energy (Lagrange) methods",
+        "Assumptions: lumped parameters, linear elements"
+      ],
+      "note": "The mass-spring-damper is the prototype second-order system.",
+      "equations": [
+        "m\\ddot x+b\\dot x+kx=F(t)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Modeling Electrical Systems",
+      "bullets": [
+        "Resistor: v = R i; inductor: v = L di/dt; capacitor: i = C dv/dt",
+        "Kirchhoff's voltage and current laws",
+        "RLC circuit is analogous to mass-spring-damper",
+        "Operational amplifier circuits realize controllers"
+      ],
+      "note": "Force-voltage analogy maps mass to inductance, damping to resistance and compliance to capacitance.",
+      "equations": [
+        "v_L=L\\frac{di}{dt},\\qquad i_C=C\\frac{dv}{dt}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Electromechanical Systems: DC Motor",
+      "bullets": [
+        "Electrical: V = R i + L di/dt + Ke omega",
+        "Mechanical: J omega' + b omega = Kt i",
+        "Back-EMF constant Ke equals torque constant Kt in SI units",
+        "Transfer function omega(s)/V(s) = Kt / ((J s + b)(L s + R) + Kt Ke)"
+      ],
+      "note": "The DC motor model appears in robotics, mechatronics and automotive actuators.",
+      "equations": [
+        "\\frac{\\Omega(s)}{V(s)}=\\frac{K}{(Js+b)(Ls+R)+K^2}"
+      ],
+      "figure": "circuit | dc_motor"
+    },
+    {
+      "slide_number": 8,
+      "title": "Laplace Transform",
+      "bullets": [
+        "F(s) = integral from 0 to infinity of f(t) e^(-st) dt",
+        "Converts linear ODEs into algebraic equations",
+        "Derivative property: L{f'} = s F(s) - f(0)",
+        "Common pairs: step 1/s, ramp 1/s^2, e^(-at) -> 1/(s + a)"
+      ],
+      "note": "Zero initial conditions are assumed when deriving transfer functions.",
+      "equations": [
+        "F(s)=\\int_0^\\infty f(t)\\,e^{-st}\\,dt"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Transfer Functions",
+      "bullets": [
+        "G(s) = Y(s) / U(s) with zero initial conditions",
+        "Poles: roots of denominator; zeros: roots of numerator",
+        "Order equals highest power of s in the denominator",
+        "DC gain = G(0) for stable systems"
+      ],
+      "note": "Pole locations determine the natural modes of the system response.",
+      "equations": [
+        "G(s)=\\frac{Y(s)}{U(s)}=\\frac{b_ms^m+\\cdots+b_0}{a_ns^n+\\cdots+a_0}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Block Diagram Algebra",
+      "bullets": [
+        "Series blocks multiply: G1 G2",
+        "Parallel blocks add: G1 + G2",
+        "Negative feedback: T(s) = G / (1 + G H)",
+        "Moving summing points and pickoff points to simplify diagrams"
+      ],
+      "note": "The feedback formula is the most frequently used result in classical control.",
+      "equations": [
+        "T(s)=\\frac{G(s)}{1+G(s)H(s)}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Signal Flow Graphs and Mason's Rule",
+      "bullets": [
+        "Nodes represent signals, branches represent gains",
+        "Mason's gain formula computes overall transfer function",
+        "Requires identifying forward paths and loops",
+        "Useful for complex multi-loop systems"
+      ],
+      "note": "Mason's rule avoids repeated block diagram manipulation.",
+      "equations": [
+        "T=\\frac{1}{\\Delta}\\sum_k P_k\\Delta_k"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Linearization",
+      "bullets": [
+        "Real systems are often nonlinear",
+        "Linearize around an operating point using Taylor series",
+        "Delta x' = (df/dx) delta x + (df/du) delta u",
+        "Example: pendulum sin(theta) approximately theta for small angles"
+      ],
+      "note": "Linear models are valid only near the operating point used for linearization.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Modeling with Software",
+      "bullets": [
+        "MATLAB/Simulink, Python control library, Modelica",
+        "tf(), ss(), feedback() functions build and connect models",
+        "Simulation validates models against experimental data",
+        "System identification estimates models from measured input-output data"
+      ],
+      "note": "Python's python-control package offers a MATLAB-like toolbox for free.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Example: Cruise Control Model",
+      "bullets": [
+        "m v' + b v = u (engine force), with disturbance from grade",
+        "Transfer function V(s)/U(s) = 1 / (m s + b)",
+        "First-order system with time constant m / b",
+        "Basis for designing a proportional-integral speed controller"
+      ],
+      "note": "Astrom and Murray use cruise control as a running example throughout their book.",
+      "equations": [
+        "m\\dot v+b\\,v=u\\quad\\Rightarrow\\quad\\frac{V(s)}{U(s)}=\\frac{1}{ms+b}"
+      ],
+      "figure": "plot | Cruise control open-loop step response | time (s) | speed (m/s) | 0,120 | 500/50*(1-exp(-50*x/1000)) ; m = 1000 kg, b = 50 N·s/m, u = 500 N"
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Feedback improves robustness and disturbance rejection",
+        "Physical laws plus Laplace transforms give transfer function models",
+        "Q1: Derive the transfer function of an RLC series circuit",
+        "Q2: Reduce a given block diagram with a feedback loop"
+      ],
+      "note": "Next lecture analyzes time responses of these models.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010.",
+    "Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019.",
+    "Astrom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021."
+  ]
+}

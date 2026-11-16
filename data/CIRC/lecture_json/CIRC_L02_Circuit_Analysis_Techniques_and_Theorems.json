@@ -1,0 +1,228 @@
+{
+  "subject": "Electric Circuits",
+  "lecture_number": 2,
+  "lecture_title": "Circuit Analysis Techniques and Theorems",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Apply nodal and mesh analysis",
+        "Use superposition and source transformation",
+        "Find Thevenin and Norton equivalents",
+        "Apply maximum power transfer"
+      ],
+      "note": "Systematic methods solve circuits of any size.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Nodal Analysis",
+      "bullets": [
+        "Choose a reference (ground) node",
+        "Assign node voltages",
+        "Apply KCL at each non-reference node",
+        "Solve linear equations G v = i"
+      ],
+      "note": "Nodal analysis suits circuits with many parallel elements.",
+      "equations": [
+        "\\mathbf{G}\\,\\mathbf{v}=\\mathbf{i}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Supernodes",
+      "bullets": [
+        "Voltage source between two non-reference nodes",
+        "Enclose source and nodes in a supernode",
+        "Apply KCL to the supernode",
+        "Add constraint equation for the source voltage"
+      ],
+      "note": "Supernodes avoid unknown source currents.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Mesh Analysis",
+      "bullets": [
+        "Assign mesh currents in planar circuits",
+        "Apply KVL around each mesh",
+        "Solve R i = v",
+        "Supermesh for current sources shared by meshes"
+      ],
+      "note": "Mesh analysis suits circuits with many series elements.",
+      "equations": [
+        "\\mathbf{R}\\,\\mathbf{i}=\\mathbf{v}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Choosing Nodal or Mesh",
+      "bullets": [
+        "Fewer nodes than meshes: use nodal",
+        "Fewer meshes than nodes: use mesh",
+        "Op-amp circuits: nodal is natural",
+        "Simulation tools (SPICE) use modified nodal analysis"
+      ],
+      "note": "SPICE builds node equations automatically.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Linearity and Superposition",
+      "bullets": [
+        "Linear circuits: output proportional to input",
+        "Superposition: response = sum of responses to each source alone",
+        "Turn off voltage sources (short) and current sources (open)",
+        "Not valid for power directly"
+      ],
+      "note": "Dependent sources stay active during superposition.",
+      "equations": [
+        "v=v_1+v_2+\\cdots"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Source Transformation",
+      "bullets": [
+        "Voltage source v_s in series with R",
+        "Equivalent to current source v_s/R in parallel with R",
+        "Simplifies circuits step by step",
+        "Valid for both independent and dependent sources"
+      ],
+      "note": "Source transformation is a quick simplification tool.",
+      "equations": [
+        "v_s=i_sR"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Thevenin's Theorem",
+      "bullets": [
+        "Any linear two-terminal network equals V_Th in series with R_Th",
+        "V_Th: open-circuit voltage",
+        "R_Th: resistance with independent sources turned off",
+        "Or R_Th = V_oc / I_sc"
+      ],
+      "note": "Thevenin models simplify sensor and load interfacing.",
+      "equations": [
+        "V_{Th}=V_{oc},\\qquad R_{Th}=\\frac{V_{oc}}{I_{sc}}"
+      ],
+      "figure": "chain | Linear network with sources > Open-circuit voltage V_oc > Short-circuit current I_sc > Thevenin: V_Th in series with R_Th"
+    },
+    {
+      "slide_number": 9,
+      "title": "Norton's Theorem",
+      "bullets": [
+        "Equivalent current source I_N in parallel with R_N",
+        "I_N = I_sc; R_N = R_Th",
+        "V_Th = I_N R_N",
+        "Interchangeable with Thevenin form"
+      ],
+      "note": "Choose whichever form simplifies the analysis.",
+      "equations": [
+        "I_N=\\frac{V_{Th}}{R_{Th}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Maximum Power Transfer",
+      "bullets": [
+        "Load receives maximum power when R_L = R_Th",
+        "P_max = V_Th^2 / (4 R_Th)",
+        "Efficiency at maximum power is only 50%",
+        "Used in communications, not in power systems"
+      ],
+      "note": "Power systems maximize efficiency instead.",
+      "equations": [
+        "P_{max}=\\frac{V_{Th}^2}{4R_{Th}}\\quad(R_L=R_{Th})"
+      ],
+      "figure": "plot | Load power vs load resistance (V_Th = 10 V, R_Th = 50 Ω) | load resistance R_L (Ω) | power (W) | 1,300 | 100*x/(50+x)**2 ; P_L | x/(50+x) ; efficiency (fraction)"
+    },
+    {
+      "slide_number": 11,
+      "title": "Thevenin Equivalent with Dependent Sources",
+      "bullets": [
+        "Cannot simply turn off dependent sources",
+        "Apply a test source v_t at the terminals",
+        "R_Th = v_t / i_t",
+        "R_Th can even be negative in active circuits"
+      ],
+      "note": "Test-source method handles any linear circuit.",
+      "equations": [
+        "R_{Th}=\\frac{v_t}{i_t}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Measuring Thevenin Parameters",
+      "bullets": [
+        "Measure open-circuit voltage",
+        "Measure voltage with a known load",
+        "R_Th = R_L (V_oc / V_L - 1)",
+        "Battery internal resistance estimation"
+      ],
+      "note": "Avoid shorting real sources to measure I_sc.",
+      "equations": [
+        "R_{Th}=R_L\\left(\\frac{V_{oc}}{V_L}-1\\right)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Thevenin Equivalent",
+      "bullets": [
+        "12 V source with 4 Ω series, 12 Ω to ground at output",
+        "V_Th = 12 × 12/16 = 9 V",
+        "R_Th = 4 || 12 = 3 Ω",
+        "A 3 Ω load receives 9^2 / 12 = 6.75 W maximum"
+      ],
+      "note": "Thevenin reduces any linear source network to two numbers.",
+      "equations": [
+        "V_{Th}=9\\ \\mathrm{V},\\quad R_{Th}=3\\ \\Omega,\\quad P_{max}=\\frac{81}{12}=6.75\\ \\mathrm{W}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Sensor output impedance and ADC loading",
+        "Battery modeling (EMF plus internal resistance)",
+        "Interfacing microcontroller pins to loads",
+        "Circuit simulation with SPICE"
+      ],
+      "note": "Thevenin thinking explains most interface problems.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Nodal: KCL at nodes; mesh: KVL around meshes",
+        "Superposition for linear circuits",
+        "Thevenin: V_oc and R_Th; maximum power at R_L = R_Th",
+        "Q: Why is efficiency only 50% at maximum power transfer?"
+      ],
+      "note": "Next: operational amplifiers.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Alexander, C.K., Sadiku, M.N.O. Fundamentals of Electric Circuits, 7th Ed. McGraw-Hill, 2021.",
+    "Nilsson, J.W., Riedel, S.A. Electric Circuits, 11th Ed. Pearson, 2019.",
+    "Hayt, W.H., Kemmerly, J.E., Phillips, J.D., Durbin, S.M. Engineering Circuit Analysis, 9th Ed. McGraw-Hill, 2019."
+  ]
+}

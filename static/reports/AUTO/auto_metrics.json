@@ -1,38 +1,38 @@
 {
  "course": "AUTO",
- "when": "2026-11-15 19:58",
+ "when": "2026-11-16 14:57",
  "slides": 105,
  "lectures": 7,
- "n_queries": 7,
+ "n_queries": 104,
  "methods": {
   "tfidf": {
    "name": "TF-IDF",
-   "top1": 0.0,
-   "top3": 0.0,
-   "mrr": 0.108
+   "top1": 0.298,
+   "top3": 0.462,
+   "mrr": 0.408
   },
   "bm25": {
    "name": "BM25",
-   "top1": 0.0,
-   "top3": 0.0,
-   "mrr": 0.088
+   "top1": 0.279,
+   "top3": 0.433,
+   "mrr": 0.389
   },
   "hybrid": {
    "name": "Hybrid (TF-IDF + semantic)",
-   "top1": 0.0,
-   "top3": 0.143,
-   "mrr": 0.134
+   "top1": 0.298,
+   "top3": 0.462,
+   "mrr": 0.407
   },
   "lsa": {
    "name": "Semantic (LSA)",
-   "top1": 0.0,
-   "top3": 0.286,
-   "mrr": 0.154
+   "top1": 0.298,
+   "top3": 0.462,
+   "mrr": 0.406
   }
  },
  "offtopic": {
   "total": 40,
-  "rejected": 23
+  "rejected": 25
  },
  "topic": {
   "labels": [
@@ -46,8 +46,8 @@
   ],
   "matrix": [
    [
-    8,
-    3,
+    7,
+    4,
     0,
     0,
     1,
@@ -66,17 +66,17 @@
    [
     0,
     1,
-    12,
+    13,
     1,
-    1,
+    0,
     0,
     0
    ],
    [
+    1,
     0,
     0,
-    0,
-    15,
+    14,
     0,
     0,
     0
@@ -105,72 +105,80 @@
     0,
     1,
     0,
-    2,
-    12
+    3,
+    11
    ]
   ],
-  "accuracy": 0.752,
+  "accuracy": 0.733,
   "n": 105,
   "per_class": [
    {
     "topic": "lec1",
-    "precision": 0.62,
-    "recall": 0.53,
-    "f1": 0.57,
+    "precision": 0.54,
+    "recall": 0.47,
+    "f1": 0.5,
     "n": 15
    },
    {
     "topic": "lec2",
-    "precision": 0.65,
+    "precision": 0.61,
     "recall": 0.73,
-    "f1": 0.69,
+    "f1": 0.67,
     "n": 15
    },
    {
     "topic": "lec3",
-    "precision": 0.86,
-    "recall": 0.8,
-    "f1": 0.83,
+    "precision": 0.87,
+    "recall": 0.87,
+    "f1": 0.87,
     "n": 15
    },
    {
     "topic": "lec4",
     "precision": 0.88,
-    "recall": 1.0,
-    "f1": 0.94,
+    "recall": 0.93,
+    "f1": 0.9,
     "n": 15
    },
    {
     "topic": "lec5",
-    "precision": 0.75,
+    "precision": 0.82,
     "recall": 0.6,
-    "f1": 0.67,
+    "f1": 0.69,
     "n": 15
    },
    {
     "topic": "lec6",
-    "precision": 0.71,
+    "precision": 0.67,
     "recall": 0.8,
-    "f1": 0.75,
+    "f1": 0.73,
     "n": 15
    },
    {
     "topic": "lec7",
-    "precision": 0.8,
-    "recall": 0.8,
-    "f1": 0.8,
+    "precision": 0.79,
+    "recall": 0.73,
+    "f1": 0.76,
     "n": 15
    }
   ]
  },
  "history": [
   {
-   "when": "2026-11-15 19:58",
+   "when": "2026-11-16 14:22",
    "slides": 105,
    "tfidf": 0.0,
    "bm25": 0.0,
    "hybrid": 0.0,
    "lsa": 0.0
+  },
+  {
+   "when": "2026-11-16 14:57",
+   "slides": 105,
+   "tfidf": 0.298,
+   "bm25": 0.279,
+   "hybrid": 0.298,
+   "lsa": 0.298
   }
  ]
 }

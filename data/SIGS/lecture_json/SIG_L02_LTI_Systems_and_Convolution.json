@@ -1,0 +1,229 @@
+{
+  "subject": "Signals and Systems",
+  "lecture_number": 2,
+  "lecture_title": "LTI Systems and Convolution",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Represent LTI systems by impulse response",
+        "Compute convolution in continuous and discrete time",
+        "Use properties of convolution",
+        "Describe systems with differential and difference equations"
+      ],
+      "note": "Convolution gives the output of any LTI system.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Impulse Response",
+      "bullets": [
+        "h(t): output when input is delta(t)",
+        "Completely characterizes an LTI system",
+        "Discrete: h[n] response to delta[n]",
+        "Measured experimentally or derived from model"
+      ],
+      "note": "Know h, know the system.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Discrete-Time Convolution",
+      "bullets": [
+        "y[n] = sum over k of x[k] h[n − k]",
+        "Flip, shift, multiply and sum",
+        "Finite sequences give finite output length",
+        "Length = L_x + L_h − 1"
+      ],
+      "note": "Digital FIR filters compute this sum.",
+      "equations": [
+        "y[n]=\\sum_{k=-\\infty}^{\\infty}x[k]\\,h[n-k]"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Continuous-Time Convolution",
+      "bullets": [
+        "y(t) = integral of x(tau) h(t − tau) dtau",
+        "Graphical method: flip h, slide, integrate overlap",
+        "Result smooths and spreads the input",
+        "Notation y = x * h"
+      ],
+      "note": "Convolution of two rectangles is a triangle.",
+      "equations": [
+        "y(t)=\\int_{-\\infty}^{\\infty}x(\\tau)\\,h(t-\\tau)\\,d\\tau"
+      ],
+      "figure": "plot | Convolution of two unit pulses gives a triangle | time t | amplitude | -1,3 | where((x>=0)&(x<1),1,0)+2.4 ; x(t) (offset) | where((x>=0)&(x<1),1,0)+1.2 ; h(t) (offset) | where((x>=0)&(x<2),1-abs(x-1),0) ; y(t) = x * h"
+    },
+    {
+      "slide_number": 5,
+      "title": "Properties of Convolution",
+      "bullets": [
+        "Commutative: x * h = h * x",
+        "Associative: cascaded systems h1 * h2",
+        "Distributive: parallel systems h1 + h2",
+        "Identity: x * delta = x"
+      ],
+      "note": "Cascaded LTI systems can be reordered.",
+      "equations": [
+        "x*h=h*x,\\qquad (x*h_1)*h_2=x*(h_1*h_2),\\qquad x*\\delta=x"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Step Response",
+      "bullets": [
+        "s(t) = integral of h(t)",
+        "h(t) = ds/dt",
+        "Easy to measure experimentally",
+        "Used for system identification"
+      ],
+      "note": "Step tests are common in process control.",
+      "equations": [
+        "s(t)=\\int_{-\\infty}^{t}h(\\tau)\\,d\\tau"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Causality and Stability from h",
+      "bullets": [
+        "Causal: h(t) = 0 for t < 0",
+        "Stable: integral of |h| finite",
+        "Memoryless: h(t) = K delta(t)",
+        "Invertible: h * h_inv = delta"
+      ],
+      "note": "Real-time systems must be causal.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Differential Equation Models",
+      "bullets": [
+        "Sum of a_k d^k y/dt^k = sum of b_k d^k x/dt^k",
+        "Natural (homogeneous) plus forced (particular) response",
+        "Initial conditions determine constants",
+        "RC circuit: RC dy/dt + y = x"
+      ],
+      "note": "Most physical LTI systems are described by ODEs.",
+      "equations": [
+        "\\sum_{k=0}^{N}a_k\\frac{d^ky}{dt^k}=\\sum_{k=0}^{M}b_k\\frac{d^kx}{dt^k}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Difference Equation Models",
+      "bullets": [
+        "y[n] = −sum a_k y[n − k] + sum b_k x[n − k]",
+        "Recursive (IIR) or non-recursive (FIR)",
+        "Easy to implement in code",
+        "Example: moving average y[n] = (x[n] + x[n−1])/2"
+      ],
+      "note": "Difference equations are how filters run in MCUs.",
+      "equations": [
+        "y[n]=-\\sum_{k=1}^{N}a_ky[n-k]+\\sum_{k=0}^{M}b_kx[n-k]"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "First-Order System Response",
+      "bullets": [
+        "tau dy/dt + y = K x",
+        "h(t) = (K/tau) e^(−t/tau) u(t)",
+        "Step response K (1 − e^(−t/tau))",
+        "Thermal, RC and motor speed examples"
+      ],
+      "note": "Step response is the integral of impulse response.",
+      "equations": [
+        "h(t)=\\frac{K}{\\tau}e^{-t/\\tau}u(t)"
+      ],
+      "figure": "plot | First-order impulse and step responses (K = 1, τ = 1 s) | time (s) | response | 0,5 | exp(-x) ; impulse response h(t) | 1-exp(-x) ; step response s(t)"
+    },
+    {
+      "slide_number": 11,
+      "title": "Second-Order System Response",
+      "bullets": [
+        "Mass-spring-damper and RLC circuits",
+        "Natural frequency omega_n and damping ratio zeta",
+        "Underdamped oscillation if zeta < 1",
+        "Same mathematics across domains"
+      ],
+      "note": "Second-order models describe many mechatronic systems.",
+      "equations": [
+        "\\ddot y+2\\zeta\\omega_n\\dot y+\\omega_n^2y=\\omega_n^2x"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Worked Example: Discrete Convolution",
+      "bullets": [
+        "x[n] = {1, 2, 3}, h[n] = {1, 1}",
+        "y[0] = 1, y[1] = 3, y[2] = 5, y[3] = 3",
+        "Output length 3 + 2 − 1 = 4",
+        "h acts as a two-point summer"
+      ],
+      "note": "Hand convolution builds intuition for filters.",
+      "equations": [
+        "y=\\{1,\\ 3,\\ 5,\\ 3\\}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Digital filters for sensor smoothing",
+        "Modeling plants for controller design",
+        "Impulse hammer tests on machine structures",
+        "Image blurring and edge detection (2D convolution)"
+      ],
+      "note": "CNNs in machine vision are built from convolutions.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Correlation",
+      "bullets": [
+        "Cross-correlation measures similarity versus lag",
+        "Autocorrelation reveals periodicity in noisy signals",
+        "Related to convolution with time reversal",
+        "Used for time-delay estimation (sonar, GPS)"
+      ],
+      "note": "Ultrasonic rangefinders estimate echo delay by correlation.",
+      "equations": [
+        "R_{xy}(\\tau)=\\int_{-\\infty}^{\\infty}x(t)\\,y(t+\\tau)\\,dt"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "y = x * h for LTI systems",
+        "Convolution is commutative, associative, distributive",
+        "Systems modeled by differential/difference equations",
+        "Q: What is the length of the convolution of sequences of lengths 5 and 3?"
+      ],
+      "note": "Next: Fourier series.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Oppenheim, A.V., Willsky, A.S., Nawab, S.H. Signals and Systems, 2nd Ed. Prentice Hall, 1997.",
+    "Lathi, B.P., Green, R.A. Linear Systems and Signals, 3rd Ed. Oxford University Press, 2018.",
+    "Haykin, S., Van Veen, B. Signals and Systems, 2nd Ed. Wiley, 2003.",
+    "Oppenheim, A.V., Schafer, R.W. Discrete-Time Signal Processing, 3rd Ed. Pearson, 2010."
+  ]
+}

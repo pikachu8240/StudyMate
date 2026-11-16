@@ -1,0 +1,228 @@
+{
+  "subject": "Electric Circuits",
+  "lecture_number": 3,
+  "lecture_title": "Operational Amplifiers",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Describe the op-amp model and ideal assumptions",
+        "Analyze inverting and non-inverting amplifiers",
+        "Design summing, difference and instrumentation amplifiers",
+        "Recognize practical limitations"
+      ],
+      "note": "Op-amps are the workhorse of analog signal conditioning.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Op-Amp Model",
+      "bullets": [
+        "Differential input, single output",
+        "Very high open-loop gain A (10^5-10^6)",
+        "High input resistance, low output resistance",
+        "v_o = A (v_+ − v_−), limited by supply rails"
+      ],
+      "note": "Negative feedback makes the gain predictable.",
+      "equations": [
+        "v_o=A(v_+-v_-)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Ideal Op-Amp Rules",
+      "bullets": [
+        "Infinite gain, input resistance; zero output resistance",
+        "With negative feedback: v_+ = v_− (virtual short)",
+        "No current into input terminals",
+        "Output saturates at supply rails"
+      ],
+      "note": "These two rules solve most op-amp circuits.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Inverting Amplifier",
+      "bullets": [
+        "Input through R_i to inverting input",
+        "Feedback R_f from output to inverting input",
+        "Gain = −R_f / R_i",
+        "Input resistance = R_i"
+      ],
+      "note": "Virtual ground at the inverting input.",
+      "equations": [
+        "v_o=-\\frac{R_f}{R_i}v_i"
+      ],
+      "figure": "circuit | opamp_inverting"
+    },
+    {
+      "slide_number": 5,
+      "title": "Non-Inverting Amplifier",
+      "bullets": [
+        "Input to non-inverting terminal",
+        "Gain = 1 + R_f / R_g",
+        "Very high input resistance",
+        "Voltage follower: gain 1 (buffer)"
+      ],
+      "note": "Buffers prevent loading of high-impedance sources.",
+      "equations": [
+        "v_o=\\left(1+\\frac{R_f}{R_g}\\right)v_i"
+      ],
+      "figure": "circuit | opamp_noninverting"
+    },
+    {
+      "slide_number": 6,
+      "title": "Summing Amplifier",
+      "bullets": [
+        "Multiple inputs to inverting node",
+        "v_o = −R_f (v1/R1 + v2/R2 + ...)",
+        "Weighted addition",
+        "Audio mixers and DAC circuits"
+      ],
+      "note": "Binary-weighted resistors form a simple DAC.",
+      "equations": [
+        "v_o=-R_f\\left(\\frac{v_1}{R_1}+\\frac{v_2}{R_2}+\\frac{v_3}{R_3}\\right)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Difference Amplifier",
+      "bullets": [
+        "Amplifies v2 − v1",
+        "Matched resistors: v_o = (R2/R1)(v2 − v1)",
+        "Rejects common-mode voltage",
+        "Resistor mismatch limits CMRR"
+      ],
+      "note": "Precise matching is essential.",
+      "equations": [
+        "v_o=\\frac{R_2}{R_1}(v_2-v_1)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Instrumentation Amplifier",
+      "bullets": [
+        "Three op-amps: two buffers plus difference stage",
+        "Gain set by a single resistor R_G",
+        "High input impedance and high CMRR",
+        "Used for bridges and biomedical signals"
+      ],
+      "note": "In-amps are standard for strain gauge bridges.",
+      "equations": [
+        "v_o=\\left(1+\\frac{2R}{R_G}\\right)(v_2-v_1)"
+      ],
+      "figure": "circuit | instrumentation_amp"
+    },
+    {
+      "slide_number": 9,
+      "title": "Integrator and Differentiator",
+      "bullets": [
+        "Integrator: capacitor in feedback, v_o = −(1/RC) integral v_i dt",
+        "Differentiator: capacitor at input, v_o = −RC dv_i/dt",
+        "Integrators need DC feedback path in practice",
+        "Differentiators amplify noise"
+      ],
+      "note": "Integrators form the basis of analog PI controllers.",
+      "equations": [
+        "v_o=-\\frac{1}{RC}\\int v_i\\,dt,\\qquad v_o=-RC\\frac{dv_i}{dt}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Comparators and Schmitt Triggers",
+      "bullets": [
+        "Open-loop op-amp acts as comparator",
+        "Output switches when inputs cross",
+        "Positive feedback adds hysteresis (Schmitt trigger)",
+        "Prevents chattering with noisy inputs"
+      ],
+      "note": "Hysteresis cleans up slowly varying or noisy signals.",
+      "equations": [],
+      "figure": "plot | Schmitt trigger transfer characteristic | input voltage (V) | output (V) | -3,3,-6:6 | where(x<1,5,-5) ; rising threshold +1 V | where(x<-1,5,-5) ; falling threshold −1 V"
+    },
+    {
+      "slide_number": 11,
+      "title": "Active Filters",
+      "bullets": [
+        "Op-amp with RC networks",
+        "Low-pass, high-pass, band-pass",
+        "Sallen-Key second-order topology",
+        "No inductors needed"
+      ],
+      "note": "Anti-aliasing filters precede ADCs.",
+      "equations": [
+        "f_c=\\frac{1}{2\\pi RC}"
+      ],
+      "figure": "plot | Active low-pass filters (fc = 1 kHz) | frequency (Hz) | gain (dB) | 10,100000,logx | 20*log10(1/sqrt(1+(x/1000)**2)) ; 1st order | 20*log10(1/sqrt(1+(x/1000)**4)) ; 2nd order Butterworth"
+    },
+    {
+      "slide_number": 12,
+      "title": "Practical Limitations",
+      "bullets": [
+        "Finite gain-bandwidth product (GBW)",
+        "Slew rate limits large fast signals",
+        "Input offset voltage and bias currents",
+        "Output swing limited near rails (rail-to-rail types better)"
+      ],
+      "note": "Check GBW and slew rate against signal requirements.",
+      "equations": [
+        "f_{-3dB}\\approx\\frac{GBW}{1+R_f/R_g},\\qquad SR=\\frac{dv_o}{dt}\\Big|_{max}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Sensor Amplifier",
+      "bullets": [
+        "Sensor gives 0-50 mV; ADC input range 0-3.3 V",
+        "Required gain ≈ 66",
+        "Non-inverting: 1 + R_f/R_g = 66 → R_f = 65 kΩ with R_g = 1 kΩ",
+        "Use GBW > 66 × signal bandwidth"
+      ],
+      "note": "Choose standard resistors and verify full-scale output.",
+      "equations": [
+        "G=1+\\frac{R_f}{R_g}=1+\\frac{65}{1}=66"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Strain-gauge and thermocouple amplifiers",
+        "Analog PID controllers",
+        "Current sensing with shunt amplifiers",
+        "Signal conditioning before ADCs"
+      ],
+      "note": "Most sensors need an op-amp stage.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Ideal rules: v_+ = v_−, no input current",
+        "Inverting gain −R_f/R_i; non-inverting 1 + R_f/R_g",
+        "In-amps give high CMRR for bridges",
+        "Q: Why does a buffer prevent loading?"
+      ],
+      "note": "Next: capacitors, inductors and first-order circuits.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Alexander, C.K., Sadiku, M.N.O. Fundamentals of Electric Circuits, 7th Ed. McGraw-Hill, 2021.",
+    "Nilsson, J.W., Riedel, S.A. Electric Circuits, 11th Ed. Pearson, 2019.",
+    "Hayt, W.H., Kemmerly, J.E., Phillips, J.D., Durbin, S.M. Engineering Circuit Analysis, 9th Ed. McGraw-Hill, 2019."
+  ]
+}

@@ -1,0 +1,337 @@
+﻿passage_id,question
+L03S10,Turbine flowmeters have moving parts. ( ) True ✔ ( ) False
+L07S15,Fiber Bragg grating sensors are immune to electromagnetic interference. ( ) True ✔ ( ) False
+L01S06,A modifying input changes:
+L07S07,MEMS devices are fabricated using semiconductor processes. ( ) True ✔ ( ) False
+L05S10,Induction motors are widely used in industry due to robustness and low cost. ( ) True ✔ ( ) False
+L02S05,A 1000-line incremental encoder with 4× quadrature decoding gives how many counts per revolution?
+L02S07,"Encoders can be optical, magnetic or capacitive. ( ) True ✔ ( ) False"
+L06S10,Cylinder extension speed equals:
+L02S12,Allan variance is used to characterize:
+L05S01,Soft starters reduce:
+L04S06,A passive RC low-pass filter has a cutoff frequency of 2πRC. ( ) True ( ) False ✔
+L03S11,Differential pressure transmitters can measure liquid level. ( ) True ✔ ( ) False
+L07S05,Magnetorheological fluids contain magnetic particles. ( ) True ✔ ( ) False
+L02S01,Resolvers are favored in harsh environments because they:
+L05S03,"In a DC motor, back-EMF increases with speed. ( ) True ✔ ( ) False"
+L01S01,Bandwidth of a sensor is:
+L05S07,Sensorless BLDC control commonly detects rotor position by:
+L06S01,"In pneumatics, an FRL unit consists of:"
+L03S02,A strain gauge's resistance changes when it is stretched or compressed. ( ) True ✔ ( ) False
+L06S02,A pressure gauge measures flow rate. ( ) True ( ) False ✔
+L02S05,A rotary encoder's index pulse is used for:
+L05S05,Dead time in an H-bridge is inserted to prevent:
+L02S08,Hall-effect sensors can measure current without contact. ( ) True ✔ ( ) False
+L06S03,Hydraulic oil temperature has no influence on system performance. ( ) True ( ) False ✔
+L04S10,A DAC converts:
+L03S10,Which flowmeter directly measures mass flow?
+L05S13,Linear motors require ball screws. ( ) True ( ) False ✔
+L02S09,Through-beam photoelectric sensors:
+L02S09,Ultrasonic sensors are affected by air temperature. ( ) True ✔ ( ) False
+L06S06,The standard for graphical symbols in fluid power circuits is:
+L07S13,Collocated sensors and actuators simplify:
+L03S09,An NTC thermistor's resistance:
+L03S02,Wheatstone bridges convert small resistance changes into measurable voltages. ( ) True ✔ ( ) False
+L03S10,Vortex flowmeters measure flow using:
+L02S08,A Hall-effect sensor responds to:
+L04S06,The cutoff frequency of a passive RC low-pass filter is:
+L02S12,IMUs combine accelerometers and gyroscopes. ( ) True ✔ ( ) False
+L04S06,An anti-aliasing filter cutoff should be below half the sampling frequency. ( ) True ✔ ( ) False
+L03S08,RTDs have a nearly linear resistance-temperature relationship. ( ) True ✔ ( ) False
+L07S05,MR (magnetorheological) dampers are used in:
+L03S08,A Pt100 RTD has a resistance of 100 Ω at:
+L05S04,Stall torque occurs at maximum speed. ( ) True ( ) False ✔
+L01S12,Averaging many readings reduces systematic error. ( ) True ( ) False ✔
+L06S08,"Pneumatic actuators are well suited for clean, light, fast pick-and-place tasks. ( ) True ✔ ( ) False"
+L05S10,Induction motor rotor frequency equals:
+L02S15,Accelerometers cannot measure static tilt relative to gravity. ( ) True ( ) False ✔
+L07S08,MEMS micromirrors are used in:
+L01S05,Environmental conditions such as temperature can affect sensor output. ( ) True ✔ ( ) False
+L05S14,Gear backlash causes:
+L05S04,Motor continuous torque is limited mainly by heating. ( ) True ✔ ( ) False
+L03S03,A full Wheatstone bridge with four active gauges compared with a quarter bridge gives:
+L04S11,Ground loops can introduce noise at mains frequency. ( ) True ✔ ( ) False
+L06S13,Hydraulic leaks are only a cosmetic problem. ( ) True ( ) False ✔
+L07S03,The main advantage of voice coil actuators is:
+L02S04,The switching distance of inductive sensors depends on target material and size. ( ) True ✔ ( ) False
+L05S04,Microstepping increases the holding torque of a stepper motor significantly. ( ) True ( ) False ✔
+L02S10,"At low speeds, encoder-based velocity is better measured by:"
+L05S12,Hobby RC servos are controlled by:
+L06S01,Hydraulic fluid viscosity is affected mainly by:
+L05S03,The torque-speed curve of a DC motor is:
+L01S14,Traceable calibration links measurements to national or international standards. ( ) True ✔ ( ) False
+L04S08,Which ADC architecture dominates embedded control microcontrollers?
+L04S03,A Wheatstone bridge at balance produces zero output voltage. ( ) True ✔ ( ) False
+L06S11,The orifice equation for flow is:
+L04S04,The virtual ground concept applies to inverting op-amp circuits with negative feedback. ( ) True ✔ ( ) False
+L05S08,Stepper motors operated open-loop can lose steps when:
+L03S07,Thermocouples operate based on the:
+L06S01,Hydraulic power equals:
+L01S12,Increasing the number of readings reduces the standard deviation of individual readings. ( ) True ( ) False ✔
+L01S03,An example of an active (self-generating) sensor is:
+L02S13,Ultrasonic distance sensors compute distance as:
+L06S07,Proportional valves vary flow continuously with input current. ( ) True ✔ ( ) False
+L01S04,Span of a sensor with range −20 to 80 °C is:
+L07S13,Bimorph piezo actuators produce:
+L03S05,Piezoelectric pressure sensors suit dynamic pressure measurements. ( ) True ✔ ( ) False
+L07S02,The direct piezoelectric effect is:
+L05S01,Brushless DC motors have longer life than brushed motors because they have no brush wear. ( ) True ✔ ( ) False
+L03S07,"Thermocouple voltages are large, typically several volts. ( ) True ( ) False ✔"
+L04S07,A 12-bit ADC has 4096 quantization levels. ( ) True ✔ ( ) False
+L06S13,Accumulators can store hydraulic energy. ( ) True ✔ ( ) False
+L04S04,A difference amplifier ideally amplifies:
+L04S04,A transimpedance amplifier converts:
+L01S07,Non-linearity is often specified as:
+L07S05,MR fluids change their viscosity in response to a magnetic field. ( ) True ✔ ( ) False
+L05S13,Linear motors in high-precision stages offer:
+L07S01,Terfenol-D is an example of a:
+L01S05,Linearity error can be reduced by calibration curves or lookup tables. ( ) True ✔ ( ) False
+L01S07,Hysteresis means the output depends on whether the input is increasing or decreasing. ( ) True ✔ ( ) False
+L05S06,Six-step (trapezoidal) commutation of a BLDC energizes:
+L02S04,Inductive sensors' sensing distance is reduced for:
+L04S05,CMRR stands for:
+L07S07,Surface micromachining builds MEMS structures by:
+L07S01,Piezoelectric materials can work as both sensors and actuators. ( ) True ✔ ( ) False
+L04S04,The gain of an inverting amplifier with Rf = 47 kΩ and Rin = 4.7 kΩ is:
+L02S13,Lidar or laser trackers measure:
+L01S03,A digital sensor output often uses:
+L06S03,Accumulators in hydraulic systems are used to:
+L05S10,Induction motors always run slightly slower than synchronous speed when loaded. ( ) True ✔ ( ) False
+L06S13,Stored pressure must be released before maintenance on fluid power systems. ( ) True ✔ ( ) False
+L02S01,Incremental encoders need a reference (homing) to know absolute position after power-up. ( ) True ✔ ( ) False
+L03S06,Diaphragm pressure sensors detect pressure via:
+L01S13,"In the GUM framework, expanded uncertainty with coverage factor k = 2 corresponds to approximately:"
+L05S01,Microstepping in stepper motors:
+L07S01,PZT stands for:
+L06S04,Gear pumps are:
+L07S04,Shape memory alloys recover their shape when:
+L06S05,A double-acting cylinder retracts faster than it extends with the same flow. ( ) True ✔ ( ) False
+L05S01,Star-delta starting of induction motors reduces:
+L07S05,Electrorheological (ER) fluids change viscosity under:
+L05S06,BLDC motors need electronic commutation. ( ) True ✔ ( ) False
+L03S10,Coriolis flowmeters measure mass flow directly. ( ) True ✔ ( ) False
+L02S11,A MEMS accelerometer at rest on a table (z up) reads approximately:
+L04S06,Butterworth filters have a maximally flat passband. ( ) True ✔ ( ) False
+L07S09,DLP projectors use arrays of micromirrors. ( ) True ✔ ( ) False
+L07S03,Inkjet printheads commonly use which actuation?
+L02S09,Inductive proximity sensors detect:
+L04S07,The quantization step (LSB) of a 10-bit ADC with 5 V reference is about:
+L01S01,IEEE 1451 relates to:
+L02S12,MEMS gyroscopes measure angular rate using the Coriolis effect. ( ) True ✔ ( ) False
+L04S01,Digital filtering after the ADC can:
+L06S06,A 4/3 directional valve has:
+L01S13,Type B uncertainty is evaluated by statistical analysis of repeated measurements. ( ) True ( ) False ✔
+L06S06,A check valve:
+L02S05,The index (Z) channel of an incremental encoder provides:
+L04S04,An op-amp integrator uses:
+L03S10,A turbine flowmeter output frequency is proportional to:
+L04S12,Shielding and twisted pairs reduce noise pickup. ( ) True ✔ ( ) False
+L07S10,Pull-in instability in parallel-plate electrostatic actuators occurs at about:
+L03S03,Thermistors have a much smaller sensitivity than RTDs. ( ) True ( ) False ✔
+L04S06,A Sallen-Key topology is commonly used for:
+L05S10,Synchronous speed in rpm is 120f/p. ( ) True ✔ ( ) False
+L07S02,Ultrasonic piezo motors are used in:
+L04S02,Bridge excitation voltage affects output because:
+L01S08,Zero drift is:
+L01S01,The settling time of a measurement system is:
+L06S06,A pressure relief valve increases system pressure above its setting. ( ) True ( ) False ✔
+L06S12,Compressed air leaks in factories:
+L05S05,"In an H-bridge, turning on both switches on the same leg is the normal way to brake. ( ) True ( ) False ✔"
+L05S04,The torque of a DC motor is proportional to:
+L03S05,Piezoelectric force sensors are ideal for measuring static loads over hours. ( ) True ( ) False ✔
+L07S06,Soft actuators can conform to irregular objects. ( ) True ✔ ( ) False
+L01S10,A first-order sensor reaches about 95% of a step change after:
+L03S04,"Load cells can be shear-beam, S-type or compression types. ( ) True ✔ ( ) False"
+L06S06,A 5/2 directional valve has:
+L02S09,Retro-reflective photoelectric sensors use:
+L05S04,Motor efficiency is highest at stall. ( ) True ( ) False ✔
+L07S08,Stiction in MEMS refers to:
+L03S12,NDIR sensors are commonly used to measure:
+L01S02,A smart sensor typically includes:
+L05S12,Servo motors are typically used with feedback devices like encoders. ( ) True ✔ ( ) False
+L04S04,A voltage follower is used to:
+L07S08,MEMS gyroscopes contain large spinning wheels. ( ) True ( ) False ✔
+L07S06,Electroactive polymers (dielectric elastomers) are often called:
+L07S13,A major limitation of SMA actuators is:
+L03S01,Thermocouples measure the temperature difference between hot and reference junctions. ( ) True ✔ ( ) False
+L02S05,Quadrature encoder signals allow detection of rotation direction. ( ) True ✔ ( ) False
+L02S04,Capacitive displacement sensors work best at large gaps. ( ) True ( ) False ✔
+L07S12,"Actuator selection should consider force, stroke, speed, precision, environment and cost. ( ) True ✔ ( ) False"
+L01S02,A sensor that converts a physical quantity into an electrical signal is called:
+L01S13,Type A uncertainty is evaluated by:
+L06S09,Pneumatic systems can be overloaded without damage by stalling. ( ) True ✔ ( ) False
+L06S10,A sequence valve:
+L05S02,Back-EMF in a DC motor:
+L06S06,ISO 1219 defines graphical symbols for fluid power components. ( ) True ✔ ( ) False
+L01S03,A thermocouple is a passive sensor that requires external excitation. ( ) True ( ) False ✔
+L05S01,Brushless DC motors require:
+L06S05,"For a double-acting cylinder with the same flow and pressure, retraction compared with extension is:"
+L03S02,A strain gauge rosette is used to:
+L05S13,Ball screws convert rotary motion into linear motion with high efficiency. ( ) True ✔ ( ) False
+L02S09,A capacitive proximity sensor can detect:
+L05S08,A 1.8° stepper motor has 200 full steps per revolution. ( ) True ✔ ( ) False
+L01S07,Hysteresis means:
+L01S12,The standard deviation of repeated readings characterizes:
+L05S07,"In field-oriented control of a PMSM, torque is controlled mainly by:"
+L06S06,A counterbalance valve is used to:
+L06S09,A single-acting pneumatic cylinder returns by:
+L01S14,A calibration certificate typically reports:
+L03S10,Flow through an orifice plate is proportional to:
+L05S10,A 4-pole induction motor on 50 Hz supply has synchronous speed:
+L01S09,Response time is an important dynamic characteristic of sensors. ( ) True ✔ ( ) False
+L04S01,A comparator with hysteresis is called:
+L04S03,The gain-bandwidth product of an op-amp limits:
+L06S06,A 4/3 directional valve has four ports and three positions. ( ) True ✔ ( ) False
+L01S10,Overshoot in a sensor step response indicates:
+L03S10,Venturi tubes have lower permanent pressure loss than orifice plates. ( ) True ✔ ( ) False
+L04S11,Johnson (thermal) noise voltage is:
+L05S09,Hybrid stepper motors combine:
+L05S10,A squirrel-cage induction motor's rotor:
+L06S05,Hydraulic cylinders can hold loads stiffly due to low fluid compressibility. ( ) True ✔ ( ) False
+L06S08,A typical industrial pneumatic working pressure is about:
+L01S04,Span is the difference between the maximum and minimum of the measurement range. ( ) True ✔ ( ) False
+L04S07,Each additional ADC bit improves ideal SNR by about 6 dB. ( ) True ✔ ( ) False
+L07S10,"At micro scale, which forces become dominant?"
+L04S03,Op-amps have unlimited output current. ( ) True ( ) False ✔
+L02S01,A reed switch is activated by:
+L03S07,Type J thermocouple is made of:
+L07S04,Shape memory alloys are actuated by heating. ( ) True ✔ ( ) False
+L07S02,Piezoelectric actuators are characterized by:
+L03S02,The gauge factor of a strain gauge is defined as:
+L03S04,A load cell rated 2 mV/V excited at 10 V gives at full load:
+L03S08,Platinum RTDs are used for precise temperature measurement. ( ) True ✔ ( ) False
+L04S06,A high-pass filter is used to:
+L05S10,An induction motor cannot run at synchronous speed (as a motor) because:
+L05S04,No-load speed of a DC motor is approximately:
+L06S06,A pressure relief valve:
+L02S14,Incremental encoder resolution is specified in:
+L01S07,Dead band is a range of input over which there is no output change. ( ) True ✔ ( ) False
+L02S01,Magnetostrictive position sensors are used for:
+L02S09,Time-of-flight (ToF) optical sensors like VL53L0X measure:
+L01S14,Traceable calibration means:
+L03S02,Metal foil strain gauges have a gauge factor of about 100. ( ) True ( ) False ✔
+L01S05,Systematic errors can often be reduced by calibration. ( ) True ✔ ( ) False
+L02S10,Potentiometers measure position without any mechanical contact. ( ) True ( ) False ✔
+L05S10,Field weakening in motors allows:
+L03S09,Infrared thermometers measure temperature from:
+L01S07,Dead band is:
+L01S12,Averaging n independent readings reduces random error by a factor of:
+L01S01,Interference (modifying) inputs are:
+L02S09,Inductive proximity sensors detect metallic objects. ( ) True ✔ ( ) False
+L04S13,Isolation amplifiers are used to:
+L07S01,Magnetostrictive materials change shape in response to:
+L02S10,Speed of sound in air depends mainly on:
+L02S02,Linear scales give direct position feedback for machine axes. ( ) True ✔ ( ) False
+L01S06,Sensitivity drift changes the slope of the calibration curve. ( ) True ✔ ( ) False
+L07S01,Nitinol is an example of a:
+L04S12,Twisted-pair cabling reduces magnetically induced noise because it:
+L04S15,Ratiometric measurement uses:
+L06S09,Pneumatic quick exhaust valves:
+L04S09,Sample-and-hold circuits in ADCs:
+L01S12,The relative error of a 0.5 V error in a 10 V reading is:
+L07S04,Shape memory alloy actuation is limited in bandwidth by:
+L04S14,Simultaneous sampling is important when phase relationships between channels matter. ( ) True ✔ ( ) False
+L04S05,An instrumentation amplifier has high input impedance and high CMRR. ( ) True ✔ ( ) False
+L03S08,Hot-wire anemometers measure:
+L04S04,A summing amplifier outputs:
+L02S10,Accelerometers measure velocity directly. ( ) True ( ) False ✔
+L05S08,Stepper motors provide continuous smooth rotation without any steps. ( ) True ( ) False ✔
+L04S08,Sample-and-hold circuits are needed for SAR ADCs. ( ) True ✔ ( ) False
+L03S02,Strain gauges measure stress directly. ( ) True ( ) False ✔
+L06S09,A pneumatic cylinder's speed can be adjusted with flow control valves. ( ) True ✔ ( ) False
+L01S02,A transducer is a device that:
+L02S15,A magnetic encoder typically uses:
+L01S05,Analog sensors are immune to electrical noise. ( ) True ( ) False ✔
+L01S01,The dynamic range of a sensor is the ratio of:
+L01S11,Loading error occurs when the measuring instrument changes the quantity being measured. ( ) True ✔ ( ) False
+L06S01,Hydraulic systems offer very high power density. ( ) True ✔ ( ) False
+L07S08,MEMS stands for:
+L07S14,Piezo actuators can achieve sub-nanometer resolution. ( ) True ✔ ( ) False
+L07S09,Texas Instruments DLP projectors use which MEMS actuator?
+L07S08,MEMS accelerometers are widely used in:
+L07S10,"At micro scale, gravity dominates over surface forces. ( ) True ( ) False ✔"
+L06S11,The oil bulk modulus affects hydraulic:
+L03S02,A metallic foil strain gauge has a gauge factor of approximately:
+L05S01,A coreless DC motor has:
+L07S10,Electrostatic actuators require high voltages for useful forces. ( ) True ✔ ( ) False
+L01S04,A wider measurement range always means better resolution. ( ) True ( ) False ✔
+L07S11,A key metric when comparing actuators per unit mass is:
+L06S08,Typical industrial pneumatic systems operate at about 200 bar. ( ) True ( ) False ✔
+L01S05,Calibration should be repeated periodically. ( ) True ✔ ( ) False
+L06S09,Pneumatic grippers are commonly actuated by:
+L01S14,Least-squares regression in calibration determines:
+L05S10,Slip of an induction motor running at 1440 rpm with ns = 1500 rpm is:
+L06S04,Piston pumps are preferred for:
+L03S09,Infrared thermometers require contact with the object. ( ) True ( ) False ✔
+L01S05,Accuracy describes how close a measurement is to the true value. ( ) True ✔ ( ) False
+L05S07,Field-oriented control decouples torque and flux control of AC machines. ( ) True ✔ ( ) False
+L05S13,Ball-screw lead determines the trade-off between:
+L05S01,Brushed DC motors require periodic brush replacement. ( ) True ✔ ( ) False
+L02S03,Resolvers require an AC excitation signal. ( ) True ✔ ( ) False
+L07S06,Ionic polymer-metal composites (IPMC) are characterized by:
+L06S02,Hydraulic power equals pressure multiplied by flow rate. ( ) True ✔ ( ) False
+L05S01,Stepper motors always require encoders to operate. ( ) True ( ) False ✔
+L04S06,Butterworth filters are characterized by:
+L02S09,Photoelectric diffuse sensors detect objects by:
+L07S02,Piezoelectric actuators suffer from:
+L04S06,Anti-aliasing filters must be placed before the ADC. ( ) True ✔ ( ) False
+L02S15,Draw-wire (string pot) sensors measure:
+L06S09,Pneumatic systems often need air dryers because:
+L06S04,Cavitation in hydraulic pumps is caused by:
+L02S12,Tilt angle from a static accelerometer can be computed by:
+L04S14,Simultaneous-sampling DAQ is important when:
+L04S07,An ADC with higher sampling rate always has higher resolution. ( ) True ( ) False ✔
+L06S06,A pilot-operated check valve:
+L05S14,Inertia ratio between load and motor affects servo tuning. ( ) True ✔ ( ) False
+L02S08,BLDC motors commonly use how many Hall sensors for commutation?
+L01S14,The SI base unit of temperature is:
+L03S05,Piezoelectric force sensors are NOT suitable for:
+L03S01,Bimetallic strips sense temperature through:
+L02S15,Potentiometers measure position as:
+L07S08,Fiber Bragg grating sensors are attractive because they are:
+L05S01,IE3 and IE4 classes refer to:
+L01S05,A sensor that gives consistent readings that are all offset from the true value is:
+L03S07,Type K thermocouple is made of:
+L07S09,Electrostatic comb drives are common actuators in MEMS devices. ( ) True ✔ ( ) False
+L03S14,A 4–20 mA current loop is strongly affected by wire resistance in normal operation. ( ) True ( ) False ✔
+L03S02,Semiconductor strain gauges compared with metal foil gauges have:
+L06S03,Hydraulic systems typically operate at pressures of:
+L03S10,Thermal mass flowmeters measure:
+L05S04,"For a brushed DC motor, maximum mechanical power occurs at:"
+L07S10,Stiction is a failure mode where MEMS surfaces stick together. ( ) True ✔ ( ) False
+L02S13,Laser triangulation sensors measure distance using:
+L06S04,"Which pump type offers the highest pressure and efficiency, often with variable displacement?"
+L03S03,A dummy gauge in a half bridge is used for:
+L04S03,An ideal op-amp has:
+L04S08,Flash ADCs are characterized by:
+L04S09,Effective number of bits (ENOB) is usually:
+L03S02,"In a strain gauge, ΔR/R = GF × ε. With GF = 2 and ε = 1000 µε, ΔR/R is:"
+L03S09,The Steinhart-Hart equation models:
+L06S12,Electro-hydrostatic actuators (EHA) combine:
+L03S10,Ultrasonic transit-time flowmeters measure flow by:
+L07S02,Piezo stacks can produce displacements of several centimeters. ( ) True ( ) False ✔
+L07S03,Piezo inertia (stick-slip) motors achieve:
+L01S12,The 95% confidence interval for a normal distribution corresponds to about:
+L06S02,Pascal's law states that pressure in a confined fluid:
+L05S11,Variable frequency drives control induction motor speed by changing supply frequency. ( ) True ✔ ( ) False
+L03S01,Self-heating error in RTDs and thermistors is caused by:
+L01S06,The ratio of output change to input change of a sensor is its:
+L03S10,Orifice plate flow is proportional to the differential pressure itself. ( ) True ( ) False ✔
+L02S06,Gray code is used in absolute encoders because:
+L02S12,MEMS vibratory gyroscopes measure angular rate using:
+L06S08,Vacuum generators (ejectors) produce vacuum using:
+L03S06,Absolute pressure is measured relative to vacuum. ( ) True ✔ ( ) False
+L02S04,An LVDT is a contactless inductive displacement sensor. ( ) True ✔ ( ) False
+L06S02,A hydraulic cylinder of 50 mm bore at 200 bar produces an extension force of about:
+L04S10,Comparators output an analog proportional voltage. ( ) True ( ) False ✔
+L04S03,Input offset voltage of an op-amp causes:
+L07S02,Piezoelectric actuators provide very small displacements with very fast response. ( ) True ✔ ( ) False
+L02S02,Potentiometer sensors have unlimited life due to no wear. ( ) True ( ) False ✔
+L07S09,Electrostatic comb drives are common in:
+L04S03,The gain-bandwidth product limits the bandwidth of high-gain op-amp stages. ( ) True ✔ ( ) False
+L03S07,Thermistors are linear over wide temperature ranges. ( ) True ( ) False ✔
+L04S07,The ideal SNR of a 16-bit ADC is approximately:
+L02S06,Absolute encoders output a unique code for each position. ( ) True ✔ ( ) False
+L04S09,Effective number of bits (ENOB) is usually greater than the nominal ADC resolution. ( ) True ( ) False ✔
+L04S08,Delta-sigma ADCs are best for very high-speed sampling above 1 GS/s. ( ) True ( ) False ✔
+L02S02,Tachogenerators output a voltage proportional to angular speed. ( ) True ✔ ( ) False

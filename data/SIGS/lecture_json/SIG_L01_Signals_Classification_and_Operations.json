@@ -1,0 +1,225 @@
+{
+  "subject": "Signals and Systems",
+  "lecture_number": 1,
+  "lecture_title": "Signals: Classification and Operations",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Define signals and systems",
+        "Classify continuous/discrete, periodic, even/odd, energy/power signals",
+        "Apply time shifting, scaling and reversal",
+        "Introduce elementary signals"
+      ],
+      "note": "Signals carry information; systems process it.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Signals and Systems",
+      "bullets": [
+        "Signal: function of time or space carrying information",
+        "System: maps input signals to output signals",
+        "Examples: sensors, filters, motors, controllers",
+        "Mathematical models enable analysis and design"
+      ],
+      "note": "The same tools apply to electrical, mechanical and biological systems.",
+      "equations": [],
+      "figure": "chain | Input signal x(t) > System (filter, plant, sensor) > Output signal y(t)"
+    },
+    {
+      "slide_number": 3,
+      "title": "Continuous-Time and Discrete-Time Signals",
+      "bullets": [
+        "Continuous-time x(t) defined for all t",
+        "Discrete-time x[n] defined at integer n",
+        "Sampling creates discrete signals from continuous ones",
+        "Digital signals are also quantized in amplitude"
+      ],
+      "note": "Embedded controllers work with discrete-time signals.",
+      "equations": [],
+      "figure": "plot | Continuous signal and its samples | time (s) | amplitude | 0,2 | sin(2*pi*1.5*x)*exp(-0.5*x) ; x(t) | pts:0,0.000 0.1,0.770 0.2,0.861 0.3,0.266 0.4,-0.481 0.5,-0.779 0.6,-0.435 0.7,0.218 0.8,0.638 0.9,0.516 1,0.000 ; samples x[n] (Ts = 0.1 s)"
+    },
+    {
+      "slide_number": 4,
+      "title": "Periodic Signals",
+      "bullets": [
+        "x(t) = x(t + T) for all t",
+        "Fundamental period T0 and frequency f0 = 1/T0",
+        "Sum of periodic signals is periodic if period ratio is rational",
+        "Discrete: x[n] = x[n + N]"
+      ],
+      "note": "Not every discrete sinusoid is periodic.",
+      "equations": [
+        "x(t)=x(t+T_0),\\qquad f_0=\\frac{1}{T_0},\\qquad \\omega_0=2\\pi f_0"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Even and Odd Signals",
+      "bullets": [
+        "Even: x(−t) = x(t), e.g. cos",
+        "Odd: x(−t) = −x(t), e.g. sin",
+        "Any signal = even part + odd part",
+        "Simplifies Fourier analysis"
+      ],
+      "note": "Symmetry halves the work in many calculations.",
+      "equations": [
+        "x_e(t)=\\frac{x(t)+x(-t)}{2},\\qquad x_o(t)=\\frac{x(t)-x(-t)}{2}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Energy and Power Signals",
+      "bullets": [
+        "Energy E = integral of |x(t)|^2 dt",
+        "Power P = time average of |x(t)|^2",
+        "Energy signals: finite E, zero P (pulses)",
+        "Power signals: finite P, infinite E (periodic signals)"
+      ],
+      "note": "A sinusoid of amplitude A has power A^2/2.",
+      "equations": [
+        "E=\\int_{-\\infty}^{\\infty}|x(t)|^2dt,\\qquad P=\\lim_{T\\to\\infty}\\frac{1}{2T}\\int_{-T}^{T}|x(t)|^2dt"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Time Shifting, Scaling and Reversal",
+      "bullets": [
+        "Shift: x(t − t0) delays by t0",
+        "Scaling: x(at) compresses for |a| > 1",
+        "Reversal: x(−t) mirrors about t = 0",
+        "Combined: apply shift then scale carefully"
+      ],
+      "note": "Order of operations matters.",
+      "equations": [],
+      "figure": "plot | Time operations on a pulse | time t | amplitude | -3,5 | where((x>=0)&(x<1),1,0)*1.0+2.4 ; x(t) | where((x>=2)&(x<3),1,0)*1.0+1.2 ; x(t − 2) delayed | where((x>=0)&(x<0.5),1,0)*1.0 ; x(2t) compressed"
+    },
+    {
+      "slide_number": 8,
+      "title": "Unit Step and Unit Impulse",
+      "bullets": [
+        "u(t) = 1 for t ≥ 0, 0 otherwise",
+        "delta(t): zero width, unit area",
+        "delta(t) = du/dt",
+        "Sifting property: integral x(t) delta(t − t0) dt = x(t0)"
+      ],
+      "note": "Impulse response characterizes LTI systems completely.",
+      "equations": [
+        "\\int_{-\\infty}^{\\infty}x(t)\\,\\delta(t-t_0)\\,dt=x(t_0),\\qquad \\delta(t)=\\frac{du(t)}{dt}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Ramp and Exponential Signals",
+      "bullets": [
+        "Ramp r(t) = t u(t)",
+        "Real exponential e^(at): growth or decay",
+        "Complex exponential e^(j omega t) = cos + j sin",
+        "Damped sinusoid e^(−at) cos(omega t)"
+      ],
+      "note": "Complex exponentials are eigenfunctions of LTI systems.",
+      "equations": [
+        "e^{j\\omega t}=\\cos\\omega t+j\\sin\\omega t"
+      ],
+      "figure": "plot | Elementary signals | time (s) | amplitude | 0,5 | where(x>=0,1,0) ; unit step u(t) | 0.3*x ; ramp (scaled) | exp(-0.5*x)*cos(4*x) ; damped sinusoid"
+    },
+    {
+      "slide_number": 10,
+      "title": "System Properties",
+      "bullets": [
+        "Linearity: superposition holds",
+        "Time invariance: shifted input gives shifted output",
+        "Causality: output depends on present and past only",
+        "Stability (BIBO), memory, invertibility"
+      ],
+      "note": "LTI systems are the main focus of this course.",
+      "equations": [],
+      "figure": "chain | Linear > Time-invariant > Causal > BIBO stable > Memoryless / dynamic"
+    },
+    {
+      "slide_number": 11,
+      "title": "Testing Linearity and Time Invariance",
+      "bullets": [
+        "Linearity: T{a x1 + b x2} = a y1 + b y2",
+        "Time invariance: T{x(t − t0)} = y(t − t0)",
+        "y(t) = 2x(t) + 3 is not linear (offset)",
+        "y(t) = t x(t) is not time-invariant"
+      ],
+      "note": "Constant offsets break linearity.",
+      "equations": [
+        "T\\{ax_1+bx_2\\}=aT\\{x_1\\}+bT\\{x_2\\}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "BIBO Stability",
+      "bullets": [
+        "Every bounded input gives a bounded output",
+        "LTI: impulse response absolutely integrable",
+        "Integral of |h(t)| dt < infinity",
+        "Unstable systems grow without bound"
+      ],
+      "note": "Stability is the first requirement of any control system.",
+      "equations": [
+        "\\int_{-\\infty}^{\\infty}|h(t)|\\,dt<\\infty"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Signal Power",
+      "bullets": [
+        "x(t) = 5 cos(100 t) + 2",
+        "DC power = 4; sinusoid power = 25/2 = 12.5",
+        "Total average power = 16.5",
+        "RMS value = sqrt(16.5) ≈ 4.06"
+      ],
+      "note": "Powers of orthogonal components add.",
+      "equations": [
+        "P=2^2+\\frac{5^2}{2}=16.5,\\qquad x_{rms}=\\sqrt{16.5}\\approx4.06"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Sensor signals: continuous; MCU samples: discrete",
+        "Encoder pulses are discrete events",
+        "Step inputs test controller response",
+        "Impulse (hammer) tests identify structures"
+      ],
+      "note": "Test signals reveal system dynamics.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Continuous vs discrete, periodic, even/odd, energy/power",
+        "Shift, scale, reverse operations",
+        "Step, impulse, exponential signals; LTI properties",
+        "Q: Why is y(t) = 2x(t) + 3 not linear?"
+      ],
+      "note": "Next: LTI systems and convolution.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Oppenheim, A.V., Willsky, A.S., Nawab, S.H. Signals and Systems, 2nd Ed. Prentice Hall, 1997.",
+    "Lathi, B.P., Green, R.A. Linear Systems and Signals, 3rd Ed. Oxford University Press, 2018.",
+    "Haykin, S., Van Veen, B. Signals and Systems, 2nd Ed. Wiley, 2003.",
+    "Oppenheim, A.V., Schafer, R.W. Discrete-Time Signal Processing, 3rd Ed. Pearson, 2010."
+  ]
+}

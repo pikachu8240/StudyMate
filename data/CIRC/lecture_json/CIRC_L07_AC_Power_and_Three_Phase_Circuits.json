@@ -1,0 +1,226 @@
+{
+  "subject": "Electric Circuits",
+  "lecture_number": 7,
+  "lecture_title": "AC Power and Three-Phase Circuits",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Compute instantaneous, average, reactive and apparent power",
+        "Understand power factor and its correction",
+        "Analyze balanced three-phase systems",
+        "Apply to motors and industrial supplies"
+      ],
+      "note": "AC power drives almost all industrial machines.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Instantaneous and Average Power",
+      "bullets": [
+        "p(t) = v(t) i(t)",
+        "Average P = V_rms I_rms cos(theta)",
+        "theta = phase angle between V and I",
+        "Resistors absorb only real power"
+      ],
+      "note": "Power oscillates at twice the line frequency.",
+      "equations": [
+        "P=V_{rms}I_{rms}\\cos\\theta"
+      ],
+      "figure": "plot | Instantaneous power for an inductive load (θ = 60°) | ωt (deg) | normalized value | 0,720 | cos(x*pi/180) ; v | cos((x-60)*pi/180) ; i | cos(x*pi/180)*cos((x-60)*pi/180) ; p = v·i (average = 0.25)"
+    },
+    {
+      "slide_number": 3,
+      "title": "Effective (RMS) Values",
+      "bullets": [
+        "RMS gives equivalent DC heating",
+        "Sinusoid: V_rms = V_m / sqrt(2)",
+        "Square wave: V_rms = V_m",
+        "True RMS meters for distorted waveforms"
+      ],
+      "note": "Rated AC values are always RMS.",
+      "equations": [
+        "V_{rms}=\\sqrt{\\frac{1}{T}\\int_0^Tv^2\\,dt}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Complex Power",
+      "bullets": [
+        "S = V_rms I_rms* = P + jQ",
+        "Apparent power |S| in VA",
+        "Reactive power Q in var",
+        "Power triangle relates P, Q, S"
+      ],
+      "note": "Generators and transformers are rated in VA.",
+      "equations": [
+        "\\mathbf{S}=\\mathbf{V}_{rms}\\mathbf{I}_{rms}^*=P+jQ,\\qquad |S|=\\sqrt{P^2+Q^2}"
+      ],
+      "figure": "vectors | P:4,0 ; Q:0,3 ; S:4,3"
+    },
+    {
+      "slide_number": 5,
+      "title": "Power Factor",
+      "bullets": [
+        "pf = P / |S| = cos(theta)",
+        "Lagging pf: inductive loads (motors)",
+        "Leading pf: capacitive loads",
+        "Low pf increases current and losses"
+      ],
+      "note": "Utilities penalize low power factor.",
+      "equations": [
+        "pf=\\frac{P}{|S|}=\\cos\\theta"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Power Factor Correction",
+      "bullets": [
+        "Add capacitors in parallel with inductive loads",
+        "Required Q_C = P (tan theta_1 − tan theta_2)",
+        "C = Q_C / (omega V_rms^2)",
+        "Reduces line current and losses"
+      ],
+      "note": "Capacitor banks are common in factories.",
+      "equations": [
+        "Q_C=P(\\tan\\theta_1-\\tan\\theta_2),\\qquad C=\\frac{Q_C}{\\omega V_{rms}^2}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Maximum Average Power Transfer",
+      "bullets": [
+        "Load impedance Z_L = Z_Th* (conjugate match)",
+        "P_max = |V_Th|^2 / (8 R_Th) (peak phasor)",
+        "Used in RF and communication circuits",
+        "Not used in power distribution"
+      ],
+      "note": "Conjugate matching cancels reactance.",
+      "equations": [
+        "Z_L=Z_{Th}^*"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Three-Phase Systems",
+      "bullets": [
+        "Three voltages 120° apart",
+        "Balanced: equal magnitudes and loads",
+        "Constant total instantaneous power",
+        "More efficient transmission than single phase"
+      ],
+      "note": "Motors run smoothly on three-phase supplies.",
+      "equations": [],
+      "figure": "plot | Balanced three-phase voltages | ωt (deg) | voltage (p.u.) | 0,360 | sin(x*pi/180) ; phase a | sin((x-120)*pi/180) ; phase b | sin((x-240)*pi/180) ; phase c"
+    },
+    {
+      "slide_number": 9,
+      "title": "Wye and Delta Connections",
+      "bullets": [
+        "Wye: V_L = sqrt(3) V_ph, I_L = I_ph",
+        "Delta: V_L = V_ph, I_L = sqrt(3) I_ph",
+        "Neutral available in wye",
+        "400 V line = 230 V phase in wye systems"
+      ],
+      "note": "Star-delta starting reduces motor inrush current.",
+      "equations": [
+        "V_L=\\sqrt3\\,V_{ph}\\ (\\mathrm{Y}),\\qquad I_L=\\sqrt3\\,I_{ph}\\ (\\Delta)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Three-Phase Power",
+      "bullets": [
+        "P = sqrt(3) V_L I_L cos(theta)",
+        "Q = sqrt(3) V_L I_L sin(theta)",
+        "Per-phase analysis for balanced systems",
+        "Wattmeter methods (two-wattmeter)"
+      ],
+      "note": "Balanced systems reduce to one-phase equivalents.",
+      "equations": [
+        "P=\\sqrt3\\,V_LI_L\\cos\\theta"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Per-Phase Analysis",
+      "bullets": [
+        "Convert delta loads to equivalent wye",
+        "Analyze one phase with phase voltage",
+        "Multiply power by three",
+        "Unbalanced loads need full analysis"
+      ],
+      "note": "Per-phase method is standard in power engineering.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Electrical Safety",
+      "bullets": [
+        "Earthing and protective conductors",
+        "Residual current devices (RCD) detect leakage",
+        "Circuit breakers and fuses protect against overcurrent",
+        "Isolation and lockout before maintenance"
+      ],
+      "note": "Safety devices protect people and equipment.",
+      "equations": [],
+      "figure": "chain | Supply > Circuit breaker (overcurrent) > RCD (leakage) > Equipment with protective earth"
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Motor Power",
+      "bullets": [
+        "Three-phase motor: 400 V line, 10 A, pf = 0.85",
+        "P = sqrt(3) × 400 × 10 × 0.85 ≈ 5.89 kW",
+        "S = sqrt(3) × 400 × 10 ≈ 6.93 kVA",
+        "Q = sqrt(6.93^2 − 5.89^2) ≈ 3.65 kvar"
+      ],
+      "note": "Power factor correction would reduce the line current.",
+      "equations": [
+        "P=\\sqrt3(400)(10)(0.85)\\approx5.89\\ \\mathrm{kW},\\quad S\\approx6.93\\ \\mathrm{kVA}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Sizing supplies for motor drives",
+        "Power quality and harmonics from rectifiers",
+        "Three-phase servo and spindle drives",
+        "Energy monitoring in smart factories"
+      ],
+      "note": "Electrical power analysis supports machine integration.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "P = V_rms I_rms cos(theta); S = P + jQ",
+        "pf correction with parallel capacitors",
+        "Three-phase: P = sqrt(3) V_L I_L cos(theta)",
+        "Q: Why do utilities penalize low power factor?"
+      ],
+      "note": "Circuit analysis is the language of mechatronic electronics.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Alexander, C.K., Sadiku, M.N.O. Fundamentals of Electric Circuits, 7th Ed. McGraw-Hill, 2021.",
+    "Nilsson, J.W., Riedel, S.A. Electric Circuits, 11th Ed. Pearson, 2019.",
+    "Hayt, W.H., Kemmerly, J.E., Phillips, J.D., Durbin, S.M. Engineering Circuit Analysis, 9th Ed. McGraw-Hill, 2019."
+  ]
+}

@@ -1,0 +1,337 @@
+﻿passage_id,question
+L03S02,Exponential Fourier series uses only positive frequencies. ( ) True ( ) False ✔
+L07S14,Notch filters remove narrow frequency bands. ( ) True ✔ ( ) False
+L01S03,A digital signal is:
+L07S03,Radix-2 FFT needs N as a power of 2. ( ) True ✔ ( ) False
+L05S05,Initial value theorem uses s → infinity. ( ) True ✔ ( ) False
+L02S02,An LTI system is completely characterized by its:
+L02S10,First-order impulse response decays exponentially. ( ) True ✔ ( ) False
+L06S09,The z-transform of a^n u[n] is:
+L02S01,A memoryless LTI system has h(t) =
+L05S01,The Laplace transform of delta(t) is:
+L04S06,Rect and sinc are a Fourier pair. ( ) True ✔ ( ) False
+L03S06,Filtering a square wave can produce a near sine wave. ( ) True ✔ ( ) False
+L07S13,FFT is used for vibration fault diagnosis. ( ) True ✔ ( ) False
+L02S01,"x[n] = {1, 2, 3} convolved with h[n] = {1, 1} gives:"
+L05S01,L{u(t)} = 1/s. ( ) True ✔ ( ) False
+L01S15,A system is linear if it satisfies:
+L05S09,A pole at s = +2 gives a mode:
+L06S07,The left-half s-plane maps to:
+L03S01,Fourier series applies to periodic signals. ( ) True ✔ ( ) False
+L06S11,The left-half s-plane maps inside the unit circle. ( ) True ✔ ( ) False
+L02S09,Digital FIR filters in microcontrollers implement:
+L05S01,Laplace transform of t u(t) is:
+L02S09,Difference equations are easy to implement in code. ( ) True ✔ ( ) False
+L06S06,Sample-and-hold keeps input constant during conversion. ( ) True ✔ ( ) False
+L04S14,A 100 MHz bandwidth oscilloscope can resolve rise times down to about:
+L03S02,An odd periodic signal's Fourier series contains only:
+L05S02,s = sigma + j omega. ( ) True ✔ ( ) False
+L02S14,Correlation differs from convolution in that:
+L02S08,Initial conditions affect the zero-state response. ( ) True ( ) False ✔
+L06S04,Aliasing can be removed after sampling:
+L07S01,FIR filters are always:
+L03S11,An LTI system with periodic input produces output coefficients:
+L03S06,Square waves contain only odd harmonics. ( ) True ✔ ( ) False
+L03S14,Vibration harmonic analysis can reveal:
+L02S14,Cross-correlation measures:
+L04S01,The Fourier transform of delta(t) is:
+L02S04,Graphical convolution flips one signal. ( ) True ✔ ( ) False
+L04S11,PSD analyzes random signals. ( ) True ✔ ( ) False
+L03S08,Sharp edges imply narrow bandwidth. ( ) True ( ) False ✔
+L07S02,"With f_s = 1 kHz and N = 1024, bin spacing is about:"
+L03S03,The DC term a0 equals:
+L05S04,L{dx/dt} = s X(s) − x(0). ( ) True ✔ ( ) False
+L01S11,y = 2x + 3 is linear. ( ) True ( ) False ✔
+L06S02,Sampling at exactly 2 f_max is ideal in practice. ( ) True ( ) False ✔
+L05S07,Zero-state response depends on:
+L02S04,Two rectangular pulses convolve to a triangle. ( ) True ✔ ( ) False
+L07S13,Bearing fault diagnosis typically uses:
+L01S09,The ramp is the integral of the step. ( ) True ✔ ( ) False
+L05S01,The DC gain of H(s) = 10/(s + 5) is:
+L05S07,Zero-input response depends on initial conditions. ( ) True ✔ ( ) False
+L03S10,THD is defined as:
+L04S05,LTI systems change the frequency of sinusoids. ( ) True ( ) False ✔
+L06S02,Nyquist frequency equals f_s. ( ) True ( ) False ✔
+L07S10,Choosing between FIR and IIR depends on:
+L02S14,Autocorrelation reveals periodicity. ( ) True ✔ ( ) False
+L05S01,The Laplace transform converts ODEs to algebra. ( ) True ✔ ( ) False
+L02S07,An LTI system is causal if:
+L05S05,The initial value theorem is:
+L06S14,Decimation:
+L05S08,The order of a transfer function equals:
+L01S12,BIBO stable LTI systems have absolutely integrable h(t). ( ) True ✔ ( ) False
+L04S03,A narrower pulse in time has a spectrum that is:
+L04S12,A 4th-order Butterworth rolls off at 80 dB/decade. ( ) True ✔ ( ) False
+L06S07,A 12-bit ADC with 3.3 V full scale has step size about:
+L04S04,Fourier transform of cos(omega0 t) is impulses at ±omega0. ( ) True ✔ ( ) False
+L05S10,Poles farther to the left in the s-plane give:
+L03S01,A line spectrum shows:
+L06S01,The Nyquist theorem requires:
+L01S09,e^(j omega t) = cos(omega t) + j sin(omega t). ( ) True ✔ ( ) False
+L01S05,An even signal satisfies:
+L02S10,The impulse response of tau dy/dt + y = K x is:
+L06S04,Wagon-wheel effect is aliasing. ( ) True ✔ ( ) False
+L01S01,The even part of x(t) is:
+L07S04,The Hann window is defined as:
+L03S09,Doubling amplitude quadruples power. ( ) True ✔ ( ) False
+L07S01,FIR filters can have:
+L05S12,The final value theorem applies to unstable systems. ( ) True ( ) False ✔
+L03S08,PWM signals contain switching harmonics. ( ) True ✔ ( ) False
+L04S07,Convolution in time is multiplication in frequency. ( ) True ✔ ( ) False
+L06S02,z = e^(s T_s). ( ) True ✔ ( ) False
+L04S01,A sinusoid passing through an LTI system emerges with:
+L04S05,Linear phase filters:
+L01S08,The sifting property gives integral of x(t) delta(t − t0) dt =
+L07S06,IIR filters always have linear phase. ( ) True ( ) False ✔
+L05S12,Using the final value theorem on 1/(s(0.5s + 1)) gives:
+L07S05,Bin k corresponds to frequency:
+L01S08,The unit impulse has unit height. ( ) True ( ) False ✔
+L01S01,x(t − 3) is x(t) advanced by 3. ( ) True ( ) False ✔
+L05S09,An LTI system is stable if all poles are:
+L02S08,Initial conditions affect:
+L04S10,An ideal low-pass filter is non-causal because its impulse response is:
+L07S02,The bilinear transform:
+L07S07,Biquads improve numerical robustness of IIR filters. ( ) True ✔ ( ) False
+L04S01,The transform of e^(−at) u(t) (a > 0) is:
+L02S01,Convolving x(t) with u(t) gives:
+L01S06,The energy of a rectangular pulse of amplitude 2 and duration 3 s is:
+L06S07,Quantization step size for an N-bit ADC is:
+L05S04,Delay T multiplies the transform by e^(−sT). ( ) True ✔ ( ) False
+L06S14,Sigma-delta ADCs use oversampling. ( ) True ✔ ( ) False
+L02S02,The impulse response characterizes an LTI system. ( ) True ✔ ( ) False
+L03S02,Fourier series applies to:
+L01S09,cos(t) is:
+L05S04,The transform of dx/dt is:
+L07S01,IIR filters use:
+L06S08,Digital frequency Omega relates to analog frequency by:
+L07S07,Biquad sections are used to:
+L06S01,Aliasing can be fixed by digital filtering after sampling. ( ) True ( ) False ✔
+L05S11,Parallel transfer functions combine by:
+L07S08,Smaller alpha in the exponential filter gives:
+L05S10,Simple poles on the j omega axis are asymptotically stable. ( ) True ( ) False ✔
+L03S08,Harmonics are non-integer multiples of the fundamental. ( ) True ( ) False ✔
+L02S14,Ultrasonic range finders estimate echo delay using:
+L04S05,Compressing in time compresses the spectrum. ( ) True ( ) False ✔
+L07S04,Leakage occurs with non-integer periods in the record. ( ) True ✔ ( ) False
+L07S11,MAC instructions in DSP-capable MCUs compute:
+L02S10,Step response is related to impulse response by:
+L04S12,"At omega = 1/RC, the first-order low-pass has phase:"
+L01S13,x(t) = 5 cos(100 t) + 2 has average power:
+L02S01,FIR systems use feedback of past outputs. ( ) True ( ) False ✔
+L04S01,The Fourier transform of x(t) = e^(−2t) u(t) at omega = 0 equals:
+L06S06,The ZOH introduces an effective delay of about:
+L01S05,Any signal can be split into even and odd parts. ( ) True ✔ ( ) False
+L06S08,Discrete-time sinusoid frequencies are periodic in Omega with period:
+L02S07,Convolving a signal with delta(t) gives:
+L04S10,Practical filters approximate ideal filters with:
+L03S08,PWM signals contain harmonics at:
+L04S05,Linear phase filters distort waveform shape. ( ) True ( ) False ✔
+L07S13,Notch filters in servo loops suppress:
+L03S11,LTI systems scale each harmonic by H(j k omega0). ( ) True ✔ ( ) False
+L04S01,The Fourier transform exists in ordinary sense if the signal is:
+L05S06,Partial fractions help inverse transforms. ( ) True ✔ ( ) False
+L07S01,A risk of IIR filters is:
+L04S09,Bode plots display:
+L01S08,The derivative of the unit step is:
+L01S14,Step inputs are used to test controllers because they:
+L06S09,z^(−1) is a one-sample advance. ( ) True ( ) False ✔
+L06S14,Sigma-delta ADCs rely on:
+L05S06,Complex poles produce oscillatory responses. ( ) True ✔ ( ) False
+L05S06,(s + 3)/((s + 1)(s + 2)) in partial fractions is:
+L03S02,Parseval relates power to Fourier coefficients. ( ) True ✔ ( ) False
+L07S11,Circular buffers implement delay lines. ( ) True ✔ ( ) False
+L01S05,A signal satisfying x(t) = x(t + T) for all t is:
+L03S12,At a discontinuity the series converges to the midpoint. ( ) True ✔ ( ) False
+L06S01,y[n] = (x[n] + x[n−1])/2 has H(z) =
+L02S11,Mass-spring-damper systems are modeled by:
+L05S03,L{delta(t)} = 1. ( ) True ✔ ( ) False
+L07S04,Windowing functions such as Hann reduce:
+L03S07,Gibbs phenomenon is:
+L01S10,A memoryless system's output depends on:
+L05S08,The order of H(s) equals the denominator degree. ( ) True ✔ ( ) False
+L04S05,A time delay t0 multiplies the transform by:
+L07S05,Averaging spectra reduces noise. ( ) True ✔ ( ) False
+L07S08,"In the exponential filter, alpha equals:"
+L07S08,The exponential filter y[n] = alpha x[n] + (1 − alpha) y[n−1] is a:
+L03S03,a0 is the average value. ( ) True ✔ ( ) False
+L02S05,Convolution is commutative. ( ) True ✔ ( ) False
+L02S02,Total response = zero-input + zero-state response. ( ) True ✔ ( ) False
+L07S09,The bilinear transform preserves stability. ( ) True ✔ ( ) False
+L01S13,RMS value of that signal is about:
+L01S01,x(−t) represents:
+L06S09,The z-transform of a^n u[n] is z/(z − a). ( ) True ✔ ( ) False
+L06S04,Wagon-wheel effect in videos is an example of:
+L05S01,Laplace transform of cos(omega t) u(t) is:
+L06S05,Oversampling eases anti-aliasing filter design. ( ) True ✔ ( ) False
+L01S06,A rectangular pulse is an energy signal. ( ) True ✔ ( ) False
+L05S09,Zeros are the roots of:
+L06S08,The Nyquist frequency is:
+L03S06,Half-wave symmetry x(t + T/2) = −x(t) implies:
+L05S01,L{e^(−at)} = 1/(s − a). ( ) True ( ) False ✔
+L02S11,Second-order systems are characterized by:
+L05S09,Poles are roots of the numerator. ( ) True ( ) False ✔
+L01S04,A periodic sinusoid is a:
+L01S04,The sum of two periodic signals is periodic if:
+L05S01,Laplace transform of e^(−at) u(t) is:
+L06S09,The z-transform is defined as:
+L06S12,The DC gain of that filter H(1) is:
+L01S09,A damped sinusoid is:
+L03S13,The fundamental amplitude of a ±1 square wave is:
+L05S06,The complex variable s equals:
+L01S10,Time-invariant systems produce shifted outputs for shifted inputs. ( ) True ✔ ( ) False
+L04S13,A 4th-order Butterworth filter rolls off at:
+L04S05,A pure delay changes the spectrum's:
+L06S11,Stable discrete poles lie inside the unit circle. ( ) True ✔ ( ) False
+L01S14,Impulse hammer tests are used to:
+L03S06,Odd signals have a DC term. ( ) True ( ) False ✔
+L04S08,Multiplying x(t) by cos(omega_c t) shifts its spectrum to:
+L05S13,System identification from step tests estimates:
+L05S11,Feedback closed-loop transfer function is:
+L06S12,The moving average filter has a zero at z = −1. ( ) True ✔ ( ) False
+L06S03,A 9 Hz signal sampled at 10 Hz appears as:
+L01S08,The sifting property extracts x(t0). ( ) True ✔ ( ) False
+L04S08,Modulation shifts spectra. ( ) True ✔ ( ) False
+L07S15,Frequency resolution of an FFT is improved by:
+L04S09,Bode plots use linear frequency axes. ( ) True ( ) False ✔
+L02S01,Autocorrelation can reveal:
+L03S14,Power of a harmonic with amplitude A is:
+L07S04,Windowing reduces spectral leakage. ( ) True ✔ ( ) False
+L07S03,The DFT of N samples produces:
+L03S12,Increasing the number of harmonics near a discontinuity:
+L03S02,Harmonic frequencies are:
+L03S14,Harmonic analysis can detect motor faults. ( ) True ✔ ( ) False
+L04S01,Parseval's relation for the Fourier transform states:
+L05S08,Series transfer functions combine by:
+L05S08,A transfer function is defined with:
+L06S06,A zero-order hold:
+L02S01,The output of an LTI system to an input that is a sum of signals is:
+L01S13,The average power of A cos(omega t) is A^2. ( ) True ( ) False ✔
+L02S01,Convolution output is generally:
+L02S01,The total response of an LTI differential system equals:
+L01S01,x(2t) represents:
+L03S07,Even signals contain only sine terms. ( ) True ( ) False ✔
+L01S06,Periodic signals are power signals. ( ) True ✔ ( ) False
+L02S12,Convolution of lengths 4 and 4 gives length 8. ( ) True ( ) False ✔
+L05S14,Each pole contributes to the Bode magnitude a slope of:
+L03S12,Dirichlet conditions ensure:
+L01S13,Average power of A cos(omega t) is:
+L01S04,Fundamental frequency is related to the period by:
+L01S01,y(t) = t x(t) is:
+L02S10,The step response is the integral of the impulse response. ( ) True ✔ ( ) False
+L04S01,The Fourier transform of a constant 1 is:
+L07S11,CMSIS-DSP is:
+L02S10,The step response of that system is:
+L02S01,Memoryless LTI systems have h(t) = K delta(t). ( ) True ✔ ( ) False
+L01S07,Time reversal mirrors the signal about t = 0. ( ) True ✔ ( ) False
+L07S02,DFT bin spacing is:
+L04S03,The first zero of a pulse's sinc spectrum (width tau) is at:
+L04S09,A system with frequency response H(omega) = 2 e^(−j 3 omega) is:
+L06S14,Oversampling by a factor of 4 improves SNR by about:
+L04S12,"For RC = 1 ms, the first-order low-pass at omega = 10^4 rad/s has gain about:"
+L01S12,An LTI system is BIBO stable if:
+L07S07,IIR filters are often designed from analog prototypes such as:
+L04S05,Real signals have even magnitude spectra. ( ) True ✔ ( ) False
+L04S01,The Fourier transform of delta(t) is 1. ( ) True ✔ ( ) False
+L03S02,"For a periodic signal with period 20 ms, the fundamental is:"
+L04S09,Frequency response is commonly measured using:
+L02S01,Discrete stable LTI systems have absolutely summable h[n]. ( ) True ✔ ( ) False
+L05S11,Series blocks multiply. ( ) True ✔ ( ) False
+L04S02,The transform of e^(−at) u(t) is 1/(a + j omega). ( ) True ✔ ( ) False
+L03S04,Orthogonality makes coefficients independent. ( ) True ✔ ( ) False
+L06S09,The z-transform is the discrete counterpart of the Laplace transform. ( ) True ✔ ( ) False
+L01S05,sin(t) is:
+L02S09,A difference equation with only input terms (no output feedback) describes:
+L01S03,Embedded controllers process discrete-time signals. ( ) True ✔ ( ) False
+L01S09,The unit ramp is:
+L01S14,Causal systems depend on future inputs. ( ) True ( ) False ✔
+L06S07,Each extra ADC bit adds about 6 dB SNR. ( ) True ✔ ( ) False
+L07S09,The bilinear (Tustin) transform maps s to:
+L07S06,FIR filters need fewer coefficients than IIR for sharp cutoffs. ( ) True ( ) False ✔
+L07S05,The FFT reduces computation from N^2 to:
+L07S12,A 50 Hz component with Δf ≈ 0.98 Hz appears near bin:
+L07S01,IIR filters use feedback. ( ) True ✔ ( ) False
+L06S07,A 10-bit ADC has ideal SNR about:
+L03S02,The Fourier series represents a periodic signal as:
+L05S03,Substituting s = j omega in H(s) gives:
+L07S11,Fixed-point filters need scaling. ( ) True ✔ ( ) False
+L01S04,The sum of any two periodic signals is periodic. ( ) True ( ) False ✔
+L07S11,Circular buffers are used in filter implementations to:
+L06S03,A 9 Hz signal sampled at 10 Hz appears as 9 Hz. ( ) True ( ) False ✔
+L01S14,Impulse tests identify system dynamics. ( ) True ✔ ( ) False
+L06S11,The z-transform plays the same role for discrete systems as:
+L01S09,Complex exponentials are important because for LTI systems they are:
+L05S04,A time delay T corresponds to multiplication by:
+L06S06,Sample-and-hold circuits:
+L03S13,The 3rd harmonic of 50 Hz is 150 Hz. ( ) True ✔ ( ) False
+L01S03,Discrete-time signals are defined only at integers. ( ) True ✔ ( ) False
+L05S10,Poles farther left decay more slowly. ( ) True ( ) False ✔
+L05S12,The final value theorem applies only if:
+L05S03,H(j omega) gives the frequency response. ( ) True ✔ ( ) False
+L02S05,Cascaded LTI systems can be reordered. ( ) True ✔ ( ) False
+L07S04,Windows trade reduced leakage for:
+L06S06,ZOH adds delay. ( ) True ✔ ( ) False
+L05S10,Right-half-plane poles cause instability. ( ) True ✔ ( ) False
+L04S14,Compressing a signal in time:
+L02S08,An RC circuit is described by:
+L07S05,"For real signals, unique FFT bins extend up to:"
+L04S05,Time delay changes only phase. ( ) True ✔ ( ) False
+L02S01,"For stability, a discrete LTI system needs:"
+L06S04,Sampling a 1 kHz sine at 1.5 kHz produces an alias at:
+L06S11,The s-to-z mapping is:
+L02S13,2D convolution is fundamental in:
+L04S13,LVDT signal recovery uses:
+L04S08,LVDTs use modulation and demodulation. ( ) True ✔ ( ) False
+L06S13,Control loop sampling rate is chosen based on:
+L05S13,Step tests help identify system models. ( ) True ✔ ( ) False
+L02S07,Convolving with delta(t − t0):
+L01S12,BIBO stability means:
+L03S02,An even periodic signal's Fourier series contains only:
+L03S05,The exponential series uses:
+L02S05,"Convolution is commutative, meaning:"
+L07S05,One-sided amplitude from an FFT bin is:
+L05S12,RC dy/dt + y = x with RC = 0.5 and step input gives y(t):
+L01S03,A discrete-time signal is defined:
+L03S08,Signals with sharp edges have:
+L07S02,Longer records give finer frequency resolution. ( ) True ✔ ( ) False
+L03S06,The fundamental of a ±1 square wave is 4/pi. ( ) True ✔ ( ) False
+L03S09,Parseval's theorem relates average power to:
+L06S07,Quantization noise power is:
+L03S09,Doubling a signal's amplitude multiplies its power by:
+L05S02,The unilateral Laplace transform is:
+L07S05,Unique FFT bins for real signals extend to N. ( ) True ( ) False ✔
+L02S09,A moving average y[n] = (x[n] + x[n−1])/2 is a:
+L06S03,Practical control systems often sample at:
+L03S10,THD of a square wave is about:
+L04S09,Frequency response H(omega) is:
+L04S14,Rise time of a first-order system is approximately:
+L04S07,Convolution in time corresponds to:
+L03S01,Exponential Fourier coefficients are:
+L03S06,Triangle wave harmonic amplitudes decrease as:
+L06S07,Ideal SNR of an N-bit ADC is about:
+L03S04,Coefficients a_k use multiplication by:
+L07S10,FFT computation is O(N^2). ( ) True ( ) False ✔
+L07S06,"Compared with FIR, IIR filters achieve sharp responses with:"
+L01S01,"When applying x(2t − 4), the pulse originally at [0,1] moves to:"
+L06S01,Anti-aliasing filters are placed:
+L05S08,Transfer functions assume zero initial conditions. ( ) True ✔ ( ) False
+L03S13,Filtering a square wave with a low-pass filter tuned below the third harmonic yields:
+L01S08,The unit step u(t) equals 1 for:
+L03S10,THD of a square wave is about 48%. ( ) True ✔ ( ) False
+L02S01,Continuous convolution is:
+L02S01,Convolution of two equal rectangular pulses gives:
+L06S14,Oversampling helps by:
+L03S06,Triangle wave harmonics decay as 1/k^2. ( ) True ✔ ( ) False
+L02S07,x * delta = x. ( ) True ✔ ( ) False
+L06S02,Sampling frequency is:
+L04S02,Windowing in time convolves spectra. ( ) True ✔ ( ) False
+L04S14,Multiplying a signal by a window in time:
+L07S02,DFT bin spacing is f_s/N. ( ) True ✔ ( ) False
+L02S13,CNNs rely on convolution. ( ) True ✔ ( ) False
+L07S04,Spectral leakage occurs when:
+L04S01,Parseval's theorem holds for the Fourier transform. ( ) True ✔ ( ) False
+L03S02,Fourier series coefficients are computed over one period. ( ) True ✔ ( ) False
+L04S03,The Fourier transform of a rectangular pulse is a:
+L02S01,LTI systems can create new frequencies. ( ) True ( ) False ✔
+L04S14,Rise time ≈ 0.35 / f_3dB. ( ) True ✔ ( ) False
+L04S10,Ideal low-pass filters are causal. ( ) True ( ) False ✔
+L02S14,Correlation and convolution are identical operations. ( ) True ( ) False ✔

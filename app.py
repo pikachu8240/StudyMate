@@ -888,7 +888,19 @@ def ask_photo():
     visit("ask_photo")
     if user_key():
         uploads.save(user_key(), "photo_question", data, f.filename, note=text)
-    return jsonify(ok=True, text=text)
+    hint = None
+    try:                                                         # image model: which course / lecture is this picture from?
+        from core import photorouter
+        g_ = photorouter.guess(text, set(student_course_list() or [c["code"] for c in visible_courses()]))
+        if g_ and g_["p_course"] >= 0.5:
+            c = next((c for c in visible_courses() if c["code"] == g_["course"]), None)
+            title = (c["name_ar"] or c["name_en"]) if c and lang() == "ar" else (c["name_en"] if c else g_["course"])
+            hint = {"text": tr("ph_guess", lang(), c=title, l=g_["lecture"], p=round(100 * g_["p_course"])),
+                    "switch": url_for("choose_course", code=g_["course"]) if g_["course"] != course_code() else None,
+                    "switch_label": tr("ph_switch", lang(), c=title)}
+    except Exception as e:                                       # noqa: BLE001
+        print("photo router:", e)
+    return jsonify(ok=True, text=text, hint=hint)
 
 
 @app.route("/slide-image/<pid>.png")
@@ -1202,7 +1214,11 @@ def evaluation():
         import pandas as pd
         txt = pd.read_csv(P.passages)["text"].astype(str)
         slides, short = len(txt), int((txt.str.len() < nbresults.SHORT_SLIDE).sum())
-    return render_template("evaluation.html", r=report, rep_url=P.reports_url, ae=ae, nb=nb,
+    tm_path = P.reports / "training_metrics.json"
+    tm = json.loads(tm_path.read_text(encoding="utf-8")) if tm_path.exists() else None
+    im_path = config.REPORTS_DIR / "image_model" / "metrics.json"
+    img = json.loads(im_path.read_text(encoding="utf-8")) if im_path.exists() else None
+    return render_template("evaluation.html", r=report, rep_url=P.reports_url, ae=ae, nb=nb, tm=tm, img=img,
                            advice=nbresults.advise(ae, nb, short, slides), colab={k: nbresults.colab_url(k) for k in nbresults.NOTEBOOKS}, colab_token=nbresults.token(),
                            auto=not any(c["full"] for c in config.list_courses() if c["code"] == course_code()))
 
@@ -1403,9 +1419,27 @@ def visitors_page():
         if r.get("who") and r["who"] not in names:
             p = person(r["who"])
             names[r["who"]] = (p["name"], p["role"]) if p else (r["who"], "")
-    recent = [r for r in s["recent"] if not q or q in (r["ip"] + " " + names.get(r.get("who"), ("", ""))[0] + " " + r["country"] + " " + r["net"] + " " + r["os"] + " " + r["br"]).lower()][:120]
-    return render_template("visitors.html", s=s, recent=recent, names=names, period=period if days or period == "all" else "7", q=q,
+    recent = [r for r in s["recent"] if not q or q in (r["ip"] + " " + names.get(r.get("who"), ("", ""))[0] + " " + r["country"] + " " + r["net"] + " " + r["os"] + " " + r["br"]).lower()]
+    per = 10                                                       # ten visits a page, numbered pages under the table
+    pages = max(1, (len(recent) + per - 1) // per)
+    pg = request.args.get("pg", "1")
+    pg = min(pages, max(1, int(pg))) if pg.isdigit() else 1
+    tpl = "visitors_recent.html" if request.args.get("part") == "recent" else "visitors.html"
+    return render_template(tpl, s=s, recent=recent[(pg - 1) * per: pg * per], total_recent=len(recent), pg=pg, pages=pages,
+                           page_list=_page_list(pg, pages), names=names, period=period if days or period == "all" else "7", q=q,
                            old_total=len(read_sheet("Visits")))
+
+
+def _page_list(pg, pages, near=2):
+    """Page numbers to show: 1 … pg-2..pg+2 … last (None = the dots)."""
+    keep = sorted({1, pages, *range(max(1, pg - near), min(pages, pg + near) + 1)})
+    out, prev = [], 0
+    for n in keep:
+        if n - prev > 1:
+            out.append(None)
+        out.append(n)
+        prev = n
+    return out
 
 
 # ------------------------------------------------------------------ audit log (main admin)
@@ -3274,7 +3308,61 @@ def assistant_api():
     except Exception:
         pass
     assistant.remember(user_key(), {"who": "me", "text": q}, {"who": "bot", "text": r["answer"], "actions": actions})
+    try:
+        assistant.archive(user_key(), q, r["answer"], r["intent"], r["matched"], page=(request.get_json(silent=True) or {}).get("page", "")[:120],
+                          lang=lang(), role="staff" if staff else "student")
+    except Exception:                                              # noqa: BLE001 - the record must never break the answer
+        pass
     return jsonify(ok=True, answer=r["answer"], actions=actions)
+
+
+# ------------------------------------------------------------------ Rafiq conversations (main admin)
+@app.route("/rafiq-log")
+@lecturer_required
+def rafiq_log():
+    """Every person's conversations with Rafiq: who asks what, what Rafiq did not understand, the most asked requests."""
+    if not is_main():
+        flash_t("master_only")
+        return redirect(url_for("staff_home"))
+    from core import assistant
+    import datetime as _d
+    people = assistant.archive_people()
+    def who_of(stem):
+        key = stem.replace("_", ":", 1)
+        p = person(key)
+        return (p["name"], p["role"]) if p else (key, "")
+    for r in people:
+        r["name"], r["role"] = who_of(r["file"])
+        r["when"] = _d.datetime.fromtimestamp(r["last"]).strftime("%Y-%m-%d %H:%M")
+    sel = request.args.get("u", "")
+    conv = assistant.archive_of(sel) if sel else []
+    for m in conv:
+        m["when"] = _d.datetime.fromtimestamp(m["t"]).strftime("%m-%d %H:%M")
+    allrows = assistant.archive_all()
+    intents = Counter(r["intent"] for r in allrows).most_common(12)
+    missed = [dict(r, when=_d.datetime.fromtimestamp(r["t"]).strftime("%m-%d %H:%M"), name=who_of(r["who"])[0]) for r in allrows if not r["matched"]][-30:][::-1]
+    q = request.args.get("q", "").strip().lower()
+    if q:
+        people = [r for r in people if q in (r["name"] + " " + r["last_q"]).lower()]
+    return render_template("rafiq_log.html", people=people, sel=sel, conv=conv, sel_name=who_of(sel)[0] if sel else "",
+                           intents=intents, missed=missed, total=len(allrows), unmatched=sum(not r["matched"] for r in allrows), q=q,
+                           users=len(assistant.archive_people()))
+
+
+@app.route("/rafiq-log.xlsx")
+@lecturer_required
+def rafiq_log_xlsx():
+    if not is_main():
+        abort(403)
+    from core import assistant
+    import datetime as _d, io as _io
+    rows = [{"time": _d.datetime.fromtimestamp(r["t"]).strftime("%Y-%m-%d %H:%M"), "person": (person(r["who"].replace("_", ":", 1)) or {}).get("name", r["who"]),
+             "role": r.get("role", ""), "message": r["q"], "Rafiq answer": r["a"], "request": r["intent"], "understood": "yes" if r["matched"] else "no",
+             "page": r.get("page", ""), "language": r.get("lang", "")} for r in assistant.archive_all()]
+    buf = _io.BytesIO()
+    pd.DataFrame(rows or [{"time": ""}]).to_excel(buf, index=False)
+    buf.seek(0)
+    return send_file(buf, as_attachment=True, download_name="rafiq_conversations.xlsx")
 
 
 @app.route("/assistant/history")

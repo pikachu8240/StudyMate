@@ -3,7 +3,7 @@
  "train_questions": 336,
  "test_questions": 84,
  "slides": 105,
- "slide_texts_added_to_training": 105,
+ "slide_texts_added_to_training": 630,
  "topics": {
   "lec1": "Introduction to Robotics and Robot Anatomy",
   "lec2": "Spatial Descriptions and Transformations",
@@ -15,12 +15,12 @@
  },
  "classifier": {
   "nb": {
-   "accuracy": 0.7976,
-   "macro_f1": 0.7911,
-   "macro_precision": 0.7908,
-   "macro_recall": 0.7976,
-   "cv5_accuracy": 0.7071,
-   "cv5_std": 0.0551,
+   "accuracy": 0.7738,
+   "macro_f1": 0.7666,
+   "macro_precision": 0.7782,
+   "macro_recall": 0.7738,
+   "cv5_accuracy": 0.7977,
+   "cv5_std": 0.0357,
    "per_topic": {
     "lec1": {
      "precision": 0.556,
@@ -29,9 +29,9 @@
      "n": 12
     },
     "lec2": {
-     "precision": 0.923,
+     "precision": 0.857,
      "recall": 1.0,
-     "f1": 0.96,
+     "f1": 0.923,
      "n": 12
     },
     "lec3": {
@@ -47,15 +47,15 @@
      "n": 12
     },
     "lec5": {
-     "precision": 0.909,
-     "recall": 0.833,
-     "f1": 0.87,
+     "precision": 1.0,
+     "recall": 0.667,
+     "f1": 0.8,
      "n": 12
     },
     "lec6": {
-     "precision": 0.846,
+     "precision": 0.733,
      "recall": 0.917,
-     "f1": 0.88,
+     "f1": 0.815,
      "n": 12
     },
     "lec7": {
@@ -70,8 +70,8 @@
      5,
      0,
      2,
-     1,
-     1,
+     2,
+     0,
      0,
      3
     ],
@@ -104,11 +104,11 @@
     ],
     [
      0,
+     1,
      0,
      0,
-     0,
-     10,
-     2,
+     8,
+     3,
      0
     ],
     [
@@ -124,9 +124,9 @@
      1,
      0,
      0,
+     0,
+     0,
      1,
-     0,
-     0,
      10
     ]
    ],
@@ -139,7 +139,7 @@
     {
      "question": "Artificial potential field methods may suffer from:",
      "true": "lec7",
-     "pred": "lec4"
+     "pred": "lec6"
     },
     {
      "question": "Back-drivability refers to:",
@@ -147,9 +147,19 @@
      "pred": "lec1"
     },
     {
+     "question": "Compliance control allows a robot to:",
+     "true": "lec5",
+     "pred": "lec6"
+    },
+    {
      "question": "The IFR is:",
      "true": "lec1",
      "pred": "lec3"
+    },
+    {
+     "question": "Singular value decomposition of J gives:",
+     "true": "lec5",
+     "pred": "lec2"
     },
     {
      "question": "Offline programming of robots means:",
@@ -195,43 +205,33 @@
      "question": "The IK wrist center for a spherical wrist is p_w = :",
      "true": "lec4",
      "pred": "lec3"
-    },
-    {
-     "question": "Mobile robots cannot be combined with manipulator arms. ( ) True ( ) False ✔",
-     "true": "lec1",
-     "pred": "lec7"
-    },
-    {
-     "question": "When θ5 = 0 in a spherical wrist:",
-     "true": "lec4",
-     "pred": "lec3"
     }
    ]
   },
   "logreg": {
-   "accuracy": 0.8095,
-   "macro_f1": 0.8057,
-   "macro_precision": 0.8152,
-   "macro_recall": 0.8095,
-   "cv5_accuracy": 0.7476,
-   "cv5_std": 0.0422,
+   "accuracy": 0.7857,
+   "macro_f1": 0.79,
+   "macro_precision": 0.8013,
+   "macro_recall": 0.7857,
+   "cv5_accuracy": 0.8097,
+   "cv5_std": 0.0385,
    "per_topic": {
     "lec1": {
-     "precision": 0.667,
-     "recall": 0.5,
-     "f1": 0.571,
+     "precision": 0.5,
+     "recall": 0.583,
+     "f1": 0.538,
      "n": 12
     },
     "lec2": {
-     "precision": 0.917,
-     "recall": 0.917,
-     "f1": 0.917,
+     "precision": 0.909,
+     "recall": 0.833,
+     "f1": 0.87,
      "n": 12
     },
     "lec3": {
-     "precision": 0.733,
-     "recall": 0.917,
-     "f1": 0.815,
+     "precision": 0.714,
+     "recall": 0.833,
+     "f1": 0.769,
      "n": 12
     },
     "lec4": {
@@ -247,54 +247,54 @@
      "n": 12
     },
     "lec6": {
-     "precision": 0.923,
-     "recall": 1.0,
-     "f1": 0.96,
+     "precision": 0.917,
+     "recall": 0.917,
+     "f1": 0.917,
      "n": 12
     },
     "lec7": {
-     "precision": 0.667,
+     "precision": 0.769,
      "recall": 0.833,
-     "f1": 0.741,
+     "f1": 0.8,
      "n": 12
     }
    },
    "confusion": [
     [
-     6,
+     7,
      0,
      2,
      0,
      0,
      0,
-     4
+     3
     ],
     [
      0,
-     11,
-     0,
+     10,
+     1,
      0,
      1,
      0,
      0
     ],
     [
-     0,
      1,
-     11,
+     1,
+     10,
      0,
      0,
      0,
      0
     ],
     [
-     0,
-     0,
      2,
+     0,
+     1,
      9,
      0,
      0,
-     1
+     0
     ],
     [
      2,
@@ -306,12 +306,12 @@
      0
     ],
     [
+     1,
      0,
      0,
      0,
      0,
-     0,
-     12,
+     11,
      0
     ],
     [
@@ -328,12 +328,22 @@
     {
      "question": "Damping in DLS reduces accuracy slightly in exchange for stability. ( ) True ✔ ( ) False",
      "true": "lec4",
-     "pred": "lec7"
+     "pred": "lec1"
+    },
+    {
+     "question": "The transform from frame A to frame C can be found by chaining A→B and B→C transforms. ( ) True ✔ ( ) False",
+     "true": "lec2",
+     "pred": "lec3"
     },
     {
      "question": "Artificial potential field methods may suffer from:",
      "true": "lec7",
      "pred": "lec4"
+    },
+    {
+     "question": "Back-drivability refers to:",
+     "true": "lec6",
+     "pred": "lec1"
     },
     {
      "question": "Compliance control allows a robot to:",
@@ -343,7 +353,7 @@
     {
      "question": "Null-space motion changes the arm configuration without moving the end-effector. ( ) True ✔ ( ) False",
      "true": "lec4",
-     "pred": "lec3"
+     "pred": "lec1"
     },
     {
      "question": "The IFR is:",
@@ -359,6 +369,11 @@
      "question": "Screw axes in PoE are expressed in:",
      "true": "lec3",
      "pred": "lec2"
+    },
+    {
+     "question": "Forward kinematics of a parallel robot (e.g., Stewart platform) is generally:",
+     "true": "lec3",
+     "pred": "lec1"
     },
     {
      "question": "Robot programming can be done by teaching, offline programming or lead-through. ( ) True ✔ ( ) False",
@@ -384,19 +399,198 @@
      "question": "Light curtains are used to detect a person entering a robot cell. ( ) True ✔ ( ) False",
      "true": "lec7",
      "pred": "lec1"
+    }
+   ]
+  },
+  "ens": {
+   "accuracy": 0.7738,
+   "macro_f1": 0.7666,
+   "macro_precision": 0.7782,
+   "macro_recall": 0.7738,
+   "cv5_accuracy": 0.8065,
+   "cv5_std": 0.0341,
+   "per_topic": {
+    "lec1": {
+     "precision": 0.556,
+     "recall": 0.417,
+     "f1": 0.476,
+     "n": 12
     },
+    "lec2": {
+     "precision": 0.857,
+     "recall": 1.0,
+     "f1": 0.923,
+     "n": 12
+    },
+    "lec3": {
+     "precision": 0.714,
+     "recall": 0.833,
+     "f1": 0.769,
+     "n": 12
+    },
+    "lec4": {
+     "precision": 0.818,
+     "recall": 0.75,
+     "f1": 0.783,
+     "n": 12
+    },
+    "lec5": {
+     "precision": 1.0,
+     "recall": 0.667,
+     "f1": 0.8,
+     "n": 12
+    },
+    "lec6": {
+     "precision": 0.733,
+     "recall": 0.917,
+     "f1": 0.815,
+     "n": 12
+    },
+    "lec7": {
+     "precision": 0.769,
+     "recall": 0.833,
+     "f1": 0.8,
+     "n": 12
+    }
+   },
+   "confusion": [
+    [
+     5,
+     0,
+     2,
+     2,
+     0,
+     0,
+     3
+    ],
+    [
+     0,
+     12,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     10,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     2,
+     9,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     8,
+     3,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     11,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     10
+    ]
+   ],
+   "errors": [
     {
-     "question": "Force/torque sensors cannot be used for robot assembly tasks. ( ) True ( ) False ✔",
-     "true": "lec5",
+     "question": "Damping in DLS reduces accuracy slightly in exchange for stability. ( ) True ✔ ( ) False",
+     "true": "lec4",
      "pred": "lec1"
     },
     {
-     "question": "Mobile robots cannot be combined with manipulator arms. ( ) True ( ) False ✔",
+     "question": "Artificial potential field methods may suffer from:",
+     "true": "lec7",
+     "pred": "lec6"
+    },
+    {
+     "question": "Back-drivability refers to:",
+     "true": "lec6",
+     "pred": "lec1"
+    },
+    {
+     "question": "Compliance control allows a robot to:",
+     "true": "lec5",
+     "pred": "lec6"
+    },
+    {
+     "question": "The IFR is:",
+     "true": "lec1",
+     "pred": "lec3"
+    },
+    {
+     "question": "Singular value decomposition of J gives:",
+     "true": "lec5",
+     "pred": "lec2"
+    },
+    {
+     "question": "Offline programming of robots means:",
      "true": "lec1",
      "pred": "lec7"
     },
     {
-     "question": "When θ5 = 0 in a spherical wrist:",
+     "question": "Screw axes in PoE are expressed in:",
+     "true": "lec3",
+     "pred": "lec2"
+    },
+    {
+     "question": "Forward kinematics of a parallel robot (e.g., Stewart platform) is generally:",
+     "true": "lec3",
+     "pred": "lec1"
+    },
+    {
+     "question": "Robot programming can be done by teaching, offline programming or lead-through. ( ) True ✔ ( ) False",
+     "true": "lec1",
+     "pred": "lec7"
+    },
+    {
+     "question": "Hybrid force/position control uses a selection matrix to:",
+     "true": "lec5",
+     "pred": "lec6"
+    },
+    {
+     "question": "A six-axis articulated robot typically has six revolute joints. ( ) True ✔ ( ) False",
+     "true": "lec1",
+     "pred": "lec3"
+    },
+    {
+     "question": "Light curtains are used to detect a person entering a robot cell. ( ) True ✔ ( ) False",
+     "true": "lec7",
+     "pred": "lec1"
+    },
+    {
+     "question": "Force/torque sensors cannot be used for robot assembly tasks. ( ) True ( ) False ✔",
+     "true": "lec5",
+     "pred": "lec6"
+    },
+    {
+     "question": "The IK wrist center for a spherical wrist is p_w = :",
      "true": "lec4",
      "pred": "lec3"
     }
@@ -406,16 +600,16 @@
  "best_model": "logreg",
  "search": {
   "questions": 420,
-  "lecture_top1": 0.5976,
-  "lecture_top3": 0.7214,
-  "refused_course_questions": 93,
+  "lecture_top1": 0.9333,
+  "lecture_top3": 0.9714,
+  "refused_course_questions": 7,
   "test_questions": 84,
-  "test_top1": 0.5595,
-  "test_top3": 0.7024,
-  "test_refused": 20,
+  "test_top1": 0.7143,
+  "test_top3": 0.8571,
+  "test_refused": 7,
   "threshold": {
-   "similarity": 0.15,
-   "coverage": 0.3,
+   "similarity": 0.02,
+   "coverage": 0.7,
    "tuned_on": "336 training questions + 20 off-topic"
   },
   "offtopic_total": 20,

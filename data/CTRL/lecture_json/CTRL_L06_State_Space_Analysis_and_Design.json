@@ -1,0 +1,224 @@
+{
+  "subject": "Control Systems Engineering",
+  "lecture_number": 6,
+  "lecture_title": "State-Space Analysis and Design",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Represent systems in state-space form",
+        "Analyze stability, controllability and observability",
+        "Design state feedback by pole placement",
+        "Design observers and introduce LQR"
+      ],
+      "note": "State-space methods handle multivariable systems and are the basis of modern control.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "State-Space Representation",
+      "bullets": [
+        "x' = A x + B u",
+        "y=Cx+Du",
+        "x: state vector, u: inputs, y: outputs",
+        "Same framework for single and multiple inputs and outputs"
+      ],
+      "note": "MIT 16.30 focuses on state-space design and analysis.",
+      "equations": [
+        "\\dot{\\mathbf{x}}=A\\mathbf{x}+B\\mathbf{u},\\qquad \\mathbf{y}=C\\mathbf{x}+D\\mathbf{u}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "From Differential Equations to State Space",
+      "bullets": [
+        "Choose states as energy-storing variables (positions, velocities, currents)",
+        "Example mass-spring-damper: x1 = position, x2 = velocity",
+        "A = [0 1; -k/m -c/m], B = [0; 1/m]",
+        "State choice is not unique; similarity transforms relate realizations"
+      ],
+      "note": "Physical states make models easier to interpret and to measure.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Relation to Transfer Functions",
+      "bullets": [
+        "G(s) = C (s I - A)^-1 B + D",
+        "Poles of G(s) are eigenvalues of A (unless cancelled)",
+        "Canonical forms: controllable and observable canonical forms",
+        "Minimal realization has no uncontrollable or unobservable modes"
+      ],
+      "note": "Software converts between ss and tf, but cancellations can hide unstable modes.",
+      "equations": [
+        "G(s)=C(sI-A)^{-1}B+D"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Solution of State Equations",
+      "bullets": [
+        "x(t) = e^(At) x(0) + integral of e^(A(t - tau)) B u(tau) dtau",
+        "e^(At) is the state transition matrix",
+        "Stability: all eigenvalues of A have negative real parts",
+        "Modal decomposition using eigenvectors"
+      ],
+      "note": "Eigenvalues determine the speed and oscillation of each mode.",
+      "equations": [
+        "\\mathbf{x}(t)=e^{At}\\mathbf{x}(0)+\\int_0^te^{A(t-\\tau)}B\\mathbf{u}(\\tau)\\,d\\tau"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Controllability",
+      "bullets": [
+        "System controllable if any state can be reached with suitable input",
+        "Controllability matrix: Wc = [B AB A^2B ... A^(n-1)B]",
+        "Controllable if rank(Wc) = n",
+        "Required for arbitrary pole placement by state feedback"
+      ],
+      "note": "Uncontrollable stable modes are acceptable; uncontrollable unstable modes are not.",
+      "equations": [
+        "\\mathcal{C}=[B\\ \\ AB\\ \\ A^2B\\ \\cdots\\ A^{n-1}B],\\quad \\mathrm{rank}\\,\\mathcal{C}=n"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Observability",
+      "bullets": [
+        "System observable if initial state can be determined from output measurements",
+        "Observability matrix: Wo = [C; CA; ...; CA^(n-1)]",
+        "Observable if rank(Wo) = n",
+        "Duality: (A, C) observable iff (A^T, C^T) controllable"
+      ],
+      "note": "Observability is required to estimate all states with an observer.",
+      "equations": [
+        "\\mathcal{O}=[C;\\ CA;\\ \\cdots;\\ CA^{n-1}],\\quad \\mathrm{rank}\\,\\mathcal{O}=n"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "State Feedback and Pole Placement",
+      "bullets": [
+        "Control law: u = -K x + N r",
+        "Closed-loop dynamics: x' = (A - B K) x + B N r",
+        "Choose K to place eigenvalues of A - BK at desired locations",
+        "Ackermann's formula for single-input systems"
+      ],
+      "note": "Desired pole locations come from time-domain specifications such as zeta and wn.",
+      "equations": [
+        "\\mathbf{u}=-K\\mathbf{x},\\qquad \\det(sI-A+BK)=\\alpha_d(s)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Reference Tracking",
+      "bullets": [
+        "Scale N chosen for unit DC gain",
+        "Integral action by augmenting state with integral of error",
+        "Augmented system: x_i' = r - y",
+        "Provides robustness to constant disturbances"
+      ],
+      "note": "Integral augmentation is the state-space equivalent of PI control.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "State Observers (Luenberger)",
+      "bullets": [
+        "Estimate: x_hat' = A x_hat + B u + L (y - C x_hat)",
+        "Error dynamics: e' = (A - L C) e",
+        "Choose L to place observer poles faster than controller poles (roughly 2-5 times)",
+        "Observer can be designed by duality with pole placement"
+      ],
+      "note": "Observers provide estimates of unmeasured states like velocity from position measurements.",
+      "equations": [
+        "\\dot{\\hat{\\mathbf{x}}}=A\\hat{\\mathbf{x}}+B\\mathbf{u}+L(\\mathbf{y}-C\\hat{\\mathbf{x}})"
+      ],
+      "figure": "chain | u, y > Model copy (A, B, C) > Output error y − Cx̂ > Gain L corrects > State estimate x̂"
+    },
+    {
+      "slide_number": 11,
+      "title": "Separation Principle",
+      "bullets": [
+        "Controller and observer can be designed independently",
+        "Closed-loop eigenvalues = eig(A - BK) together with eig(A - LC)",
+        "Combined system is called a dynamic output feedback compensator",
+        "Robustness is not guaranteed automatically"
+      ],
+      "note": "Doyle's 1978 work showed LQG controllers can have arbitrarily small robustness margins.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Linear Quadratic Regulator (LQR)",
+      "bullets": [
+        "Minimize J = integral of (x^T Q x + u^T R u) dt",
+        "Solution: u = -K x with K = R^-1 B^T P",
+        "P solves the algebraic Riccati equation: A^T P + P A - P B R^-1 B^T P + Q = 0",
+        "Q and R trade state error against control effort"
+      ],
+      "note": "LQR guarantees at least 60 degrees phase margin and infinite gain margin for single-input systems with full state feedback.",
+      "equations": [
+        "J=\\int_0^\\infty\\left(\\mathbf{x}^TQ\\mathbf{x}+\\mathbf{u}^TR\\mathbf{u}\\right)dt,\\quad K=R^{-1}B^TP"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Kalman Filter as Optimal Observer",
+      "bullets": [
+        "Observer gain chosen optimally given process and measurement noise covariances",
+        "Combined with LQR gives LQG control",
+        "Steady-state gain from a dual Riccati equation",
+        "Widely used in navigation and robotics"
+      ],
+      "note": "The Kalman filter is the stochastic counterpart of LQR by duality.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Example: Inverted Pendulum on a Cart",
+      "bullets": [
+        "Four states: cart position, cart velocity, pendulum angle, angular velocity",
+        "Linearized model is unstable but controllable",
+        "LQR stabilizes the pendulum upright",
+        "Observer estimates velocities from position and angle encoders"
+      ],
+      "note": "The inverted pendulum is a classic benchmark for state-space control.",
+      "equations": [],
+      "figure": "plot | LQR-stabilized inverted pendulum angle | time (s) | angle (rad) | 0,5 | 0.2*exp(-1.8*x)*cos(2.5*x) ; θ(0) = 0.2 rad"
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "State-space models describe internal dynamics of MIMO systems",
+        "Controllability and observability enable pole placement and observers",
+        "Q1: Check controllability of a given (A, B) pair",
+        "Q2: Compute K for desired closed-loop poles of a double integrator"
+      ],
+      "note": "Final lecture covers digital implementation of controllers.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010.",
+    "Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019.",
+    "Astrom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021."
+  ]
+}

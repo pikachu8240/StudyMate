@@ -1,0 +1,791 @@
+﻿passage_id,course,lecture,lecture_title,slide,text,display,topic,topic_source
+L01S01,SIGS,1,Signals Classification And Operations,1,"SIGNALS AND SYSTEMS | OF 7 Signals: Classification and Operations Lecture Overview and Objectives Define signals and systems Classify continuous/discrete, periodic, even/odd, energy/power signals Apply time shifting, scaling and reversal Introduce elementary signals Note: Signals carry information; systems process it.","SIGNALS AND SYSTEMS | LECTURE 1 OF 7
+Signals: Classification and Operations
+Lecture Overview and Objectives
+Define signals and systems
+Classify continuous/discrete, periodic, even/odd, energy/power signals
+Apply time shifting, scaling and reversal
+Introduce elementary signals
+Note:
+Signals carry information; systems process it.",lec1,topic_map
+L01S02,SIGS,1,Signals Classification And Operations,2,"Signals and Systems Signal: function of time or space carrying information System: maps input signals to output signals Examples: sensors, filters, motors, controllers Mathematical models enable analysis and design Note: The same tools apply to electrical, mechanical and biological systems.","Signals and Systems
+Signal: function of time or space carrying information
+System: maps input signals to output signals
+Examples: sensors, filters, motors, controllers
+Mathematical models enable analysis and design
+Note:
+The same tools apply to electrical, mechanical and biological systems.",lec1,topic_map
+L01S03,SIGS,1,Signals Classification And Operations,3,Continuous-Time and Discrete-Time Signals Continuous-time x(t) defined for all t Discrete-time x[n] defined at integer n Sampling creates discrete signals from continuous ones Digital signals are also quantized in amplitude Note: Embedded controllers work with discrete-time signals.,"Continuous-Time and Discrete-Time Signals
+Continuous-time x(t) defined for all t
+Discrete-time x[n] defined at integer n
+Sampling creates discrete signals from continuous
+ones
+Digital signals are also quantized in amplitude
+Note:
+Embedded controllers work with discrete-time signals.",lec1,topic_map
+L01S04,SIGS,1,Signals Classification And Operations,4,Periodic Signals x(t) = x(t + T) for all t Fundamental period T0 and frequency f0 = 1/T0 Sum of periodic signals is periodic if period ratio is rational Discrete: x[n] = x[n + N] Note: Not every discrete sinus oid is periodic.,"Periodic Signals
+x(t) = x(t + T) for all t
+Fundamental period T0 and frequency f0 = 1/T0
+Sum of periodic signals is periodic if period ratio is rational
+Discrete: x[n] = x[n + N]
+Note:
+Not every discrete sinus oid is periodic.",lec1,topic_map
+L01S05,SIGS,1,Signals Classification And Operations,5,"Even and Odd Signals Even: x(−t) = x(t), e.g. cos Odd: x(−t) = −x(t), e.g. sin Any signal = even part + odd part Simplifies Fourier analysis Note: Symmetry halves the work in many calculations.","Even and Odd Signals
+Even: x(−t) = x(t), e.g. cos
+Odd: x(−t) = −x(t), e.g. sin
+Any signal = even part + odd part
+Simplifies Fourier analysis
+Note:
+Symmetry halves the work in many calculations.",lec1,topic_map
+L01S06,SIGS,1,Signals Classification And Operations,6,"Energy and Power Signals Energy E = integral of |x(t)|^2 dt Power P = time average of |x(t)|^2 Energy signals: finite E, zero P (pulses) Power signals: finite P, infinite E (periodic signals) Note: A sinus oid of amplitude A has power A^2/2.","Energy and Power Signals
+Energy E = integral of |x(t)|^2 dt
+Power P = time average of |x(t)|^2
+Energy signals: finite E, zero P (pulses)
+Power signals: finite P, infinite E (periodic signals)
+Note:
+A sinus oid of amplitude A has power A^2/2.",lec1,topic_map
+L01S07,SIGS,1,Signals Classification And Operations,7,"Time Shifting, Scaling and Reversal Shift: x(t − t0) delays by t0 Scaling: x(at) compresses for |a| > 1 Reversal: x(−t) mirrors about t = 0 Combined: apply shift then scale carefully Note: Order of operations matters.","Time Shifting, Scaling and Reversal
+Shift: x(t − t0) delays by t0
+Scaling: x(at) compresses for |a| > 1
+Reversal: x(−t) mirrors about t = 0
+Combined: apply shift then scale carefully
+Note:
+Order of operations matters.",lec1,topic_map
+L01S08,SIGS,1,Signals Classification And Operations,8,"Unit Step and Unit Impulse u(t) = 1 for t ≥ 0, 0 otherwise delta(t): zero width, unit area delta(t) = du/dt Sifting property: integral x(t) delta(t − t0) dt = x(t0) Note: Impulse response characterizes LTI systems completely.","Unit Step and Unit Impulse
+u(t) = 1 for t ≥ 0, 0 otherwise
+delta(t): zero width, unit area
+delta(t) = du/dt
+Sifting property: integral x(t) delta(t − t0) dt = x(t0)
+Note:
+Impulse response characterizes LTI systems completely.",lec1,topic_map
+L01S09,SIGS,1,Signals Classification And Operations,9,Ramp and Exponential Signals Ramp r(t) = t u(t) Real exponential e^(at): growth or decay Complex exponential e^(j omega t) = cos + j sin Damped sinus oid e^(−at) cos(omega t) Note: Complex exponentials are ei gen functions of LTI systems.,"Ramp and Exponential Signals
+Ramp r(t) = t u(t)
+Real exponential e^(at): growth or decay
+Complex exponential e^(j omega t) = cos + j sin
+Damped sinus oid e^(−at) cos(omega t)
+Note:
+Complex exponentials are ei gen functions of LTI systems.",lec1,topic_map
+L01S10,SIGS,1,Signals Classification And Operations,10,"System Properties Linearity: superposition holds Time in variance: shifted input gives shifted output Causality: output depends on present and past only Stability (BIBO), memory, invert i bil it y Note: LTI systems are the main focus of this course.","System Properties
+Linearity: superposition holds
+Time in variance: shifted input gives shifted output
+Causality: output depends on present and past only
+Stability (BIBO), memory, invert i bil it y
+Note:
+LTI systems are the main focus of this course.",lec1,topic_map
+L01S11,SIGS,1,Signals Classification And Operations,11,Testing Linearity and Time In variance Linearity: T{a x1 + b x2} = a y1 + b y2 Time in variance: T{x(t − t0)} = y(t − t0) y(t) = 2x(t) + 3 is not linear (offset) y(t) = t x(t) is not time-invariant Note: Constant offsets break linearity.,"Testing Linearity and Time In variance
+Linearity: T{a x1 + b x2} = a y1 + b y2
+Time in variance: T{x(t − t0)} = y(t − t0)
+y(t) = 2x(t) + 3 is not linear (offset)
+y(t) = t x(t) is not time-invariant
+Note:
+Constant offsets break linearity.",lec1,topic_map
+L01S12,SIGS,1,Signals Classification And Operations,12,BIBO Stability Every bounded input gives a bounded output LTI: impulse response absolutely in te grable Integral of |h(t)| dt < infinity Unstable systems grow without bound Note: Stability is the first requirement of any control system.,"BIBO Stability
+Every bounded input gives a bounded output
+LTI: impulse response absolutely in te grable
+Integral of |h(t)| dt < infinity
+Unstable systems grow without bound
+Note:
+Stability is the first requirement of any control system.",lec1,topic_map
+L01S13,SIGS,1,Signals Classification And Operations,13,Worked Example: Signal Power x(t) = 5 cos(100 t) + 2 DC power = 4; sinus oid power = 25/2 = 12.5 Total average power = 16.5 RMS value = sqrt(16.5) ≈ 4.06 Note: Powers of orthogonal components add.,"Worked Example: Signal Power
+x(t) = 5 cos(100 t) + 2
+DC power = 4; sinus oid power = 25/2 = 12.5
+Total average power = 16.5
+RMS value = sqrt(16.5) ≈ 4.06
+Note:
+Powers of orthogonal components add.",lec1,topic_map
+L01S14,SIGS,1,Signals Classification And Operations,14,Applications in Mechatronics Sensor signals: continuous; MCU samples: discrete Encoder pulses are discrete events Step inputs test controller response Impulse (hammer) tests identify structures Note: Test signals reveal system dynamics.,"Applications in Mechatronics
+Sensor signals: continuous; MCU samples: discrete
+Encoder pulses are discrete events
+Step inputs test controller response
+Impulse (hammer) tests identify structures
+Note:
+Test signals reveal system dynamics.",lec1,topic_map
+L01S15,SIGS,1,Signals Classification And Operations,15,"Summary and Review Questions Continuous vs discrete, periodic, even/odd, energy/power Shift, scale, reverse operations Step, impulse, exponential signals; LTI properties Q: Why is y(t) = 2x(t) + 3 not linear? References: [1] Oppenheim, A.V., Will sky, A.S., Nawab, S.H. Signals and Systems, 2nd Ed. Prentice Hall, 1997. [2] Lathi, B.P., Green, R.A. Linear Systems and Signals, 3rd Ed. Oxford University Press, 2018. [3] Hayk in, S., Van Veen, B. Signals and Systems, 2nd Ed. Wiley, 2003. [4] Oppenheim, A.V., Schafer, R.W. Discrete-Time Signal Processing, 3rd Ed. Pearson, 2010. Note: Next: LTI systems and convolution.","Summary and Review Questions
+Continuous vs discrete, periodic, even/odd, energy/power
+Shift, scale, reverse operations
+Step, impulse, exponential signals; LTI properties
+Q: Why is y(t) = 2x(t) + 3 not linear?
+References:
+[1] Oppenheim, A.V., Will sky, A.S., Nawab, S.H. Signals and Systems, 2nd Ed. Prentice Hall, 1997.
+[2] Lathi, B.P., Green, R.A. Linear Systems and Signals, 3rd Ed. Oxford University Press, 2018.
+[3] Hayk in, S., Van Veen, B. Signals and Systems, 2nd Ed. Wiley, 2003.
+[4] Oppenheim, A.V., Schafer, R.W. Discrete-Time Signal Processing, 3rd Ed. Pearson, 2010.
+Note:
+Next: LTI systems and convolution.",lec1,topic_map
+L02S01,SIGS,2,Lti Systems And Convolution,1,SIGNALS AND SYSTEMS | OF 7 LTI Systems and Convolution Lecture Overview and Objectives Represent LTI systems by impulse response Compute convolution in continuous and discrete time Use properties of convolution Describe systems with differential and difference equations Note: Convolution gives the output of any LTI system.,"SIGNALS AND SYSTEMS | LECTURE 2 OF 7
+LTI Systems and Convolution
+Lecture Overview and Objectives
+Represent LTI systems by impulse response
+Compute convolution in continuous and discrete time
+Use properties of convolution
+Describe systems with differential and difference equations
+Note:
+Convolution gives the output of any LTI system.",lec2,topic_map
+L02S02,SIGS,2,Lti Systems And Convolution,2,"Impulse Response h(t): output when input is delta(t) Completely characterizes an LTI system Discrete: h[n] response to delta[n] Measured experimentally or derived from model Note: Know h, know the system.","Impulse Response
+h(t): output when input is delta(t)
+Completely characterizes an LTI system
+Discrete: h[n] response to delta[n]
+Measured experimentally or derived from model
+Note:
+Know h, know the system.",lec2,topic_map
+L02S03,SIGS,2,Lti Systems And Convolution,3,"Discrete-Time Convolution y[n] = sum over k of x[k] h[n − k] Flip, shift, multiply and sum Finite sequences give finite output length Length = L_x + L_h − 1 Note: Digital FIR filters compute this sum.","Discrete-Time Convolution
+y[n] = sum over k of x[k] h[n − k]
+Flip, shift, multiply and sum
+Finite sequences give finite output length
+Length = L_x + L_h − 1
+Note:
+Digital FIR filters compute this sum.",lec2,topic_map
+L02S04,SIGS,2,Lti Systems And Convolution,4,"Continuous-Time Convolution y(t) = integral of x(tau) h(t − tau) dtau Graphical method: flip h, slide, integrate overlap Result smooths and spreads the input Notation y = x * h Note: Convolution of two rectangles is a triangle.","Continuous-Time Convolution
+y(t) = integral of x(tau) h(t − tau) dtau
+Graphical method: flip h, slide, integrate overlap
+Result smooths and spreads the input
+Notation y = x * h
+Note:
+Convolution of two rectangles is a triangle.",lec2,topic_map
+L02S05,SIGS,2,Lti Systems And Convolution,5,Properties of Convolution Commutative: x * h = h * x Associative: cascaded systems h1 * h2 Distributive: parallel systems h1 + h2 Identity: x * delta = x Note: Cascaded LTI systems can be reordered.,"Properties of Convolution
+Commutative: x * h = h * x
+Associative: cascaded systems h1 * h2
+Distributive: parallel systems h1 + h2
+Identity: x * delta = x
+Note:
+Cascaded LTI systems can be reordered.",lec2,topic_map
+L02S06,SIGS,2,Lti Systems And Convolution,6,Step Response s(t) = integral of h(t) h(t) = ds/dt Easy to measure experimentally Used for system identification Note: Step tests are common in process control.,"Step Response
+s(t) = integral of h(t)
+h(t) = ds/dt
+Easy to measure experimentally
+Used for system identification
+Note:
+Step tests are common in process control.",lec2,topic_map
+L02S07,SIGS,2,Lti Systems And Convolution,7,Causality and Stability from h Causal: h(t) = 0 for t < 0 Stable: integral of |h| finite Memory less: h(t) = K delta(t) Invertible: h * h_inv = delta Note: Real-time systems must be causal.,"Causality and Stability from h
+Causal: h(t) = 0 for t < 0
+Stable: integral of |h| finite
+Memory less: h(t) = K delta(t)
+Invertible: h * h_inv = delta
+Note:
+Real-time systems must be causal.",lec2,topic_map
+L02S08,SIGS,2,Lti Systems And Convolution,8,Differential Equation Models Sum of a_k d^k y/dt^k = sum of b_k d^k x/dt^k Natural (homogeneous) plus forced (particular) response Initial conditions determine constants RC circuit: RC dy/dt + y = x Note: Most physical LTI systems are described by ODEs.,"Differential Equation Models
+Sum of a_k d^k y/dt^k = sum of b_k d^k x/dt^k
+Natural (homogeneous) plus forced (particular) response
+Initial conditions determine constants
+RC circuit: RC dy/dt + y = x
+Note:
+Most physical LTI systems are described by ODEs.",lec2,topic_map
+L02S09,SIGS,2,Lti Systems And Convolution,9,Difference Equation Models y[n] = −sum a_k y[n − k] + sum b_k x[n − k] Recursive (IIR) or non-recursive (FIR) Easy to implement in code Example: moving average y[n] = (x[n] + x[n−1])/2 Note: Difference equations are how filters run in MCUs.,"Difference Equation Models
+y[n] = −sum a_k y[n − k] + sum b_k x[n − k]
+Recursive (IIR) or non-recursive (FIR)
+Easy to implement in code
+Example: moving average y[n] = (x[n] + x[n−1])/2
+Note:
+Difference equations are how filters run in MCUs.",lec2,topic_map
+L02S10,SIGS,2,Lti Systems And Convolution,10,"First-Order System Response tau dy/dt + y = K x h(t) = (K/tau) e^(−t/tau) u(t) Step response K (1 − e^(−t/tau)) Thermal, RC and motor speed examples Note: Step response is the integral of impulse response.","First-Order System Response
+tau dy/dt + y = K x
+h(t) = (K/tau) e^(−t/tau) u(t)
+Step response K (1 − e^(−t/tau))
+Thermal, RC and motor speed examples
+Note:
+Step response is the integral of impulse response.",lec2,topic_map
+L02S11,SIGS,2,Lti Systems And Convolution,11,Second-Order System Response Mass-spring-damper and RLC circuits Natural frequency omega_n and damping ratio zeta Under damped oscillation if zeta < 1 Same mathematics across domains Note: Second-order models describe many mecha tronic systems.,"Second-Order System Response
+Mass-spring-damper and RLC circuits
+Natural frequency omega_n and damping ratio zeta
+Under damped oscillation if zeta < 1
+Same mathematics across domains
+Note:
+Second-order models describe many mecha tronic systems.",lec2,topic_map
+L02S12,SIGS,2,Lti Systems And Convolution,12,"Worked Example: Discrete Convolution x[n] = {1, 2, 3}, h[n] = {1, 1} y[0] = 1, y[1] = 3, y[2] = 5, y[3] = 3 Output length 3 + 2 − 1 = 4 h acts as a two-point summer Note: Hand convolution builds intuition for filters.","Worked Example: Discrete Convolution
+x[n] = {1, 2, 3}, h[n] = {1, 1}
+y[0] = 1, y[1] = 3, y[2] = 5, y[3] = 3
+Output length 3 + 2 − 1 = 4
+h acts as a two-point summer
+Note:
+Hand convolution builds intuition for filters.",lec2,topic_map
+L02S13,SIGS,2,Lti Systems And Convolution,13,Applications in Mechatronics Digital filters for sensor smoothing Modeling plants for controller design Impulse hammer tests on machine structures Image blurring and edge detection (2D convolution) Note: CNNs in machine vision are built from convolutions.,"Applications in Mechatronics
+Digital filters for sensor smoothing
+Modeling plants for controller design
+Impulse hammer tests on machine structures
+Image blurring and edge detection (2D convolution)
+Note:
+CNNs in machine vision are built from convolutions.",lec2,topic_map
+L02S14,SIGS,2,Lti Systems And Convolution,14,"Correlation Cross-correlation measures similarity versus lag Auto correlation reveals periodicity in noisy signals Related to convolution with time reversal Used for time-delay estimation (sonar, GPS) Note: Ultrasonic rangefinder s estimate echo delay by correlation.","Correlation
+Cross-correlation measures similarity versus lag
+Auto correlation reveals periodicity in noisy signals
+Related to convolution with time reversal
+Used for time-delay estimation (sonar, GPS)
+Note:
+Ultrasonic rangefinder s estimate echo delay by correlation.",lec2,topic_map
+L02S15,SIGS,2,Lti Systems And Convolution,15,"Summary and Review Questions y = x * h for LTI systems Convolution is commutative, associative, distributive Systems modeled by differential/difference equations Q: What is the length of the convolution of sequences of lengths 5 and 3? References: [1] Oppenheim, A.V., Will sky, A.S., Nawab, S.H. Signals and Systems, 2nd Ed. Prentice Hall, 1997. [2] Lathi, B.P., Green, R.A. Linear Systems and Signals, 3rd Ed. Oxford University Press, 2018. [3] Hayk in, S., Van Veen, B. Signals and Systems, 2nd Ed. Wiley, 2003. [4] Oppenheim, A.V., Schafer, R.W. Discrete-Time Signal Processing, 3rd Ed. Pearson, 2010. Note: Next: Fourier series.","Summary and Review Questions
+y = x * h for LTI systems
+Convolution is commutative, associative, distributive
+Systems modeled by differential/difference equations
+Q: What is the length of the convolution of sequences of lengths 5 and 3?
+References:
+[1] Oppenheim, A.V., Will sky, A.S., Nawab, S.H. Signals and Systems, 2nd Ed. Prentice Hall, 1997.
+[2] Lathi, B.P., Green, R.A. Linear Systems and Signals, 3rd Ed. Oxford University Press, 2018.
+[3] Hayk in, S., Van Veen, B. Signals and Systems, 2nd Ed. Wiley, 2003.
+[4] Oppenheim, A.V., Schafer, R.W. Discrete-Time Signal Processing, 3rd Ed. Pearson, 2010.
+Note:
+Next: Fourier series.",lec2,topic_map
+L03S01,SIGS,3,Fourier Series,1,SIGNALS AND SYSTEMS | OF 7 Fourier Series Lecture Overview and Objectives Represent periodic signals as sums of sinus oid s Compute trigonometric and exponential Fourier coefficients Interpret line spectra Apply Parse val's theorem and harmonic analysis Note: Any periodic signal is a sum of harmonics.,"SIGNALS AND SYSTEMS | LECTURE 3 OF 7
+Fourier Series
+Lecture Overview and Objectives
+Represent periodic signals as sums of sinus oid s
+Compute trigonometric and exponential Fourier coefficients
+Interpret line spectra
+Apply Parse val's theorem and harmonic analysis
+Note:
+Any periodic signal is a sum of harmonics.",lec3,topic_map
+L03S02,SIGS,3,Fourier Series,2,Fourier Series Concept Periodic signal = DC + fundamental + harmonics Harmonic frequencies k f0 Basis functions are orthogonal Coefficients measure harmonic content Note: Fourier series is the foundation of spectral analysis.,"Fourier Series Concept
+Periodic signal = DC + fundamental + harmonics
+Harmonic frequencies k f0
+Basis functions are orthogonal
+Coefficients measure harmonic content
+Note:
+Fourier series is the foundation of spectral analysis.",lec3,topic_map
+L03S03,SIGS,3,Fourier Series,3,"Trigonometric Fourier Series x(t) = a0 + sum (a_k cos k omega0 t + b_k sin k omega0 t) a0 = average value a_k, b_k from integrals over one period Even signals: only cosines; odd: only sines Note: Symmetry tells which terms vanish.","Trigonometric Fourier Series
+x(t) = a0 + sum (a_k cos k omega0 t + b_k sin k omega0 t)
+a0 = average value
+a_k, b_k from integrals over one period
+Even signals: only cosines; odd: only sines
+Note:
+Symmetry tells which terms vanish.",lec3,topic_map
+L03S04,SIGS,3,Fourier Series,4,Computing the Coefficients a0 = (1/T) integral of x dt a_k = (2/T) integral of x cos(k omega0 t) dt b_k = (2/T) integral of x sin(k omega0 t) dt Integrate over any full period Note: Orthogonality makes coefficients independent.,"Computing the Coefficients
+a0 = (1/T) integral of x dt
+a_k = (2/T) integral of x cos(k omega0 t) dt
+b_k = (2/T) integral of x sin(k omega0 t) dt
+Integrate over any full period
+Note:
+Orthogonality makes coefficients independent.",lec3,topic_map
+L03S05,SIGS,3,Fourier Series,5,Exponential Fourier Series x(t) = sum c_k e^(j k omega0 t) c_k = (1/T) integral of x e^(−j k omega0 t) dt c_(−k) = c_k* for real signals Two-sided spectrum Note: Exponential form is compact and general.,"Exponential Fourier Series
+x(t) = sum c_k e^(j k omega0 t)
+c_k = (1/T) integral of x e^(−j k omega0 t) dt
+c_(−k) = c_k* for real signals
+Two-sided spectrum
+Note:
+Exponential form is compact and general.",lec3,topic_map
+L03S06,SIGS,3,Fourier Series,6,"Square Wave Example Odd square wave: only odd sine harmonics x(t) = (4/pi) sum sin(k omega0 t) / k, k odd Harmonic amplitudes fall as 1/k Partial sums approximate the square wave Note: More harmonics give sharper edges.","Square Wave Example
+Odd square wave: only odd sine harmonics
+x(t) = (4/pi) sum sin(k omega0 t) / k, k odd
+Harmonic amplitudes fall as 1/k
+Partial sums approximate the square wave
+Note:
+More harmonics give sharper edges.",lec3,topic_map
+L03S07,SIGS,3,Fourier Series,7,Gibbs Phenomenon Overshoot of about 9% near discontinuities Does not disappear with more terms Overshoot narrows as terms increase Windowing reduces ripple in practice Note: Gibbs ringing appears in truncated filters too.,"Gibbs Phenomenon
+Overshoot of about 9% near discontinuities
+Does not disappear with more terms
+Overshoot narrows as terms increase
+Windowing reduces ripple in practice
+Note:
+Gibbs ringing appears in truncated filters too.",lec3,topic_map
+L03S08,SIGS,3,Fourier Series,8,Line Spectra Plot |c_k| and phase versus frequency Discrete lines at multiples of f0 Bandwidth: range containing significant harmonics Sharp edges mean wide bandwidth Note: PWM signals contain harmonics at multiples of the switching frequency.,"Line Spectra
+Plot |c_k| and phase versus frequency
+Discrete lines at multiples of f0
+Bandwidth: range containing significant harmonics
+Sharp edges mean wide bandwidth
+Note:
+PWM signals contain harmonics at multiples of the switching frequency.",lec3,topic_map
+L03S09,SIGS,3,Fourier Series,9,Parse val's Theorem Average power = sum of |c_k|^2 Power distributed among harmonics Used to compute THD Energy in time equals energy in frequency Note: Parse val links time-domain and frequency-domain power.,"Parse val's Theorem
+Average power = sum of |c_k|^2
+Power distributed among harmonics
+Used to compute THD
+Energy in time equals energy in frequency
+Note:
+Parse val links time-domain and frequency-domain power.",lec3,topic_map
+L03S10,SIGS,3,Fourier Series,10,Total Harmonic Distortion THD = sqrt(sum of harmonic powers) / fundamental Measures waveform distortion Important in power quality and audio Square wave THD ≈ 48% Note: Inverter s aim for low THD outputs.,"Total Harmonic Distortion
+THD = sqrt(sum of harmonic powers) / fundamental
+Measures waveform distortion
+Important in power quality and audio
+Square wave THD ≈ 48%
+Note:
+Inverter s aim for low THD outputs.",lec3,topic_map
+L03S11,SIGS,3,Fourier Series,11,LTI System Response to Periodic Inputs Each harmonic passes through H(j k omega0) Output coefficients: d_k = H(j k omega0) c_k Filtering removes unwanted harmonics Basis of PWM filtering Note: LTI systems never create new frequencies.,"LTI System Response to Periodic Inputs
+Each harmonic passes through H(j k omega0)
+Output coefficients: d_k = H(j k omega0) c_k
+Filtering removes unwanted harmonics
+Basis of PWM filtering
+Note:
+LTI systems never create new frequencies.",lec3,topic_map
+L03S12,SIGS,3,Fourier Series,12,Di rich let Conditions Absolutely in te grable over a period Finite number of maxima and minima Finite number of discontinuities Series converges to midpoint at discontinuities Note: Practical signals satisfy these conditions.,"Di rich let Conditions
+Absolutely in te grable over a period
+Finite number of maxima and minima
+Finite number of discontinuities
+Series converges to midpoint at discontinuities
+Note:
+Practical signals satisfy these conditions.",lec3,topic_map
+L03S13,SIGS,3,Fourier Series,13,"Worked Example: Square Wave Harmonics Square wave amplitude ±1, f0 = 50 Hz Fundamental amplitude 4/pi ≈ 1.27 at 50 Hz Third harmonic 0.42 at 150 Hz; fifth 0.25 at 250 Hz RC filter with fc = 30 Hz attenuates harmonics strongly Note: Filtering a square wave yields an approximate sine wave.","Worked Example: Square Wave Harmonics
+Square wave amplitude ±1, f0 = 50 Hz
+Fundamental amplitude 4/pi ≈ 1.27 at 50 Hz
+Third harmonic 0.42 at 150 Hz; fifth 0.25 at 250 Hz
+RC filter with fc = 30 Hz attenuates harmonics strongly
+Note:
+Filtering a square wave yields an approximate sine wave.",lec3,topic_map
+L03S14,SIGS,3,Fourier Series,14,Applications in Mechatronics Harmonic analysis of motor currents Vibration analysis of rotating machinery PWM harmonic filtering Power quality monitoring Note: Harmonics reveal faults in motors and gears.,"Applications in Mechatronics
+Harmonic analysis of motor currents
+Vibration analysis of rotating machinery
+PWM harmonic filtering
+Power quality monitoring
+Note:
+Harmonics reveal faults in motors and gears.",lec3,topic_map
+L03S15,SIGS,3,Fourier Series,15,"Summary and Review Questions Periodic signal = sum of harmonics at k f0 c_k from orthogonal projection Parse val: power in time = sum of |c_k|^2 Q: Why does a square wave contain only odd harmonics? References: [1] Oppenheim, A.V., Will sky, A.S., Nawab, S.H. Signals and Systems, 2nd Ed. Prentice Hall, 1997. [2] Lathi, B.P., Green, R.A. Linear Systems and Signals, 3rd Ed. Oxford University Press, 2018. [3] Hayk in, S., Van Veen, B. Signals and Systems, 2nd Ed. Wiley, 2003. [4] Oppenheim, A.V., Schafer, R.W. Discrete-Time Signal Processing, 3rd Ed. Pearson, 2010. Note: Next: the Fourier transform.","Summary and Review Questions
+Periodic signal = sum of harmonics at k f0
+c_k from orthogonal projection
+Parse val: power in time = sum of |c_k|^2
+Q: Why does a square wave contain only odd harmonics?
+References:
+[1] Oppenheim, A.V., Will sky, A.S., Nawab, S.H. Signals and Systems, 2nd Ed. Prentice Hall, 1997.
+[2] Lathi, B.P., Green, R.A. Linear Systems and Signals, 3rd Ed. Oxford University Press, 2018.
+[3] Hayk in, S., Van Veen, B. Signals and Systems, 2nd Ed. Wiley, 2003.
+[4] Oppenheim, A.V., Schafer, R.W. Discrete-Time Signal Processing, 3rd Ed. Pearson, 2010.
+Note:
+Next: the Fourier transform.",lec3,topic_map
+L04S01,SIGS,4,Fourier Transform,1,SIGNALS AND SYSTEMS | OF 7 Fourier Transform Lecture Overview and Objectives Extend Fourier analysis to a periodic signals Compute common Fourier transform pairs Apply transform properties Analyze systems with frequency response Note: The Fourier transform reveals frequency content of any signal.,"SIGNALS AND SYSTEMS | LECTURE 4 OF 7
+Fourier Transform
+Lecture Overview and Objectives
+Extend Fourier analysis to a periodic signals
+Compute common Fourier transform pairs
+Apply transform properties
+Analyze systems with frequency response
+Note:
+The Fourier transform reveals frequency content of any signal.",lec4,topic_map
+L04S02,SIGS,4,Fourier Transform,2,From Series to Transform Let period T → infinity Discrete lines become continuous spectrum X(omega) = integral of x(t) e^(−j omega t) dt Inverse: x(t) = (1/2 pi) integral X e^(j omega t) d omega Note: A periodic signals have continuous spectra.,"From Series to Transform
+Let period T → infinity
+Discrete lines become continuous spectrum
+X(omega) = integral of x(t) e^(−j omega t) dt
+Inverse: x(t) = (1/2 pi) integral X e^(j omega t) d omega
+Note:
+A periodic signals have continuous spectra.",lec4,topic_map
+L04S03,SIGS,4,Fourier Transform,3,Rectangular Pulse and Sinc Pulse of width tau transforms to tau sinc X(omega) = tau sin(omega tau/2) / (omega tau/2) Narrow pulses have wide spectra First zero at omega = 2 pi / tau Note: Time-bandwidth tradeoff is fundamental.,"Rectangular Pulse and Sinc
+Pulse of width tau transforms to tau sinc
+X(omega) = tau sin(omega tau/2) / (omega tau/2)
+Narrow pulses have wide spectra
+First zero at omega = 2 pi / tau
+Note:
+Time-bandwidth tradeoff is fundamental.",lec4,topic_map
+L04S04,SIGS,4,Fourier Transform,4,Important Transform Pairs delta(t) ↔ 1 1 ↔ 2 pi delta(omega) e^(−at) u(t) ↔ 1/(a + j omega) cos(omega0 t) ↔ pi [delta(omega − omega0) + delta(omega + omega0)] Note: Tables of pairs speed up analysis.,"Important Transform Pairs
+delta(t) ↔ 1
+1 ↔ 2 pi delta(omega)
+e^(−at) u(t) ↔ 1/(a + j omega)
+cos(omega0 t) ↔ pi [delta(omega − omega0) + delta(omega + omega0)]
+Note:
+Tables of pairs speed up analysis.",lec4,topic_map
+L04S05,SIGS,4,Fourier Transform,5,Linearity and Time Shift a x + b y ↔ a X + b Y x(t − t0) ↔ X(omega) e^(−j omega t0) Delay adds linear phase only Magnitude spectrum unchanged by delay Note: Pure delay does not change magnitude.,"Linearity and Time Shift
+a x + b y ↔ a X + b Y
+x(t − t0) ↔ X(omega) e^(−j omega t0)
+Delay adds linear phase only
+Magnitude spectrum unchanged by delay
+Note:
+Pure delay does not change magnitude.",lec4,topic_map
+L04S06,SIGS,4,Fourier Transform,6,Scaling and Duality x(at) ↔ (1/|a|) X(omega/a) Compression in time expands in frequency Duality: if x(t) ↔ X(omega) then X(t) ↔ 2 pi x(−omega) Explains sinc-rect symmetry Note: Faster signals need more bandwidth.,"Scaling and Duality
+x(at) ↔ (1/|a|) X(omega/a)
+Compression in time expands in frequency
+Duality: if x(t) ↔ X(omega) then X(t) ↔ 2 pi x(−omega)
+Explains sinc-rect symmetry
+Note:
+Faster signals need more bandwidth.",lec4,topic_map
+L04S07,SIGS,4,Fourier Transform,7,Convolution and Multiplication Properties Convolution in time ↔ multiplication in frequency y = x * h ↔ Y = X H Multiplication in time ↔ convolution in frequency (modulation) Makes system analysis algebraic Note: The convolution property is the most important one.,"Convolution and Multiplication Properties
+Convolution in time ↔ multiplication in frequency
+y = x * h ↔ Y = X H
+Multiplication in time ↔ convolution in frequency (modulation)
+Makes system analysis algebraic
+Note:
+The convolution property is the most important one.",lec4,topic_map
+L04S08,SIGS,4,Fourier Transform,8,"Modulation x(t) cos(omega_c t) shifts spectrum to ± omega_c AM radio, carrier-based sensors De modulation multiplies again and filters LVDTs use amplitude modulation Note: Synchronous de modulation recovers LVDT position.","Modulation
+x(t) cos(omega_c t) shifts spectrum to ± omega_c
+AM radio, carrier-based sensors
+De modulation multiplies again and filters
+LVDTs use amplitude modulation
+Note:
+Synchronous de modulation recovers LVDT position.",lec4,topic_map
+L04S09,SIGS,4,Fourier Transform,9,"Frequency Response H(omega) = Fourier transform of h(t) |H| gives gain; angle H gives phase shift Output sinus oid amplitude |H| A, phase shifted Bode plots display H(omega) Note: Frequency response is measured with sine sweeps.","Frequency Response
+H(omega) = Fourier transform of h(t)
+|H| gives gain; angle H gives phase shift
+Output sinus oid amplitude |H| A, phase shifted
+Bode plots display H(omega)
+Note:
+Frequency response is measured with sine sweeps.",lec4,topic_map
+L04S10,SIGS,4,Fourier Transform,10,"Ideal Filters Ideal low-pass: pass |omega| < omega_c, block others Impulse response is sinc: non-causal Real filters approximate ideal ones Transition band and ripple trade-offs Note: Ideal filters cannot be built in real time.","Ideal Filters
+Ideal low-pass: pass |omega| < omega_c, block
+others
+Impulse response is sinc: non-causal
+Real filters approximate ideal ones
+Transition band and ripple trade-offs
+Note:
+Ideal filters cannot be built in real time.",lec4,topic_map
+L04S11,SIGS,4,Fourier Transform,11,Energy Spectral Density Parse val: energy = (1/2 pi) integral |X(omega)|^2 d omega |X(omega)|^2 shows energy distribution Power spectral density for random signals Noise analysis uses PSD Note: PSD guides filter design for noisy sensors.,"Energy Spectral Density
+Parse val: energy = (1/2 pi) integral |X(omega)|^2 d omega
+|X(omega)|^2 shows energy distribution
+Power spectral density for random signals
+Noise analysis uses PSD
+Note:
+PSD guides filter design for noisy sensors.",lec4,topic_map
+L04S12,SIGS,4,Fourier Transform,12,"Worked Example: RC Filter Response RC low-pass: H(omega) = 1 / (1 + j omega RC), RC = 1 ms At omega = 1000 rad/s: |H| = 0.707, phase −45° At omega = 10000 rad/s: |H| ≈ 0.0995 Input 1 V at 10000 rad/s gives ≈ 0.1 V output Note: Ten times above cutoff gives 20 dB attenuation.","Worked Example: RC Filter Response
+RC low-pass: H(omega) = 1 / (1 + j omega RC), RC = 1 ms
+At omega = 1000 rad/s: |H| = 0.707, phase −45°
+At omega = 10000 rad/s: |H| ≈ 0.0995
+Input 1 V at 10000 rad/s gives ≈ 0.1 V output
+Note:
+Ten times above cutoff gives 20 dB attenuation.",lec4,topic_map
+L04S13,SIGS,4,Fourier Transform,13,Applications in Mechatronics Vibration spectrum analysis LVDT modulation and de modulation Frequency response testing of servo systems Noise analysis of sensor signals Note: Frequency-domain thinking simplifies filter and controller design.,"Applications in Mechatronics
+Vibration spectrum analysis
+LVDT modulation and de modulation
+Frequency response testing of servo systems
+Noise analysis of sensor signals
+Note:
+Frequency-domain thinking simplifies filter and controller design.",lec4,topic_map
+L04S14,SIGS,4,Fourier Transform,14,Bandwidth and Rise Time Rise time and bandwidth are inversely related First-order: t_r ≈ 0.35 / f_3dB Fast edges need wide bandwidth Oscilloscope bandwidth must exceed signal bandwidth Note: A 100 MHz scope cannot show 1 ns edges accurately.,"Bandwidth and Rise Time
+Rise time and bandwidth are inversely related
+First-order: t_r ≈ 0.35 / f_3dB
+Fast edges need wide bandwidth
+Oscilloscope bandwidth must exceed signal bandwidth
+Note:
+A 100 MHz scope cannot show 1 ns edges accurately.",lec4,topic_map
+L04S15,SIGS,4,Fourier Transform,15,"Summary and Review Questions X(omega) = integral x(t) e^(−j omega t) dt Convolution in time = multiplication in frequency Narrow in time ↔ wide in frequency Q: Why is an ideal low-pass filter non-causal? References: [1] Oppenheim, A.V., Will sky, A.S., Nawab, S.H. Signals and Systems, 2nd Ed. Prentice Hall, 1997. [2] Lathi, B.P., Green, R.A. Linear Systems and Signals, 3rd Ed. Oxford University Press, 2018. [3] Hayk in, S., Van Veen, B. Signals and Systems, 2nd Ed. Wiley, 2003. [4] Oppenheim, A.V., Schafer, R.W. Discrete-Time Signal Processing, 3rd Ed. Pearson, 2010. Note: Next: the Laplace transform.","Summary and Review Questions
+X(omega) = integral x(t) e^(−j omega t) dt
+Convolution in time = multiplication in frequency
+Narrow in time ↔ wide in frequency
+Q: Why is an ideal low-pass filter non-causal?
+References:
+[1] Oppenheim, A.V., Will sky, A.S., Nawab, S.H. Signals and Systems, 2nd Ed. Prentice Hall, 1997.
+[2] Lathi, B.P., Green, R.A. Linear Systems and Signals, 3rd Ed. Oxford University Press, 2018.
+[3] Hayk in, S., Van Veen, B. Signals and Systems, 2nd Ed. Wiley, 2003.
+[4] Oppenheim, A.V., Schafer, R.W. Discrete-Time Signal Processing, 3rd Ed. Pearson, 2010.
+Note:
+Next: the Laplace transform.",lec4,topic_map
+L05S01,SIGS,5,Laplace Transform And System Analysis,1,"SIGNALS AND SYSTEMS | OF 7 Laplace Transform and System Analysis Lecture Overview and Objectives Define the Laplace transform and ROC Use transform pairs and properties Solve differential equations Analyze transfer functions, poles and zeros Note: The Laplace transform extends Fourier to growing signals and transients.","SIGNALS AND SYSTEMS | LECTURE 5 OF 7
+Laplace Transform and System Analysis
+Lecture Overview and Objectives
+Define the Laplace transform and ROC
+Use transform pairs and properties
+Solve differential equations
+Analyze transfer functions, poles and zeros
+Note:
+The Laplace transform extends Fourier to growing signals and transients.",lec5,topic_map
+L05S02,SIGS,5,Laplace Transform And System Analysis,2,Definition and Region of Convergence X(s) = integral from 0 to infinity of x(t) e^(−st) dt (unilateral) s = sigma + j omega ROC: values of s where integral converges Fourier transform = Laplace on j omega axis (if in ROC) Note: Unilateral Laplace handles initial conditions naturally.,"Definition and Region of Convergence
+X(s) = integral from 0 to infinity of x(t) e^(−st) dt (unilateral)
+s = sigma + j omega
+ROC: values of s where integral converges
+Fourier transform = Laplace on j omega axis (if in ROC)
+Note:
+Unilateral Laplace handles initial conditions naturally.",lec5,topic_map
+L05S03,SIGS,5,Laplace Transform And System Analysis,3,Common Laplace Pairs delta(t) ↔ 1; u(t) ↔ 1/s e^(−at) u(t) ↔ 1/(s + a) sin(omega t) ↔ omega / (s^2 + omega^2) t u(t) ↔ 1/s^2 Note: Most problems use a small set of pairs.,"Common Laplace Pairs
+delta(t) ↔ 1; u(t) ↔ 1/s
+e^(−at) u(t) ↔ 1/(s + a)
+sin(omega t) ↔ omega / (s^2 + omega^2)
+t u(t) ↔ 1/s^2
+Note:
+Most problems use a small set of pairs.",lec5,topic_map
+L05S04,SIGS,5,Laplace Transform And System Analysis,4,Key Properties Differentiation: dx/dt ↔ s X(s) − x(0) Integration: ↔ X(s)/s Time delay: x(t − T) ↔ e^(−sT) X(s) Convolution ↔ product Note: Derivatives become algebra.,"Key Properties
+Differentiation: dx/dt ↔ s X(s) − x(0)
+Integration: ↔ X(s)/s
+Time delay: x(t − T) ↔ e^(−sT) X(s)
+Convolution ↔ product
+Note:
+Derivatives become algebra.",lec5,topic_map
+L05S05,SIGS,5,Laplace Transform And System Analysis,5,Initial and Final Value Theorems x(0+) = lim s→infinity s X(s) x(infinity) = lim s→0 s X(s) (if stable) Quick checks without inverse transform Steady-state error analysis in control Note: Final value theorem requires stable poles.,"Initial and Final Value Theorems
+x(0+) = lim s→infinity s X(s)
+x(infinity) = lim s→0 s X(s) (if stable)
+Quick checks without inverse transform
+Steady-state error analysis in control
+Note:
+Final value theorem requires stable poles.",lec5,topic_map
+L05S06,SIGS,5,Laplace Transform And System Analysis,6,"Partial Fraction Expansion Express X(s) as sum of simple fractions Distinct real poles, repeated poles, complex poles Residues by cover-up method Inverse transform term by term Note: Partial fractions turn tables into solutions.","Partial Fraction Expansion
+Express X(s) as sum of simple fractions
+Distinct real poles, repeated poles, complex poles
+Residues by cover-up method
+Inverse transform term by term
+Note:
+Partial fractions turn tables into solutions.",lec5,topic_map
+L05S07,SIGS,5,Laplace Transform And System Analysis,7,Solving Differential Equations Transform both sides including initial conditions Solve algebraically for Y(s) Inverse transform to get y(t) Total response = zero-input + zero-state Note: Laplace methods are systematic and reliable.,"Solving Differential Equations
+Transform both sides including initial conditions
+Solve algebraically for Y(s)
+Inverse transform to get y(t)
+Total response = zero-input + zero-state
+Note:
+Laplace methods are systematic and reliable.",lec5,topic_map
+L05S08,SIGS,5,Laplace Transform And System Analysis,8,Transfer Functions H(s) = Y(s) / X(s) with zero initial conditions Laplace transform of the impulse response Ratio of polynomials N(s)/D(s) Order = degree of denominator Note: Transfer functions are the language of control engineering.,"Transfer Functions
+H(s) = Y(s) / X(s) with zero initial conditions
+Laplace transform of the impulse response
+Ratio of polynomials N(s)/D(s)
+Order = degree of denominator
+Note:
+Transfer functions are the language of control engineering.",lec5,topic_map
+L05S09,SIGS,5,Laplace Transform And System Analysis,9,Poles and Zeros Poles: roots of D(s); zeros: roots of N(s) Poles determine natural modes Left-half-plane poles: stable decaying modes Pole-zero plots summarize system behavior Note: Pole location predicts transient response.,"Poles and Zeros
+Poles: roots of D(s); zeros: roots of N(s)
+Poles determine natural modes
+Left-half-plane poles: stable decaying modes
+Pole-zero plots summarize system behavior
+Note:
+Pole location predicts transient response.",lec5,topic_map
+L05S10,SIGS,5,Laplace Transform And System Analysis,10,Stability in the s-Plane Stable: all poles in open left-half plane Marginal: simple poles on the j omega axis Unstable: any pole in right-half plane Faster decay for poles farther left Note: Right-half-plane poles cause exponential growth.,"Stability in the s-Plane
+Stable: all poles in open left-half plane
+Marginal: simple poles on the j omega axis
+Unstable: any pole in right-half plane
+Faster decay for poles farther left
+Note:
+Right-half-plane poles cause exponential growth.",lec5,topic_map
+L05S11,SIGS,5,Laplace Transform And System Analysis,11,Block Diagrams with Transfer Functions Series: H1 H2 Parallel: H1 + H2 Feedback: G / (1 + G H) Simplify systems algebraically Note: Same rules as in control engineering.,"Block Diagrams with Transfer Functions
+Series: H1 H2
+Parallel: H1 + H2
+Feedback: G / (1 + G H)
+Simplify systems algebraically
+Note:
+Same rules as in control engineering.",lec5,topic_map
+L05S12,SIGS,5,Laplace Transform And System Analysis,12,"Worked Example: RC Step Response RC dy/dt + y = x, RC = 0.5 s, x = u(t), y(0) = 0 Y(s) = 1 / (s (0.5 s + 1)) = 1/s − 1/(s + 2) y(t) = 1 − e^(−2t) Final value 1, time constant 0.5 s Note: Final value theorem confirms y(∞) = 1.","Worked Example: RC Step Response
+RC dy/dt + y = x, RC = 0.5 s, x = u(t), y(0) = 0
+Y(s) = 1 / (s (0.5 s + 1)) = 1/s − 1/(s + 2)
+y(t) = 1 − e^(−2t)
+Final value 1, time constant 0.5 s
+Note:
+Final value theorem confirms y(∞) = 1.",lec5,topic_map
+L05S13,SIGS,5,Laplace Transform And System Analysis,13,"Applications in Mechatronics Motor and actuator transfer functions Controller design (PID, lead-lag) Stability analysis of feedback loops System identification from step tests Note: Laplace analysis underpins all classical control.","Applications in Mechatronics
+Motor and actuator transfer functions
+Controller design (PID, lead-lag)
+Stability analysis of feedback loops
+System identification from step tests
+Note:
+Laplace analysis underpins all classical control.",lec5,topic_map
+L05S14,SIGS,5,Laplace Transform And System Analysis,14,Frequency Response from H(s) Substitute s = j omega in H(s) Bode magnitude in dB and phase in degrees Poles cause −20 dB/decade slopes; zeros +20 dB/decade Links time-domain and frequency-domain design Note: Bode plots are drawn quickly from pole-zero locations.,"Frequency Response from H(s)
+Substitute s = j omega in H(s)
+Bode magnitude in dB and phase in degrees
+Poles cause −20 dB/decade slopes; zeros +20 dB/decade
+Links time-domain and frequency-domain design
+Note:
+Bode plots are drawn quickly from pole-zero locations.",lec5,topic_map
+L05S15,SIGS,5,Laplace Transform And System Analysis,15,"Summary and Review Questions L{dx/dt} = s X − x(0) Transfer function H(s) = Y/X; poles determine stability Partial fractions for inverse transforms Q: Why must poles be in the left-half plane for stability? References: [1] Oppenheim, A.V., Will sky, A.S., Nawab, S.H. Signals and Systems, 2nd Ed. Prentice Hall, 1997. [2] Lathi, B.P., Green, R.A. Linear Systems and Signals, 3rd Ed. Oxford University Press, 2018. [3] Hayk in, S., Van Veen, B. Signals and Systems, 2nd Ed. Wiley, 2003. [4] Oppenheim, A.V., Schafer, R.W. Discrete-Time Signal Processing, 3rd Ed. Pearson, 2010. Note: Next: sampling and discrete-time systems.","Summary and Review Questions
+L{dx/dt} = s X − x(0)
+Transfer function H(s) = Y/X; poles determine stability
+Partial fractions for inverse transforms
+Q: Why must poles be in the left-half plane for stability?
+References:
+[1] Oppenheim, A.V., Will sky, A.S., Nawab, S.H. Signals and Systems, 2nd Ed. Prentice Hall, 1997.
+[2] Lathi, B.P., Green, R.A. Linear Systems and Signals, 3rd Ed. Oxford University Press, 2018.
+[3] Hayk in, S., Van Veen, B. Signals and Systems, 2nd Ed. Wiley, 2003.
+[4] Oppenheim, A.V., Schafer, R.W. Discrete-Time Signal Processing, 3rd Ed. Pearson, 2010.
+Note:
+Next: sampling and discrete-time systems.",lec5,topic_map
+L06S01,SIGS,6,Sampling And Discrete Time Systems,1,SIGNALS AND SYSTEMS | OF 7 Sampling and Discrete-Time Systems Lecture Overview and Objectives State the sampling theorem Understand aliasing and anti-aliasing filters Describe reconstruction and quantization Analyze discrete systems with the z-transform Note: Every digital controller samples continuous signals.,"SIGNALS AND SYSTEMS | LECTURE 6 OF 7
+Sampling and Discrete-Time Systems
+Lecture Overview and Objectives
+State the sampling theorem
+Understand aliasing and anti-aliasing filters
+Describe reconstruction and quantization
+Analyze discrete systems with the z-transform
+Note:
+Every digital controller samples continuous signals.",lec6,topic_map
+L06S02,SIGS,6,Sampling And Discrete Time Systems,2,"Ideal Sampling x[n] = x(n T_s), T_s sampling period Sampling frequency f_s = 1/T_s Spectrum repeats every f_s Impulse-train model of sampling Note: Sampling creates spectral copies.","Ideal Sampling
+x[n] = x(n T_s), T_s sampling period
+Sampling frequency f_s = 1/T_s
+Spectrum repeats every f_s
+Impulse-train model of sampling
+Note:
+Sampling creates spectral copies.",lec6,topic_map
+L06S03,SIGS,6,Sampling And Discrete Time Systems,3,Ny qui st Sampling Theorem Band-limited signal with max frequency f_max Perfect reconstruction if f_s > 2 f_max Ny qui st rate = 2 f_max Ny qui st frequency = f_s / 2 Note: Practical systems sample 5-10 times faster.,"Ny qui st Sampling Theorem
+Band-limited signal with max frequency f_max
+Perfect reconstruction if f_s > 2 f_max
+Ny qui st rate = 2 f_max
+Ny qui st frequency = f_s / 2
+Note:
+Practical systems sample 5-10 times faster.",lec6,topic_map
+L06S04,SIGS,6,Sampling And Discrete Time Systems,4,Aliasing Frequencies above f_s/2 fold back to lower frequencies Alias frequency f_a = |f − k f_s| Cannot be removed after sampling Wagon-wheel effect in video Note: Aliased noise corrupts measurements permanently.,"Aliasing
+Frequencies above f_s/2 fold back to lower
+frequencies
+Alias frequency f_a = |f − k f_s|
+Cannot be removed after sampling
+Wagon-wheel effect in video
+Note:
+Aliased noise corrupts measurements permanently.",lec6,topic_map
+L06S05,SIGS,6,Sampling And Discrete Time Systems,5,Anti-Aliasing Filters Analog low-pass filter before the ADC Attenuate content above f_s/2 Order chosen for required attenuation Oversampling eases filter requirements Note: Always filter before sampling.,"Anti-Aliasing Filters
+Analog low-pass filter before the ADC
+Attenuate content above f_s/2
+Order chosen for required attenuation
+Oversampling eases filter requirements
+Note:
+Always filter before sampling.",lec6,topic_map
+L06S06,SIGS,6,Sampling And Discrete Time Systems,6,Reconstruction Ideal: sinc interpolation Practical: zero-order hold (DAC staircase) ZOH adds delay T_s/2 and sinc droop Reconstruction filter smooths output Note: ZOH delay reduces phase margin in digital control.,"Reconstruction
+Ideal: sinc interpolation
+Practical: zero-order hold (DAC staircase)
+ZOH adds delay T_s/2 and sinc droop
+Reconstruction filter smooths output
+Note:
+ZOH delay reduces phase margin in digital control.",lec6,topic_map
+L06S07,SIGS,6,Sampling And Discrete Time Systems,7,Quantization ADC maps amplitude to 2^N levels Step size q = V_FS / 2^N Quantization noise power q^2 / 12 SNR ≈ 6.02 N + 1.76 dB Note: Each extra bit adds about 6 dB of SNR.,"Quantization
+ADC maps amplitude to 2^N levels
+Step size q = V_FS / 2^N
+Quantization noise power q^2 / 12
+SNR ≈ 6.02 N + 1.76 dB
+Note:
+Each extra bit adds about 6 dB of SNR.",lec6,topic_map
+L06S08,SIGS,6,Sampling And Discrete Time Systems,8,"Discrete-Time Sinus oid s x[n] = cos(Omega n), Omega = omega T_s Frequencies are periodic in Omega with period 2 pi Highest distinct frequency Omega = pi Periodic only if Omega / 2 pi is rational Note: Digital frequency is normalized to the sampling rate.","Discrete-Time Sinus oid s
+x[n] = cos(Omega n), Omega = omega T_s
+Frequencies are periodic in Omega with period 2 pi
+Highest distinct frequency Omega = pi
+Periodic only if Omega / 2 pi is rational
+Note:
+Digital frequency is normalized to the sampling rate.",lec6,topic_map
+L06S09,SIGS,6,Sampling And Discrete Time Systems,9,The z-Transform X(z) = sum x[n] z^(−n) z^(−1) represents a one-sample delay ROC defines convergence Discrete counterpart of the Laplace transform Note: z-transforms turn difference equations into algebra.,"The z-Transform
+X(z) = sum x[n] z^(−n)
+z^(−1) represents a one-sample delay
+ROC defines convergence
+Discrete counterpart of the Laplace transform
+Note:
+z-transforms turn difference equations into algebra.",lec6,topic_map
+L06S10,SIGS,6,Sampling And Discrete Time Systems,10,z-Transform Pairs and Properties delta[n] ↔ 1; u[n] ↔ z / (z − 1) a^n u[n] ↔ z / (z − a) Delay: x[n − k] ↔ z^(−k) X(z) Convolution ↔ product Note: Delays become powers of z^-1.,"z-Transform Pairs and Properties
+delta[n] ↔ 1; u[n] ↔ z / (z − 1)
+a^n u[n] ↔ z / (z − a)
+Delay: x[n − k] ↔ z^(−k) X(z)
+Convolution ↔ product
+Note:
+Delays become powers of z^-1.",lec6,topic_map
+L06S11,SIGS,6,Sampling And Discrete Time Systems,11,Discrete Transfer Functions and Stability H(z) = Y(z)/X(z) Poles inside the unit circle: stable Poles on the circle: marginal; outside: unstable Mapping z = e^(s T_s) Note: The unit circle in z plays the role of the jω axis in s.,"Discrete Transfer Functions and Stability
+H(z) = Y(z)/X(z)
+Poles inside the unit circle: stable
+Poles on the circle: marginal; outside: unstable
+Mapping z = e^(s T_s)
+Note:
+The unit circle in z plays the role of the jω axis in s.",lec6,topic_map
+L06S12,SIGS,6,Sampling And Discrete Time Systems,12,Worked Example: Moving Average y[n] = (x[n] + x[n−1]) / 2 H(z) = (1 + z^(−1)) / 2 Zero at z = −1 blocks f_s/2 completely DC gain H(1) = 1 Note: Simple averaging is a low-pass FIR filter.,"Worked Example: Moving Average
+y[n] = (x[n] + x[n−1]) / 2
+H(z) = (1 + z^(−1)) / 2
+Zero at z = −1 blocks f_s/2 completely
+DC gain H(1) = 1
+Note:
+Simple averaging is a low-pass FIR filter.",lec6,topic_map
+L06S13,SIGS,6,Sampling And Discrete Time Systems,13,Applications in Mechatronics ADC sampling of sensors in embedded controllers Choosing control loop sampling rates Digital encoders and timers Avoiding aliasing in vibration measurement Note: Choose f_s from signal bandwidth and control needs.,"Applications in Mechatronics
+ADC sampling of sensors in embedded controllers
+Choosing control loop sampling rates
+Digital encoders and timers
+Avoiding aliasing in vibration measurement
+Note:
+Choose f_s from signal bandwidth and control needs.",lec6,topic_map
+L06S14,SIGS,6,Sampling And Discrete Time Systems,14,"Oversampling and Decimation Sample much faster than Ny qui st, then filter digitally Relaxes analog anti-aliasing requirements Decimation reduces data rate after filtering Sigma-delta ADCs use heavy oversampling Note: Oversampling by 4 gains about 6 dB (one bit).","Oversampling and Decimation
+Sample much faster than Ny qui st, then filter digitally
+Relaxes analog anti-aliasing requirements
+Decimation reduces data rate after filtering
+Sigma-delta ADCs use heavy oversampling
+Note:
+Oversampling by 4 gains about 6 dB (one bit).",lec6,topic_map
+L06S15,SIGS,6,Sampling And Discrete Time Systems,15,"Summary and Review Questions Sample at f_s > 2 f_max; use anti-aliasing filters Quantization SNR ≈ 6.02 N + 1.76 dB z-transform: stable if poles inside unit circle Q: Why can aliasing not be fixed after sampling? References: [1] Oppenheim, A.V., Will sky, A.S., Nawab, S.H. Signals and Systems, 2nd Ed. Prentice Hall, 1997. [2] Lathi, B.P., Green, R.A. Linear Systems and Signals, 3rd Ed. Oxford University Press, 2018. [3] Hayk in, S., Van Veen, B. Signals and Systems, 2nd Ed. Wiley, 2003. [4] Oppenheim, A.V., Schafer, R.W. Discrete-Time Signal Processing, 3rd Ed. Pearson, 2010. Note: Next: digital filters and the DFT.","Summary and Review Questions
+Sample at f_s > 2 f_max; use anti-aliasing filters
+Quantization SNR ≈ 6.02 N + 1.76 dB
+z-transform: stable if poles inside unit circle
+Q: Why can aliasing not be fixed after sampling?
+References:
+[1] Oppenheim, A.V., Will sky, A.S., Nawab, S.H. Signals and Systems, 2nd Ed. Prentice Hall, 1997.
+[2] Lathi, B.P., Green, R.A. Linear Systems and Signals, 3rd Ed. Oxford University Press, 2018.
+[3] Hayk in, S., Van Veen, B. Signals and Systems, 2nd Ed. Wiley, 2003.
+[4] Oppenheim, A.V., Schafer, R.W. Discrete-Time Signal Processing, 3rd Ed. Pearson, 2010.
+Note:
+Next: digital filters and the DFT.",lec6,topic_map
+L07S01,SIGS,7,Digital Filters And The Discrete Fourier Transform,1,SIGNALS AND SYSTEMS | OF 7 Digital Filters and the Discrete Fourier Transform Lecture Overview and Objectives Compute the DFT and use the FFT Interpret frequency resolution and leakage Design FIR and IIR filters Implement filters on embedded processors Note: Digital signal processing turns theory into code.,"SIGNALS AND SYSTEMS | LECTURE 7 OF 7
+Digital Filters and the Discrete Fourier Transform
+Lecture Overview and Objectives
+Compute the DFT and use the FFT
+Interpret frequency resolution and leakage
+Design FIR and IIR filters
+Implement filters on embedded processors
+Note:
+Digital signal processing turns theory into code.",lec7,topic_map
+L07S02,SIGS,7,Digital Filters And The Discrete Fourier Transform,2,Discrete Fourier Transform X[k] = sum x[n] e^(−j 2 pi k n / N) N samples give N frequency bins Bin spacing Δf = f_s / N Periodic in k with period N Note: Longer records give finer frequency resolution.,"Discrete Fourier Transform
+X[k] = sum x[n] e^(−j 2 pi k n / N)
+N samples give N frequency bins
+Bin spacing Δf = f_s / N
+Periodic in k with period N
+Note:
+Longer records give finer frequency resolution.",lec7,topic_map
+L07S03,SIGS,7,Digital Filters And The Discrete Fourier Transform,3,Fast Fourier Transform Efficient algorithm for the DFT Complexity N log2 N instead of N^2 Radix-2 requires N = 2^m Enables real-time spectrum analysis Note: A 1024-point FFT is about 100 times faster than a direct DFT.,"Fast Fourier Transform
+Efficient algorithm for the DFT
+Complexity N log2 N instead of N^2
+Radix-2 requires N = 2^m
+Enables real-time spectrum analysis
+Note:
+A 1024-point FFT is about 100 times faster than a direct DFT.",lec7,topic_map
+L07S04,SIGS,7,Digital Filters And The Discrete Fourier Transform,4,"Spectral Leakage and Windowing Non-integer number of periods causes leakage Energy spreads into neighboring bins Windows (Hann, Hamming, Blackman) reduce leakage Trade-off: wider main lobe Note: Always window before FFT in vibration analysis.","Spectral Leakage and Windowing
+Non-integer number of periods causes leakage
+Energy spreads into neighboring bins
+Windows (Hann, Hamming, Blackman) reduce
+leakage
+Trade-off: wider main lobe
+Note:
+Always window before FFT in vibration analysis.",lec7,topic_map
+L07S05,SIGS,7,Digital Filters And The Discrete Fourier Transform,5,Interpreting FFT Results Bin k corresponds to f = k f_s / N Magnitude scaling: 2|X[k]|/N for one-sided amplitude Only bins up to N/2 are unique for real signals Averaging reduces noise in spectra Note: Correct scaling is needed to read amplitudes.,"Interpreting FFT Results
+Bin k corresponds to f = k f_s / N
+Magnitude scaling: 2|X[k]|/N for one-sided amplitude
+Only bins up to N/2 are unique for real signals
+Averaging reduces noise in spectra
+Note:
+Correct scaling is needed to read amplitudes.",lec7,topic_map
+L07S06,SIGS,7,Digital Filters And The Discrete Fourier Transform,6,"FIR Filters y[n] = sum b_k x[n − k] Always stable, can have exactly linear phase Designed by windowing or Parks-Mc Cle ll an Need more taps than IIR for sharp responses Note: Linear phase preserves waveform shape.","FIR Filters
+y[n] = sum b_k x[n − k]
+Always stable, can have exactly linear phase
+Designed by windowing or Parks-Mc Cle ll an
+Need more taps than IIR for sharp responses
+Note:
+Linear phase preserves waveform shape.",lec7,topic_map
+L07S07,SIGS,7,Digital Filters And The Discrete Fourier Transform,7,"IIR Filters y[n] = sum b_k x[n − k] − sum a_k y[n − k] Feedback gives sharp responses with few coefficients Designed from analog prototypes (Butterworth, Chebyshev) Can be unstable; nonlinear phase Note: Bi quad sections improve numerical robustness.","IIR Filters
+y[n] = sum b_k x[n − k] − sum a_k y[n − k]
+Feedback gives sharp responses with few coefficients
+Designed from analog prototypes (Butterworth, Chebyshev)
+Can be unstable; nonlinear phase
+Note:
+Bi quad sections improve numerical robustness.",lec7,topic_map
+L07S08,SIGS,7,Digital Filters And The Discrete Fourier Transform,8,"Moving Average and Exponential Filters Moving average: FIR, smooths noise Exponential (first-order IIR): y[n] = alpha x[n] + (1 − alpha) y[n−1] alpha = T_s / (T_s + tau) Very cheap to implement on MCUs Note: Smaller alpha gives smoother but slower output.","Moving Average and Exponential Filters
+Moving average: FIR, smooths noise
+Exponential (first-order IIR): y[n] = alpha x[n] + (1 −
+alpha) y[n−1]
+alpha = T_s / (T_s + tau)
+Very cheap to implement on MCUs
+Note:
+Smaller alpha gives smoother but slower output.",lec7,topic_map
+L07S09,SIGS,7,Digital Filters And The Discrete Fourier Transform,9,Bi linear Transform Maps analog H(s) to digital H(z) s = (2/T_s) (z − 1)/(z + 1) Preserves stability Frequency warping requires pre warping Note: The same Tus tin method disc ret ize s controllers.,"Bi linear Transform
+Maps analog H(s) to digital H(z)
+s = (2/T_s) (z − 1)/(z + 1)
+Preserves stability
+Frequency warping requires pre warping
+Note:
+The same Tus tin method disc ret ize s controllers.",lec7,topic_map
+L07S10,SIGS,7,Digital Filters And The Discrete Fourier Transform,10,"FIR vs IIR Comparison FIR: stable, linear phase, more computation IIR: efficient, sharp, possible instability, nonlinear phase Choose by phase requirements and resources Fixed-point effects matter in both Note: Audio and control often use IIR; data communications often FIR.","FIR vs IIR Comparison
+FIR: stable, linear phase, more computation
+IIR: efficient, sharp, possible instability, nonlinear
+phase
+Choose by phase requirements and resources
+Fixed-point effects matter in both
+Note:
+Audio and control often use IIR; data communications often FIR.",lec7,topic_map
+L07S11,SIGS,7,Digital Filters And The Discrete Fourier Transform,11,Implementation on Embedded Systems Circular buffers for delay lines Fixed-point arithmetic and scaling DSP instructions (MAC) in Cortex-M4/M7 CMSIS-DSP library functions Note: MAC instructions compute one tap per cycle.,"Implementation on Embedded Systems
+Circular buffers for delay lines
+Fixed-point arithmetic and scaling
+DSP instructions (MAC) in Cortex-M4/M7
+CMSIS-DSP library functions
+Note:
+MAC instructions compute one tap per cycle.",lec7,topic_map
+L07S12,SIGS,7,Digital Filters And The Discrete Fourier Transform,12,"Worked Example: FFT Resolution f_s = 1 k Hz, N = 1024 samples Δf = 1000 / 1024 ≈ 0.98 Hz Record length = 1.024 s A 50 Hz component appears near bin 51 Note: Resolution equals the inverse of record length.","Worked Example: FFT Resolution
+f_s = 1 k Hz, N = 1024 samples
+Δf = 1000 / 1024 ≈ 0.98 Hz
+Record length = 1.024 s
+A 50 Hz component appears near bin 51
+Note:
+Resolution equals the inverse of record length.",lec7,topic_map
+L07S13,SIGS,7,Digital Filters And The Discrete Fourier Transform,13,Applications in Mechatronics Vibration and bearing fault diagnosis with FFT Sensor noise filtering in microcontrollers Notch filters for mechanical resonances in servo loops Audio and ultrasonic signal processing Note: Notch filters suppress resonances that limit control bandwidth.,"Applications in Mechatronics
+Vibration and bearing fault diagnosis with FFT
+Sensor noise filtering in microcontrollers
+Notch filters for mechanical resonances in servo loops
+Audio and ultrasonic signal processing
+Note:
+Notch filters suppress resonances that limit control bandwidth.",lec7,topic_map
+L07S14,SIGS,7,Digital Filters And The Discrete Fourier Transform,14,Notch and Band-Pass Filters Notch removes a narrow frequency band (e.g. 50 Hz mains) Band-pass isolates a frequency range Second-order IIR (bi quad) sections are common Q factor sets bandwidth Note: Mains notch filters are standard in biomedical instruments.,"Notch and Band-Pass Filters
+Notch removes a narrow frequency band (e.g. 50 Hz mains)
+Band-pass isolates a frequency range
+Second-order IIR (bi quad) sections are common
+Q factor sets bandwidth
+Note:
+Mains notch filters are standard in biomedical instruments.",lec7,topic_map
+L07S15,SIGS,7,Digital Filters And The Discrete Fourier Transform,15,"Summary and Review Questions DFT bin spacing f_s / N; FFT is O(N log N) Windowing reduces leakage FIR: stable, linear phase; IIR: efficient, feedback Q: How can frequency resolution of an FFT be improved? References: [1] Oppenheim, A.V., Will sky, A.S., Nawab, S.H. Signals and Systems, 2nd Ed. Prentice Hall, 1997. [2] Lathi, B.P., Green, R.A. Linear Systems and Signals, 3rd Ed. Oxford University Press, 2018. [3] Hayk in, S., Van Veen, B. Signals and Systems, 2nd Ed. Wiley, 2003. [4] Oppenheim, A.V., Schafer, R.W. Discrete-Time Signal Processing, 3rd Ed. Pearson, 2010. Note: Signal processing connects sensors, control and diagnostics.","Summary and Review Questions
+DFT bin spacing f_s / N; FFT is O(N log N)
+Windowing reduces leakage
+FIR: stable, linear phase; IIR: efficient, feedback
+Q: How can frequency resolution of an FFT be improved?
+References:
+[1] Oppenheim, A.V., Will sky, A.S., Nawab, S.H. Signals and Systems, 2nd Ed. Prentice Hall, 1997.
+[2] Lathi, B.P., Green, R.A. Linear Systems and Signals, 3rd Ed. Oxford University Press, 2018.
+[3] Hayk in, S., Van Veen, B. Signals and Systems, 2nd Ed. Wiley, 2003.
+[4] Oppenheim, A.V., Schafer, R.W. Discrete-Time Signal Processing, 3rd Ed. Pearson, 2010.
+Note:
+Signal processing connects sensors, control and diagnostics.",lec7,topic_map

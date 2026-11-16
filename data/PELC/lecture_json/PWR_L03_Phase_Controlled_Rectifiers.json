@@ -1,0 +1,221 @@
+{
+  "subject": "Power Electronics",
+  "lecture_number": 3,
+  "lecture_title": "Phase-Controlled Rectifiers",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Explain thyristor operation and gate control",
+        "Analyze single-phase and three-phase controlled rectifiers",
+        "Describe rectifier and inverter operating modes",
+        "Introduce AC voltage controllers and cycloconverters"
+      ],
+      "note": "Controlled rectifiers adjust DC voltage by delaying conduction.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Thyristor Operation Review",
+      "bullets": [
+        "Turns on with gate pulse when forward biased",
+        "Latching current needed to stay on after pulse",
+        "Turns off when current falls below holding current",
+        "Protection: di/dt inductors, dv/dt RC snubbers"
+      ],
+      "note": "Natural line commutation turns thyristors off.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Firing Angle Control",
+      "bullets": [
+        "Firing angle alpha measured from natural commutation point",
+        "Gate pulses synchronized to the AC line",
+        "Isolated by pulse transformers or optocouplers",
+        "Larger alpha reduces average output voltage"
+      ],
+      "note": "Synchronization circuits or PLLs time the firing pulses.",
+      "equations": [
+        "V_{dc}=\\frac{V_m}{\\pi}(1+\\cos\\alpha)\\quad(\\mathrm{half\\text{-}wave,\\ R\\ load})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Single-Phase Fully Controlled Bridge",
+      "bullets": [
+        "Four thyristors",
+        "Continuous current: V_avg = (2 Vm / pi) cos(alpha)",
+        "Output can be negative for alpha > 90°",
+        "Two-quadrant operation (rectifier and inverter)"
+      ],
+      "note": "Inversion returns energy from DC source to AC line.",
+      "equations": [
+        "V_{dc}=\\frac{2V_m}{\\pi}\\cos\\alpha"
+      ],
+      "figure": "plot | Fully controlled converter: Vdc vs firing angle | firing angle α (deg) | Vdc / Vdo | 0,180 | cos(x*pi/180) ; continuous current (rectifier → inverter) | (1+cos(x*pi/180))/2 ; semi-converter"
+    },
+    {
+      "slide_number": 5,
+      "title": "Single-Phase Semi-Converter",
+      "bullets": [
+        "Two thyristors and two diodes (or freewheeling diode)",
+        "V_avg = (Vm / pi)(1 + cos(alpha))",
+        "Output voltage never negative (one quadrant)",
+        "Better input power factor than full converter"
+      ],
+      "note": "Semi-converters suit applications without regeneration.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Resistive versus Inductive Loads",
+      "bullets": [
+        "Resistive: current discontinuous, follows voltage",
+        "Highly inductive: current continuous and smooth",
+        "Discontinuous conduction changes output equations",
+        "Back-EMF loads (DC motors) need careful analysis"
+      ],
+      "note": "Load type changes waveforms and output voltage.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Three-Phase Fully Controlled Bridge",
+      "bullets": [
+        "Six thyristors fired at 60° intervals",
+        "V_avg = 1.35 V_LL cos(alpha)",
+        "Six-pulse output ripple (300 Hz on 50 Hz)",
+        "Used in large DC drives and HVDC converters"
+      ],
+      "note": "Three-phase converters dominate high-power DC supplies.",
+      "equations": [
+        "V_{dc}=\\frac{3\\sqrt3V_m}{\\pi}\\cos\\alpha"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Input Power Factor",
+      "bullets": [
+        "Displacement factor ≈ cos(alpha)",
+        "Harmonics reduce total power factor further",
+        "Large alpha (low output) gives very poor PF",
+        "Reactive power compensation may be needed"
+      ],
+      "note": "Low PF at low speed is a drawback of thyristor DC drives.",
+      "equations": [
+        "PF\\approx\\frac{3}{\\pi}\\cos\\alpha"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Inverter Mode and Dual Converters",
+      "bullets": [
+        "With alpha > 90° and a DC source, power flows to AC",
+        "Extinction margin needed to avoid commutation failure",
+        "Dual converter: two antiparallel bridges",
+        "Four-quadrant DC motor drives and regenerative braking"
+      ],
+      "note": "Line-commutated inversion powers classic HVDC links.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Commutation Overlap",
+      "bullets": [
+        "Source inductance prevents instantaneous current transfer",
+        "Overlap angle mu increases with load current",
+        "Reduces average output voltage",
+        "Creates line voltage notches"
+      ],
+      "note": "Notches can disturb other equipment on the same supply.",
+      "equations": [
+        "\\cos\\alpha-\\cos(\\alpha+\\mu)=\\frac{2\\omega L_sI_d}{\\sqrt2V_{LL}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "AC Voltage Controllers",
+      "bullets": [
+        "Antiparallel thyristors or TRIACs",
+        "Phase-angle control varies RMS load voltage",
+        "Integral-cycle control switches whole cycles (heaters)",
+        "Applications: dimmers, heaters, soft starters"
+      ],
+      "note": "Soft starters reduce inrush current of induction motors.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Cycloconverters and Matrix Converters",
+      "bullets": [
+        "Cycloconverter: direct AC-AC at lower output frequency",
+        "Used for large, slow drives (mills, ship propulsion)",
+        "Matrix converter: direct AC-AC with bidirectional switches",
+        "No DC-link capacitor but complex control"
+      ],
+      "note": "Direct converters avoid bulky DC-link storage.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: DC Motor Drive",
+      "bullets": [
+        "Single-phase full converter on 230 V rms (Vm = 325 V)",
+        "alpha = 60°: V_avg = (2 × 325 / pi) × 0.5 ≈ 103 V",
+        "alpha = 30°: V_avg ≈ 179 V",
+        "Motor speed rises with average armature voltage"
+      ],
+      "note": "Firing angle acts as the speed control input.",
+      "equations": [
+        "V_{dc}=E_a+I_aR_a,\\qquad \\omega=\\frac{V_{dc}-I_aR_a}{K\\phi}",
+        "V_{avg}=\\frac{2(325)}{\\pi}\\cos60^\\circ\\approx103\\ \\mathrm{V},\\qquad \\alpha=30^\\circ:\\ 179\\ \\mathrm{V}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Legacy DC motor drives in industry",
+        "Battery chargers and electrolysis",
+        "Welding and induction heating supplies",
+        "Soft starters and heater control"
+      ],
+      "note": "Many installed systems still use thyristor converters.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Firing angle controls average DC output voltage",
+        "Full converters can operate as line-commutated inverters",
+        "Q1: Find V_avg of a three-phase full converter at 400 V, alpha = 45°",
+        "Q2: Why does PF decrease as alpha increases?"
+      ],
+      "note": "Next lecture covers non-isolated DC-DC converters.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Mohan, N., Undeland, T.M., Robbins, W.P. Power Electronics: Converters, Applications and Design, 3rd Ed. Wiley, 2003.",
+    "Erickson, R.W., Maksimović, D. Fundamentals of Power Electronics, 3rd Ed. Springer, 2020.",
+    "Rashid, M.H. Power Electronics: Devices, Circuits and Applications, 4th Ed. Pearson, 2014."
+  ]
+}

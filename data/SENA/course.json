@@ -3,7 +3,7 @@
  "name_ar": "الحساسات والمشغلات",
  "full": false,
  "curated": true,
- "source": "Mechatronics course material + question bank v5",
+ "source": "Mechatronics course material + question bank (Mechatronics_Question_Banks_v7)",
  "examples_en": [
   "BLDC motors commonly use how many Hall sensors for commutation?",
   "Which flowmeter directly measures mass flow?",

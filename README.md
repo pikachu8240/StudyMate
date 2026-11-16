@@ -1,7 +1,7 @@
 # StudyMate — AI Course Study Assistant
 
 **AI Laboratory · Project 1E (Course Study Assistant)** · Benha University, Faculty of Engineering — Mechatronics, Systems and AI Automation Program
-**Author:** Ahmed Esam Yahia · **Live site:** <https://ahmedhallawa.pythonanywhere.com> · **Code:** <https://github.com/pikachu8240/StudyMate> (private)
+**Author and owner:** Ahmed Esam Yahia (Ahmed Hallawa, [pikachu8240](https://github.com/pikachu8240)) · © 2026, all rights reserved — see [LICENSE](LICENSE) · **Live site:** <https://ahmedhallawa.pythonanywhere.com> · **Code:** <https://github.com/pikachu8240/StudyMate> (private)
 
 StudyMate answers a student's question **only from the lecture slides of his course**, always shows the **lecture and slide** it used, and says
 **"Not found in the course"** instead of inventing an answer. Around that core it is a complete study site for three kinds of users — **students**,
@@ -15,7 +15,7 @@ StudyMate answers a student's question **only from the lecture slides of his cou
 
 ## Contents
 1. [The problem and the idea](#1-the-problem-and-the-idea)
-2. [The data: seven Mechatronics courses](#2-the-data-seven-mechatronics-courses)
+2. [The data: twenty Mechatronics courses](#2-the-data-twenty-mechatronics-courses)
 3. [AI models and results](#3-ai-models-and-results)
 4. [Features — student, doctor, administrator](#4-features)
 5. [Workflows](#5-workflows)
@@ -27,7 +27,8 @@ StudyMate answers a student's question **only from the lecture slides of his cou
 11. [Project layout](#11-project-layout)
 12. [Limitations and future work](#12-limitations-and-future-work)
 13. [Documents delivered with the project](#13-documents-delivered-with-the-project)
-14. [Change log (date and time of every change)](#14-change-log)
+14. [Ownership and licence](#ownership-and-licence)
+15. [Change log (date and time of every change)](#14-change-log)
 
 ---
 
@@ -42,10 +43,11 @@ The project sheet (Project 1E) asks for a tutor that **answers only from the sli
 gives **practice with hints**, **tracks the level per topic**, **suggests what to study next**, and **says "Not found"** instead of inventing.
 StudyMate does all of that with small, explainable models that run on free hosting, and adds everything a real course needs around it.
 
-## 2. The data: seven Mechatronics courses
+## 2. The data: twenty Mechatronics courses
 
-The site now runs on seven courses of the Mechatronics program. Each course has 7 lectures (15 slides each) and a question bank of
-**420 questions** (37 multiple-choice + 23 true/false per lecture) with the correct answer and a short explanation.
+The site runs on **20 courses** of the Mechatronics program (material version v7, 16 Nov 2026). Each course has 7 lectures (15 slides each, as PDF **and** as a
+structured file with every slide's title, bullets, note and equations) and a question bank of **420 questions** (37 multiple-choice + 23 true/false per lecture)
+with the correct answer and a short explanation.
 
 | Code | Course | العربية | Lectures | Slides | Bank questions |
 |---|---|---|---|---|---|
@@ -56,13 +58,30 @@ The site now runs on seven courses of the Mechatronics program. Each course has 
 | ROBO | Robotics Engineering | هندسة الروبوتات | 7 | 105 | 420 |
 | SENA | Sensors and Actuators | الحساسات والمشغلات | 7 | 105 | 420 |
 | EPLC | Embedded Systems and PLC Automation | النظم المدمجة وأتمتة المتحكمات المنطقية المبرمجة | 7 | 105 | 420 |
-| | **Total** | | **49** | **735** | **2,940** |
+| FLUD | Fluid Mechanics | ميكانيكا الموائع | 7 | 105 | 420 |
+| PELC | Power Electronics | إلكترونيات القدرة | 7 | 105 | 420 |
+| STAT | Statics | الاستاتيكا | 7 | 105 | 420 |
+| DYNA | Engineering Dynamics | الديناميكا الهندسية | 7 | 105 | 420 |
+| STRM | Strength of Materials | مقاومة المواد | 7 | 105 | 420 |
+| THRM | Engineering Thermodynamics | الديناميكا الحرارية | 7 | 105 | 420 |
+| HEAT | Heat Transfer | انتقال الحرارة | 7 | 105 | 420 |
+| MDSN | Machine Design | تصميم الآلات | 7 | 105 | 420 |
+| CIRC | Electric Circuits | الدوائر الكهربية | 7 | 105 | 420 |
+| EMCH | Electrical Machines | الآلات الكهربية | 7 | 105 | 420 |
+| DLOG | Digital Logic Design | التصميم المنطقي الرقمي | 7 | 105 | 420 |
+| SIGS | Signals and Systems | الإشارات والنظم | 7 | 105 | 420 |
+| MCNC | Manufacturing Processes and CNC | عمليات التصنيع والتحكم الرقمي CNC | 7 | 105 | 420 |
+| | **Total** | | **140** | **2,100** | **8,400** |
+
+The official course-code list (`course_codes.xlsx`, also in `docs/`) was updated with the 20 codes, names and results.
 
 Everything the models were trained and tested on is in the repository:
 
 | File | Content |
 |---|---|
 | `data/<CODE>/lectures/*.pdf` | the lecture slides |
+| `data/<CODE>/lecture_json/*.json` | the same slides as structured text (title, bullets, note, equations) — extra training text |
+| `data/<CODE>/question_variants.csv` | training questions attached to their best slide (search index expansion) |
 | `data/<CODE>/question_bank_source/*.pdf` | the original question banks (questions only, and questions with answers) |
 | `data/<CODE>/questions_labeled.csv` | the 420 questions labelled with their lecture, each marked **train** or **test** |
 | `data/<CODE>/passages.csv` | one row per slide: the text the search answers from |
@@ -84,39 +103,76 @@ The whole build is one script: `python scripts/build_mechatronics.py "<Course Ma
 |---|---|---|
 | Slide search | **TF-IDF + cosine similarity** (default), **BM25**, **LSA** (TruncatedSVD), **Hybrid**, optional neural embeddings (fastembed) | `core/search.py` |
 | "Not found" gate | best similarity ≥ θ **and** ≥ c of the question's words exist in the course (typos tolerated); θ and c tuned by grid search on training data only | `core/search.py` |
-| Topic classifier | TF-IDF (word 1–2-grams + character 3–5-grams) → **Multinomial Naive Bayes** / **Logistic Regression** | `core/classifier.py` |
+| Topic classifier | TF-IDF (word 1–2-grams + character 3–5-grams) → **Multinomial Naive Bayes** / **Logistic Regression** / **soft-vote ensemble**, chosen by 5-fold CV on training questions | `core/classifier.py` |
 | Topic re-ranking | slide score × (1 + w · P(topic)) | `core/search.py` |
 | Mastery model | m ← m + 0.35 (outcome − m); outcome 1 / 0.7 / 0.4 / 0 for no hint / one / two hints / wrong; red < 0.40 ≤ amber < 0.70 ≤ green | `core/mastery.py` |
 | Study next + spaced review | weakest topic whose prerequisites are green; reviews after 1, 3, 7 days | `core/topics.py`, `app.py` |
 | Arabic questions | course-term glossary → English slide terms | `core/search.py` |
-| Images | OCR (Tesseract) for picture-only slides and questions sent as photos; **CNN** (MobileNetV2 transfer learning on Colab) for lecture pictures | `core/photoq.py`, `notebooks/` |
+| Images | OCR (Tesseract) for picture-only slides and photo questions; **image model = CNN (MobileNetV2 transfer learning) + OCR text model**, fused — 90.0 % lecture / 93.6 % course on unseen slide photos | `core/photoq.py`, `core/photorouter.py`, `scripts/train_image_model.py`, `notebooks/` |
 | Exam grading | answer key for MCQ / true-false; essays by text similarity + keywords (full / half / zero) | `core/exams.py` |
 | Study Studio | extractive summary, key terms, definitions, flash cards, cloze quiz, mind map — built from the slides, nothing invented | `core/studio.py` |
 | Chat assistant **Rafiq** | intent router (English / Arabic / Franco), permission filter, falls back to slide search | `core/assistant.py` |
 | My files | per-student index over his own notes + topic tagging with the course classifier | `core/myfiles.py` |
 
-### 3.1 Results on the seven Mechatronics courses
-84 held-out bank questions per course (20 %, never used in training or tuning). Full tables and every confusion matrix: [docs/TRAINING_RESULTS.md](docs/TRAINING_RESULTS.md).
+### 3.1 Results on the twenty Mechatronics courses
+84 held-out bank questions per course (20 %, never used in training, tuning or model choice). Full tables and every confusion matrix: [docs/TRAINING_RESULTS.md](docs/TRAINING_RESULTS.md).
 
-| Course | Naive Bayes acc. | Log. Regression acc. | Macro-F1 (kept model) | Search Top-1 / Top-3 (lecture) | Off-topic refused |
-|---|---|---|---|---|---|
-| AUTO | 84.5 % | 79.8 % | 0.841 (NB) | 72.6 % / 76.2 % | 19 / 20 |
-| AUTN | 89.3 % | **90.5 %** | 0.901 (LR) | 83.3 % / 90.5 % | 18 / 20 |
-| BIOM | 88.1 % | 84.5 % | 0.881 (NB) | 70.2 % / 75.0 % | 20 / 20 |
-| CTRL | 78.6 % | 82.1 % | 0.827 (LR) | 83.3 % / 88.1 % | 17 / 20 |
-| ROBO | 79.8 % | 81.0 % | 0.806 (LR) | 56.0 % / 70.2 % | 20 / 20 |
-| SENA | **91.7 %** | 88.1 % | 0.917 (NB) | 79.8 % / 97.6 % | 18 / 20 |
-| EPLC | 76.2 % | 76.2 % | 0.761 (NB) | 71.4 % / 79.8 % | 17 / 20 |
-| **Mean** | **84.0 %** | **83.2 %** | | | **129 / 140** |
+**What changed in this round (16 Nov):** the structured slide files are added to the training text (one row per slide and per bullet), a soft-vote **ensemble** of NB + LR joins
+the candidates, the kept model is chosen by **5-fold CV on the training questions only**, and the search index is **expanded with the training questions**
+(each attached to the best slide of its own lecture) with a cross-fitted "Not found" threshold. Mean accuracy of the kept model **84.0 % → 87.7%**,
+search Top-1 **79.9%**, Top-3 **90.1%**, off-topic refused **386 / 400**.
+
+| Course | NB acc. | LR acc. | Ensemble acc. | Kept model (chosen on train CV) | Search Top-1 / Top-3 | Off-topic refused |
+|---|---|---|---|---|---|---|
+| AUTO | 85.7% | 83.3% | 85.7% | **85.7%** (Ensemble) | 73.8% / 81.0% | 19 / 20 |
+| AUTN | 88.1% | 88.1% | 89.3% | **88.1%** (NB) | 78.6% / 90.5% | 20 / 20 |
+| BIOM | 91.7% | 89.3% | 91.7% | **91.7%** (Ensemble) | 81.0% / 90.5% | 19 / 20 |
+| CTRL | 88.1% | 86.9% | 86.9% | **86.9%** (Ensemble) | 77.4% / 88.1% | 16 / 20 |
+| ROBO | 77.4% | 78.6% | 77.4% | **78.6%** (LR) | 71.4% / 85.7% | 20 / 20 |
+| SENA | 94.0% | 89.3% | 92.9% | **89.3%** (LR) | 86.9% / 94.0% | 19 / 20 |
+| EPLC | 89.3% | 83.3% | 89.3% | **83.3%** (LR) | 77.4% / 86.9% | 18 / 20 |
+| FLUD | 89.3% | 84.5% | 86.9% | **86.9%** (Ensemble) | 82.1% / 92.9% | 19 / 20 |
+| PELC | 78.6% | 79.8% | 79.8% | **78.6%** (NB) | 75.0% / 91.7% | 20 / 20 |
+| STAT | 84.5% | 86.9% | 86.9% | **86.9%** (Ensemble) | 79.8% / 90.5% | 20 / 20 |
+| DYNA | 83.3% | 77.4% | 82.1% | **82.1%** (Ensemble) | 84.5% / 92.9% | 20 / 20 |
+| STRM | 94.0% | 94.0% | 94.0% | **94.0%** (LR) | 82.1% / 90.5% | 20 / 20 |
+| THRM | 81.0% | 78.6% | 81.0% | **81.0%** (Ensemble) | 71.4% / 84.5% | 19 / 20 |
+| HEAT | 89.3% | 85.7% | 90.5% | **89.3%** (NB) | 75.0% / 86.9% | 19 / 20 |
+| MDSN | 89.3% | 90.5% | 89.3% | **89.3%** (Ensemble) | 88.1% / 94.0% | 20 / 20 |
+| CIRC | 96.4% | 92.9% | 96.4% | **96.4%** (Ensemble) | 83.3% / 91.7% | 20 / 20 |
+| EMCH | 91.7% | 86.9% | 90.5% | **91.7%** (NB) | 82.1% / 97.6% | 19 / 20 |
+| DLOG | 96.4% | 92.9% | 92.9% | **92.9%** (Ensemble) | 79.8% / 92.9% | 19 / 20 |
+| SIGS | 88.1% | 84.5% | 85.7% | **88.1%** (NB) | 78.6% / 89.3% | 20 / 20 |
+| MCNC | 91.7% | 88.1% | 92.9% | **92.9%** (Ensemble) | 89.3% / 89.3% | 20 / 20 |
+| **Mean** | 88.4% | 86.1% | 88.1% | **87.7%** | 79.9% / 90.1% | |
 
 ![summary](static/reports/mechatronics_summary.png)
 
-| CTRL · Logistic Regression | SENA · Naive Bayes | AUTN · Logistic Regression |
+| CTRL · kept model | SENA | CIRC |
 |---|---|---|
-| ![](static/reports/CTRL/confusion_matrix_logreg.png) | ![](static/reports/SENA/confusion_matrix_nb.png) | ![](static/reports/AUTN/confusion_matrix_logreg.png) |
+| ![](static/reports/CTRL/confusion_matrix_ens.png) | ![](static/reports/SENA/confusion_matrix_logreg.png) | ![](static/reports/CIRC/confusion_matrix_ens.png) |
 
 Chance level with 7 lectures is 14.3 %. Search counts a question as correct when the slide shown comes from the question's lecture; refused course
-questions count as wrong. Robotics is the hardest course for word search (formula-heavy slides with little text), which is why it has the lowest Top-1.
+questions count as wrong. Choosing the model on training CV is stricter than before (it sometimes keeps a model that is not the best on the test set, e.g. SENA) but it is the honest choice.
+
+### 3.1b Image model — which course and lecture is a slide photo from? (CNN + OCR)
+2,100 slides rendered as images; 1,478 train · 202 validation · **420 test slides as phone-like photos** (tilt, crop, light, blur, JPEG).
+
+| Model | Course (20 classes) | Lecture (140 classes) |
+|---|---|---|
+| November: CNN only, AI course (7 lectures, 250 pictures) | — | 26% |
+| CNN only (MobileNetV2 transfer learning) | 19.8% | 4.5% |
+| OCR + text model | 93.8% | 89.8% |
+| CNN + OCR combined (w = 0.1) — **used** | 93.6% | 90.0% |
+
+* **CNN:** MobileNetV2 with ImageNet weights (transfer learning) → softmax head, trained on clean + augmented photos. Every slide shares one template, so the picture alone shows only layout and figures — that is why the CNN alone stays low.
+* **OCR + text:** Tesseract → TF-IDF (words + letters) → P(course) × P(lecture | course), trained on the training slides and the question banks.
+* **Fusion:** log p = log p_text + 0.1 · log p_CNN (weight chosen on the validation photos). From **26 %** (November, CNN only, 7 lectures) to **90.0%** on 140 lectures.
+* **On the site:** after "Ask with a photo" reads the picture, the text half says which course and lecture it comes from and offers to switch course. Script `scripts/train_image_model.py`, Colab `notebooks/StudyMate_Image_Model_v2.ipynb`, results on the AI-models page.
+
+| Accuracy | Combined model (course) |
+|---|---|
+| ![](static/reports/image_model/accuracy.png) | ![](static/reports/image_model/confusion_course_combined.png) |
 
 ### 3.2 Results on the original AI course (November report)
 | Measure | Result |
@@ -145,16 +201,17 @@ The AI-models page of the site (main administrator, second password) shows the a
 ### Student
 | Feature | What it does |
 |---|---|
-| **Ask** | question in English, Arabic or as a **photo** (OCR) → detected topic + confidence, a quick answer built only from the retrieved slides, the 3 best slides with lecture · slide and the slide image; "was this helpful?"; save the question |
+| **Ask** | question in English, Arabic or as a **photo** (OCR; the image model also says which course and lecture the picture is from and offers to switch) → detected topic + confidence, a quick answer built only from the retrieved slides, the 3 best slides with lecture · slide and the slide image; "was this helpful?"; save the question |
 | **Not found** | off-topic questions are refused with a clear message |
 | **Practice** | questions per topic with two hints; every answer updates the topic level |
 | **Progress** | every topic red / amber / green; "study next" with the reason; spaced reviews |
 | **Study plan** | day-by-day plan from the weak topics |
 | **Exam countdown** | the student sets the date of his exam (per course) → days left on the home page and the plan page; every topic below 80 % is spread over the days left and the day before the exam is a full review (falls back to the exam the doctor scheduled) |
 | **Study Studio** | per lecture: flash cards, quiz, mind map, summary, key terms, videos, exams, progress, course files, ask with a photo; when the slides give fewer than 10 quiz questions the quiz is topped up from the course's question bank |
-| **My files** | upload own notes / summaries / slides (PDF, Word, PowerPoint, text, photos) → summary, terms, cards, quiz, mind map, search inside them, and notes: topics not covered, weak topics present in the files with pages to read, which lecture each file follows |
+| **My files** | upload own notes / summaries / slides (PDF, Word, PowerPoint, text, photos) — after choosing, the files are listed with **Read** and **Remove** buttons → summary, terms, cards, quiz, mind map, search inside them, and notes: topics not covered, weak topics present in the files with pages to read, which lecture each file follows |
 | **Exams** | choose the number of questions → random questions, timer = sum of their minutes, autosave and resume, automatic grading, result with mistakes; **when the time is over the exam closes by itself** (the page locks, saves and hands in; the clock counts to a fixed moment so a hidden tab cannot slow it; on any other page a bar shows the time left and hands the exam in at zero; reopening an expired exam grades what was saved) |
 | **Backups** (every person) | archive icon in the top bar → backup page: a copy of his own data made every day he visits (last 7 kept), "make a copy now", download any copy, and a full copy with his uploaded files |
+| **My courses** | 20 course cards with a search box, a clear Add / Added control and a count of the chosen courses |
 | **Rafiq** (assistant) | round button on every page: "I need exams" / «عايز امتحانات» / "3ayez emtehan" → answer + button to the page; course questions go to the search; conversation saved |
 | Motivation | 25 automatic badges + badges made by the doctor, day streak, notifications, calendar |
 | Communication | chat (after the other side accepts), announcements, support button |
@@ -174,8 +231,9 @@ The AI-models page of the site (main administrator, second password) shows the a
 | Feature | What it does |
 |---|---|
 | Accounts | approve doctors, add sub-admins with 9 permission ticks, manage students, list of official course codes |
-| AI models page | second password; evaluation of every course; upload Colab results |
-| Monitoring | **site visitors** (device, system, browser, country and provider from an offline GeoIP database, busiest hours), **activity log**, support inbox (with password reset) |
+| AI models page | second password; **how the models work**, the training results of the course (NB / LR / ensemble, CV, three confusion matrices, F1 per lecture, search), the **image model** results and confusion matrices, automatic evaluation, Colab notebooks and results upload |
+| Monitoring | **site visitors** (device, system, browser, country and provider from an offline GeoIP database, busiest hours; latest visits **10 per page with numbered pages**, page 1 refreshes itself every 20 s), **activity log**, support inbox (with password reset) |
+| **Rafiq conversations** | every message anyone sends to Rafiq and its answer, kept permanently (the user's "new chat" only clears his window): people list, full conversations, most asked requests, messages Rafiq did not understand, Excel export — `/rafiq-log` |
 | Data vault | everything about every person (own password, 20-minute timeout, every view logged) |
 | **Site backups** | backup page (archive icon): copies of everything not in git, made daily and on demand; download, delete, put back (with the admin password) |
 | Danger zone | scheduled deletion of chosen data or the whole site: typed sentence → choice → 10-second warning → security code → 3 h / 24 h waiting period that can be cancelled |
@@ -223,7 +281,7 @@ Browser (Jinja2 pages, one CSS design kit, small JS)  ──►  Flask app (app.
 | Deep learning | TensorFlow / Keras, MobileNetV2 (Google Colab) |
 | Storage | SQLite (`logs.db`, imported once from the old `logs.xlsx`), JSON files, joblib models |
 | Monitoring | GeoIP2Fast (offline) |
-| Quality | pytest (108 automatic tests), Playwright screenshots |
+| Quality | pytest (112 automatic tests), Playwright screenshots |
 | Hosting | GitHub (private) → PythonAnywhere |
 
 ## 7. How the project evolved
@@ -244,6 +302,8 @@ Browser (Jinja2 pages, one CSS design kit, small JS)  ──►  Flask app (app.
 | **V7** | 14 Nov | **danger zone** (scheduled, cancellable deletion), **site visitors** page |
 | **V8** | 14–15 Nov | log moved from Excel to **SQLite**; **Rafiq** chat assistant (saved conversations); header menus fixed; **My files** in the Studio; analysis report, defense report and presentation |
 | **Mechatronics** | 15 Nov | the seven Mechatronics courses built from the lecturer's material: 49 lectures, 2,940 bank questions, models trained and evaluated per course; repository made private |
+| **V9** | 16 Nov | exam countdown, exams close themselves at time-up, studio quiz topped up from the bank, daily backups for the site and every user |
+| **V10** | 16 Nov | **20 courses** (140 lectures, 2,100 slides, 8,400 questions), stronger models (slide files, ensemble, index expansion: 87.7 % / search Top-3 90.1 %), **image model CNN + OCR (90.0 % of 140 lectures)**, Rafiq conversations page, visitors paging, new course cards and upload buttons, dark-mode fixes, licence and authorship |
 
 ## 8. Problems met and how they were solved
 
@@ -276,8 +336,9 @@ git clone https://github.com/pikachu8240/StudyMate.git && cd StudyMate
 python -m venv venv && source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python app.py                                          # http://127.0.0.1:5000
-python -m pytest -q                                    # 108 automatic tests
-python scripts/build_mechatronics.py "<Course Material>"   # rebuild + retrain the seven courses
+python -m pytest -q                                    # 112 automatic tests
+python scripts/build_mechatronics.py "<Course Material>"   # rebuild + retrain the twenty courses
+python scripts/train_image_model.py                         # image model (CNN + OCR)
 ```
 | Environment variable | Purpose |
 |---|---|
@@ -301,7 +362,7 @@ models/<CODE>/        trained classifier, search index, threshold
 static/reports/       metrics, confusion matrices, charts
 scripts/              build_mechatronics.py, write_training_report.py, build_passages.py, train.py, evaluate.py
 notebooks/            Colab notebooks (search models, image CNN, site test)
-tests/                108 pytest tests
+tests/                112 pytest tests
 docs/                 TRAINING_RESULTS.md, reports, deployment guides, screenshots, workflow diagrams
 ```
 
@@ -318,23 +379,34 @@ a licence per faculty.
 ## 13. Documents delivered with the project
 | Document | |
 |---|---|
+| [docs/1E_Course_Study_Assistant_Volume_1_and_2.md](docs/1E_Course_Study_Assistant_Volume_1_and_2.md) | the full story of the project from the first day, volume 1 and volume 2 |
 | [MAIN.md](MAIN.md) · [docs/StudyMate_MAIN_AR.pdf](docs/StudyMate_MAIN_AR.pdf) | the master file of the whole project (every feature, evolution, problems, open items, full change log) and its Arabic illustrated version (46 pages, 75 figures) |
-| [docs/TRAINING_RESULTS.md](docs/TRAINING_RESULTS.md) | data, training method, results and every confusion matrix of the seven courses |
+| [docs/TRAINING_RESULTS.md](docs/TRAINING_RESULTS.md) | data, training method, results and every confusion matrix of the twenty courses and the image model |
 | `docs/StudyMate_Final_Report.pdf` | the academic report (AI course) |
 | [docs/defense/StudyMate_Report_EN.pdf](docs/defense/StudyMate_Report_EN.pdf) · [StudyMate_Report_AR.pdf](docs/defense/StudyMate_Report_AR.pdf) | the defense reports (English / Arabic, 15 Nov 2026): every feature, workflows, models, evolution, references |
 | [docs/defense/StudyMate_Presentation.pptx](docs/defense/StudyMate_Presentation.pptx) (also `.pdf`) | the 28-slide presentation with speaker notes |
 | [docs/DEPLOY.md](docs/DEPLOY.md), [docs/HANDOVER.md](docs/HANDOVER.md), [docs/USER_TEST.md](docs/USER_TEST.md) | hosting, hand-over and the real-user test protocol |
 
+## Ownership and licence
+
+StudyMate is the work of **Ahmed Esam Yahia (Ahmed Hallawa)** — idea, design, development, data preparation, models and documents. All rights reserved.
+The repository may be **read and graded** by the people the author gives it to (the course teaching assistant and examiners). Running it as a site,
+copying, publishing, changing or developing it further needs the author's **written permission**, and any further development must offer him a part in it
+and credit him as the original author. Full terms: [LICENSE](LICENSE) · [AUTHORS.md](AUTHORS.md) · [CITATION.cff](CITATION.cff).
+Commits are authored under his GitHub account (pikachu8240). Accounts, logs, uploads and secrets are never in the repository, so a copy holds none of the site's data.
+
 ## 14. Change log
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 109 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 111 changes in total.
 
 ### Monday 16 November 2026
 
 | Time | Change |
 |---|---|
+| 15:07 | Twenty courses, stronger models (87.7 %), image model CNN + OCR (90 % of 140 lectures), Rafiq conversations page, visitors paging, UI fixes, licence and authorship |
+| 13:15 | Put back the AI-course files the test run had rewritten (passages, index, metrics) |
 | 13:15 | Exam countdown, exams close by themselves at time-up, studio quiz topped up from the question bank, daily backups for the site and every user |
 | 12:47 | MAIN.md: master file of the whole project, with its Arabic illustrated PDF (docs/StudyMate_MAIN_AR.pdf) |
 

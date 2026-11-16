@@ -1,0 +1,220 @@
+{
+  "subject": "Power Electronics",
+  "lecture_number": 1,
+  "lecture_title": "Introduction to Power Electronics and Power Semiconductor Devices",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Define power electronics and its role in mechatronic systems",
+        "Classify power converters",
+        "Compare power semiconductor switches",
+        "Introduce losses, thermal limits and basic terminology"
+      ],
+      "note": "Power electronics processes energy; control decides how.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "What Is Power Electronics?",
+      "bullets": [
+        "Efficient conversion and control of electric power using switches",
+        "Converts between DC and AC at different levels and frequencies",
+        "Typical efficiencies above 90–99%",
+        "Found in chargers, motor drives, PV inverters and power supplies"
+      ],
+      "note": "Nearly all electrical energy passes through power electronics.",
+      "equations": [],
+      "figure": "chain | Source (AC / DC) > Power converter (switches) > Load (motor, battery) > Controller + sensing"
+    },
+    {
+      "slide_number": 3,
+      "title": "Converter Classification",
+      "bullets": [
+        "AC-DC: rectifiers (diode or controlled)",
+        "DC-DC: choppers and switch-mode supplies",
+        "DC-AC: inverters for motors and grid connection",
+        "AC-AC: AC controllers, cycloconverters, matrix converters"
+      ],
+      "note": "Complex systems chain several converter stages.",
+      "equations": [],
+      "figure": "chain | AC-DC: rectifier > DC-DC: chopper > DC-AC: inverter > AC-AC: cycloconverter"
+    },
+    {
+      "slide_number": 4,
+      "title": "Why Switching?",
+      "bullets": [
+        "Linear regulators dissipate (Vin − Vout) × I",
+        "Ideal switches carry current with zero voltage or block voltage with zero current",
+        "Pulse-width modulation sets average output via duty cycle",
+        "Filters (L, C) remove switching ripple"
+      ],
+      "note": "Switching is the key to high efficiency.",
+      "equations": [
+        "P_{loss,ideal}=v_{sw}\\,i_{sw}=0\\quad(\\mathrm{on:}\\ v\\approx0,\\ \\mathrm{off:}\\ i\\approx0)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Power Diodes",
+      "bullets": [
+        "Uncontrolled: conduct when forward biased",
+        "Specifications: forward drop, reverse voltage, current, reverse recovery",
+        "Fast-recovery and Schottky diodes for high frequency",
+        "SiC Schottky diodes have nearly zero recovery charge"
+      ],
+      "note": "Reverse recovery causes extra switching loss in hard-switched converters.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Thyristor Family",
+      "bullets": [
+        "SCR: gate turn-on, latches until current < holding current",
+        "TRIAC: bidirectional, used in AC dimmers and controllers",
+        "GTO and IGCT: gate turn-off for high power",
+        "Slow switching but very high voltage and current ratings"
+      ],
+      "note": "Thyristors remain important in HVDC and large drives.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Power MOSFETs",
+      "bullets": [
+        "Voltage-controlled majority-carrier devices",
+        "Fast switching; conduction loss I^2 R_DS(on)",
+        "Positive temperature coefficient eases paralleling",
+        "Intrinsic body diode conducts reverse current"
+      ],
+      "note": "MOSFETs dominate low-voltage, high-frequency converters.",
+      "equations": [
+        "P_{cond}=I_{D,rms}^2\\,R_{DS(on)}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "IGBTs",
+      "bullets": [
+        "MOSFET gate input with bipolar conduction",
+        "Low conduction loss at high voltage (600–6500 V)",
+        "Tail current limits switching frequency (typically < 20–50 kHz)",
+        "Workhorse of industrial motor drives and traction"
+      ],
+      "note": "IGBTs are usually packaged with antiparallel diodes in modules.",
+      "equations": [
+        "P_{cond}=V_{CE(sat)}\\,I_{C,avg}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Wide-Bandgap Devices",
+      "bullets": [
+        "SiC MOSFETs: 650–3300 V, low switching loss, high temperature",
+        "GaN HEMTs: very fast switching, 100–650 V",
+        "Enable smaller magnetics and higher efficiency",
+        "Require careful layout, gate drive and EMI design"
+      ],
+      "note": "SiC is now common in EV inverters and fast chargers.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Switching Waveforms and Losses",
+      "bullets": [
+        "Conduction loss: device drop × current",
+        "Switching loss ≈ 0.5 V I (t_on + t_off) f_s",
+        "Gate drive loss = Q_g V_g f_s",
+        "Higher frequency shrinks filters but raises switching loss"
+      ],
+      "note": "Loss breakdown guides device selection and frequency choice.",
+      "equations": [
+        "P_{sw}=\\frac{1}{2}V_{DC}\\,I_o\\,(t_r+t_f)\\,f_s"
+      ],
+      "figure": "plot | Hard-switching turn-on waveforms | time (ns) | normalized v, i, p | 0,100 | clip(1-(x-30)/30,0,1) ; v_DS | clip((x-30)/30,0,1) ; i_D | clip(1-(x-30)/30,0,1)*clip((x-30)/30,0,1)*4 ; power loss (×4)"
+    },
+    {
+      "slide_number": 11,
+      "title": "Thermal Design Basics",
+      "bullets": [
+        "T_j = T_a + P × R_th(j-a)",
+        "Thermal path: junction, case, interface, heat sink, ambient",
+        "Maximum T_j typically 150–175 °C",
+        "Transient thermal impedance for pulsed loads"
+      ],
+      "note": "Temperature determines both safety and lifetime.",
+      "equations": [
+        "T_j=T_a+P_{loss}(R_{\\theta jc}+R_{\\theta cs}+R_{\\theta sa})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Safe Operating Area and Protection",
+      "bullets": [
+        "SOA limits voltage, current and power over time",
+        "Snubbers limit dv/dt, di/dt and overshoot",
+        "Parasitic inductance causes turn-off voltage spikes",
+        "Overcurrent, overvoltage and overtemperature protection"
+      ],
+      "note": "Good layout minimizes loop inductance.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Power Quality Terms",
+      "bullets": [
+        "Power factor PF = P / S",
+        "Displacement factor cos(phi) and distortion factor",
+        "Total harmonic distortion THD",
+        "Ripple, efficiency and EMI"
+      ],
+      "note": "Standards limit harmonics and emissions of equipment.",
+      "equations": [
+        "THD=\\frac{\\sqrt{\\sum_{h\\ge2}I_h^2}}{I_1},\\qquad PF=\\frac{P}{V_{rms}I_{rms}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications Overview",
+      "bullets": [
+        "Motor drives for robots, conveyors, pumps and EVs",
+        "Renewable energy: PV inverters and wind converters",
+        "Battery chargers and energy storage systems",
+        "Power supplies for computers, LEDs and embedded systems"
+      ],
+      "note": "Power electronics is the actuator interface of mechatronics.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Switch-mode conversion achieves high efficiency",
+        "Device choice depends on voltage, current and frequency",
+        "Q1: Compare MOSFET and IGBT for a 400 V, 20 kHz, 10 kW drive",
+        "Q2: Find T_j for 25 W loss, R_th(j-a) = 1.5 K/W, T_a = 45 °C"
+      ],
+      "note": "Next lecture covers diode rectifiers.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Mohan, N., Undeland, T.M., Robbins, W.P. Power Electronics: Converters, Applications and Design, 3rd Ed. Wiley, 2003.",
+    "Erickson, R.W., Maksimović, D. Fundamentals of Power Electronics, 3rd Ed. Springer, 2020.",
+    "Rashid, M.H. Power Electronics: Devices, Circuits and Applications, 4th Ed. Pearson, 2014."
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "subject": "Manufacturing Processes and CNC",
+  "lecture_number": 2,
+  "lecture_title": "Casting, Forming and Sheet Metal Processes",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Describe casting processes and solidification",
+        "Explain bulk forming: forging, rolling, extrusion",
+        "Analyze sheet metal operations",
+        "Introduce polymer molding"
+      ],
+      "note": "Shaping processes create near-net-shape parts.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Casting Fundamentals",
+      "bullets": [
+        "Molten metal poured into a mold cavity",
+        "Solidification and shrinkage",
+        "Gating system, risers and cores",
+        "Defects: porosity, shrinkage cavities, cold shuts"
+      ],
+      "note": "Risers feed shrinkage during solidification.",
+      "equations": [],
+      "figure": "chain | Pattern / mold making > Melting > Pouring > Solidification > Shakeout and cleaning > Inspection"
+    },
+    {
+      "slide_number": 3,
+      "title": "Solidification Time",
+      "bullets": [
+        "Chvorinov's rule: t_s = C (V/A)^2",
+        "Thick sections solidify last",
+        "Risers must solidify after the casting",
+        "Mold material affects constant C"
+      ],
+      "note": "Design risers with larger V/A than the casting.",
+      "equations": [
+        "t_s=C_m\\left(\\frac{V}{A}\\right)^n,\\quad n\\approx2"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Expendable and Permanent Mold Casting",
+      "bullets": [
+        "Sand casting: cheap, any size, rough surface",
+        "Investment casting: precise, complex shapes",
+        "Die casting: high volume, thin walls (Al, Zn)",
+        "Permanent mold and centrifugal casting"
+      ],
+      "note": "Dental crowns were traditionally made by investment casting.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Bulk Deformation: Forging",
+      "bullets": [
+        "Compressive forces shape heated or cold metal",
+        "Open-die and closed-die (impression) forging",
+        "Improved grain flow and strength",
+        "Used for shafts, gears and connecting rods"
+      ],
+      "note": "Forged parts outperform cast parts in fatigue.",
+      "equations": [
+        "F=Y_fA\\left(1+\\frac{\\mu d}{3h}\\right)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Rolling and Extrusion",
+      "bullets": [
+        "Rolling reduces thickness of slabs, plates and sheets",
+        "Extrusion forces metal through a die opening",
+        "Aluminum extrusion profiles for machine frames",
+        "Drawing pulls wire and bars through dies"
+      ],
+      "note": "T-slot aluminum profiles are extruded.",
+      "equations": [],
+      "figure": "chain | Billet > Heating > Extrusion through die > Cooling / stretching > Cut-to-length profile"
+    },
+    {
+      "slide_number": 7,
+      "title": "Flow Stress and Strain Hardening",
+      "bullets": [
+        "Flow stress Y_f = K epsilon^n",
+        "n: strain-hardening exponent",
+        "Hot working reduces flow stress",
+        "Cold working increases strength"
+      ],
+      "note": "Strain hardening makes cold-formed parts stronger.",
+      "equations": [
+        "Y_f=K\\varepsilon^n"
+      ],
+      "figure": "plot | Flow stress curves (K = 500 MPa) | true strain ε | flow stress (MPa) | 0.01,1 | 500*x**0.25 ; n = 0.25 (annealed steel) | 500*x**0.1 ; n = 0.1 | 500*x**0.4 ; n = 0.4"
+    },
+    {
+      "slide_number": 8,
+      "title": "Sheet Metal Cutting",
+      "bullets": [
+        "Shearing, blanking and punching",
+        "Clearance between punch and die (5-10% of thickness)",
+        "Cutting force F = 0.7 S_ut t L",
+        "Laser, plasma and waterjet cutting for flexibility"
+      ],
+      "note": "Laser cutting dominates low-volume sheet metal.",
+      "equations": [
+        "F=0.7\\,S_{ut}\\,t\\,L"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Sheet Metal Bending",
+      "bullets": [
+        "Bend allowance accounts for neutral axis",
+        "Springback after unloading",
+        "Minimum bend radius depends on ductility",
+        "Press brakes with CNC back gauges"
+      ],
+      "note": "Springback is compensated by overbending.",
+      "equations": [
+        "BA=\\alpha\\left(R+Kt\\right)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Deep Drawing and Stamping",
+      "bullets": [
+        "Cup and box shapes from flat blanks",
+        "Limiting draw ratio about 2",
+        "Progressive dies for high-volume parts",
+        "Defects: wrinkling, tearing, earing"
+      ],
+      "note": "Car body panels are stamped.",
+      "equations": [
+        "LDR=\\frac{D_{blank}}{d_{punch}}\\le\\approx2"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Polymer Processing: Injection Molding",
+      "bullets": [
+        "Molten polymer injected into a mold",
+        "Cooling time dominates cycle time",
+        "High tooling cost, low part cost",
+        "Design rules: uniform walls, draft angles, ribs"
+      ],
+      "note": "Most plastic housings are injection molded.",
+      "equations": [],
+      "figure": "chain | Pellets > Plasticizing screw > Injection into mold > Packing and cooling > Ejection"
+    },
+    {
+      "slide_number": 12,
+      "title": "Powder Metallurgy",
+      "bullets": [
+        "Compaction of metal powder and sintering",
+        "Near-net-shape with little waste",
+        "Porous bearings and small gears",
+        "Metal injection molding (MIM) for complex parts"
+      ],
+      "note": "Self-lubricating bushings are made by PM.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Process Selection",
+      "bullets": [
+        "Volume, size, material and complexity",
+        "Tolerances and surface finish",
+        "Tooling cost vs unit cost",
+        "Mechanical property requirements"
+      ],
+      "note": "Process selection is a key design decision.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Worked Example: Blanking Force",
+      "bullets": [
+        "Steel sheet t = 2 mm, S_ut = 400 MPa",
+        "Circular blank diameter 50 mm: L = pi × 50 = 157 mm",
+        "F = 0.7 × 400 × 2 × 157 ≈ 88 kN",
+        "Select press with capacity > 100 kN"
+      ],
+      "note": "Press capacity must exceed the maximum cutting force.",
+      "equations": [
+        "F=0.7(400)(2)(\\pi\\cdot50)\\approx88\\ \\mathrm{kN}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Casting: Chvorinov's rule, risers, defects",
+        "Forming: forging, rolling, extrusion, sheet metal",
+        "Injection molding: high tooling, low unit cost",
+        "Q: Why are forged parts stronger in fatigue than cast parts?"
+      ],
+      "note": "Next: metal cutting fundamentals.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Kalpakjian, S., Schmid, S.R. Manufacturing Engineering and Technology, 8th Ed. Pearson, 2020.",
+    "Groover, M.P. Fundamentals of Modern Manufacturing, 7th Ed. Wiley, 2019.",
+    "Smid, P. CNC Programming Handbook, 3rd Ed. Industrial Press, 2008.",
+    "ISO 6983-1:2009 Numerical control of machines — Program format and definitions of address words."
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "subject": "Statics",
+  "lecture_number": 4,
+  "lecture_title": "Equilibrium of Rigid Bodies",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "State rigid-body equilibrium conditions",
+        "Model common supports and their reactions",
+        "Solve 2D and 3D rigid-body problems",
+        "Recognize determinacy and proper constraints"
+      ],
+      "note": "Rigid-body equilibrium gives support reactions for design.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Conditions for Equilibrium",
+      "bullets": [
+        "Sum F = 0 and sum M = 0",
+        "2D: three equations (sum Fx, sum Fy, sum M)",
+        "3D: six equations",
+        "Moment point can be chosen freely"
+      ],
+      "note": "Choose moment points that eliminate unknowns.",
+      "equations": [
+        "\\sum F_x=0,\\quad \\sum F_y=0,\\quad \\sum M_O=0"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "2D Supports and Reactions",
+      "bullets": [
+        "Roller or smooth surface: one force normal to surface",
+        "Pin: two force components",
+        "Fixed support: two forces and one moment",
+        "Cable or link: one force along its axis"
+      ],
+      "note": "Each support replaces a constraint with reactions.",
+      "equations": [],
+      "figure": "chain | Roller: 1 force (normal) > Pin: 2 forces (Ax, Ay) > Fixed: 2 forces + 1 moment"
+    },
+    {
+      "slide_number": 4,
+      "title": "Free-Body Diagram of a Rigid Body",
+      "bullets": [
+        "Remove supports and show reactions",
+        "Include applied loads and weights at centers of gravity",
+        "Show dimensions needed for moments",
+        "Keep internal forces out of the FBD"
+      ],
+      "note": "A correct FBD is the core of every statics solution.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Two- and Three-Force Members",
+      "bullets": [
+        "Two-force member: forces equal, opposite, collinear",
+        "Three-force member: forces concurrent or parallel",
+        "Identifying them reduces unknowns",
+        "Common in linkages and truss elements"
+      ],
+      "note": "Links in mechanisms are often two-force members.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Example: Simply Supported Beam",
+      "bullets": [
+        "Span 10 m, 1000 N load at 2 m from the left support",
+        "Sum M_A: R_B × 10 = 1000 × 2, so R_B = 200 N",
+        "Sum Fy: R_A = 800 N",
+        "Check with moments about B"
+      ],
+      "note": "Larger reaction is at the support closer to the load.",
+      "equations": [
+        "\\sum M_A=0:\\ 10R_B=1000(2)\\Rightarrow R_B=200\\ \\mathrm{N},\\quad R_A=800\\ \\mathrm{N}"
+      ],
+      "figure": "beam | 10 | pin@0,roller@10 | P:1000 N@2"
+    },
+    {
+      "slide_number": 7,
+      "title": "Example: Cantilever Beam",
+      "bullets": [
+        "Length 2 m, 500 N tip load",
+        "Vertical reaction 500 N",
+        "Fixed-end moment 1000 N·m",
+        "Distributed loads replaced by resultants for reactions"
+      ],
+      "note": "Cantilevers model robot links and shelves.",
+      "equations": [
+        "A_y=500\\ \\mathrm{N},\\qquad M_A=500(2)=1000\\ \\mathrm{N\\cdot m}"
+      ],
+      "figure": "beam | 2 | fixed@0 | P:500 N@2"
+    },
+    {
+      "slide_number": 8,
+      "title": "3D Supports and Reactions",
+      "bullets": [
+        "Ball-and-socket: three forces",
+        "Journal bearing and hinge: forces (and possibly moments)",
+        "Fixed support: three forces and three moments",
+        "Use proper alignment assumptions"
+      ],
+      "note": "3D support modeling affects reaction results.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "3D Rigid-Body Equilibrium",
+      "bullets": [
+        "Write forces and moments as Cartesian vectors",
+        "Six scalar equations: sum F = 0, sum M = 0",
+        "Take moments about axes through unknowns",
+        "Examples: shafts, signposts, robot bases"
+      ],
+      "note": "Axis moments simplify 3D solutions.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Determinacy and Constraints",
+      "bullets": [
+        "Statically indeterminate: more reactions than equations",
+        "Improper constraints: reactions concurrent or parallel",
+        "Partial constraints allow motion",
+        "Proper design ensures stability and determinacy"
+      ],
+      "note": "Indeterminate structures need deformation analysis.",
+      "equations": [
+        "r=3n\\quad(\\mathrm{statically\\ determinate,\\ 2D})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Levers and Mechanical Advantage",
+      "bullets": [
+        "Sum of moments about the fulcrum is zero",
+        "Mechanical advantage = effort arm / load arm",
+        "Example: 600 N at 1 m balances 200 N at 3 m",
+        "Basis of grippers and clamps"
+      ],
+      "note": "Lever geometry multiplies force or displacement.",
+      "equations": [
+        "MA=\\frac{F_{load}}{F_{effort}}=\\frac{d_{effort}}{d_{load}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Ladders and Contact Problems",
+      "bullets": [
+        "Smooth wall gives horizontal reaction",
+        "Floor provides normal and friction forces",
+        "Weight acts at the ladder's center",
+        "Friction lecture extends this analysis"
+      ],
+      "note": "Ladder problems combine supports and friction.",
+      "equations": [
+        "F\\le\\mu_sN"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Beam With Cable",
+      "bullets": [
+        "Uniform 4 m beam, 200 N, pinned at A, vertical cable at B",
+        "Sum M_A: T × 4 = 200 × 2, so T = 100 N",
+        "Pin reaction vertical 100 N, horizontal 0",
+        "Add payloads by superposition"
+      ],
+      "note": "Uniform weight acts at the midpoint.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Reaction forces on machine bases and mounts",
+        "Bearing loads on shafts",
+        "Robot base anchoring and tipping",
+        "Sizing fasteners and brackets"
+      ],
+      "note": "Reactions are the inputs for stress and bolt design.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Rigid-body equilibrium needs force and moment balance",
+        "Correct support modeling is essential",
+        "Q1: Find reactions of a 6 m beam with 3 kN at 2 m and 2 kN at 5 m",
+        "Q2: Find the fixed-end reactions of a 1.5 m cantilever with 800 N at the tip"
+      ],
+      "note": "Next lecture covers trusses, frames and machines.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Hibbeler, R.C. Engineering Mechanics: Statics, 14th Ed. Pearson, 2016.",
+    "Meriam, J.L., Kraige, L.G., Bolton, J.N. Engineering Mechanics: Statics, 9th Ed. Wiley, 2018.",
+    "Beer, F.P., Johnston, E.R., Mazurek, D.F. Vector Mechanics for Engineers: Statics, 12th Ed. McGraw-Hill, 2019."
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "subject": "Strength of Materials",
+  "lecture_number": 5,
+  "lecture_title": "Bending and Shear Stresses in Beams",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Derive the flexure formula",
+        "Compute section properties",
+        "Determine transverse shear stresses",
+        "Design beams for bending and shear"
+      ],
+      "note": "Beams carry load mainly by bending.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Bending Deformation",
+      "bullets": [
+        "Plane sections remain plane and perpendicular to the axis",
+        "Strain varies linearly from the neutral axis",
+        "Top fibers in compression, bottom in tension (sagging)",
+        "Neutral axis passes through the centroid"
+      ],
+      "note": "The neutral axis carries no bending stress.",
+      "equations": [
+        "\\varepsilon_x=-\\frac{y}{\\rho}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Flexure Formula",
+      "bullets": [
+        "sigma = -M y / I",
+        "Maximum at the extreme fiber: sigma_max = M c / I",
+        "Section modulus S = I / c",
+        "sigma_max = M / S"
+      ],
+      "note": "Material far from the neutral axis does most of the work.",
+      "equations": [
+        "\\sigma=-\\frac{My}{I},\\qquad \\sigma_{max}=\\frac{Mc}{I}=\\frac{M}{S}"
+      ],
+      "figure": "plot | Bending stress distribution through the depth | stress σ / σmax | position y / c | -1,1,-1:1 | param:-t,t ; linear distribution (compression top, tension bottom)"
+    },
+    {
+      "slide_number": 4,
+      "title": "Area Moment of Inertia",
+      "bullets": [
+        "I = integral of y^2 dA about the neutral axis",
+        "Rectangle: b h^3 / 12",
+        "Circle: pi d^4 / 64",
+        "Parallel-axis theorem for built-up sections"
+      ],
+      "note": "Depth h enters cubed, so deep sections are efficient.",
+      "equations": [
+        "I_{rect}=\\frac{bh^3}{12},\\qquad I_{circ}=\\frac{\\pi d^4}{64},\\qquad I=\\bar I+Ad^2"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Efficient Beam Sections",
+      "bullets": [
+        "I-beams place material in flanges",
+        "Section modulus per unit weight is high",
+        "Tubes resist bending in all directions",
+        "Thin webs carry shear"
+      ],
+      "note": "Turning a plank on edge greatly increases stiffness.",
+      "equations": [],
+      "figure": "plot | Section modulus vs depth (rectangle, b = 50 mm) | depth h (mm) | S = bh²/6 (×10³ mm³) | 20,200 | 50*x**2/6/1000 ; rectangle"
+    },
+    {
+      "slide_number": 6,
+      "title": "Composite and Unsymmetric Sections",
+      "bullets": [
+        "Locate the centroid first",
+        "Transform section for different materials (n = E2/E1)",
+        "Reinforced concrete and bimetal strips",
+        "Unsymmetric bending needs I_y, I_z, I_yz"
+      ],
+      "note": "Transformed sections convert composite beams to one material.",
+      "equations": [
+        "n=\\frac{E_2}{E_1}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Transverse Shear Stress",
+      "bullets": [
+        "tau = V Q / (I t)",
+        "Q: first moment of area above the point",
+        "Maximum at the neutral axis",
+        "Zero at top and bottom surfaces"
+      ],
+      "note": "Shear stress is usually secondary in long slender beams.",
+      "equations": [
+        "\\tau=\\frac{VQ}{It}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Shear Stress in Rectangular Sections",
+      "bullets": [
+        "Parabolic distribution through depth",
+        "tau_max = 1.5 V / A at neutral axis",
+        "Average V / A underestimates the maximum",
+        "I-beams: web carries most shear"
+      ],
+      "note": "Short deep beams can fail in shear.",
+      "equations": [
+        "\\tau_{max}=\\frac{3V}{2A}"
+      ],
+      "figure": "plot | Shear stress distribution in a rectangular beam | τ / τavg | position y / (h/2) | 0,1.6,-1:1 | param:1.5*(1-cos(t*1.9635)**2),cos(t*1.9635) ; parabolic (max 1.5 τavg)"
+    },
+    {
+      "slide_number": 9,
+      "title": "Shear Flow in Built-Up Members",
+      "bullets": [
+        "q = V Q / I (force per unit length)",
+        "Determines nail, bolt or weld spacing",
+        "Spacing s = F_allow / q",
+        "Thin-walled sections: shear flow around profile"
+      ],
+      "note": "Fasteners must carry the shear flow between parts.",
+      "equations": [
+        "q=\\frac{VQ}{I},\\qquad s=\\frac{F_{allow}}{q}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Beam Design Procedure",
+      "bullets": [
+        "Find maximum moment and shear",
+        "Required S = M_max / sigma_allow",
+        "Select lightest section with S >= required",
+        "Check shear and deflection"
+      ],
+      "note": "Deflection often governs before strength.",
+      "equations": [
+        "S_{req}=\\frac{M_{max}}{\\sigma_{allow}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Inelastic Bending (Preview)",
+      "bullets": [
+        "Yielding begins at extreme fibers",
+        "Fully plastic moment M_p = sigma_y Z",
+        "Shape factor = M_p / M_y (1.5 for rectangle)",
+        "Basis of plastic design"
+      ],
+      "note": "Ductile beams have reserve strength after first yield.",
+      "equations": [
+        "M_p=\\sigma_yZ,\\qquad \\frac{M_p}{M_y}=1.5\\ (\\mathrm{rectangle})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Worked Example: Rectangular Beam",
+      "bullets": [
+        "Beam 50 × 150 mm, M = 8 kN·m",
+        "I = 50 × 150^3 / 12 = 14.06 × 10^6 mm^4",
+        "sigma_max = 8 × 10^6 × 75 / 14.06 × 10^6 ≈ 42.7 MPa",
+        "V = 10 kN: tau_max = 1.5 × 10000 / 7500 = 2 MPa"
+      ],
+      "note": "Bending stress is far larger than shear stress here.",
+      "equations": [
+        "\\sigma_{max}=\\frac{8\\times10^6(75)}{14.06\\times10^6}\\approx42.7\\ \\mathrm{MPa},\\quad \\tau_{max}=2\\ \\mathrm{MPa}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Shear Center (Preview)",
+      "bullets": [
+        "Point where a transverse load causes no twisting",
+        "Coincides with centroid for doubly symmetric sections",
+        "Channels have shear center outside the web",
+        "Loads off the shear center cause bending plus torsion"
+      ],
+      "note": "Open thin-walled sections must be loaded through the shear center.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Aluminum extrusion profiles for machine frames",
+        "Robot arm tube sizing",
+        "Bimetallic thermal actuators",
+        "MEMS cantilever sensors"
+      ],
+      "note": "Section geometry is a powerful design variable.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "sigma = M y / I; tau = V Q / (I t)",
+        "Deep sections increase I efficiently",
+        "Design: S_req = M_max / sigma_allow",
+        "Q: Why is shear stress maximum at the neutral axis?"
+      ],
+      "note": "Next: stress transformation and combined loading.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Hibbeler, R.C. Mechanics of Materials, 10th Ed. Pearson, 2017.",
+    "Gere, J.M., Goodno, B.J. Mechanics of Materials, 9th Ed. Cengage, 2018.",
+    "Beer, F.P., Johnston, E.R., DeWolf, J.T., Mazurek, D.F. Mechanics of Materials, 8th Ed. McGraw-Hill, 2020.",
+    "Budynas, R.G., Nisbett, J.K. Shigley's Mechanical Engineering Design, 11th Ed. McGraw-Hill, 2020."
+  ]
+}

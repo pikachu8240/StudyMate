@@ -1,0 +1,220 @@
+{
+  "subject": "Robotics Engineering",
+  "lecture_number": 4,
+  "lecture_title": "Inverse Kinematics",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Define the inverse kinematics (IK) problem",
+        "Discuss existence and multiplicity of solutions",
+        "Derive analytical (closed-form) solutions",
+        "Apply numerical methods: Newton-Raphson and Jacobian-based IK"
+      ],
+      "note": "IK computes the joint values that achieve a desired end-effector pose.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "The Inverse Kinematics Problem",
+      "bullets": [
+        "Given desired pose T_d, find q such that FK(q) = T_d",
+        "Nonlinear equations in sines and cosines",
+        "May have zero, one, multiple or infinitely many solutions",
+        "Needed for Cartesian motion commands"
+      ],
+      "note": "Robot controllers solve IK continuously during straight-line motion.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Existence of Solutions",
+      "bullets": [
+        "Target must lie within the workspace",
+        "Desired orientation must be achievable at that position",
+        "Joint limits further restrict solutions",
+        "Fewer than six DOF cannot achieve arbitrary poses"
+      ],
+      "note": "A 5-DOF arm can only achieve a subset of all orientations.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Multiple Solutions",
+      "bullets": [
+        "Six-axis arms can have up to 8 solutions for a pose (e.g., PUMA)",
+        "General 6R manipulators can have up to 16 solutions",
+        "Configurations: shoulder left/right, elbow up/down, wrist flip",
+        "Choose solution closest to current configuration or avoiding obstacles"
+      ],
+      "note": "Consistent solution selection prevents sudden jumps in joint space.",
+      "equations": [],
+      "figure": "arm2r | 1.0 | 0.8 | 70 | -60"
+    },
+    {
+      "slide_number": 5,
+      "title": "Two-Link Planar Arm: Analytical IK",
+      "bullets": [
+        "cos(theta2) = (x^2 + y^2 - l1^2 - l2^2) / (2 l1 l2)",
+        "theta2 = atan2(+/- sqrt(1 - c2^2), c2) giving elbow up/down",
+        "theta1 = atan2(y, x) - atan2(l2 sin(theta2), l1 + l2 cos(theta2))",
+        "No solution if |c2| > 1 (point out of reach)"
+      ],
+      "note": "The +/- sign corresponds to the two elbow configurations.",
+      "equations": [
+        "\\cos\\theta_2=\\frac{x^2+y^2-l_1^2-l_2^2}{2l_1l_2}",
+        "\\theta_1=\\mathrm{atan2}(y,x)-\\mathrm{atan2}(l_2\\sin\\theta_2,\\ l_1+l_2\\cos\\theta_2)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Using atan2",
+      "bullets": [
+        "atan2(y, x) returns angle in correct quadrant (-pi to pi)",
+        "Avoids loss of sign information of atan(y/x)",
+        "Robust when x = 0",
+        "Essential in all analytical IK derivations"
+      ],
+      "note": "Always use atan2 rather than acos or atan alone when possible.",
+      "equations": [
+        "\\theta=\\mathrm{atan2}(\\sin\\theta,\\cos\\theta)\\in(-\\pi,\\pi]"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Kinematic Decoupling (Pieper's Method)",
+      "bullets": [
+        "Applicable when three consecutive axes intersect (spherical wrist)",
+        "Step 1: compute wrist center position: p_w = p_d - d6 R_d z",
+        "Step 2: solve first three joints for wrist center position",
+        "Step 3: solve wrist joints from R_3^6 = (R_0^3)^T R_d"
+      ],
+      "note": "Pieper showed in 1968 that this structure guarantees a closed-form solution.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Algebraic and Geometric Approaches",
+      "bullets": [
+        "Geometric: use trigonometry in projected planes",
+        "Algebraic: manipulate FK equations to isolate variables",
+        "Tangent half-angle substitution converts to polynomials",
+        "Closed-form solutions are fast and give all solutions"
+      ],
+      "note": "IKFast in OpenRAVE generates analytical IK code automatically.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Numerical IK: Newton-Raphson",
+      "bullets": [
+        "Iterate: q_(k+1) = q_k + J^-1(q_k) (x_d - FK(q_k))",
+        "Converges quickly near a solution",
+        "Requires good initial guess",
+        "Fails near singularities where J is not invertible"
+      ],
+      "note": "Newton-Raphson finds one solution, typically the one nearest the initial guess.",
+      "equations": [
+        "\\mathbf{q}_{k+1}=\\mathbf{q}_k+J^{-1}(\\mathbf{q}_k)\\,(\\mathbf{x}_d-f(\\mathbf{q}_k))"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Jacobian Transpose and Pseudoinverse",
+      "bullets": [
+        "Jacobian transpose: delta q = alpha J^T e (gradient descent)",
+        "Pseudoinverse: delta q = J^+ e, with J^+ = J^T (J J^T)^-1",
+        "Pseudoinverse gives minimum-norm joint change for redundant robots",
+        "Both iterate until error is below tolerance"
+      ],
+      "note": "These methods are general and work for any serial chain.",
+      "equations": [
+        "J^{+}=J^T(JJ^T)^{-1}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Damped Least Squares",
+      "bullets": [
+        "delta q = J^T (J J^T + lambda^2 I)^-1 e",
+        "Also called Levenberg-Marquardt method",
+        "Damping lambda limits joint velocities near singularities",
+        "Trade-off between accuracy and robustness"
+      ],
+      "note": "Damped least squares is widely used in practical IK solvers.",
+      "equations": [
+        "\\Delta\\mathbf{q}=J^T(JJ^T+\\lambda^2I)^{-1}\\mathbf{e}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Redundancy Resolution",
+      "bullets": [
+        "Extra DOF give infinite solutions",
+        "Null-space projection: delta q = J^+ e + (I - J^+ J) z",
+        "Secondary objectives: avoid joint limits, obstacles, singularities",
+        "Common in 7-DOF collaborative arms"
+      ],
+      "note": "Null-space motion changes the arm posture without moving the end-effector.",
+      "equations": [
+        "\\dot{\\mathbf{q}}=J^{+}\\dot{\\mathbf{x}}+(I-J^{+}J)\\,\\dot{\\mathbf{q}}_0"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Optimization-Based IK",
+      "bullets": [
+        "Formulate IK as nonlinear optimization with constraints",
+        "Include joint limits and collision avoidance",
+        "Solvers such as TRAC-IK combine methods for reliability",
+        "Used in motion planning frameworks like MoveIt"
+      ],
+      "note": "TRAC-IK was developed to improve success rates over KDL's Newton-based solver.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Practical Issues",
+      "bullets": [
+        "Joint limits and wrap-around of angles",
+        "Numerical tolerance and convergence checks",
+        "Real-time constraints in control loops",
+        "Validation by checking FK of the IK solution"
+      ],
+      "note": "Verifying FK(q_IK) equals the target catches many implementation bugs.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "IK may have multiple or no solutions",
+        "Analytical methods are fast; numerical methods are general",
+        "Q1: Solve IK for a two-link arm at a given point",
+        "Q2: Explain how damped least squares handles singularities"
+      ],
+      "note": "Next lecture introduces velocity kinematics and the Jacobian.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017.",
+    "MIT OpenCourseWare 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/"
+  ]
+}

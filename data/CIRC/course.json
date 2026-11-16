@@ -1,0 +1,11 @@
+{
+ "name_en": "Electric Circuits",
+ "name_ar": "الدوائر الكهربية",
+ "full": false,
+ "curated": true,
+ "source": "Mechatronics course material + question bank (Mechatronics_Question_Banks_v7)",
+ "examples_en": [
+  "Second-order circuits need how many initial conditions?"
+ ],
+ "examples_ar": []
+}

@@ -1,0 +1,218 @@
+{
+  "subject": "Autonomous Systems Engineering",
+  "lecture_number": 2,
+  "lecture_title": "Sensors for Autonomous Systems and Calibration",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Describe exteroceptive and proprioceptive sensors",
+        "Explain camera, lidar, radar, GNSS and IMU principles",
+        "Compare sensor strengths and limitations",
+        "Introduce intrinsic and extrinsic calibration and time synchronization"
+      ],
+      "note": "Sensor choice determines what the autonomy stack can perceive.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Sensor Classification",
+      "bullets": [
+        "Proprioceptive: measure internal state (wheel encoders, IMU)",
+        "Exteroceptive: measure the environment (camera, lidar, radar, sonar)",
+        "Passive: use ambient energy (cameras); active: emit energy (lidar, radar)",
+        "Key specifications: range, resolution, accuracy, update rate, field of view"
+      ],
+      "note": "Active sensors work at night but may interfere with each other.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Camera Principles",
+      "bullets": [
+        "Image sensor (CMOS) converts light to pixel intensities",
+        "Pinhole model: u = fx * X/Z + cx, v = fy * Y/Z + cy",
+        "Monocular cameras lose depth; stereo recovers depth by triangulation",
+        "Rich color and texture enable semantic understanding"
+      ],
+      "note": "Stereo depth error grows roughly with the square of distance.",
+      "equations": [
+        "u=f_x\\frac{X}{Z}+c_x,\\qquad v=f_y\\frac{Y}{Z}+c_y"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Camera Intrinsics and Distortion",
+      "bullets": [
+        "Intrinsic matrix K contains focal lengths and principal point",
+        "Radial and tangential lens distortion models",
+        "Calibration with checkerboard patterns (Zhang's method)",
+        "Reprojection error measures calibration quality"
+      ],
+      "note": "OpenCV calibrateCamera implements Zhang-style calibration.",
+      "equations": [
+        "s\\,\\tilde{\\mathbf{p}}=\\mathbf{K}\\,[\\mathbf{R}\\mid\\mathbf{t}]\\,\\tilde{\\mathbf{P}}_w"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Lidar",
+      "bullets": [
+        "Measures range by time-of-flight of laser pulses: d = c * t / 2",
+        "Rotating or solid-state scanning produces 3D point clouds",
+        "Typical wavelengths 905 nm or 1550 nm",
+        "Accurate geometry, but affected by heavy rain, fog and dark surfaces"
+      ],
+      "note": "1550 nm lidar allows higher eye-safe power and longer range.",
+      "equations": [
+        "d=\\frac{c\\,\\Delta t}{2}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Radar",
+      "bullets": [
+        "Emits radio waves, commonly 77 GHz for automotive applications",
+        "FMCW radar measures range from beat frequency and velocity from Doppler shift",
+        "Robust to weather and lighting",
+        "Lower angular resolution than lidar; 4D imaging radars improve this"
+      ],
+      "note": "Radar directly measures radial velocity, which cameras and lidar must infer.",
+      "equations": [
+        "f_D=\\frac{2v_r}{\\lambda}"
+      ],
+      "figure": "plot | Stereo depth error grows with range | depth Z (m) | depth error (m) | 2,60 | x**2*0.5/(1000*0.3) ; baseline 0.3 m | x**2*0.5/(1000*0.12) ; baseline 0.12 m"
+    },
+    {
+      "slide_number": 7,
+      "title": "Ultrasonic Sensors",
+      "bullets": [
+        "Measure distance by echo time of sound waves (about 343 m/s in air)",
+        "Short range (typically under about 5 m)",
+        "Low cost, used for parking and low-speed maneuvers",
+        "Sensitive to temperature, surface angle and soft materials"
+      ],
+      "note": "Speed of sound changes with temperature, so compensation improves accuracy.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "GNSS",
+      "bullets": [
+        "Satellite navigation systems: GPS, GLONASS, Galileo, BeiDou",
+        "Standard positioning accuracy of a few meters",
+        "RTK (real-time kinematic) corrections reach centimeter-level accuracy",
+        "Affected by multipath, urban canyons and tunnels"
+      ],
+      "note": "GNSS alone is insufficient for lane-level localization in cities.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Inertial Measurement Unit (IMU)",
+      "bullets": [
+        "Accelerometers measure specific force; gyroscopes measure angular rate",
+        "MEMS IMUs are small and cheap but drift",
+        "Integration errors grow over time (dead reckoning drift)",
+        "Fused with GNSS or other sensors to bound drift"
+      ],
+      "note": "Gyroscope bias integrates into attitude error that grows linearly with time.",
+      "equations": [],
+      "figure": "plot | Position drift from double-integrated accelerometer bias | time (s) | position error (m) | 0,60 | 0.5*0.01*x**2 ; bias 0.01 m/s² | 0.5*0.05*x**2 ; bias 0.05 m/s²"
+    },
+    {
+      "slide_number": 10,
+      "title": "Wheel Odometry",
+      "bullets": [
+        "Wheel encoders measure rotation to estimate traveled distance",
+        "Differential odometry estimates heading change from left/right wheel speeds",
+        "Errors from wheel slip, tire radius changes and uneven terrain",
+        "Useful short-term motion source for estimation filters"
+      ],
+      "note": "Systematic odometry errors can be reduced by calibrating wheel radii and track width.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Sensor Comparison",
+      "bullets": [
+        "Camera: high semantic content, poor depth, lighting dependent",
+        "Lidar: precise 3D geometry, weather sensitive, higher cost",
+        "Radar: velocity and weather robustness, low resolution",
+        "Complementary characteristics motivate multi-sensor fusion"
+      ],
+      "note": "No single sensor covers all conditions, which is why redundancy is designed in.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Extrinsic Calibration",
+      "bullets": [
+        "Determines rigid transform between each sensor and the vehicle frame",
+        "Camera-lidar calibration using targets or natural features",
+        "Hand-eye calibration for moving sensor pairs",
+        "Errors in extrinsics cause misaligned fusion results"
+      ],
+      "note": "Even a 1 degree rotation error displaces a point at 50 m by nearly 0.9 m.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Time Synchronization",
+      "bullets": [
+        "Sensors sample at different rates and times",
+        "Hardware triggering and PTP (IEEE 1588) synchronize clocks",
+        "Motion compensation corrects lidar scans taken while moving",
+        "Timestamp errors translate into position errors at speed"
+      ],
+      "note": "At 30 m/s, a 10 ms timestamp error corresponds to 0.3 m position error.",
+      "equations": [
+        "e_{pos}=v\\,\\Delta t"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Sensor Degradation and Monitoring",
+      "bullets": [
+        "Dirt, rain and snow on sensor surfaces",
+        "Sun glare and low light for cameras",
+        "Self-diagnosis and cleaning systems",
+        "Degraded mode operation when sensors fail"
+      ],
+      "note": "Sensor health monitoring is part of the safety concept for automated driving.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Cameras, lidar, radar, GNSS and IMU provide complementary information",
+        "Calibration and synchronization are prerequisites for fusion",
+        "Q1: Compute stereo depth from disparity, focal length and baseline",
+        "Q2: Explain how FMCW radar measures both range and velocity"
+      ],
+      "note": "Next lecture introduces probabilistic state estimation.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Siegwart, R., Nourbakhsh, I.R., Scaramuzza, D. Introduction to Autonomous Mobile Robots, 2nd Ed. MIT Press, 2011.",
+    "University of Toronto, Self-Driving Cars Specialization (Waslander, Kelly). Coursera. https://www.coursera.org/specializations/self-driving-cars",
+    "SAE J3016_202104 Taxonomy and Definitions for Terms Related to Driving Automation Systems. https://www.sae.org/standards/content/j3016_202104/"
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "subject": "Robotics Engineering",
+  "lecture_number": 7,
+  "lecture_title": "Trajectory Generation, Mobile Robots and Robot Safety",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Generate smooth joint and Cartesian trajectories",
+        "Describe wheeled mobile robot kinematics",
+        "Introduce robot programming and motion planning tools",
+        "Review industrial and collaborative robot safety standards"
+      ],
+      "note": "Trajectory generation turns waypoints into time-parameterized smooth motion.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Path vs Trajectory",
+      "bullets": [
+        "Path: geometric sequence of configurations",
+        "Trajectory: path plus timing (velocity, acceleration)",
+        "Constraints: joint limits, velocity, acceleration, jerk",
+        "Goals: smoothness, minimal time, energy efficiency"
+      ],
+      "note": "Separating path and timing simplifies planning.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Cubic Polynomial Trajectories",
+      "bullets": [
+        "q(t) = a0 + a1 t + a2 t^2 + a3 t^3",
+        "Four boundary conditions: start/end position and velocity",
+        "Smooth velocity, but acceleration jumps at segment boundaries",
+        "Suitable for simple point-to-point motions"
+      ],
+      "note": "With zero start and end velocities, coefficients have simple closed forms.",
+      "equations": [
+        "q(t)=a_0+a_1t+a_2t^2+a_3t^3"
+      ],
+      "figure": "plot | Cubic trajectory 0 → 90° in 2 s | time (s) | angle (deg) / velocity (deg/s) | 0,2 | 90*(3*(x/2)**2-2*(x/2)**3) ; position | 90*(6*x/4-6*x**2/8)/1 ; velocity"
+    },
+    {
+      "slide_number": 4,
+      "title": "Quintic Polynomials",
+      "bullets": [
+        "Six coefficients satisfy position, velocity and acceleration at both ends",
+        "Continuous acceleration reduces vibration",
+        "Common for smooth point-to-point motion",
+        "Higher-order polynomials risk oscillation between points"
+      ],
+      "note": "Smooth acceleration reduces excitation of structural resonances.",
+      "equations": [
+        "q(t)=a_0+a_1t+a_2t^2+a_3t^3+a_4t^4+a_5t^5"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Trapezoidal Velocity Profile (LSPB)",
+      "bullets": [
+        "Linear segments with parabolic blends",
+        "Phases: constant acceleration, constant velocity, constant deceleration",
+        "Time-optimal under velocity and acceleration limits",
+        "S-curve profiles add jerk limits for smoother motion"
+      ],
+      "note": "Most industrial controllers use trapezoidal or S-curve profiles.",
+      "equations": [
+        "t_b=\\frac{v_{max}}{a_{max}}"
+      ],
+      "figure": "plot | Trapezoidal velocity profile (LSPB) | time (s) | velocity (deg/s) | 0,3 | clip(where(x<1.5,60*x,60*(3-x)),0,45) ; v_max = 45 deg/s"
+    },
+    {
+      "slide_number": 6,
+      "title": "Multi-Point and Cartesian Trajectories",
+      "bullets": [
+        "Via points with blending for continuous motion",
+        "Splines (cubic, B-splines) through multiple points",
+        "Cartesian straight lines need IK along the path",
+        "Orientation interpolation with quaternion SLERP"
+      ],
+      "note": "SLERP gives constant angular velocity between two orientations.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Robot Programming Methods",
+      "bullets": [
+        "Teach pendant programming with recorded points",
+        "Lead-through (hand guiding) programming for cobots",
+        "Offline programming in simulation from CAD",
+        "Vendor languages (RAPID, KRL, URScript) and ROS-based software"
+      ],
+      "note": "Offline programming reduces production downtime during setup.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Motion Planning for Manipulators",
+      "bullets": [
+        "Collision-free planning in joint space",
+        "Sampling-based planners (RRT-Connect, PRM) via OMPL",
+        "MoveIt integrates planning, IK, collision checking and execution",
+        "Trajectory optimization (CHOMP, TrajOpt) smooths paths"
+      ],
+      "note": "MoveIt is the most widely used open-source manipulation planning framework.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Wheeled Mobile Robots",
+      "bullets": [
+        "Differential drive: two independently driven wheels",
+        "Kinematics: v = r (wR + wL) / 2, omega = r (wR - wL) / b",
+        "Nonholonomic constraint: cannot move sideways",
+        "Other types: car-like (Ackermann), omnidirectional (mecanum)"
+      ],
+      "note": "b is the distance between wheels and r the wheel radius.",
+      "equations": [
+        "v=\\frac{r(\\omega_R+\\omega_L)}{2},\\qquad \\omega=\\frac{r(\\omega_R-\\omega_L)}{b}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Mobile Robot Navigation",
+      "bullets": [
+        "Localization using odometry, lidar and particle filters",
+        "Mapping with SLAM",
+        "Global path planning (A*) and local planning (DWA)",
+        "ROS 2 Nav2 stack provides an integrated implementation"
+      ],
+      "note": "Dynamic Window Approach selects velocities that are reachable and collision-free.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Industrial Robot Safety",
+      "bullets": [
+        "Hazards: impact, crushing, unexpected motion",
+        "ISO 10218-1 (robot) and ISO 10218-2 (integration) safety requirements",
+        "Safeguarding: fences, interlocked doors, light curtains, laser scanners",
+        "Risk assessment per ISO 12100"
+      ],
+      "note": "Traditional industrial robots work behind guards to separate them from people.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Collaborative Robots",
+      "bullets": [
+        "Designed to work near or with humans",
+        "ISO/TS 15066 collaborative modes: safety-rated monitored stop, hand guiding, speed and separation monitoring, power and force limiting",
+        "Force/torque and current sensing for collision detection",
+        "Biomechanical limits on contact pressure and force by body region"
+      ],
+      "note": "ISO/TS 15066 includes body-region thresholds for allowable contact forces.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Speed and Separation Monitoring",
+      "bullets": [
+        "Sensors measure human position around the robot",
+        "Robot slows or stops as human approaches",
+        "Protective separation distance depends on speeds and reaction times",
+        "Enables fenceless cells with productive operation"
+      ],
+      "note": "Safety-rated laser scanners are commonly used for zone monitoring.",
+      "equations": [
+        "S_p=S_h+S_r+S_s+C+Z_d+Z_r"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Emerging Trends",
+      "bullets": [
+        "AI and learning-based manipulation (imitation and reinforcement learning)",
+        "Humanoid and legged robots entering industry",
+        "Mobile manipulators combining AMRs and arms",
+        "Cloud and fleet management for robots"
+      ],
+      "note": "Foundation models for robotics aim to generalize skills across tasks.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Polynomial and trapezoidal profiles generate smooth trajectories",
+        "Mobile robots require nonholonomic kinematics and navigation stacks",
+        "Q1: Compute cubic trajectory coefficients for a joint move in 2 s",
+        "Q2: List the four collaborative operation modes of ISO/TS 15066"
+      ],
+      "note": "This completes the robotics engineering course.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017.",
+    "MIT OpenCourseWare 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/"
+  ]
+}

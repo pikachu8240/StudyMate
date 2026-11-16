@@ -1,0 +1,216 @@
+{
+  "subject": "Digital Logic Design",
+  "lecture_number": 3,
+  "lecture_title": "Combinational Logic Minimization",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Use Karnaugh maps to simplify functions",
+        "Identify prime implicants",
+        "Handle don't-care conditions",
+        "Recognize hazards in combinational circuits"
+      ],
+      "note": "K-maps give minimal two-level circuits quickly.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Karnaugh Map Concept",
+      "bullets": [
+        "Grid arrangement of truth table cells",
+        "Adjacent cells differ by one variable (Gray order)",
+        "Group adjacent 1s in powers of two",
+        "Larger groups give simpler terms"
+      ],
+      "note": "Wrap-around edges are adjacent too.",
+      "equations": [],
+      "figure": "chain | Truth table > Fill K-map cells (Gray order) > Group 1s in 1, 2, 4, 8 > Write product term per group > OR the terms"
+    },
+    {
+      "slide_number": 3,
+      "title": "Two- and Three-Variable Maps",
+      "bullets": [
+        "2 variables: 2×2 map",
+        "3 variables: 2×4 map with columns 00, 01, 11, 10",
+        "Group of 2 eliminates one variable",
+        "Group of 4 eliminates two variables"
+      ],
+      "note": "Column order 00, 01, 11, 10 is essential.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Four-Variable Maps",
+      "bullets": [
+        "4×4 map with Gray ordering on both axes",
+        "Corners are mutually adjacent",
+        "Groups of 8 eliminate three variables",
+        "Standard for most hand minimization"
+      ],
+      "note": "Look for the largest possible groups first.",
+      "equations": [
+        "\\mathrm{group\\ of}\\ 2^k\\ \\mathrm{cells}\\ \\Rightarrow\\ \\mathrm{term\\ with}\\ n-k\\ \\mathrm{literals}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Prime Implicants",
+      "bullets": [
+        "Prime implicant: largest possible group",
+        "Essential prime implicant: covers a 1 no other PI covers",
+        "Include all essential PIs",
+        "Cover remaining 1s with fewest additional PIs"
+      ],
+      "note": "Minimal covers may not be unique.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Don't-Care Conditions",
+      "bullets": [
+        "Input combinations that never occur or whose output is irrelevant",
+        "Marked X in the K-map",
+        "Use X as 1 when it enlarges a group",
+        "Common in BCD decoders (codes 10-15)"
+      ],
+      "note": "Don't-cares often give large simplifications.",
+      "equations": [
+        "F=\\sum m(\\ldots)+\\sum d(\\ldots)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "POS Minimization",
+      "bullets": [
+        "Group the 0s instead of the 1s",
+        "Each group gives a sum term",
+        "Result is product of sums",
+        "Useful when there are fewer 0s"
+      ],
+      "note": "Compare SOP and POS costs before choosing.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Quine-McCluskey Method",
+      "bullets": [
+        "Tabular method for many variables",
+        "Systematic and suitable for computers",
+        "Finds all prime implicants",
+        "Basis of logic synthesis tools"
+      ],
+      "note": "K-maps become impractical beyond five or six variables.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Multi-Level Logic",
+      "bullets": [
+        "Factoring reduces gate count",
+        "Trade-off between delay and area",
+        "Synthesis tools optimize automatically",
+        "NAND-NAND realization of SOP"
+      ],
+      "note": "Two-level is fastest; multi-level is smallest.",
+      "equations": [],
+      "figure": "chain | SOP expression > AND-OR two-level > NAND-NAND (same function) > Factored multi-level (fewer gates)"
+    },
+    {
+      "slide_number": 10,
+      "title": "Timing Hazards",
+      "bullets": [
+        "Static-1 hazard: output momentarily drops to 0",
+        "Caused by unequal path delays",
+        "Detected as adjacent groups not overlapping in K-map",
+        "Fixed by adding the consensus term"
+      ],
+      "note": "Glitches can trigger flip-flops or counters incorrectly.",
+      "equations": [],
+      "figure": "plot | Static-1 hazard glitch | time (ns) | logic level (offset) | 0,30 | where(x<10,1,0)*0.9+2.6 ; input A | where(x<12,0,1)*0.9+1.3 ; A' (delayed) | where((x>10)&(x<12),0,1)*0.9 ; output with glitch"
+    },
+    {
+      "slide_number": 11,
+      "title": "Design Procedure for Combinational Circuits",
+      "bullets": [
+        "Specify inputs and outputs",
+        "Build the truth table",
+        "Minimize each output",
+        "Draw the circuit and verify by simulation"
+      ],
+      "note": "Simulation catches errors before hardware is built.",
+      "equations": [],
+      "figure": "vchain | Specification > Truth table > K-map minimization > Logic diagram > Simulation / test"
+    },
+    {
+      "slide_number": 12,
+      "title": "Example: Seven-Segment Decoder",
+      "bullets": [
+        "Inputs: BCD digit (4 bits)",
+        "Outputs: segments a-g",
+        "Codes 10-15 are don't-cares",
+        "Each segment minimized with its own K-map"
+      ],
+      "note": "Seven-segment decoders are classic K-map exercises.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Example: Majority Function",
+      "bullets": [
+        "Output 1 when at least two of three inputs are 1",
+        "F = AB + BC + AC",
+        "Used in voting and fault-tolerant systems",
+        "Triple modular redundancy"
+      ],
+      "note": "Majority voting masks single faults.",
+      "equations": [
+        "F=AB+BC+AC"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Worked Example: K-Map Minimization",
+      "bullets": [
+        "F(A,B,C,D) = sum m(0, 2, 5, 7, 8, 10, 13, 15)",
+        "Corners 0, 2, 8, 10 form B'D'",
+        "Cells 5, 7, 13, 15 form BD",
+        "F = B'D' + BD = (B XNOR D)"
+      ],
+      "note": "Recognizing XOR/XNOR patterns saves gates.",
+      "equations": [
+        "F=\\overline{B}\\,\\overline{D}+BD=\\overline{B\\oplus D}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "K-map groups of 2^k eliminate k variables",
+        "Use don't-cares to enlarge groups",
+        "Hazards fixed with consensus terms",
+        "Q: Why must K-map columns follow Gray code order?"
+      ],
+      "note": "Next: combinational building blocks.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Mano, M.M., Ciletti, M.D. Digital Design: With an Introduction to the Verilog HDL, VHDL, and SystemVerilog, 6th Ed. Pearson, 2018.",
+    "Harris, S.L., Harris, D.M. Digital Design and Computer Architecture: RISC-V Edition. Morgan Kaufmann, 2022.",
+    "Wakerly, J.F. Digital Design: Principles and Practices, 5th Ed. Pearson, 2018."
+  ]
+}

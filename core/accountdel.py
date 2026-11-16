@@ -21,6 +21,7 @@ def delete_student(code):
     from core import myfiles, assistant, examdate, backup
     myfiles.delete_all(code)
     assistant.forget(key)
+    assistant.forget_archive(key)
     examdate.forget_student(code)
     backup.forget(key)                     # his personal copies (the site copies age out within a week)
     return students.delete(code)

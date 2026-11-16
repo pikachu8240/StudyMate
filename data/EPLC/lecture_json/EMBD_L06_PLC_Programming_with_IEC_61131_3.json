@@ -1,0 +1,209 @@
+{
+  "subject": "Embedded Systems and PLC Automation",
+  "lecture_number": 6,
+  "lecture_title": "PLC Programming with IEC 61131-3",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Describe the five IEC 61131-3 languages",
+        "Program ladder logic with contacts, coils, timers and counters",
+        "Use structured text and function blocks",
+        "Design sequences with sequential function charts"
+      ],
+      "note": "IEC 61131-3 is the international standard for PLC programming languages.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "IEC 61131-3 Overview",
+      "bullets": [
+        "Part 3 of the IEC 61131 series for programmable controllers",
+        "Defines common elements and programming languages",
+        "Graphical: Ladder Diagram (LD), Function Block Diagram (FBD)",
+        "Textual: Structured Text (ST), Instruction List (IL); plus Sequential Function Chart (SFC)"
+      ],
+      "note": "The 3rd edition (2013) deprecated IL and added object-oriented features.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Program Organization Units (POUs)",
+      "bullets": [
+        "Programs: top-level executed by tasks",
+        "Function blocks: have internal memory (instances)",
+        "Functions: no internal state, return a value",
+        "Tasks configure cyclic or event-driven execution"
+      ],
+      "note": "Function blocks like timers keep state between scans.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Ladder Diagram Basics",
+      "bullets": [
+        "Rungs between two power rails",
+        "Normally open contact -| |- and normally closed contact -|/|-",
+        "Output coil -( )-",
+        "Series contacts implement AND; parallel contacts implement OR"
+      ],
+      "note": "Ladder resembles relay circuits, easing adoption by electricians.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Start-Stop Seal-In Circuit",
+      "bullets": [
+        "Start push button (NO) in parallel with motor output contact",
+        "Stop push button wired NC and programmed as a closed contact in series",
+        "Output stays on after Start is released (latching)",
+        "Stop or overload breaks the rung"
+      ],
+      "note": "Wiring stop buttons NC makes a broken wire stop the machine, a fail-safe practice.",
+      "equations": [],
+      "figure": "chain | START (NO) > OR seal-in contact M > series STOP (NC) > Motor coil M"
+    },
+    {
+      "slide_number": 6,
+      "title": "Set/Reset and Edge Detection",
+      "bullets": [
+        "Set (latch) and reset (unlatch) coils",
+        "SR and RS bistable function blocks define priority",
+        "Rising (R_TRIG) and falling (F_TRIG) edge detection",
+        "Edges trigger one-scan actions such as counting"
+      ],
+      "note": "Edge detection prevents an action from repeating every scan while a button is held.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Timers",
+      "bullets": [
+        "TON: on-delay timer",
+        "TOF: off-delay timer",
+        "TP: pulse timer",
+        "Parameters: IN, PT (preset time); outputs Q, ET (elapsed time)"
+      ],
+      "note": "A TON with PT = T#5s sets Q true after the input has been on for 5 seconds.",
+      "equations": [],
+      "figure": "plot | TON on-delay timer timing | time (s) | signal | 0,10,-0.3:2.6 | where((x>1)&(x<7),1,0)+1.3 ; IN | where((x>4)&(x<7),1,0) ; Q (PT = 3 s)"
+    },
+    {
+      "slide_number": 8,
+      "title": "Counters",
+      "bullets": [
+        "CTU: count up; CTD: count down; CTUD: up/down",
+        "Inputs: CU/CD, R (reset), LD (load), PV (preset value)",
+        "Output Q when count reaches preset; CV current value",
+        "Used for batching, part counting, cycle counting"
+      ],
+      "note": "Counters usually count rising edges of their count input.",
+      "equations": [
+        "\\mathrm{CV}\\ge\\mathrm{PV}\\ \\Rightarrow\\ Q=1"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Data Handling Instructions",
+      "bullets": [
+        "Move (MOVE) copies values between variables",
+        "Comparison instructions: EQ, NE, GT, GE, LT, LE",
+        "Math instructions: ADD, SUB, MUL, DIV and type conversions",
+        "Analog scaling and limit (LIMIT) functions for sensor values"
+      ],
+      "note": "Data handling instructions turn PLCs from pure logic controllers into general-purpose controllers.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Function Block Diagram",
+      "bullets": [
+        "Graphical interconnection of function blocks",
+        "Data flows from left to right",
+        "Suitable for continuous control and signal processing",
+        "PID function blocks commonly used in FBD"
+      ],
+      "note": "FBD resembles signal flow diagrams familiar to control engineers.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Structured Text",
+      "bullets": [
+        "High-level Pascal-like language",
+        "IF/THEN/ELSE, CASE, FOR, WHILE statements",
+        "Suited for math, data handling and complex algorithms",
+        "Example: IF Level > HighLimit THEN Pump := FALSE; END_IF;"
+      ],
+      "note": "ST is increasingly popular for complex logic and reusable libraries.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Sequential Function Chart",
+      "bullets": [
+        "Steps, transitions and actions describe sequences",
+        "Based on Grafcet (IEC 60848)",
+        "Supports parallel and alternative branches",
+        "Clear representation of machine sequences"
+      ],
+      "note": "SFC makes state-based machine behavior easy to visualize and troubleshoot.",
+      "equations": [],
+      "figure": "vchain | Step 0: Idle > Transition: start pressed > Step 1: Fill tank > Transition: level high > Step 2: Mix 30 s > Step 3: Drain"
+    },
+    {
+      "slide_number": 13,
+      "title": "Example: Traffic Light or Tank Filling Sequence",
+      "bullets": [
+        "Define steps: fill, mix, heat, drain",
+        "Transitions from sensors and timers",
+        "Actions control valves, mixer and heater",
+        "Implement in SFC or ladder with state bits"
+      ],
+      "note": "Modeling the sequence first as a state diagram simplifies programming.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Good PLC Programming Practices",
+      "bullets": [
+        "Use meaningful tag names and comments",
+        "Modular structure with reusable function blocks",
+        "Interlocks for safety and equipment protection",
+        "Simulation and testing before commissioning"
+      ],
+      "note": "PLCopen provides guidelines and standard function block libraries.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "IEC 61131-3 defines LD, FBD, ST, IL and SFC",
+        "Timers, counters and latches are core building blocks",
+        "Q1: Draw a ladder rung for start-stop motor control with overload",
+        "Q2: Write ST code for a tank level alarm with hysteresis"
+      ],
+      "note": "Final lecture covers industrial networks, SCADA and Industry 4.0.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Mazidi, M.A., Mazidi, J.G., McKinlay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006.",
+    "Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014."
+  ]
+}

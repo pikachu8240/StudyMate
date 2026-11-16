@@ -1,0 +1,222 @@
+{
+  "subject": "Control Systems Engineering",
+  "lecture_number": 7,
+  "lecture_title": "Digital Control and Practical Implementation",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Explain sampling, quantization and aliasing",
+        "Introduce the z-transform and discrete transfer functions",
+        "Discretize continuous controllers",
+        "Address practical issues: saturation, windup, noise and timing"
+      ],
+      "note": "Nearly all modern controllers run on digital processors.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Digital Control Loop Structure",
+      "bullets": [
+        "Sensor signal sampled by ADC at period T",
+        "Controller algorithm computes control output in software",
+        "DAC or PWM drives the actuator, often with zero-order hold",
+        "Computation delay adds latency to the loop"
+      ],
+      "note": "The zero-order hold introduces an effective delay of about T/2.",
+      "equations": [],
+      "figure": "chain | Reference > Digital controller > DAC / ZOH > Plant > Sensor + ADC"
+    },
+    {
+      "slide_number": 3,
+      "title": "Sampling and Aliasing",
+      "bullets": [
+        "Nyquist-Shannon: sample faster than twice the highest frequency of interest",
+        "Frequencies above fs/2 fold into lower frequencies (aliasing)",
+        "Anti-aliasing analog filters before ADC",
+        "Rule of thumb: sample 10-30 times the closed-loop bandwidth"
+      ],
+      "note": "Aliased noise cannot be removed after sampling.",
+      "equations": [
+        "f_s>2f_{max},\\qquad f_{alias}=|f-kf_s|"
+      ],
+      "figure": "plot | Aliasing: 9 Hz sampled at 10 Hz looks like 1 Hz | time (s) | amplitude | 0,1 | sin(2*pi*9*x) ; 9 Hz signal | sin(-2*pi*1*x) ; apparent 1 Hz alias | pts:0,0 0.1,-0.588 0.2,-0.951 0.3,-0.951 0.4,-0.588 0.5,0 0.6,0.588 0.7,0.951 0.8,0.951 0.9,0.588 1.0,0 ; samples"
+    },
+    {
+      "slide_number": 4,
+      "title": "Quantization",
+      "bullets": [
+        "ADC resolution: n bits give 2^n levels",
+        "Quantization step = full-scale range / 2^n",
+        "Causes limit cycles and noise in control loops",
+        "Encoder resolution limits position control precision"
+      ],
+      "note": "A 12-bit ADC over 0-3.3 V gives a step of about 0.8 mV.",
+      "equations": [
+        "q=\\frac{V_{FS}}{2^N},\\qquad SNR\\approx6.02N+1.76\\ \\mathrm{dB}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Z-Transform",
+      "bullets": [
+        "X(z) = sum over k of x[k] z^(-k)",
+        "z = e^(sT) maps s-plane to z-plane",
+        "Left half s-plane maps inside the unit circle",
+        "Delay of one sample corresponds to z^-1"
+      ],
+      "note": "Discrete-time stability requires all poles inside the unit circle.",
+      "equations": [
+        "X(z)=\\sum_{k=0}^{\\infty}x[k]\\,z^{-k}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Difference Equations",
+      "bullets": [
+        "Discrete systems described by y[k] = a1 y[k-1] + ... + b0 u[k] + b1 u[k-1] + ...",
+        "Directly implementable in code",
+        "Transfer function H(z) = Y(z) / U(z)",
+        "Initial conditions stored in software state variables"
+      ],
+      "note": "Difference equations are what actually run inside the microcontroller.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Pole Mapping Between s and z Planes",
+      "bullets": [
+        "Continuous pole s maps to discrete pole z = e^(sT)",
+        "Constant settling time corresponds to circles of constant radius in the z-plane",
+        "Constant damping ratio maps to logarithmic spirals",
+        "Poles near z = 1 are slow; poles near the origin are fast (deadbeat at z = 0)"
+      ],
+      "note": "Designing directly in the z-plane lets engineers place discrete poles to meet time-domain specifications.",
+      "equations": [
+        "z=e^{sT}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Discretization Methods",
+      "bullets": [
+        "Forward Euler: s -> (z - 1) / T",
+        "Backward Euler: s -> (z - 1) / (z T)",
+        "Tustin (bilinear): s -> (2/T)(z - 1)/(z + 1)",
+        "Zero-order hold equivalent and matched pole-zero methods"
+      ],
+      "note": "Tustin preserves stability and is widely used for discretizing controllers.",
+      "equations": [
+        "s\\approx\\frac{2}{T}\\frac{z-1}{z+1}\\quad(\\mathrm{Tustin})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Discrete PID Implementation",
+      "bullets": [
+        "Position form computes u[k] directly from P, I and D terms",
+        "Velocity (incremental) form computes delta u[k], naturally avoids windup issues",
+        "Integral via rectangular or trapezoidal summation",
+        "Derivative via filtered backward difference"
+      ],
+      "note": "The incremental form is convenient when the actuator itself integrates commands.",
+      "equations": [
+        "u_k=u_{k-1}+K_p(e_k-e_{k-1})+K_iTe_k+\\frac{K_d}{T}(e_k-2e_{k-1}+e_{k-2})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Actuator Saturation and Anti-Windup",
+      "bullets": [
+        "Real actuators have limits on output and rate",
+        "Integrator keeps growing during saturation, causing large overshoot",
+        "Clamping: stop integration when output saturates",
+        "Back-calculation: feed back difference between commanded and saturated output"
+      ],
+      "note": "Anti-windup is essential in any practical PI or PID implementation.",
+      "equations": [],
+      "figure": "plot | Integrator windup during actuator saturation | time (s) | output | 0,20 | 1-exp(-0.3*x)*(cos(0.45*x)-0.2*sin(0.45*x))+0.35*exp(-0.15*x)*sin(0.3*x) ; without anti-windup | 1-exp(-0.4*x)*(1+0.4*x) ; with anti-windup"
+    },
+    {
+      "slide_number": 11,
+      "title": "Timing and Real-Time Execution",
+      "bullets": [
+        "Fixed sampling period using timer interrupts",
+        "Jitter in sampling degrades performance",
+        "Execution time must fit within the sampling period",
+        "Real-time operating systems manage multiple control tasks"
+      ],
+      "note": "Measuring worst-case execution time is part of verifying embedded controllers.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Fixed-Point Implementation",
+      "bullets": [
+        "Microcontrollers without floating-point units use integer arithmetic",
+        "Scaling (Q-format) represents fractional numbers",
+        "Overflow and rounding must be handled carefully",
+        "Many modern MCUs include single-precision FPUs"
+      ],
+      "note": "Q15 format stores numbers in the range -1 to just under 1 with 15 fractional bits.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Noise and Filtering",
+      "bullets": [
+        "Measurement noise amplified by high controller gains and derivative action",
+        "Digital low-pass filters (IIR, FIR, moving average)",
+        "Filters add phase lag that reduces margins",
+        "Sensor fusion and observers provide cleaner estimates"
+      ],
+      "note": "Filter design must be considered together with loop stability.",
+      "equations": [
+        "y_k=\\alpha x_k+(1-\\alpha)y_{k-1},\\quad \\alpha=\\frac{T}{T+\\tau}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Hardware-in-the-Loop Testing",
+      "bullets": [
+        "Real controller hardware connected to a real-time plant simulation",
+        "Tests timing, I/O and fault handling safely",
+        "Automatic code generation from Simulink models",
+        "Bridge between simulation and physical prototype"
+      ],
+      "note": "HIL testing is standard in automotive and aerospace control development.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Sampling rate, quantization and delay affect digital control performance",
+        "Discretization and anti-windup are key implementation steps",
+        "Q1: Discretize C(s) = (s + 2)/(s + 10) using Tustin with T = 0.01 s",
+        "Q2: Explain back-calculation anti-windup"
+      ],
+      "note": "This completes the control systems course.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010.",
+    "Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019.",
+    "Astrom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021."
+  ]
+}

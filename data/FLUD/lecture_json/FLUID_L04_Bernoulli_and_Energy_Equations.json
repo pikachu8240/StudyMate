@@ -1,0 +1,224 @@
+{
+  "subject": "Fluid Mechanics",
+  "lecture_number": 4,
+  "lecture_title": "Bernoulli and Energy Equations",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Derive the Bernoulli equation and state its assumptions",
+        "Apply stagnation pressure and Pitot tube measurement",
+        "Use the energy equation with pumps, turbines and losses",
+        "Interpret hydraulic and energy grade lines"
+      ],
+      "note": "Energy methods solve most practical pipe and nozzle problems.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Bernoulli Equation",
+      "bullets": [
+        "Along a streamline: p + rho V^2 / 2 + rho g z = constant",
+        "Head form: p/(rho g) + V^2/(2g) + z = H",
+        "Assumptions: steady, incompressible, inviscid, no shaft work",
+        "Derived from Newton's second law along a streamline"
+      ],
+      "note": "Check assumptions before applying Bernoulli.",
+      "equations": [
+        "p+\\frac{1}{2}\\rho V^2+\\rho gz=\\mathrm{const}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Static, Dynamic and Stagnation Pressure",
+      "bullets": [
+        "Static pressure p: measured moving with the flow",
+        "Dynamic pressure rho V^2 / 2: kinetic energy per volume",
+        "Stagnation pressure p0 = p + rho V^2 / 2",
+        "Pressure coefficient Cp = (p − p_inf) / (rho V^2 / 2)"
+      ],
+      "note": "Velocity increases where pressure decreases along a streamline.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Pitot-Static Tube",
+      "bullets": [
+        "Measures stagnation and static pressures",
+        "V = sqrt(2 (p0 − p) / rho)",
+        "Used in aircraft airspeed indicators and duct testing",
+        "Example: Δp = 200 Pa in air gives V ≈ 18 m/s"
+      ],
+      "note": "Accurate alignment with the flow is essential.",
+      "equations": [
+        "V=\\sqrt{\\frac{2(p_0-p)}{\\rho}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Free Jets and Torricelli's Theorem",
+      "bullets": [
+        "Free jet pressure equals surrounding atmospheric pressure",
+        "Tank draining: V = sqrt(2 g h)",
+        "Actual flow: Q = Cd A sqrt(2 g h)",
+        "Vena contracta reduces effective jet area"
+      ],
+      "note": "Discharge coefficients account for real-fluid effects.",
+      "equations": [
+        "V=\\sqrt{2gh}"
+      ],
+      "figure": "plot | Torricelli jet speed vs water head | head h (m) | jet velocity (m/s) | 0,10 | sqrt(2*9.81*x) ; V = √(2gh)"
+    },
+    {
+      "slide_number": 6,
+      "title": "Venturi and Orifice Meters",
+      "bullets": [
+        "Constriction raises velocity and lowers pressure",
+        "Q = Cd A2 sqrt(2 Δp / (rho (1 − beta^4)))",
+        "Venturi: low permanent loss; orifice: cheap but lossy",
+        "Throat pressure must stay above vapor pressure"
+      ],
+      "note": "Differential pressure meters are widely used in process plants.",
+      "equations": [
+        "Q=C_dA_2\\sqrt{\\frac{2(p_1-p_2)}{\\rho\\left(1-\\beta^4\\right)}},\\qquad \\beta=\\frac{d}{D}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Limitations of Bernoulli",
+      "bullets": [
+        "Not valid across pumps, turbines or significant friction",
+        "Not valid in boundary layers or separated flow",
+        "Compressible effects above Ma ≈ 0.3",
+        "Unsteady flows require additional terms"
+      ],
+      "note": "Use the extended energy equation when losses or machines exist.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Energy Equation for Pipe Systems",
+      "bullets": [
+        "H1 + h_pump = H2 + h_turbine + h_L",
+        "H = p/(rho g) + alpha V^2/(2g) + z",
+        "Kinetic energy factor alpha ≈ 1.05 turbulent, 2 laminar",
+        "h_L includes major (friction) and minor (fittings) losses"
+      ],
+      "note": "This is the main design equation for pumping systems.",
+      "equations": [
+        "\\frac{p_1}{\\rho g}+\\frac{V_1^2}{2g}+z_1+h_p=\\frac{p_2}{\\rho g}+\\frac{V_2^2}{2g}+z_2+h_t+h_L"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Hydraulic and Energy Grade Lines",
+      "bullets": [
+        "HGL = p/(rho g) + z; EGL = HGL + V^2/(2g)",
+        "EGL slopes down due to friction losses",
+        "Pumps raise the EGL; turbines lower it",
+        "HGL below the pipe means sub-atmospheric pressure"
+      ],
+      "note": "Plotting grade lines reveals cavitation and air-ingress risks.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Pump and Turbine Power",
+      "bullets": [
+        "Fluid power P = rho g Q h",
+        "Pump shaft power = rho g Q h_p / eta_p",
+        "Turbine shaft power = eta_t rho g Q h_t",
+        "Example: 0.01 m^3/s lifted 20 m needs ≈ 1.96 kW fluid power"
+      ],
+      "note": "Efficiency links hydraulic power to motor or generator power.",
+      "equations": [
+        "P=\\frac{\\rho gQh_p}{\\eta}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Net Positive Suction Head",
+      "bullets": [
+        "NPSH_available depends on suction pressure, elevation and losses",
+        "Must exceed NPSH_required from the pump datasheet",
+        "Suction lift, hot liquids and long suction lines reduce NPSH_A",
+        "Insufficient NPSH causes cavitation damage"
+      ],
+      "note": "Place pumps low and keep suction lines short.",
+      "equations": [
+        "NPSH_A=\\frac{p_{atm}}{\\rho g}\\pm z_s-h_{L,s}-\\frac{p_v}{\\rho g}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Siphons",
+      "bullets": [
+        "Flow driven by elevation difference between free surfaces",
+        "Highest point has the lowest pressure",
+        "Limited by vapor pressure and dissolved gas release",
+        "Practical lift for water is well below 10 m"
+      ],
+      "note": "Siphons are simple but sensitive to air ingress.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Tank Drain",
+      "bullets": [
+        "Tank depth 3 m, outlet diameter 25 mm, Cd = 0.62",
+        "Ideal velocity sqrt(2 × 9.81 × 3) ≈ 7.67 m/s",
+        "Area 4.91e-4 m^2, ideal Q ≈ 3.77e-3 m^3/s",
+        "Actual Q ≈ 0.62 × 3.77e-3 ≈ 2.34e-3 m^3/s"
+      ],
+      "note": "Discharge coefficient corrections are significant.",
+      "equations": [
+        "Q=C_dA\\sqrt{2gh}=0.62\\,(4.91\\times10^{-4})\\sqrt{2(9.81)(3)}\\approx2.34\\times10^{-3}\\ \\mathrm{m^3/s}"
+      ],
+      "figure": "plot | Orifice discharge vs head (d = 25 mm) | head h (m) | flow rate Q (L/s) | 0,4 | 1000*4.91e-4*sqrt(2*9.81*x) ; ideal | 1000*0.62*4.91e-4*sqrt(2*9.81*x) ; actual (Cd = 0.62) | pts:3,2.34 ; worked example (h = 3 m)"
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Flow sensing for process control (Venturi, orifice, Pitot)",
+        "Pump selection for cooling loops in drives and batteries",
+        "Pneumatic nozzle and vacuum ejector design",
+        "Drone and UAV airspeed sensing"
+      ],
+      "note": "Energy equations connect sensors, pumps and actuators.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Bernoulli trades pressure, velocity and elevation along streamlines",
+        "The energy equation adds pumps, turbines and losses",
+        "Q1: Find the velocity from a Pitot reading of 500 Pa in water",
+        "Q2: Compute pump power for 15 L/s against 30 m head at 75% efficiency"
+      ],
+      "note": "Next lecture covers momentum analysis of flow systems.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Munson, B.R., Okiishi, T.H., Huebsch, W.W., Rothmayer, A.P. Fundamentals of Fluid Mechanics, 8th Ed. Wiley, 2016.",
+    "Çengel, Y.A., Cimbala, J.M. Fluid Mechanics: Fundamentals and Applications, 4th Ed. McGraw-Hill, 2018.",
+    "White, F.M. Fluid Mechanics, 8th Ed. McGraw-Hill, 2016."
+  ]
+}

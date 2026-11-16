@@ -2,669 +2,826 @@
 L01S01,BIOM,1,Introduction To Biomechatronics,1,"BIO MECHATRONICS | OF 7 Introduction to Bio mechatronics Lecture Overview and Objectives Define bio mechatronics and its scope Review the human body as a mecha tronic system Survey application areas: prosthetics, ortho tics, rehabilitation, surgery Introduce design challenges unique to human-machine systems Note: Bio mechatronics integrates biology, mechanics, electronics and control to assist or augment humans.","BIO MECHATRONICS | LECTURE 1 OF 7
 Introduction to Bio mechatronics
 Lecture Overview and Objectives
-• Define bio mechatronics and its scope
-• Review the human body as a mecha tronic system
-• Survey application areas: prosthetics, ortho tics, rehabilitation, surgery
-• Introduce design challenges unique to human-machine systems
-Note: Bio mechatronics integrates biology, mechanics, electronics and control to assist or augment humans.",lec1,topic_map
+Define bio mechatronics and its scope
+Review the human body as a mecha tronic system
+Survey application areas: prosthetics, ortho tics, rehabilitation, surgery
+Introduce design challenges unique to human-machine systems
+Note:
+Bio mechatronics integrates biology, mechanics, electronics and control to assist or augment humans.",lec1,topic_map
 L01S02,BIOM,1,Introduction To Biomechatronics,2,"What Is Bio mechatronics? Interdisciplinary field joining mechatronics with biology and medicine Devices interact physically and often neu rally with the human body Goals: restore, assist, augment or study human function Examples: powered prostheses, exoskeletons, cochlea r implants, surgical robots Note: The MIT Bio mechatronics group, led by Hugh Herr, helped popularize the term.","What Is Bio mechatronics?
-• Interdisciplinary field joining mechatronics with biology and medicine
-• Devices interact physically and often neu rally with the human body
-• Goals: restore, assist, augment or study human function
-• Examples: powered prostheses, exoskeletons, cochlea r implants, surgical robots
-Note: The MIT Bio mechatronics group, led by Hugh Herr, helped popularize the term.",lec1,topic_map
+Interdisciplinary field joining mechatronics with biology and medicine
+Devices interact physically and often neu rally with the human body
+Goals: restore, assist, augment or study human function
+Examples: powered prostheses, exoskeletons, cochlea r implants, surgical robots
+Note:
+The MIT Bio mechatronics group, led by Hugh Herr, helped popularize the term.",lec1,topic_map
 L01S03,BIOM,1,Introduction To Biomechatronics,3,"The Human Body as a Mecha tronic System Skeleton: rigid links and joints (mechanical structure) Muscles: actuators producing tension only Sensory receptors: proprio c ep tors, mecha no receptors (sensors) Nervous system: controller with hierarchical and reflex loops Note: This analogy guides how engineered devices are designed to interface with the body.","The Human Body as a Mecha tronic System
-• Skeleton: rigid links and joints (mechanical structure)
-• Muscles: actuators producing tension only
-• Sensory receptors: proprio c ep tors, mecha no receptors (sensors)
-• Nervous system: controller with hierarchical and reflex loops
-Note: This analogy guides how engineered devices are designed to interface with the body.",lec1,topic_map
+Skeleton: rigid links and joints (mechanical structure)
+Muscles: actuators producing tension only
+Sensory receptors: proprio c ep tors,
+mecha no receptors (sensors)
+Nervous system: controller with hierarchical and
+reflex loops
+Note:
+This analogy guides how engineered devices are designed to interface with the body.",lec1,topic_map
 L01S04,BIOM,1,Introduction To Biomechatronics,4,"Sensory Systems in the Body Muscle spindles sense muscle length and its rate of change Golgi tendon organs sense muscle tension Cuta neo us mecha no receptors sense touch, pressure and vibration Vestibular system senses head orientation and acceleration Note: Lost sensory feedback is a major limitation of current prosthetic limbs.","Sensory Systems in the Body
-• Muscle spindles sense muscle length and its rate of change
-• Golgi tendon organs sense muscle tension
-• Cuta neo us mecha no receptors sense touch, pressure and vibration
-• Vestibular system senses head orientation and acceleration
-Note: Lost sensory feedback is a major limitation of current prosthetic limbs.",lec1,topic_map
+Muscle spindles sense muscle length and its rate of change
+Golgi tendon organs sense muscle tension
+Cuta neo us mecha no receptors sense touch, pressure and vibration
+Vestibular system senses head orientation and acceleration
+Note:
+Lost sensory feedback is a major limitation of current prosthetic limbs.",lec1,topic_map
 L01S05,BIOM,1,Introduction To Biomechatronics,5,Motor Control Hierarchy Cortex plans voluntary movements Cerebellum and basal ganglia coordinate and refine motion Spinal cord circuits generate reflexes and rhythmic patterns Neural transmission delays of tens of milliseconds limit feedback speed Note: Long delays mean humans rely heavily on feed forward and predictive control.,"Motor Control Hierarchy
-• Cortex plans voluntary movements
-• Cerebellum and basal ganglia coordinate and refine motion
-• Spinal cord circuits generate reflexes and rhythmic patterns
-• Neural transmission delays of tens of milliseconds limit feedback speed
-Note: Long delays mean humans rely heavily on feed forward and predictive control.",lec1,topic_map
+Cortex plans voluntary movements
+Cerebellum and basal ganglia coordinate and refine
+motion
+Spinal cord circuits generate reflexes and rhythmic
+patterns
+Neural transmission delays of tens of milliseconds
+limit feedback speed
+Note:
+Long delays mean humans rely heavily on feed forward and predictive control.",lec1,topic_map
 L01S06,BIOM,1,Introduction To Biomechatronics,6,"Application Areas Prosthetics: replacement of lost limbs Ortho tics and exoskeletons: support or augment existing limbs Rehabilitation robotics: therapy after stroke or injury Neural interfaces, artificial organs, surgical robotics, sports technology Note: The Popo vic textbook covers each of these areas in dedicated chapters.","Application Areas
-• Prosthetics: replacement of lost limbs
-• Ortho tics and exoskeletons: support or augment existing limbs
-• Rehabilitation robotics: therapy after stroke or injury
-• Neural interfaces, artificial organs, surgical robotics, sports technology
-Note: The Popo vic textbook covers each of these areas in dedicated chapters.",lec1,topic_map
+Prosthetics: replacement of lost limbs
+Ortho tics and exoskeletons: support or augment existing limbs
+Rehabilitation robotics: therapy after stroke or injury
+Neural interfaces, artificial organs, surgical robotics, sports technology
+Note:
+The Popo vic textbook covers each of these areas in dedicated chapters.",lec1,topic_map
 L01S07,BIOM,1,Introduction To Biomechatronics,7,Historical Milestones Mechanical body-powered prostheses (cable-driven hooks) in the 20th century Myo electric prostheses developed from the mid-20th century onward Cochlea r implants as the most widespread neural prosthesis Powered lower-limb prostheses and exoskeletons commercialized in the 2000s-2010s Note: The cochlea r implant shows that neural interfaces can become routine clinical devices.,"Historical Milestones
-• Mechanical body-powered prostheses (cable-driven hooks) in the 20th century
-• Myo electric prostheses developed from the mid-20th century onward
-• Cochlea r implants as the most widespread neural prosthesis
-• Powered lower-limb prostheses and exoskeletons commercialized in the 2000s-2010s
-Note: The cochlea r implant shows that neural interfaces can become routine clinical devices.",lec1,topic_map
+Mechanical body-powered prostheses (cable-driven hooks) in the 20th century
+Myo electric prostheses developed from the mid-20th century onward
+Cochlea r implants as the most widespread neural prosthesis
+Powered lower-limb prostheses and exoskeletons commercialized in the 2000s-2010s
+Note:
+The cochlea r implant shows that neural interfaces can become routine clinical devices.",lec1,topic_map
 L01S08,BIOM,1,Introduction To Biomechatronics,8,"Design Requirements Safety: limits on force, speed, electrical current and temperature Weight and inertia: especially critical for wearable distal devices Energy autonomy: battery capacity vs device mass Comfort, cosmetics, ease of donning and user acceptance Note: Many technically capable devices fail in practice because users abandon uncomfortable systems.","Design Requirements
-• Safety: limits on force, speed, electrical current and temperature
-• Weight and inertia: especially critical for wearable distal devices
-• Energy autonomy: battery capacity vs device mass
-• Comfort, cosmetics, ease of donning and user acceptance
-Note: Many technically capable devices fail in practice because users abandon uncomfortable systems.",lec1,topic_map
+Safety: limits on force, speed, electrical current and temperature
+Weight and inertia: especially critical for wearable distal devices
+Energy autonomy: battery capacity vs device mass
+Comfort, cosmetics, ease of donning and user acceptance
+Note:
+Many technically capable devices fail in practice because users abandon uncomfortable systems.",lec1,topic_map
 L01S09,BIOM,1,Introduction To Biomechatronics,9,"Human-Machine Interface Levels Mechanical interface: sockets, cuffs, straps transferring forces Sensor interface: measuring user intent (EMG, IMU, force) Neural interface: direct connection to nerves or brain Feedback interface: haptic or neural stimulation to the user Note: The quality of the physical interface often limits overall device performance.","Human-Machine Interface Levels
-• Mechanical interface: sockets, cuffs, straps transferring forces
-• Sensor interface: measuring user intent (EMG, IMU, force)
-• Neural interface: direct connection to nerves or brain
-• Feedback interface: haptic or neural stimulation to the user
-Note: The quality of the physical interface often limits overall device performance.",lec1,topic_map
+Mechanical interface: sockets, cuffs, straps
+transferring forces
+Sensor interface: measuring user intent (EMG, IMU,
+force)
+Neural interface: direct connection to nerves or brain
+Feedback interface: haptic or neural stimulation to
+the user
+Note:
+The quality of the physical interface often limits overall device performance.",lec1,topic_map
 L01S10,BIOM,1,Introduction To Biomechatronics,10,"Core Engineering Disciplines Bio mechanics: modeling motion and forces Actuators and sensors: compact, efficient, compliant Bio signal processing and machine learning for intent detection Control theory: impedance, adaptive and shared control Note: Each discipline maps to a later lecture in this course.","Core Engineering Disciplines
-• Bio mechanics: modeling motion and forces
-• Actuators and sensors: compact, efficient, compliant
-• Bio signal processing and machine learning for intent detection
-• Control theory: impedance, adaptive and shared control
-Note: Each discipline maps to a later lecture in this course.",lec1,topic_map
+Bio mechanics: modeling motion and forces
+Actuators and sensors: compact, efficient, compliant
+Bio signal processing and machine learning for intent detection
+Control theory: impedance, adaptive and shared control
+Note:
+Each discipline maps to a later lecture in this course.",lec1,topic_map
 L01S11,BIOM,1,Introduction To Biomechatronics,11,Physical Human-Robot Interaction (pHRI) Device and user exchange energy continuously Stability of coupled human-robot system must be guaranteed Compliance and back dr iv ability improve safety Transparency: device should not resist voluntary motion when not assisting Note: Passivity-based design is a common approach to guarantee coupled stability.,"Physical Human-Robot Interaction (pHRI)
-• Device and user exchange energy continuously
-• Stability of coupled human-robot system must be guaranteed
-• Compliance and back dr iv ability improve safety
-• Transparency: device should not resist voluntary motion when not assisting
-Note: Passivity-based design is a common approach to guarantee coupled stability.",lec1,topic_map
+Device and user exchange energy continuously
+Stability of coupled human-robot system must be
+guaranteed
+Compliance and back dr iv ability improve safety
+Transparency: device should not resist voluntary
+motion when not assisting
+Note:
+Passivity-based design is a common approach to guarantee coupled stability.",lec1,topic_map
 L01S12,BIOM,1,Introduction To Biomechatronics,12,"Evaluation Methods Clinical outcome measures: walking speed, Fugl-Meyer score, functional tests Metabolic cost measured by indirect calorimetry Bio mechanical analysis with motion capture and force plates User satisfaction and long-term usage studies Note: Reduction in metabolic cost of walking is a common benchmark for exoskeletons.","Evaluation Methods
-• Clinical outcome measures: walking speed, Fugl-Meyer score, functional tests
-• Metabolic cost measured by indirect calorimetry
-• Bio mechanical analysis with motion capture and force plates
-• User satisfaction and long-term usage studies
-Note: Reduction in metabolic cost of walking is a common benchmark for exoskeletons.",lec1,topic_map
+Clinical outcome measures: walking speed, Fugl-Meyer score, functional tests
+Metabolic cost measured by indirect calorimetry
+Bio mechanical analysis with motion capture and force plates
+User satisfaction and long-term usage studies
+Note:
+Reduction in metabolic cost of walking is a common benchmark for exoskeletons.",lec1,topic_map
 L01S13,BIOM,1,Introduction To Biomechatronics,13,Ethical and Social Aspects Accessibility and cost of advanced devices Data privacy for physiological signals Augmentation vs restoration debates Informed consent and user involvement in design Note: User-centered design involves people with disabilities throughout development.,"Ethical and Social Aspects
-• Accessibility and cost of advanced devices
-• Data privacy for physiological signals
-• Augmentation vs restoration debates
-• Informed consent and user involvement in design
-Note: User-centered design involves people with disabilities throughout development.",lec1,topic_map
+Accessibility and cost of advanced devices
+Data privacy for physiological signals
+Augmentation vs restoration debates
+Informed consent and user involvement in design
+Note:
+User-centered design involves people with disabilities throughout development.",lec1,topic_map
 L01S14,BIOM,1,Introduction To Biomechatronics,14,"Course Road map : bio mechanics of human movement : muscles and actuators; : bio signals and sensors : prosthetics; : exoskeletons and rehabilitation : neural interfaces, regulation and future directions Note: The course progresses from understanding the body to building devices that interact with it.","Course Road map
-• Lecture 2: bio mechanics of human movement
-• Lecture 3: muscles and actuators; Lecture 4: bio signals and sensors
-• Lecture 5: prosthetics; Lecture 6: exoskeletons and rehabilitation
-• Lecture 7: neural interfaces, regulation and future directions
-Note: The course progresses from understanding the body to building devices that interact with it.",lec1,topic_map
-L01S15,BIOM,1,Introduction To Biomechatronics,15,"Summary and Review Questions Bio mechatronics merges mechatronics with human biology The body itself is a sensor-actuator-controller system Q1: Map human subsystems to mecha tronic components Q2: List three design requirements specific to wearable devices Note: Next lecture covers the bio mechanics of human movement. References: [1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024.","Summary and Review Questions
-• Bio mechatronics merges mechatronics with human biology
-• The body itself is a sensor-actuator-controller system
-• Q1: Map human subsystems to mecha tronic components
-• Q2: List three design requirements specific to wearable devices
-Note: Next lecture covers the bio mechanics of human movement.
+Lecture 2: bio mechanics of human movement
+Lecture 3: muscles and actuators; Lecture 4: bio signals and sensors
+Lecture 5: prosthetics; Lecture 6: exoskeletons and rehabilitation
+Lecture 7: neural interfaces, regulation and future directions
+Note:
+The course progresses from understanding the body to building devices that interact with it.",lec1,topic_map
+L01S15,BIOM,1,Introduction To Biomechatronics,15,"Summary and Review Questions Bio mechatronics merges mechatronics with human biology The body itself is a sensor-actuator-controller system Q1: Map human subsystems to mecha tronic components Q2: List three design requirements specific to wearable devices References: [1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024. Note: Next lecture covers the bio mechanics of human movement.","Summary and Review Questions
+Bio mechatronics merges mechatronics with human biology
+The body itself is a sensor-actuator-controller system
+Q1: Map human subsystems to mecha tronic components
+Q2: List three design requirements specific to wearable devices
 References:
-[1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024.",lec1,topic_map
+[1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024.
+Note:
+Next lecture covers the bio mechanics of human movement.",lec1,topic_map
 L02S01,BIOM,2,Biomechanics Of Human Movement And Gait,1,BIO MECHATRONICS | OF 7 Bio mechanics of Human Movement and Gait Lecture Overview and Objectives Describe anatomical planes and joint motions Apply rigid-body kinematics and kinetics to human segments Explain inverse dynamics for joint moments Analyze the human gait cycle Note: Bio mechanics provides the target behavior that devices must reproduce or support.,"BIO MECHATRONICS | LECTURE 2 OF 7
 Bio mechanics of Human Movement and Gait
 Lecture Overview and Objectives
-• Describe anatomical planes and joint motions
-• Apply rigid-body kinematics and kinetics to human segments
-• Explain inverse dynamics for joint moments
-• Analyze the human gait cycle
-Note: Bio mechanics provides the target behavior that devices must reproduce or support.",lec2,topic_map
+Describe anatomical planes and joint motions
+Apply rigid-body kinematics and kinetics to human segments
+Explain inverse dynamics for joint moments
+Analyze the human gait cycle
+Note:
+Bio mechanics provides the target behavior that devices must reproduce or support.",lec2,topic_map
 L02S02,BIOM,2,Biomechanics Of Human Movement And Gait,2,"Anatomical Reference System Planes: sagittal (left-right division), frontal/coronal (front-back), transverse (top-bottom) Motions: flex ion/extension, abduction/adduct ion, internal/external rotation Anatomical position as zero reference Joint angles defined between adjacent segments Note: Most gait analysis focuses on sagittal plane motion where joint angles are largest.","Anatomical Reference System
-• Planes: sagittal (left-right division), frontal/coronal (front-back), transverse (top-bottom)
-• Motions: flex ion/extension, abduction/adduct ion, internal/external rotation
-• Anatomical position as zero reference
-• Joint angles defined between adjacent segments
-Note: Most gait analysis focuses on sagittal plane motion where joint angles are largest.",lec2,topic_map
+Planes: sagittal (left-right division), frontal/coronal (front-back), transverse (top-bottom)
+Motions: flex ion/extension, abduction/adduct ion, internal/external rotation
+Anatomical position as zero reference
+Joint angles defined between adjacent segments
+Note:
+Most gait analysis focuses on sagittal plane motion where joint angles are largest.",lec2,topic_map
 L02S03,BIOM,2,Biomechanics Of Human Movement And Gait,3,"Link-Segment Model Body represented as rigid segments connected by joints Each segment has mass, center of mass location and moment of inertia An thro po metric tables give segment parameters as fractions of body mass and height Winter's tables are a standard source Note: For example, thigh mass is about 10% of total body mass in common an thro po metric tables.","Link-Segment Model
-• Body represented as rigid segments connected by joints
-• Each segment has mass, center of mass location and moment of inertia
-• An thro po metric tables give segment parameters as fractions of body mass and height
-• Winter's tables are a standard source
-Note: For example, thigh mass is about 10% of total body mass in common an thro po metric tables.",lec2,topic_map
+Body represented as rigid segments connected by joints
+Each segment has mass, center of mass location and moment of inertia
+An thro po metric tables give segment parameters as fractions of body mass and height
+Winter's tables are a standard source
+Note:
+For example, thigh mass is about 10% of total body mass in common an thro po metric tables.",lec2,topic_map
 L02S04,BIOM,2,Biomechanics Of Human Movement And Gait,4,Motion Capture Optical marker-based systems track reflective markers at 100+ Hz Marker less video-based systems use deep learning pose estimation IMU-based systems for outdoor and wearable use Joint angles computed from segment orientations Note: Soft tissue artifact limits the accuracy of skin-mounted markers.,"Motion Capture
-• Optical marker-based systems track reflective markers at 100+ Hz
-• Marker less video-based systems use deep learning pose estimation
-• IMU-based systems for outdoor and wearable use
-• Joint angles computed from segment orientations
-Note: Soft tissue artifact limits the accuracy of skin-mounted markers.",lec2,topic_map
+Optical marker-based systems track reflective markers at 100+ Hz
+Marker less video-based systems use deep learning pose estimation
+IMU-based systems for outdoor and wearable use
+Joint angles computed from segment orientations
+Note:
+Soft tissue artifact limits the accuracy of skin-mounted markers.",lec2,topic_map
 L02S05,BIOM,2,Biomechanics Of Human Movement And Gait,5,Force Plates and Ground Reaction Force Measure 3D ground reaction force (GRF) and center of pressure Vertical GRF in walking shows two peaks above body weight (about 1.1-1.2 BW) Running vertical GRF peaks around 2-3 times body weight Used as boundary condition for inverse dynamics Note: The double-hump vertical force pattern is characteristic of normal walking.,"Force Plates and Ground Reaction Force
-• Measure 3D ground reaction force (GRF) and center of pressure
-• Vertical GRF in walking shows two peaks above body weight (about 1.1-1.2 BW)
-• Running vertical GRF peaks around 2-3 times body weight
-• Used as boundary condition for inverse dynamics
-Note: The double-hump vertical force pattern is characteristic of normal walking.",lec2,topic_map
+Measure 3D ground reaction force (GRF) and center
+of pressure
+Vertical GRF in walking shows two peaks above body
+weight (about 1.1-1.2 BW)
+Running vertical GRF peaks around 2-3 times body
+weight
+Used as boundary condition for inverse dynamics
+Note:
+The double-hump vertical force pattern is characteristic of normal walking.",lec2,topic_map
 L02S06,BIOM,2,Biomechanics Of Human Movement And Gait,6,"Inverse Dynamics Compute net joint forces and moments from measured kinematics and external forces Proceed segment by segment from the foot upward Newton-Euler equations: sum F = m a, sum M = I alpha Results are net moments; individual muscle forces remain unknown Note: Net joint moments combine contributions of all muscles and passive structures crossing the joint.","Inverse Dynamics
-• Compute net joint forces and moments from measured kinematics and external forces
-• Proceed segment by segment from the foot upward
-• Newton-Euler equations: sum F = m a, sum M = I alpha
-• Results are net moments; individual muscle forces remain unknown
-Note: Net joint moments combine contributions of all muscles and passive structures crossing the joint.",lec2,topic_map
+Compute net joint forces and moments from measured kinematics and external forces
+Proceed segment by segment from the foot upward
+Newton-Euler equations: sum F = m a, sum M = I alpha
+Results are net moments; individual muscle forces remain unknown
+Note:
+Net joint moments combine contributions of all muscles and passive structures crossing the joint.",lec2,topic_map
 L02S07,BIOM,2,Biomechanics Of Human Movement And Gait,7,Joint Power Joint power = joint moment * joint angular velocity Positive power: concentric muscle work generating energy Negative power: eccentric work absorbing energy Ankle push-off provides a large burst of positive power in walking Note: Powered ankle prostheses aim to replicate this push-off power.,"Joint Power
-• Joint power = joint moment * joint angular velocity
-• Positive power: concentric muscle work generating energy
-• Negative power: eccentric work absorbing energy
-• Ankle push-off provides a large burst of positive power in walking
-Note: Powered ankle prostheses aim to replicate this push-off power.",lec2,topic_map
+Joint power = joint moment * joint angular velocity
+Positive power: concentric muscle work generating energy
+Negative power: eccentric work absorbing energy
+Ankle push-off provides a large burst of positive power in walking
+Note:
+Powered ankle prostheses aim to replicate this push-off power.",lec2,topic_map
 L02S08,BIOM,2,Biomechanics Of Human Movement And Gait,8,The Gait Cycle Defined from one heel strike to the next of the same foot Stance phase about 60% and swing phase about 40% at normal speed Double support periods when both feet are on the ground Cadence of roughly 100-120 steps per minute in adult walking Note: Running eliminates double support and adds a flight phase.,"The Gait Cycle
-• Defined from one heel strike to the next of the same foot
-• Stance phase about 60% and swing phase about 40% at normal speed
-• Double support periods when both feet are on the ground
-• Cadence of roughly 100-120 steps per minute in adult walking
-Note: Running eliminates double support and adds a flight phase.",lec2,topic_map
+Defined from one heel strike to the next of the same
+foot
+Stance phase about 60% and swing phase about 40%
+at normal speed
+Double support periods when both feet are on the
+ground
+Cadence of roughly 100-120 steps per minute in
+adult walking
+Note:
+Running eliminates double support and adds a flight phase.",lec2,topic_map
 L02S09,BIOM,2,Biomechanics Of Human Movement And Gait,9,Stance Phase Events Initial contact (heel strike) Loading response and mid-stance Terminal stance with heel rise Pre-swing ending with toe-off Note: These events are used to segment gait data and to trigger device control states.,"Stance Phase Events
-• Initial contact (heel strike)
-• Loading response and mid-stance
-• Terminal stance with heel rise
-• Pre-swing ending with toe-off
-Note: These events are used to segment gait data and to trigger device control states.",lec2,topic_map
+Initial contact (heel strike)
+Loading response and mid-stance
+Terminal stance with heel rise
+Pre-swing ending with toe-off
+Note:
+These events are used to segment gait data and to trigger device control states.",lec2,topic_map
 L02S10,BIOM,2,Biomechanics Of Human Movement And Gait,10,"Joint Kinematics in Gait Hip: flex ion at contact, extension through stance, flex ion in swing Knee: small flex ion in loading, larger flex ion of about 60 degrees in swing Ankle: plant ar flex ion at loading, do rsi flex ion in mid-stance, strong plant ar flex ion at push-off Patterns are consistent across healthy adults Note: Deviations from normal patterns help clinicians diagnose gait path o logie s.","Joint Kinematics in Gait
-• Hip: flex ion at contact, extension through stance, flex ion in swing
-• Knee: small flex ion in loading, larger flex ion of about 60 degrees in swing
-• Ankle: plant ar flex ion at loading, do rsi flex ion in mid-stance, strong plant ar flex ion at
-push-off
-• Patterns are consistent across healthy adults
-Note: Deviations from normal patterns help clinicians diagnose gait path o logie s.",lec2,topic_map
+Hip: flex ion at contact, extension through stance,
+flex ion in swing
+Knee: small flex ion in loading, larger flex ion of about
+60 degrees in swing
+Ankle: plant ar flex ion at loading, do rsi flex ion in
+mid-stance, strong plant ar flex ion at push-off
+Patterns are consistent across healthy adults
+Note:
+Deviations from normal patterns help clinicians diagnose gait path o logie s.",lec2,topic_map
 L02S11,BIOM,2,Biomechanics Of Human Movement And Gait,11,Energetics of Walking Inverted pendulum model in stance exchanges kinetic and potential energy Step-to-step transitions require positive work Metabolic cost of transport is minimized near preferred walking speed Muscle efficiency for positive work is roughly 25% Note: The inverted pendulum explains why walking is efficient at moderate speeds.,"Energetics of Walking
-• Inverted pendulum model in stance exchanges kinetic and potential energy
-• Step-to-step transitions require positive work
-• Metabolic cost of transport is minimized near preferred walking speed
-• Muscle efficiency for positive work is roughly 25%
-Note: The inverted pendulum explains why walking is efficient at moderate speeds.",lec2,topic_map
+Inverted pendulum model in stance exchanges kinetic and potential energy
+Step-to-step transitions require positive work
+Metabolic cost of transport is minimized near preferred walking speed
+Muscle efficiency for positive work is roughly 25%
+Note:
+The inverted pendulum explains why walking is efficient at moderate speeds.",lec2,topic_map
 L02S12,BIOM,2,Biomechanics Of Human Movement And Gait,12,"Balance and Posture Center of mass must stay over the base of support in static balance Dynamic balance uses stepping and hip/ankle strategies Zero moment point concept used in bipedal robot control Older adults show reduced balance margins, increasing fall risk Note: Balance is a key challenge for lower-limb exoskeletons used without crutches.","Balance and Posture
-• Center of mass must stay over the base of support in static balance
-• Dynamic balance uses stepping and hip/ankle strategies
-• Zero moment point concept used in bipedal robot control
-• Older adults show reduced balance margins, increasing fall risk
-Note: Balance is a key challenge for lower-limb exoskeletons used without crutches.",lec2,topic_map
+Center of mass must stay over the base of support in static balance
+Dynamic balance uses stepping and hip/ankle strategies
+Zero moment point concept used in bipedal robot control
+Older adults show reduced balance margins, increasing fall risk
+Note:
+Balance is a key challenge for lower-limb exoskeletons used without crutches.",lec2,topic_map
 L02S13,BIOM,2,Biomechanics Of Human Movement And Gait,13,"Mus cul o skeletal Simulation Models with muscles as actuators (e.g., Open Sim) Static optimization estimates muscle forces Forward simulation predicts effects of assist ive devices Enables virtual prototyping of exoskeletons Note: Open Sim is open-source software developed at Stanford for mus cul o skeletal modeling.","Mus cul o skeletal Simulation
-• Models with muscles as actuators (e.g., Open Sim)
-• Static optimization estimates muscle forces
-• Forward simulation predicts effects of assist ive devices
-• Enables virtual prototyping of exoskeletons
-Note: Open Sim is open-source software developed at Stanford for mus cul o skeletal modeling.",lec2,topic_map
+Models with muscles as actuators (e.g., Open Sim)
+Static optimization estimates muscle forces
+Forward simulation predicts effects of assist ive devices
+Enables virtual prototyping of exoskeletons
+Note:
+Open Sim is open-source software developed at Stanford for mus cul o skeletal modeling.",lec2,topic_map
 L02S14,BIOM,2,Biomechanics Of Human Movement And Gait,14,Pathological Gait Examples Hemi p are tic gait after stroke with reduced push-off Crouch gait in cerebral palsy Amputee gait asymmetry and compensation Devices target specific deficits Note: Matching the device to a specific deficit is more effective than generic assistance.,"Pathological Gait Examples
-• Hemi p are tic gait after stroke with reduced push-off
-• Crouch gait in cerebral palsy
-• Amputee gait asymmetry and compensation
-• Devices target specific deficits
-Note: Matching the device to a specific deficit is more effective than generic assistance.",lec2,topic_map
-L02S15,BIOM,2,Biomechanics Of Human Movement And Gait,15,"Summary and Review Questions Link-segment models and inverse dynamics yield joint moments and powers The gait cycle has characteristic phases and joint patterns Q1: Compute ankle joint power given moment and angular velocity Q2: Describe the events of the stance phase Note: Next lecture studies muscles and the actuators designed to emulate them. References: [1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024. [2] Winter, D.A. Bio mechanics and Motor Control of Human Movement, 4th Ed. Wiley, 2009.","Summary and Review Questions
-• Link-segment models and inverse dynamics yield joint moments and powers
-• The gait cycle has characteristic phases and joint patterns
-• Q1: Compute ankle joint power given moment and angular velocity
-• Q2: Describe the events of the stance phase
-Note: Next lecture studies muscles and the actuators designed to emulate them.
+Hemi p are tic gait after stroke with reduced push-off
+Crouch gait in cerebral palsy
+Amputee gait asymmetry and compensation
+Devices target specific deficits
+Note:
+Matching the device to a specific deficit is more effective than generic assistance.",lec2,topic_map
+L02S15,BIOM,2,Biomechanics Of Human Movement And Gait,15,"Summary and Review Questions Link-segment models and inverse dynamics yield joint moments and powers The gait cycle has characteristic phases and joint patterns Q1: Compute ankle joint power given moment and angular velocity Q2: Describe the events of the stance phase References: [1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024. Note: Next lecture studies muscles and the actuators designed to emulate them.","Summary and Review Questions
+Link-segment models and inverse dynamics yield joint moments and powers
+The gait cycle has characteristic phases and joint patterns
+Q1: Compute ankle joint power given moment and angular velocity
+Q2: Describe the events of the stance phase
 References:
 [1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024.
-[2] Winter, D.A. Bio mechanics and Motor Control of Human Movement, 4th Ed. Wiley, 2009.",lec2,topic_map
+Note:
+Next lecture studies muscles and the actuators designed to emulate them.",lec2,topic_map
 L03S01,BIOM,3,Muscle Physiology And Bio Inspired Actuators,1,BIO MECHATRONICS | OF 7 Muscle Physiology and Bio-Inspired Actuators Lecture Overview and Objectives Describe skeletal muscle structure and contraction Present the Hill muscle model and force-length/velocity relationships Compare engineering actuators with muscle Introduce series elastic actuators and artificial muscles Note: Understanding muscle properties guides the selection and design of actuators.,"BIO MECHATRONICS | LECTURE 3 OF 7
 Muscle Physiology and Bio-Inspired Actuators
 Lecture Overview and Objectives
-• Describe skeletal muscle structure and contraction
-• Present the Hill muscle model and force-length/velocity relationships
-• Compare engineering actuators with muscle
-• Introduce series elastic actuators and artificial muscles
-Note: Understanding muscle properties guides the selection and design of actuators.",lec3,topic_map
+Describe skeletal muscle structure and contraction
+Present the Hill muscle model and force-length/velocity relationships
+Compare engineering actuators with muscle
+Introduce series elastic actuators and artificial muscles
+Note:
+Understanding muscle properties guides the selection and design of actuators.",lec3,topic_map
 L03S02,BIOM,3,Muscle Physiology And Bio Inspired Actuators,2,"Skeletal Muscle Structure Muscle composed of fibers, which contain my of ib ril s Sar come res are the contractile units with actin and myosin filaments Motor unit: one motor neuron and the fibers it inner vates Force increases by recruiting more motor units and increasing firing rate Note: Sliding filament theory explains contraction through cross-bridge cycling.","Skeletal Muscle Structure
-• Muscle composed of fibers, which contain my of ib ril s
-• Sar come res are the contractile units with actin and myosin filaments
-• Motor unit: one motor neuron and the fibers it inner vates
-• Force increases by recruiting more motor units and increasing firing rate
-Note: Sliding filament theory explains contraction through cross-bridge cycling.",lec3,topic_map
+Muscle composed of fibers, which contain my of ib ril s
+Sar come res are the contractile units with actin and myosin filaments
+Motor unit: one motor neuron and the fibers it inner vates
+Force increases by recruiting more motor units and increasing firing rate
+Note:
+Sliding filament theory explains contraction through cross-bridge cycling.",lec3,topic_map
 L03S03,BIOM,3,Muscle Physiology And Bio Inspired Actuators,3,Force-Length Relationship Active force peaks at optimal fiber length Force decreases at shorter and longer lengths due to filament overlap Passive force rises when stretched beyond optimal length Total force = active + passive Note: This relationship influences the optimal joint angle range for force production.,"Force-Length Relationship
-• Active force peaks at optimal fiber length
-• Force decreases at shorter and longer lengths due to filament overlap
-• Passive force rises when stretched beyond optimal length
-• Total force = active + passive
-Note: This relationship influences the optimal joint angle range for force production.",lec3,topic_map
+Active force peaks at optimal fiber length
+Force decreases at shorter and longer lengths due to
+filament overlap
+Passive force rises when stretched beyond optimal
+length
+Total force = active + passive
+Note:
+This relationship influences the optimal joint angle range for force production.",lec3,topic_map
 L03S04,BIOM,3,Muscle Physiology And Bio Inspired Actuators,4,Force-Velocity Relationship Concentric shortening: force decreases with shortening velocity (Hill hyperbola) Eccentric lengthening: force can exceed isometric maximum Hill equation: (F + a)(v + b) = (F0 + a) b Maximum power occurs at roughly one third of maximum shortening velocity Note: Hill's 1938 equation remains a cornerstone of muscle modeling.,"Force-Velocity Relationship
-• Concentric shortening: force decreases with shortening velocity (Hill hyperbola)
-• Eccentric lengthening: force can exceed isometric maximum
-• Hill equation: (F + a)(v + b) = (F0 + a) b
-• Maximum power occurs at roughly one third of maximum shortening velocity
-Note: Hill's 1938 equation remains a cornerstone of muscle modeling.",lec3,topic_map
+Concentric shortening: force decreases with
+shortening velocity (Hill hyperbola)
+Eccentric lengthening: force can exceed isometric
+maximum
+Hill equation: (F + a)(v + b) = (F0 + a) b
+Maximum power occurs at roughly one third of
+maximum shortening velocity
+Note:
+Hill's 1938 equation remains a cornerstone of muscle modeling.",lec3,topic_map
 L03S05,BIOM,3,Muscle Physiology And Bio Inspired Actuators,5,"Hill-Type Muscle Model Contractile element (CE) with force-length-velocity properties Parallel elastic element (PEE) for passive tissue Series elastic element (SEE) representing tendon Activation dynamics convert neural excitation to activation Note: Tendon elasticity stores and returns energy, improving efficiency in walking and running.","Hill-Type Muscle Model
-• Contractile element (CE) with force-length-velocity properties
-• Parallel elastic element (PEE) for passive tissue
-• Series elastic element (SEE) representing tendon
-• Activation dynamics convert neural excitation to activation
-Note: Tendon elasticity stores and returns energy, improving efficiency in walking and running.",lec3,topic_map
+Contractile element (CE) with force-length-velocity
+properties
+Parallel elastic element (PEE) for passive tissue
+Series elastic element (SEE) representing tendon
+Activation dynamics convert neural excitation to
+activation
+Note:
+Tendon elasticity stores and returns energy, improving efficiency in walking and running.",lec3,topic_map
 L03S06,BIOM,3,Muscle Physiology And Bio Inspired Actuators,6,Muscle Performance Metrics Maximum isometric stress about 0.2-0.35 MPa (often quoted near 0.3 MPa) Strain typically around 20-40% Peak power density on the order of 50-250 W/kg depending on muscle type Efficiency roughly 20-25% from metabolic to mechanical energy Note: These figures provide benchmarks for evaluating artificial muscle technologies.,"Muscle Performance Metrics
-• Maximum isometric stress about 0.2-0.35 MPa (often quoted near 0.3 MPa)
-• Strain typically around 20-40%
-• Peak power density on the order of 50-250 W/kg depending on muscle type
-• Efficiency roughly 20-25% from metabolic to mechanical energy
-Note: These figures provide benchmarks for evaluating artificial muscle technologies.",lec3,topic_map
+Maximum isometric stress about 0.2-0.35 MPa (often quoted near 0.3 MPa)
+Strain typically around 20-40%
+Peak power density on the order of 50-250 W/kg depending on muscle type
+Efficiency roughly 20-25% from metabolic to mechanical energy
+Note:
+These figures provide benchmarks for evaluating artificial muscle technologies.",lec3,topic_map
 L03S07,BIOM,3,Muscle Physiology And Bio Inspired Actuators,7,"Electric Motors for Bio mechatronics Brush less DC motors with gear heads dominate wearable devices High-speed motor plus high-ratio gearbox gives torque but low back dr iv ability Harmonic drives offer high ratio in compact form Quasi-direct drive: low gear ratios for transparency and impact tolerance Note: Quasi-direct drive approaches originated in legged robotics, e.g., MIT Cheetah.","Electric Motors for Bio mechatronics
-• Brush less DC motors with gear heads dominate wearable devices
-• High-speed motor plus high-ratio gearbox gives torque but low back dr iv ability
-• Harmonic drives offer high ratio in compact form
-• Quasi-direct drive: low gear ratios for transparency and impact tolerance
-Note: Quasi-direct drive approaches originated in legged robotics, e.g., MIT Cheetah.",lec3,topic_map
+Brush less DC motors with gear heads dominate wearable devices
+High-speed motor plus high-ratio gearbox gives torque but low back dr iv ability
+Harmonic drives offer high ratio in compact form
+Quasi-direct drive: low gear ratios for transparency and impact tolerance
+Note:
+Quasi-direct drive approaches originated in legged robotics, e.g., MIT Cheetah.",lec3,topic_map
 L03S08,BIOM,3,Muscle Physiology And Bio Inspired Actuators,8,"Series Elastic Actuators (SEA) Spring placed between gear motor and load Force measured by spring deflection: F = k * x Benefits: shock tolerance, low output impedance, accurate force control, energy storage Trade-off: reduced force bandwidth with softer springs Note: SEAs were introduced by Pratt and Williamson in 1995 and are widely used in exoskeletons.","Series Elastic Actuators (SEA)
-• Spring placed between gear motor and load
-• Force measured by spring deflection: F = k * x
-• Benefits: shock tolerance, low output impedance, accurate force control, energy storage
-• Trade-off: reduced force bandwidth with softer springs
-Note: SEAs were introduced by Pratt and Williamson in 1995 and are widely used in exoskeletons.",lec3,topic_map
+Spring placed between gear motor and load
+Force measured by spring deflection: F = k * x
+Benefits: shock tolerance, low output impedance,
+accurate force control, energy storage
+Trade-off: reduced force bandwidth with softer
+springs
+Note:
+SEAs were introduced by Pratt and Williamson in 1995 and are widely used in exoskeletons.",lec3,topic_map
 L03S09,BIOM,3,Muscle Physiology And Bio Inspired Actuators,9,Variable Stiffness Actuators Adjust joint stiffness mechanically independent of position Mimic human ability to co-contract muscles Improve safety and energy efficiency in cyclic tasks Increased mechanical complexity and mass Note: Antagonistic designs mimic biological muscle pairs.,"Variable Stiffness Actuators
-• Adjust joint stiffness mechanically independent of position
-• Mimic human ability to co-contract muscles
-• Improve safety and energy efficiency in cyclic tasks
-• Increased mechanical complexity and mass
-Note: Antagonistic designs mimic biological muscle pairs.",lec3,topic_map
+Adjust joint stiffness mechanically independent of position
+Mimic human ability to co-contract muscles
+Improve safety and energy efficiency in cyclic tasks
+Increased mechanical complexity and mass
+Note:
+Antagonistic designs mimic biological muscle pairs.",lec3,topic_map
 L03S10,BIOM,3,Muscle Physiology And Bio Inspired Actuators,10,Pneumatic Artificial Muscles Mc Ki b ben muscles: inflatable bladder in braided sleeve contracts when pressurized High force-to-weight ratio and inherent compliance Nonlinear behavior and need for compressed air supply Used in soft exo suits and rehabilitation devices Note: Mc Ki b ben actuators contract typically up to about 25-35% of their length.,"Pneumatic Artificial Muscles
-• Mc Ki b ben muscles: inflatable bladder in braided sleeve contracts when pressurized
-• High force-to-weight ratio and inherent compliance
-• Nonlinear behavior and need for compressed air supply
-• Used in soft exo suits and rehabilitation devices
-Note: Mc Ki b ben actuators contract typically up to about 25-35% of their length.",lec3,topic_map
+Mc Ki b ben muscles: inflatable bladder in braided sleeve contracts when pressurized
+High force-to-weight ratio and inherent compliance
+Nonlinear behavior and need for compressed air supply
+Used in soft exo suits and rehabilitation devices
+Note:
+Mc Ki b ben actuators contract typically up to about 25-35% of their length.",lec3,topic_map
 L03S11,BIOM,3,Muscle Physiology And Bio Inspired Actuators,11,"Soft and Smart Material Actuators Shape memory alloys (Ni-Ti): large stress, slow and inefficient Dielectric elastomers: large strain, require kilo volt voltages Twisted and coiled polymer actuators: low cost, thermally driven Hydraulically amplified self-healing electrostatic (HASEL) actuators Note: No artificial muscle yet matches biological muscle across all metrics simultaneously.","Soft and Smart Material Actuators
-• Shape memory alloys (Ni-Ti): large stress, slow and inefficient
-• Dielectric elastomers: large strain, require kilo volt voltages
-• Twisted and coiled polymer actuators: low cost, thermally driven
-• Hydraulically amplified self-healing electrostatic (HASEL) actuators
-Note: No artificial muscle yet matches biological muscle across all metrics simultaneously.",lec3,topic_map
+Shape memory alloys (Ni-Ti): large stress, slow and inefficient
+Dielectric elastomers: large strain, require kilo volt voltages
+Twisted and coiled polymer actuators: low cost, thermally driven
+Hydraulically amplified self-healing electrostatic (HASEL) actuators
+Note:
+No artificial muscle yet matches biological muscle across all metrics simultaneously.",lec3,topic_map
 L03S12,BIOM,3,Muscle Physiology And Bio Inspired Actuators,12,"Cable-Driven and Bowden Systems Actuators mounted proxima ll y, forces transmitted by cables Reduce distal mass on limbs Friction and cable compliance complicate control Used in soft exo suits developed at Harvard Wyss Institute Note: Moving mass away from the feet reduces the metabolic penalty of wearing a device.","Cable-Driven and Bowden Systems
-• Actuators mounted proxima ll y, forces transmitted by cables
-• Reduce distal mass on limbs
-• Friction and cable compliance complicate control
-• Used in soft exo suits developed at Harvard Wyss Institute
-Note: Moving mass away from the feet reduces the metabolic penalty of wearing a device.",lec3,topic_map
+Actuators mounted proxima ll y, forces transmitted by cables
+Reduce distal mass on limbs
+Friction and cable compliance complicate control
+Used in soft exo suits developed at Harvard Wyss Institute
+Note:
+Moving mass away from the feet reduces the metabolic penalty of wearing a device.",lec3,topic_map
 L03S13,BIOM,3,Muscle Physiology And Bio Inspired Actuators,13,"Actuator Selection Criteria Torque and speed requirements from bio mechanical data Power density and energy efficiency Back dr iv ability and safety Noise, cost and reliability Note: Peak ankle torque in walking is roughly 1.5 Nm/kg body mass, guiding prosthesis sizing.","Actuator Selection Criteria
-• Torque and speed requirements from bio mechanical data
-• Power density and energy efficiency
-• Back dr iv ability and safety
-• Noise, cost and reliability
-Note: Peak ankle torque in walking is roughly 1.5 Nm/kg body mass, guiding prosthesis sizing.",lec3,topic_map
+Torque and speed requirements from bio mechanical data
+Power density and energy efficiency
+Back dr iv ability and safety
+Noise, cost and reliability
+Note:
+Peak ankle torque in walking is roughly 1.5 Nm/kg body mass, guiding prosthesis sizing.",lec3,topic_map
 L03S14,BIOM,3,Muscle Physiology And Bio Inspired Actuators,14,Energy Storage and Supply Lithium-ion batteries dominate portable devices Regenerative act u ation can recover negative work Passive springs can provide much of the required work in cyclic gait Energy harvesting from motion is an active research area Note: Combining springs with motors reduces motor peak power requirements.,"Energy Storage and Supply
-• Lithium-ion batteries dominate portable devices
-• Regenerative act u ation can recover negative work
-• Passive springs can provide much of the required work in cyclic gait
-• Energy harvesting from motion is an active research area
-Note: Combining springs with motors reduces motor peak power requirements.",lec3,topic_map
-L03S15,BIOM,3,Muscle Physiology And Bio Inspired Actuators,15,"Summary and Review Questions Muscle force depends on activation, length and velocity SEAs, pneumatic muscles and smart materials attempt to emulate muscle Q1: Use the Hill equation to compute force at a given velocity Q2: Explain why SEAs improve force control and safety Note: Next lecture covers bio signals and sensors. References: [1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024. [8] Pratt, G.A., Williamson, M.M. Series Elastic Actuators. Proc. IEEE/RSJ IROS, 1995.","Summary and Review Questions
-• Muscle force depends on activation, length and velocity
-• SEAs, pneumatic muscles and smart materials attempt to emulate muscle
-• Q1: Use the Hill equation to compute force at a given velocity
-• Q2: Explain why SEAs improve force control and safety
-Note: Next lecture covers bio signals and sensors.
+Lithium-ion batteries dominate portable devices
+Regenerative act u ation can recover negative work
+Passive springs can provide much of the required work in cyclic gait
+Energy harvesting from motion is an active research area
+Note:
+Combining springs with motors reduces motor peak power requirements.",lec3,topic_map
+L03S15,BIOM,3,Muscle Physiology And Bio Inspired Actuators,15,"Summary and Review Questions Muscle force depends on activation, length and velocity SEAs, pneumatic muscles and smart materials attempt to emulate muscle Q1: Use the Hill equation to compute force at a given velocity Q2: Explain why SEAs improve force control and safety References: [1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024. Note: Next lecture covers bio signals and sensors.","Summary and Review Questions
+Muscle force depends on activation, length and velocity
+SEAs, pneumatic muscles and smart materials attempt to emulate muscle
+Q1: Use the Hill equation to compute force at a given velocity
+Q2: Explain why SEAs improve force control and safety
 References:
 [1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024.
-[8] Pratt, G.A., Williamson, M.M. Series Elastic Actuators. Proc. IEEE/RSJ IROS, 1995.",lec3,topic_map
+Note:
+Next lecture covers bio signals and sensors.",lec3,topic_map
 L04S01,BIOM,4,Biosignals Sensors And Signal Processing,1,"BIO MECHATRONICS | OF 7 Bio signals, Sensors and Signal Processing Lecture Overview and Objectives Explain the origin of bio electric signals Describe EMG, EEG and ECG characteristics Design acquisition chains: electrodes, amplifiers, filters Extract features for intent detection and classification Note: Bio signals give devices access to the user's intentions and physiological state.","BIO MECHATRONICS | LECTURE 4 OF 7
 Bio signals, Sensors and Signal Processing
 Lecture Overview and Objectives
-• Explain the origin of bio electric signals
-• Describe EMG, EEG and ECG characteristics
-• Design acquisition chains: electrodes, amplifiers, filters
-• Extract features for intent detection and classification
-Note: Bio signals give devices access to the user's intentions and physiological state.",lec4,topic_map
+Explain the origin of bio electric signals
+Describe EMG, EEG and ECG characteristics
+Design acquisition chains: electrodes, amplifiers, filters
+Extract features for intent detection and classification
+Note:
+Bio signals give devices access to the user's intentions and physiological state.",lec4,topic_map
 L04S02,BIOM,4,Biosignals Sensors And Signal Processing,2,"Origin of Bio electric Signals Excitable cells maintain a resting potential around -70 to -90 mV Action potentials propagate along nerves and muscle fibers Extracellular currents produce measurable potentials at the skin Signal amplitude depends on source strength, distance and tissue properties Note: Skin-surface signals are small, typically micro volts to a few milli volts.","Origin of Bio electric Signals
-• Excitable cells maintain a resting potential around -70 to -90 mV
-• Action potentials propagate along nerves and muscle fibers
-• Extracellular currents produce measurable potentials at the skin
-• Signal amplitude depends on source strength, distance and tissue properties
-Note: Skin-surface signals are small, typically micro volts to a few milli volts.",lec4,topic_map
+Excitable cells maintain a resting potential around -70 to -90 mV
+Action potentials propagate along nerves and muscle fibers
+Extracellular currents produce measurable potentials at the skin
+Signal amplitude depends on source strength, distance and tissue properties
+Note:
+Skin-surface signals are small, typically micro volts to a few milli volts.",lec4,topic_map
 L04S03,BIOM,4,Biosignals Sensors And Signal Processing,3,Electro myo graph y (EMG) Records electrical activity of muscles Surface EMG amplitude roughly up to a few mV Useful frequency content mostly about 20-450 Hz Amplitude relates (non linearly) to muscle force Note: Surface EMG is the standard control source for myo electric prostheses.,"Electro myo graph y (EMG)
-• Records electrical activity of muscles
-• Surface EMG amplitude roughly up to a few mV
-• Useful frequency content mostly about 20-450 Hz
-• Amplitude relates (non linearly) to muscle force
-Note: Surface EMG is the standard control source for myo electric prostheses.",lec4,topic_map
+Records electrical activity of muscles
+Surface EMG amplitude roughly up to a few mV
+Useful frequency content mostly about 20-450 Hz
+Amplitude relates (non linearly) to muscle force
+Note:
+Surface EMG is the standard control source for myo electric prostheses.",lec4,topic_map
 L04S04,BIOM,4,Biosignals Sensors And Signal Processing,4,"Electroencephalograph y (EEG) Records cortical activity from the scalp Amplitude typically 10-100 micro volts Rhythms: delta (<4 Hz), theta (4-8 Hz), alpha (8-13 Hz), beta (13-30 Hz), gamma (>30 Hz) Low spatial resolution due to skull smearing Note: EEG is non-invasive and inexpensive, making it popular for brain-computer interfaces.","Electroencephalograph y (EEG)
-• Records cortical activity from the scalp
-• Amplitude typically 10-100 micro volts
-• Rhythms: delta (<4 Hz), theta (4-8 Hz), alpha (8-13 Hz), beta (13-30 Hz), gamma (>30
-Hz)
-• Low spatial resolution due to skull smearing
-Note: EEG is non-invasive and inexpensive, making it popular for brain-computer interfaces.",lec4,topic_map
+Records cortical activity from the scalp
+Amplitude typically 10-100 micro volts
+Rhythms: delta (<4 Hz), theta (4-8 Hz), alpha (8-13 Hz), beta (13-30 Hz), gamma (>30 Hz)
+Low spatial resolution due to skull smearing
+Note:
+EEG is non-invasive and inexpensive, making it popular for brain-computer interfaces.",lec4,topic_map
 L04S05,BIOM,4,Biosignals Sensors And Signal Processing,5,"Electrocardiograph y (ECG) Records heart electrical activity Amplitude about 1 mV; P wave, QRS complex, T wave Diagnostic bandwidth typically 0.05-150 Hz Heart rate from R-R intervals Note: ECG is widely used in wearable s for heart rate and arrhythmia detection.","Electrocardiograph y (ECG)
-• Records heart electrical activity
-• Amplitude about 1 mV; P wave, QRS complex, T wave
-• Diagnostic bandwidth typically 0.05-150 Hz
-• Heart rate from R-R intervals
-Note: ECG is widely used in wearable s for heart rate and arrhythmia detection.",lec4,topic_map
+Records heart electrical activity
+Amplitude about 1 mV; P wave, QRS complex, T wave
+Diagnostic bandwidth typically 0.05-150 Hz
+Heart rate from R-R intervals
+Note:
+ECG is widely used in wearable s for heart rate and arrhythmia detection.",lec4,topic_map
 L04S06,BIOM,4,Biosignals Sensors And Signal Processing,6,Electrodes and Skin Interface Wet Ag/Ag Cl electrodes: low and stable impedance Dry electrodes: convenient but higher impedance and motion artifacts Electrode-skin impedance varies with sweat and preparation Bipolar electrode configuration rejects common signals Note: Electrode placement over the muscle belly along fiber direction improves EMG quality.,"Electrodes and Skin Interface
-• Wet Ag/Ag Cl electrodes: low and stable impedance
-• Dry electrodes: convenient but higher impedance and motion artifacts
-• Electrode-skin impedance varies with sweat and preparation
-• Bipolar electrode configuration rejects common signals
-Note: Electrode placement over the muscle belly along fiber direction improves EMG quality.",lec4,topic_map
+Wet Ag/Ag Cl electrodes: low and stable impedance
+Dry electrodes: convenient but higher impedance and motion artifacts
+Electrode-skin impedance varies with sweat and preparation
+Bipolar electrode configuration rejects common signals
+Note:
+Electrode placement over the muscle belly along fiber direction improves EMG quality.",lec4,topic_map
 L04S07,BIOM,4,Biosignals Sensors And Signal Processing,7,"Instrumentation Amplifier Differential amplification of small signals High common-mode rejection ratio (CMRR), often above 90-100 dB High input impedance to avoid loading electrodes Driven right leg circuit further reduces common-mode interference Note: Mains interference at 50 or 60 Hz couples into the body as a common-mode signal.","Instrumentation Amplifier
-• Differential amplification of small signals
-• High common-mode rejection ratio (CMRR), often above 90-100 dB
-• High input impedance to avoid loading electrodes
-• Driven right leg circuit further reduces common-mode interference
-Note: Mains interference at 50 or 60 Hz couples into the body as a common-mode signal.",lec4,topic_map
+Differential amplification of small signals
+High common-mode rejection ratio (CMRR), often
+above 90-100 dB
+High input impedance to avoid loading electrodes
+Driven right leg circuit further reduces
+common-mode interference
+Note:
+Mains interference at 50 or 60 Hz couples into the body as a common-mode signal.",lec4,topic_map
 L04S08,BIOM,4,Biosignals Sensors And Signal Processing,8,"Filtering and Sampling High-pass filter removes motion artifacts and DC offsets Low-pass anti-aliasing filter before ADC Notch filter at 50/60 Hz for power-line interference Sampling rate at least twice the highest frequency (Ny qui st); EMG commonly 1-2 k Hz Note: Notch filters can distort signals, so good shielding and CMRR are preferred first.","Filtering and Sampling
-• High-pass filter removes motion artifacts and DC offsets
-• Low-pass anti-aliasing filter before ADC
-• Notch filter at 50/60 Hz for power-line interference
-• Sampling rate at least twice the highest frequency (Ny qui st); EMG commonly 1-2 k Hz
-Note: Notch filters can distort signals, so good shielding and CMRR are preferred first.",lec4,topic_map
+High-pass filter removes motion artifacts and DC
+offsets
+Low-pass anti-aliasing filter before ADC
+Notch filter at 50/60 Hz for power-line interference
+Sampling rate at least twice the highest frequency
+(Ny qui st); EMG commonly 1-2 k Hz
+Note:
+Notch filters can distort signals, so good shielding and CMRR are preferred first.",lec4,topic_map
 L04S09,BIOM,4,Biosignals Sensors And Signal Processing,9,Electrical Safety Leakage current limits defined in IEC 60601-1 Isolation barriers between patient and mains-powered equipment Battery-powered wearable s reduce shock risk Defibrillation protection for clinical equipment Note: Patient-connected devices require isolation because skin impedance is bypassed by electrodes.,"Electrical Safety
-• Leakage current limits defined in IEC 60601-1
-• Isolation barriers between patient and mains-powered equipment
-• Battery-powered wearable s reduce shock risk
-• Defibrillation protection for clinical equipment
-Note: Patient-connected devices require isolation because skin impedance is bypassed by electrodes.",lec4,topic_map
+Leakage current limits defined in IEC 60601-1
+Isolation barriers between patient and mains-powered equipment
+Battery-powered wearable s reduce shock risk
+Defibrillation protection for clinical equipment
+Note:
+Patient-connected devices require isolation because skin impedance is bypassed by electrodes.",lec4,topic_map
 L04S10,BIOM,4,Biosignals Sensors And Signal Processing,10,"EMG Feature Extraction Time-domain: mean absolute value (MAV), root mean square (RMS), zero crossings, waveform length Frequency-domain: mean and median frequency Envelope by rectification and low-pass filtering Windows of about 100-250 ms balance accuracy and delay Note: Hud gins time-domain features remain a strong baseline for myo electric control.","EMG Feature Extraction
-• Time-domain: mean absolute value (MAV), root mean square (RMS), zero crossings,
-waveform length
-• Frequency-domain: mean and median frequency
-• Envelope by rectification and low-pass filtering
-• Windows of about 100-250 ms balance accuracy and delay
-Note: Hud gins time-domain features remain a strong baseline for myo electric control.",lec4,topic_map
+Time-domain: mean absolute value (MAV), root mean square (RMS), zero crossings, waveform
+length
+Frequency-domain: mean and median frequency
+Envelope by rectification and low-pass filtering
+Windows of about 100-250 ms balance accuracy and delay
+Note:
+Hud gins time-domain features remain a strong baseline for myo electric control.",lec4,topic_map
 L04S11,BIOM,4,Biosignals Sensors And Signal Processing,11,"Pattern Recognition for Intent Detection Class if i ers: LDA, SVM, neural networks Classes correspond to motions such as hand open, close, wrist rotate Training requires user-specific calibration data Performance affected by electrode shift, fatigue and limb position Note: Controller delay should remain short, often cited around 100-300 ms, for acceptable usability.","Pattern Recognition for Intent Detection
-• Class if i ers: LDA, SVM, neural networks
-• Classes correspond to motions such as hand open, close, wrist rotate
-• Training requires user-specific calibration data
-• Performance affected by electrode shift, fatigue and limb position
-Note: Controller delay should remain short, often cited around 100-300 ms, for acceptable usability.",lec4,topic_map
+Class if i ers: LDA, SVM, neural networks
+Classes correspond to motions such as hand open,
+close, wrist rotate
+Training requires user-specific calibration data
+Performance affected by electrode shift, fatigue and
+limb position
+Note:
+Controller delay should remain short, often cited around 100-300 ms, for acceptable usability.",lec4,topic_map
 L04S12,BIOM,4,Biosignals Sensors And Signal Processing,12,Mechanical and Inertial Sensors IMUs measure segment orientation and gait events Force sensors and load cells measure interaction forces Encoders measure joint angles in devices Pressure insoles detect foot contact phases Note: Gait phase detection from IMUs or insoles is central to lower-limb device control.,"Mechanical and Inertial Sensors
-• IMUs measure segment orientation and gait events
-• Force sensors and load cells measure interaction forces
-• Encoders measure joint angles in devices
-• Pressure insoles detect foot contact phases
-Note: Gait phase detection from IMUs or insoles is central to lower-limb device control.",lec4,topic_map
+IMUs measure segment orientation and gait events
+Force sensors and load cells measure interaction forces
+Encoders measure joint angles in devices
+Pressure insoles detect foot contact phases
+Note:
+Gait phase detection from IMUs or insoles is central to lower-limb device control.",lec4,topic_map
 L04S13,BIOM,4,Biosignals Sensors And Signal Processing,13,Physiological Monitoring Sensors Photo ple thys mo graph y (PPG) for heart rate and SpO2 Temperature and galvanic skin response Respiration sensors Used for user state estimation and safety Note: PPG uses light absorption changes caused by blood volume pulses.,"Physiological Monitoring Sensors
-• Photo ple thys mo graph y (PPG) for heart rate and SpO2
-• Temperature and galvanic skin response
-• Respiration sensors
-• Used for user state estimation and safety
-Note: PPG uses light absorption changes caused by blood volume pulses.",lec4,topic_map
+Photo ple thys mo graph y (PPG) for heart rate and SpO2
+Temperature and galvanic skin response
+Respiration sensors
+Used for user state estimation and safety
+Note:
+PPG uses light absorption changes caused by blood volume pulses.",lec4,topic_map
 L04S14,BIOM,4,Biosignals Sensors And Signal Processing,14,Machine Learning Considerations Inter-subject variability requires adaptation or transfer learning Data augmentation and domain adaptation Real-time constraints on embedded processors Explain ability and reliability for medical applications Note: Deep learning models must be validated on data from users not seen during training.,"Machine Learning Considerations
-• Inter-subject variability requires adaptation or transfer learning
-• Data augmentation and domain adaptation
-• Real-time constraints on embedded processors
-• Explain ability and reliability for medical applications
-Note: Deep learning models must be validated on data from users not seen during training.",lec4,topic_map
-L04S15,BIOM,4,Biosignals Sensors And Signal Processing,15,"Summary and Review Questions EMG, EEG and ECG differ in amplitude and bandwidth Acquisition chains require high CMRR, filtering and safety isolation Q1: Specify a filter chain for surface EMG Q2: Compute RMS and MAV for a short sample window Note: Next lecture applies these sensors to prosthetic limbs. References: [3] Webster, J.G. (Ed.) Medical Instrumentation: Application and Design, 4th Ed. Wiley, 2010. [4] Merle tt i, R., Farina, D. (Eds.) Surface Electro myo graph y: Physiology, Engineering and Applications. Wiley-IEEE Press, 2016.","Summary and Review Questions
-• EMG, EEG and ECG differ in amplitude and bandwidth
-• Acquisition chains require high CMRR, filtering and safety isolation
-• Q1: Specify a filter chain for surface EMG
-• Q2: Compute RMS and MAV for a short sample window
-Note: Next lecture applies these sensors to prosthetic limbs.
+Inter-subject variability requires adaptation or transfer learning
+Data augmentation and domain adaptation
+Real-time constraints on embedded processors
+Explain ability and reliability for medical applications
+Note:
+Deep learning models must be validated on data from users not seen during training.",lec4,topic_map
+L04S15,BIOM,4,Biosignals Sensors And Signal Processing,15,"Summary and Review Questions EMG, EEG and ECG differ in amplitude and bandwidth Acquisition chains require high CMRR, filtering and safety isolation Q1: Specify a filter chain for surface EMG Q2: Compute RMS and MAV for a short sample window References: [1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024. Note: Next lecture applies these sensors to prosthetic limbs.","Summary and Review Questions
+EMG, EEG and ECG differ in amplitude and bandwidth
+Acquisition chains require high CMRR, filtering and safety isolation
+Q1: Specify a filter chain for surface EMG
+Q2: Compute RMS and MAV for a short sample window
 References:
-[3] Webster, J.G. (Ed.) Medical Instrumentation: Application and Design, 4th Ed. Wiley, 2010.
-[4] Merle tt i, R., Farina, D. (Eds.) Surface Electro myo graph y: Physiology, Engineering and Applications. Wiley-IEEE Press, 2016.",lec4,topic_map
+[1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024.
+Note:
+Next lecture applies these sensors to prosthetic limbs.",lec4,topic_map
 L05S01,BIOM,5,Prosthetic Limbs Design And Control,1,BIO MECHATRONICS | OF 7 Prosthetic Limbs: Design and Control Lecture Overview and Objectives Classify upper- and lower-limb prostheses Explain body-powered and myo electric control Describe powered knee and ankle prostheses Discuss sensory feedback and os seo integration Note: Prostheses replace missing limbs and illustrate many biome cha tronic principles.,"BIO MECHATRONICS | LECTURE 5 OF 7
 Prosthetic Limbs: Design and Control
 Lecture Overview and Objectives
-• Classify upper- and lower-limb prostheses
-• Explain body-powered and myo electric control
-• Describe powered knee and ankle prostheses
-• Discuss sensory feedback and os seo integration
-Note: Prostheses replace missing limbs and illustrate many biome cha tronic principles.",lec5,topic_map
+Classify upper- and lower-limb prostheses
+Explain body-powered and myo electric control
+Describe powered knee and ankle prostheses
+Discuss sensory feedback and os seo integration
+Note:
+Prostheses replace missing limbs and illustrate many biome cha tronic principles.",lec5,topic_map
 L05S02,BIOM,5,Prosthetic Limbs Design And Control,2,"Amputation Levels and Needs Upper limb: trans radial, trans hume ral, shoulder d is articulation Lower limb: trans tibia l, trans femoral, hip d is articulation Higher amputation levels lose more joints and muscles Needs differ: dexterity for upper limb, stability and efficiency for lower limb Note: Vascular disease is a leading cause of lower-limb amputation in many countries.","Amputation Levels and Needs
-• Upper limb: trans radial, trans hume ral, shoulder d is articulation
-• Lower limb: trans tibia l, trans femoral, hip d is articulation
-• Higher amputation levels lose more joints and muscles
-• Needs differ: dexterity for upper limb, stability and efficiency for lower limb
-Note: Vascular disease is a leading cause of lower-limb amputation in many countries.",lec5,topic_map
+Upper limb: trans radial, trans hume ral, shoulder d is articulation
+Lower limb: trans tibia l, trans femoral, hip d is articulation
+Higher amputation levels lose more joints and muscles
+Needs differ: dexterity for upper limb, stability and efficiency for lower limb
+Note:
+Vascular disease is a leading cause of lower-limb amputation in many countries.",lec5,topic_map
 L05S03,BIOM,5,Prosthetic Limbs Design And Control,3,"Prosthesis Components Socket: interface to residual limb Suspension: suction, liners, pins or straps Pylon and joints (knee, ankle, wrist) Terminal device: hand, hook or foot Note: The socket fit is often the most important factor in comfort and use.","Prosthesis Components
-• Socket: interface to residual limb
-• Suspension: suction, liners, pins or straps
-• Pylon and joints (knee, ankle, wrist)
-• Terminal device: hand, hook or foot
-Note: The socket fit is often the most important factor in comfort and use.",lec5,topic_map
+Socket: interface to residual limb
+Suspension: suction, liners, pins or straps
+Pylon and joints (knee, ankle, wrist)
+Terminal device: hand, hook or foot
+Note:
+The socket fit is often the most important factor in comfort and use.",lec5,topic_map
 L05S04,BIOM,5,Prosthetic Limbs Design And Control,4,"Body-Powered Upper-Limb Prostheses Harness and cable convert shoulder motion into terminal device action Provide inherent proprio ce pti ve feedback through the harness Robust, light and low cost Limited dexterity and uncomfortable harness forces Note: Many users still prefer body-powered devices for durability and feedback.","Body-Powered Upper-Limb Prostheses
-• Harness and cable convert shoulder motion into terminal device action
-• Provide inherent proprio ce pti ve feedback through the harness
-• Robust, light and low cost
-• Limited dexterity and uncomfortable harness forces
-Note: Many users still prefer body-powered devices for durability and feedback.",lec5,topic_map
+Harness and cable convert shoulder motion into terminal device action
+Provide inherent proprio ce pti ve feedback through the harness
+Robust, light and low cost
+Limited dexterity and uncomfortable harness forces
+Note:
+Many users still prefer body-powered devices for durability and feedback.",lec5,topic_map
 L05S05,BIOM,5,Prosthetic Limbs Design And Control,5,"Myo electric Prostheses Surface EMG electrodes in the socket detect muscle contractions Two-site control: one muscle to open, another to close Proportional control: grip speed or force proportional to EMG amplitude Mode switching by co-contraction for multiple functions Note: Mode switching makes multi-function control slow and cognitive ly demanding.","Myo electric Prostheses
-• Surface EMG electrodes in the socket detect muscle contractions
-• Two-site control: one muscle to open, another to close
-• Proportional control: grip speed or force proportional to EMG amplitude
-• Mode switching by co-contraction for multiple functions
-Note: Mode switching makes multi-function control slow and cognitive ly demanding.",lec5,topic_map
+Surface EMG electrodes in the socket detect muscle
+contractions
+Two-site control: one muscle to open, another to
+close
+Proportional control: grip speed or force proportional
+to EMG amplitude
+Mode switching by co-contraction for multiple
+functions
+Note:
+Mode switching makes multi-function control slow and cognitive ly demanding.",lec5,topic_map
 L05S06,BIOM,5,Prosthetic Limbs Design And Control,6,Advanced Myo electric Control Pattern recognition control of multiple degrees of freedom Targeted muscle re in nerva tion (TMR) reroutes nerves to new muscle sites Regression-based simultaneous and proportional control Implanted EMG sensors improve signal stability Note: TMR was pioneered at the Rehabilitation Institute of Chicago by Todd Kui ken and colleagues.,"Advanced Myo electric Control
-• Pattern recognition control of multiple degrees of freedom
-• Targeted muscle re in nerva tion (TMR) reroutes nerves to new muscle sites
-• Regression-based simultaneous and proportional control
-• Implanted EMG sensors improve signal stability
-Note: TMR was pioneered at the Rehabilitation Institute of Chicago by Todd Kui ken and colleagues.",lec5,topic_map
+Pattern recognition control of multiple degrees of freedom
+Targeted muscle re in nerva tion (TMR) reroutes nerves to new muscle sites
+Regression-based simultaneous and proportional control
+Implanted EMG sensors improve signal stability
+Note:
+TMR was pioneered at the Rehabilitation Institute of Chicago by Todd Kui ken and colleagues.",lec5,topic_map
 L05S07,BIOM,5,Prosthetic Limbs Design And Control,7,"Multi-Articulating Prosthetic Hands Individually powered fingers and thumb rotation Multiple grip patterns selected by EMG or app Under actuated linkages adapt to object shapes Trade-offs: weight, durability, cost Note: Grip pattern selection is still a usability bottleneck.","Multi-Articulating Prosthetic Hands
-• Individually powered fingers and thumb rotation
-• Multiple grip patterns selected by EMG or app
-• Under actuated linkages adapt to object shapes
-• Trade-offs: weight, durability, cost
-Note: Grip pattern selection is still a usability bottleneck.",lec5,topic_map
+Individually powered fingers and thumb rotation
+Multiple grip patterns selected by EMG or app
+Under actuated linkages adapt to object shapes
+Trade-offs: weight, durability, cost
+Note:
+Grip pattern selection is still a usability bottleneck.",lec5,topic_map
 L05S08,BIOM,5,Prosthetic Limbs Design And Control,8,Lower-Limb Passive Prostheses Energy-storing-and-returning (ESR) carbon fiber feet Mechanical knees with friction or hydraulic damping Microprocessor-controlled knees (MPK) adjust damping in real time MPKs improve stability and reduce falls Note: MPKs are passive in the sense that they control damping but do not add net energy.,"Lower-Limb Passive Prostheses
-• Energy-storing-and-returning (ESR) carbon fiber feet
-• Mechanical knees with friction or hydraulic damping
-• Microprocessor-controlled knees (MPK) adjust damping in real time
-• MPKs improve stability and reduce falls
-Note: MPKs are passive in the sense that they control damping but do not add net energy.",lec5,topic_map
+Energy-storing-and-returning (ESR) carbon fiber feet
+Mechanical knees with friction or hydraulic damping
+Microprocessor-controlled knees (MPK) adjust damping in real time
+MPKs improve stability and reduce falls
+Note:
+MPKs are passive in the sense that they control damping but do not add net energy.",lec5,topic_map
 L05S09,BIOM,5,Prosthetic Limbs Design And Control,9,Powered Ankle-Foot Prostheses Motor and series elastic element provide push-off power Replicate biological ankle net positive work in late stance Can reduce metabolic cost and improve walking speed Commercialized after research at MIT Bio mechatronics group Note: The BiOM ankle (later Empower) emerged from Hugh Herr's research.,"Powered Ankle-Foot Prostheses
-• Motor and series elastic element provide push-off power
-• Replicate biological ankle net positive work in late stance
-• Can reduce metabolic cost and improve walking speed
-• Commercialized after research at MIT Bio mechatronics group
-Note: The BiOM ankle (later Empower) emerged from Hugh Herr's research.",lec5,topic_map
+Motor and series elastic element provide push-off
+power
+Replicate biological ankle net positive work in late
+stance
+Can reduce metabolic cost and improve walking
+speed
+Commercialized after research at MIT
+Bio mechatronics group
+Note:
+The BiOM ankle (later Empower) emerged from Hugh Herr's research.",lec5,topic_map
 L05S10,BIOM,5,Prosthetic Limbs Design And Control,10,"Powered Knee and Ankle Control Finite state machine using gait phases Impedance control in each state: tau = k (theta - theta_eq) + b theta' Parameters tuned per user and activity Activity recognition switches between walking, stairs and ramps Note: Impedance-based control mimics how biological joints behave like adjustable springs and dampers.","Powered Knee and Ankle Control
-• Finite state machine using gait phases
-• Impedance control in each state: tau = k (theta - theta_eq) + b theta'
-• Parameters tuned per user and activity
-• Activity recognition switches between walking, stairs and ramps
-Note: Impedance-based control mimics how biological joints behave like adjustable springs and dampers.",lec5,topic_map
+Finite state machine using gait phases
+Impedance control in each state: tau = k (theta - theta_eq) + b theta'
+Parameters tuned per user and activity
+Activity recognition switches between walking, stairs and ramps
+Note:
+Impedance-based control mimics how biological joints behave like adjustable springs and dampers.",lec5,topic_map
 L05S11,BIOM,5,Prosthetic Limbs Design And Control,11,Sensory Feedback Lack of feedback forces reliance on vision Non-invasive: vi bro tactile or electro tactile stimulation on the skin Invasive: peripheral nerve stimulation evokes sensations in the phantom hand Feedback can improve grip control and embodiment Note: Restoring sensation is one of the most active areas of prosthetics research.,"Sensory Feedback
-• Lack of feedback forces reliance on vision
-• Non-invasive: vi bro tactile or electro tactile stimulation on the skin
-• Invasive: peripheral nerve stimulation evokes sensations in the phantom hand
-• Feedback can improve grip control and embodiment
-Note: Restoring sensation is one of the most active areas of prosthetics research.",lec5,topic_map
+Lack of feedback forces reliance on vision
+Non-invasive: vi bro tactile or electro tactile stimulation on the skin
+Invasive: peripheral nerve stimulation evokes sensations in the phantom hand
+Feedback can improve grip control and embodiment
+Note:
+Restoring sensation is one of the most active areas of prosthetics research.",lec5,topic_map
 L05S12,BIOM,5,Prosthetic Limbs Design And Control,12,Os seo integration Titanium implant anchored directly in the bone Eliminates socket and its discomfort Improves proprioception through bone conduction (os seo perception) Risk of infection at the skin penetration site Note: Os seo integration combined with implanted electrodes enables bidirectional neural interfaces.,"Os seo integration
-• Titanium implant anchored directly in the bone
-• Eliminates socket and its discomfort
-• Improves proprioception through bone conduction (os seo perception)
-• Risk of infection at the skin penetration site
-Note: Os seo integration combined with implanted electrodes enables bidirectional neural interfaces.",lec5,topic_map
+Titanium implant anchored directly in the bone
+Eliminates socket and its discomfort
+Improves proprioception through bone conduction (os seo perception)
+Risk of infection at the skin penetration site
+Note:
+Os seo integration combined with implanted electrodes enables bidirectional neural interfaces.",lec5,topic_map
 L05S13,BIOM,5,Prosthetic Limbs Design And Control,13,Design and Testing Mechanical testing standards such as ISO 10328 for lower-limb structures Clinical trials for functional outcomes User-centered iterative design Cost and access remain major global challenges Note: Low-cost 3D-printed prostheses aim to improve access in low-resource settings.,"Design and Testing
-• Mechanical testing standards such as ISO 10328 for lower-limb structures
-• Clinical trials for functional outcomes
-• User-centered iterative design
-• Cost and access remain major global challenges
-Note: Low-cost 3D-printed prostheses aim to improve access in low-resource settings.",lec5,topic_map
+Mechanical testing standards such as ISO 10328 for lower-limb structures
+Clinical trials for functional outcomes
+User-centered iterative design
+Cost and access remain major global challenges
+Note:
+Low-cost 3D-printed prostheses aim to improve access in low-resource settings.",lec5,topic_map
 L05S14,BIOM,5,Prosthetic Limbs Design And Control,14,"Prosthesis Alignment and Fitting Static alignment positions socket, pylon and foot relative to the load line Dynamic alignment is tuned while observing the user walk Misalignment causes gait deviations, pain and skin problems Certified pros thetis ts combine measurement tools with clinical judgment Note: Even an advanced powered device performs poorly if it is not aligned and fitted correctly.","Prosthesis Alignment and Fitting
-• Static alignment positions socket, pylon and foot relative to the load line
-• Dynamic alignment is tuned while observing the user walk
-• Misalignment causes gait deviations, pain and skin problems
-• Certified pros thetis ts combine measurement tools with clinical judgment
-Note: Even an advanced powered device performs poorly if it is not aligned and fitted correctly.",lec5,topic_map
-L05S15,BIOM,5,Prosthetic Limbs Design And Control,15,"Summary and Review Questions Prostheses range from body-powered to neu rally controlled Powered lower-limb devices restore net positive joint work Q1: Explain two-site proportional myo electric control Q2: Describe impedance control for a powered knee Note: Next lecture moves to exoskeletons and rehabilitation robots. References: [1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024. [4] Merle tt i, R., Farina, D. (Eds.) Surface Electro myo graph y: Physiology, Engineering and Applications. Wiley-IEEE Press, 2016.","Summary and Review Questions
-• Prostheses range from body-powered to neu rally controlled
-• Powered lower-limb devices restore net positive joint work
-• Q1: Explain two-site proportional myo electric control
-• Q2: Describe impedance control for a powered knee
-Note: Next lecture moves to exoskeletons and rehabilitation robots.
+Static alignment positions socket, pylon and foot
+relative to the load line
+Dynamic alignment is tuned while observing the user
+walk
+Misalignment causes gait deviations, pain and skin
+problems
+Certified pros thetis ts combine measurement tools
+with clinical judgment
+Note:
+Even an advanced powered device performs poorly if it is not aligned and fitted correctly.",lec5,topic_map
+L05S15,BIOM,5,Prosthetic Limbs Design And Control,15,"Summary and Review Questions Prostheses range from body-powered to neu rally controlled Powered lower-limb devices restore net positive joint work Q1: Explain two-site proportional myo electric control Q2: Describe impedance control for a powered knee References: [1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024. Note: Next lecture moves to exoskeletons and rehabilitation robots.","Summary and Review Questions
+Prostheses range from body-powered to neu rally controlled
+Powered lower-limb devices restore net positive joint work
+Q1: Explain two-site proportional myo electric control
+Q2: Describe impedance control for a powered knee
 References:
 [1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024.
-[4] Merle tt i, R., Farina, D. (Eds.) Surface Electro myo graph y: Physiology, Engineering and Applications. Wiley-IEEE Press, 2016.",lec5,topic_map
+Note:
+Next lecture moves to exoskeletons and rehabilitation robots.",lec5,topic_map
 L06S01,BIOM,6,Exoskeletons Orthoses And Rehabilitation Robotics,1,"BIO MECHATRONICS | OF 7 Exoskeletons, Or those s and Rehabilitation Robotics Lecture Overview and Objectives Classify exoskeletons and active or those s Analyze physical interaction and alignment issues Present impedance and admittance control Describe rehabilitation robots and assist-as-needed control Note: Exoskeletons work in parallel with the human body rather than replacing it.","BIO MECHATRONICS | LECTURE 6 OF 7
 Exoskeletons, Or those s and Rehabilitation Robotics
 Lecture Overview and Objectives
-• Classify exoskeletons and active or those s
-• Analyze physical interaction and alignment issues
-• Present impedance and admittance control
-• Describe rehabilitation robots and assist-as-needed control
-Note: Exoskeletons work in parallel with the human body rather than replacing it.",lec6,topic_map
+Classify exoskeletons and active or those s
+Analyze physical interaction and alignment issues
+Present impedance and admittance control
+Describe rehabilitation robots and assist-as-needed control
+Note:
+Exoskeletons work in parallel with the human body rather than replacing it.",lec6,topic_map
 L06S02,BIOM,6,Exoskeletons Orthoses And Rehabilitation Robotics,2,"Exoskeleton Classification By body region: upper limb, lower limb, full body, hand By purpose: rehabilitation, mobility assistance, augmentation, industrial support By act u ation: passive (springs), active (motors), soft exo suits Grounded (stationary) vs wearable (mobile) Note: Industrial passive exoskeletons support the shoulders or back during repetitive tasks.","Exoskeleton Classification
-• By body region: upper limb, lower limb, full body, hand
-• By purpose: rehabilitation, mobility assistance, augmentation, industrial support
-• By act u ation: passive (springs), active (motors), soft exo suits
-• Grounded (stationary) vs wearable (mobile)
-Note: Industrial passive exoskeletons support the shoulders or back during repetitive tasks.",lec6,topic_map
+By body region: upper limb, lower limb, full body, hand
+By purpose: rehabilitation, mobility assistance, augmentation, industrial support
+By act u ation: passive (springs), active (motors), soft exo suits
+Grounded (stationary) vs wearable (mobile)
+Note:
+Industrial passive exoskeletons support the shoulders or back during repetitive tasks.",lec6,topic_map
 L06S03,BIOM,6,Exoskeletons Orthoses And Rehabilitation Robotics,3,"Medical Mobility Exoskeletons Enable people with spinal cord injury to stand and walk with crutches Powered hip and knee joints follow pre-programmed gait trajectories Examples include Re Walk, Ekso and In de go FDA-cleared devices typically require training and supervision Note: Re Walk received US FDA clearance for personal use in 2014.","Medical Mobility Exoskeletons
-• Enable people with spinal cord injury to stand and walk with crutches
-• Powered hip and knee joints follow pre-programmed gait trajectories
-• Examples include Re Walk, Ekso and In de go
-• FDA-cleared devices typically require training and supervision
-Note: Re Walk received US FDA clearance for personal use in 2014.",lec6,topic_map
+Enable people with spinal cord injury to stand and walk with crutches
+Powered hip and knee joints follow pre-programmed gait trajectories
+Examples include Re Walk, Ekso and In de go
+FDA-cleared devices typically require training and supervision
+Note:
+Re Walk received US FDA clearance for personal use in 2014.",lec6,topic_map
 L06S04,BIOM,6,Exoskeletons Orthoses And Rehabilitation Robotics,4,"Augmentation and Soft Exo suits Aim to reduce metabolic cost or fatigue in healthy users Soft exo suits use textiles and cables, adding little inertia Studies have reported metabolic reductions in the order of 10-20% for some devices Assistance timing relative to gait is critical Note: Human-in-the-loop optimization tunes assistance parameters using measured metabolic cost.","Augmentation and Soft Exo suits
-• Aim to reduce metabolic cost or fatigue in healthy users
-• Soft exo suits use textiles and cables, adding little inertia
-• Studies have reported metabolic reductions in the order of 10-20% for some devices
-• Assistance timing relative to gait is critical
-Note: Human-in-the-loop optimization tunes assistance parameters using measured metabolic cost.",lec6,topic_map
+Aim to reduce metabolic cost or fatigue in healthy users
+Soft exo suits use textiles and cables, adding little inertia
+Studies have reported metabolic reductions in the order of 10-20% for some devices
+Assistance timing relative to gait is critical
+Note:
+Human-in-the-loop optimization tunes assistance parameters using measured metabolic cost.",lec6,topic_map
 L06S05,BIOM,6,Exoskeletons Orthoses And Rehabilitation Robotics,5,"Kinematic Alignment and Misalignment Human joints are not ideal hinges (e.g., knee rolls and glides) Misalignment causes interaction forces and discomfort Self-aligning mechanisms add passive degrees of freedom Cuff design distributes pressure on soft tissue Note: Pressure on skin should remain low to avoid injury, especially in users without sensation.","Kinematic Alignment and Misalignment
-• Human joints are not ideal hinges (e.g., knee rolls and glides)
-• Misalignment causes interaction forces and discomfort
-• Self-aligning mechanisms add passive degrees of freedom
-• Cuff design distributes pressure on soft tissue
-Note: Pressure on skin should remain low to avoid injury, especially in users without sensation.",lec6,topic_map
+Human joints are not ideal hinges (e.g., knee rolls and glides)
+Misalignment causes interaction forces and discomfort
+Self-aligning mechanisms add passive degrees of freedom
+Cuff design distributes pressure on soft tissue
+Note:
+Pressure on skin should remain low to avoid injury, especially in users without sensation.",lec6,topic_map
 L06S06,BIOM,6,Exoskeletons Orthoses And Rehabilitation Robotics,6,"Physical Interaction Control Position control: device enforces trajectory (stiff) Force/torque control: device applies specified forces Impedance control: regulates dynamic relationship between motion and force Admittance control: measures force, commands motion Note: Hogan's 1985 impedance control framework is foundational for interaction control.","Physical Interaction Control
-• Position control: device enforces trajectory (stiff)
-• Force/torque control: device applies specified forces
-• Impedance control: regulates dynamic relationship between motion and force
-• Admittance control: measures force, commands motion
-Note: Hogan's 1985 impedance control framework is foundational for interaction control.",lec6,topic_map
+Position control: device enforces trajectory (stiff)
+Force/torque control: device applies specified forces
+Impedance control: regulates dynamic relationship between motion and force
+Admittance control: measures force, commands motion
+Note:
+Hogan's 1985 impedance control framework is foundational for interaction control.",lec6,topic_map
 L06S07,BIOM,6,Exoskeletons Orthoses And Rehabilitation Robotics,7,Impedance Control Desired behavior: F = K (x_d - x) + B (x_d' - x') + M (x_d'' - x'') Low impedance gives transparency; high impedance gives guidance Suited for back dr iv able actuators Stable interaction when the device behaves passively Note: Varying K and B across gait phases lets the device assist only when needed.,"Impedance Control
-• Desired behavior: F = K (x_d - x) + B (x_d' - x') + M (x_d'' - x'')
-• Low impedance gives transparency; high impedance gives guidance
-• Suited for back dr iv able actuators
-• Stable interaction when the device behaves passively
-Note: Varying K and B across gait phases lets the device assist only when needed.",lec6,topic_map
+Desired behavior: F = K (x_d - x) + B (x_d' - x') + M
+(x_d'' - x'')
+Low impedance gives transparency; high impedance
+gives guidance
+Suited for back dr iv able actuators
+Stable interaction when the device behaves passively
+Note:
+Varying K and B across gait phases lets the device assist only when needed.",lec6,topic_map
 L06S08,BIOM,6,Exoskeletons Orthoses And Rehabilitation Robotics,8,"Admittance Control Measure interaction force with force sensor Compute desired motion from virtual dynamics: M x'' + B x' = F Suited for non-back dr iv able, high-gear-ratio actuators Risk of instability with stiff environments Note: Admittance control can make a heavy robot feel light to the user.","Admittance Control
-• Measure interaction force with force sensor
-• Compute desired motion from virtual dynamics: M x'' + B x' = F
-• Suited for non-back dr iv able, high-gear-ratio actuators
-• Risk of instability with stiff environments
-Note: Admittance control can make a heavy robot feel light to the user.",lec6,topic_map
+Measure interaction force with force sensor
+Compute desired motion from virtual dynamics: M x'' + B x' = F
+Suited for non-back dr iv able, high-gear-ratio actuators
+Risk of instability with stiff environments
+Note:
+Admittance control can make a heavy robot feel light to the user.",lec6,topic_map
 L06S09,BIOM,6,Exoskeletons Orthoses And Rehabilitation Robotics,9,"Rehabilitation Robotics Provide repetitive, intensive, measurable therapy End-effect or devices (e.g., MIT-Manus) move the hand along planar paths Exoskeleton-type devices control individual joints (e.g., Lo kom at for gait) Complement rather than replace therapists Note: MIT-Manus was one of the first robots used in clinical stroke rehabilitation studies.","Rehabilitation Robotics
-• Provide repetitive, intensive, measurable therapy
-• End-effect or devices (e.g., MIT-Manus) move the hand along planar paths
-• Exoskeleton-type devices control individual joints (e.g., Lo kom at for gait)
-• Complement rather than replace therapists
-Note: MIT-Manus was one of the first robots used in clinical stroke rehabilitation studies.",lec6,topic_map
+Provide repetitive, intensive, measurable therapy
+End-effect or devices (e.g., MIT-Manus) move the hand along planar paths
+Exoskeleton-type devices control individual joints (e.g., Lo kom at for gait)
+Complement rather than replace therapists
+Note:
+MIT-Manus was one of the first robots used in clinical stroke rehabilitation studies.",lec6,topic_map
 L06S10,BIOM,6,Exoskeletons Orthoses And Rehabilitation Robotics,10,"Neuro plasticity and Therapy Principles Motor learning requires repetition, intensity and active participation Task-specific practice improves transfer to daily activities Feedback and motivation through games Passive movement alone yields limited recovery Note: These principles motivate assist-as-needed rather than fully guided control.","Neuro plasticity and Therapy Principles
-• Motor learning requires repetition, intensity and active participation
-• Task-specific practice improves transfer to daily activities
-• Feedback and motivation through games
-• Passive movement alone yields limited recovery
-Note: These principles motivate assist-as-needed rather than fully guided control.",lec6,topic_map
+Motor learning requires repetition, intensity and active participation
+Task-specific practice improves transfer to daily activities
+Feedback and motivation through games
+Passive movement alone yields limited recovery
+Note:
+These principles motivate assist-as-needed rather than fully guided control.",lec6,topic_map
 L06S11,BIOM,6,Exoskeletons Orthoses And Rehabilitation Robotics,11,Assist-as-Needed Control Provide only the assistance needed to complete the task Adapt support based on performance and effort Use EMG or force to detect user participation Avoid slacking where patient reduces effort Note: Adaptive forgetting factors reduce assistance gradually when the patient performs well.,"Assist-as-Needed Control
-• Provide only the assistance needed to complete the task
-• Adapt support based on performance and effort
-• Use EMG or force to detect user participation
-• Avoid slacking where patient reduces effort
-Note: Adaptive forgetting factors reduce assistance gradually when the patient performs well.",lec6,topic_map
+Provide only the assistance needed to complete the
+task
+Adapt support based on performance and effort
+Use EMG or force to detect user participation
+Avoid slacking where patient reduces effort
+Note:
+Adaptive forgetting factors reduce assistance gradually when the patient performs well.",lec6,topic_map
 L06S12,BIOM,6,Exoskeletons Orthoses And Rehabilitation Robotics,12,"Upper-Limb Exoskeletons Shoulder complex is difficult to replicate due to scapula r motion Applications: stroke rehabilitation, overhead industrial work Gravity compensation for arm support Hand exoskeletons for grasp assistance Note: Passive gravity compensation alone can significantly reduce shoulder muscle activity in overhead tasks.","Upper-Limb Exoskeletons
-• Shoulder complex is difficult to replicate due to scapula r motion
-• Applications: stroke rehabilitation, overhead industrial work
-• Gravity compensation for arm support
-• Hand exoskeletons for grasp assistance
-Note: Passive gravity compensation alone can significantly reduce shoulder muscle activity in overhead tasks.",lec6,topic_map
+Shoulder complex is difficult to replicate due to scapula r motion
+Applications: stroke rehabilitation, overhead industrial work
+Gravity compensation for arm support
+Hand exoskeletons for grasp assistance
+Note:
+Passive gravity compensation alone can significantly reduce shoulder muscle activity in overhead tasks.",lec6,topic_map
 L06S13,BIOM,6,Exoskeletons Orthoses And Rehabilitation Robotics,13,Safety of Wearable Robots Mechanical joint limits and torque limits Emergency stop and fault detection ISO 13482 for personal care robots; IEC 80601-2-78 for rehabilitation robots Risk management according to ISO 14971 Note: Standards provide structured requirements for hazards specific to wearable robots.,"Safety of Wearable Robots
-• Mechanical joint limits and torque limits
-• Emergency stop and fault detection
-• ISO 13482 for personal care robots; IEC 80601-2-78 for rehabilitation robots
-• Risk management according to ISO 14971
-Note: Standards provide structured requirements for hazards specific to wearable robots.",lec6,topic_map
+Mechanical joint limits and torque limits
+Emergency stop and fault detection
+ISO 13482 for personal care robots; IEC 80601-2-78 for rehabilitation robots
+Risk management according to ISO 14971
+Note:
+Standards provide structured requirements for hazards specific to wearable robots.",lec6,topic_map
 L06S14,BIOM,6,Exoskeletons Orthoses And Rehabilitation Robotics,14,"Evaluation of Exoskeletons Metabolic cost, muscle activity (EMG), kinematics Clinical scales: walking tests like 10-meter walk and 6-minute walk Usability and comfort questionnaires Long-term adherence in real-world use Note: Laboratory benefits do not always translate to daily life, so field trials are important.","Evaluation of Exoskeletons
-• Metabolic cost, muscle activity (EMG), kinematics
-• Clinical scales: walking tests like 10-meter walk and 6-minute walk
-• Usability and comfort questionnaires
-• Long-term adherence in real-world use
-Note: Laboratory benefits do not always translate to daily life, so field trials are important.",lec6,topic_map
-L06S15,BIOM,6,Exoskeletons Orthoses And Rehabilitation Robotics,15,"Summary and Review Questions Exoskeletons act in parallel with the human and must manage interaction forces Impedance and admittance control regulate human-robot interaction Q1: Compare impedance and admittance control and their hardware requirements Q2: Explain assist-as-needed in rehabilitation robotics Note: Final lecture covers neural interfaces, regulation and the future of bio mechatronics. References: [1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024. [5] Dollar, A.M., Herr, H. Lower Extremity Exoskeletons and Active Or those s: Challenges and State-of-the-Art. IEEE Trans. Robotics, 24(1), 2008. [7] Hogan, N. Impedance Control: An Approach to Manipulation. ASME J. Dynamic Systems, Measurement, and Control, 107(1), 1985.","Summary and Review Questions
-• Exoskeletons act in parallel with the human and must manage interaction forces
-• Impedance and admittance control regulate human-robot interaction
-• Q1: Compare impedance and admittance control and their hardware requirements
-• Q2: Explain assist-as-needed in rehabilitation robotics
-Note: Final lecture covers neural interfaces, regulation and the future of bio mechatronics.
+Metabolic cost, muscle activity (EMG), kinematics
+Clinical scales: walking tests like 10-meter walk and 6-minute walk
+Usability and comfort questionnaires
+Long-term adherence in real-world use
+Note:
+Laboratory benefits do not always translate to daily life, so field trials are important.",lec6,topic_map
+L06S15,BIOM,6,Exoskeletons Orthoses And Rehabilitation Robotics,15,"Summary and Review Questions Exoskeletons act in parallel with the human and must manage interaction forces Impedance and admittance control regulate human-robot interaction Q1: Compare impedance and admittance control and their hardware requirements Q2: Explain assist-as-needed in rehabilitation robotics References: [1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024. Note: Final lecture covers neural interfaces, regulation and the future of bio mechatronics.","Summary and Review Questions
+Exoskeletons act in parallel with the human and must manage interaction forces
+Impedance and admittance control regulate human-robot interaction
+Q1: Compare impedance and admittance control and their hardware requirements
+Q2: Explain assist-as-needed in rehabilitation robotics
 References:
 [1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024.
-[5] Dollar, A.M., Herr, H. Lower Extremity Exoskeletons and Active Or those s: Challenges and State-of-the-Art. IEEE Trans. Robotics, 24(1), 2008.
-[7] Hogan, N. Impedance Control: An Approach to Manipulation. ASME J. Dynamic Systems, Measurement, and Control, 107(1), 1985.",lec6,topic_map
-L07S01,BIOM,7,Neural Interfaces Medical Device Regulation And Future Direc,1,"BIO MECHATRONICS | OF 7 Neural Interfaces, Medical Device Regulation and Future Directions Lecture Overview and Objectives Describe peripheral and central neural interfaces Explain brain-computer interface (BCI) paradigms Introduce medical device regulation and quality standards Discuss future trends and ethics Note: Neural interfaces offer the most direct communication channel between humans and machines.","BIO MECHATRONICS | LECTURE 7 OF 7
+Note:
+Final lecture covers neural interfaces, regulation and the future of bio mechatronics.",lec6,topic_map
+L07S01,BIOM,7,Neural Interfaces Medical Device Regulation And Future Directions,1,"BIO MECHATRONICS | OF 7 Neural Interfaces, Medical Device Regulation and Future Directions Lecture Overview and Objectives Describe peripheral and central neural interfaces Explain brain-computer interface (BCI) paradigms Introduce medical device regulation and quality standards Discuss future trends and ethics Note: Neural interfaces offer the most direct communication channel between humans and machines.","BIO MECHATRONICS | LECTURE 7 OF 7
 Neural Interfaces, Medical Device Regulation and
 Future Directions
 Lecture Overview and Objectives
-• Describe peripheral and central neural interfaces
-• Explain brain-computer interface (BCI) paradigms
-• Introduce medical device regulation and quality standards
-• Discuss future trends and ethics
-Note: Neural interfaces offer the most direct communication channel between humans and machines.",lec7,topic_map
-L07S02,BIOM,7,Neural Interfaces Medical Device Regulation And Future Direc,2,"Types of Neural Interfaces Non-invasive: EEG, fNIRS, surface EMG Partially invasive: electro cor tico graph y (ECoG) on the brain surface Invasive: intra cortical micro electrode arrays Peripheral nerve interfaces: cuff, intra fa sci cula r and regenerative electrodes Note: Invasive ness trades off against signal quality and spatial resolution.","Types of Neural Interfaces
-• Non-invasive: EEG, fNIRS, surface EMG
-• Partially invasive: electro cor tico graph y (ECoG) on the brain surface
-• Invasive: intra cortical micro electrode arrays
-• Peripheral nerve interfaces: cuff, intra fa sci cula r and regenerative electrodes
-Note: Invasive ness trades off against signal quality and spatial resolution.",lec7,topic_map
-L07S03,BIOM,7,Neural Interfaces Medical Device Regulation And Future Direc,3,"Peripheral Nerve Interfaces Cuff electrodes wrap around the nerve, relatively safe but low selectivity Intra fa sci cula r electrodes (e.g., TIME, LIFE) offer higher selectivity Used for both recording motor signals and stimulating sensory fibers Long-term stability and bio compatibility are challenges Note: Peripheral interfaces have restored touch sensations in prosthetic hand users in research trials.","Peripheral Nerve Interfaces
-• Cuff electrodes wrap around the nerve, relatively safe but low selectivity
-• Intra fa sci cula r electrodes (e.g., TIME, LIFE) offer higher selectivity
-• Used for both recording motor signals and stimulating sensory fibers
-• Long-term stability and bio compatibility are challenges
-Note: Peripheral interfaces have restored touch sensations in prosthetic hand users in research trials.",lec7,topic_map
-L07S04,BIOM,7,Neural Interfaces Medical Device Regulation And Future Direc,4,"Brain-Computer Interfaces (BCI) Pipeline: signal acquisition, preprocessing, feature extraction, decoding, device output Applications: communication, prosthetic and wheelchair control, rehabilitation Can be synchronous (cue-based) or asynchronous (self-paced) Closed-loop BCIs include feedback to the user Note: W ol paw and W ol paw define a BCI as a system creating new non-muscular output for the CNS.","Brain-Computer Interfaces (BCI)
-• Pipeline: signal acquisition, preprocessing, feature extraction, decoding, device output
-• Applications: communication, prosthetic and wheelchair control, rehabilitation
-• Can be synchronous (cue-based) or asynchronous (self-paced)
-• Closed-loop BCIs include feedback to the user
-Note: W ol paw and W ol paw define a BCI as a system creating new non-muscular output for the CNS.",lec7,topic_map
-L07S05,BIOM,7,Neural Interfaces Medical Device Regulation And Future Direc,5,EEG BCI Paradigms P300 event-related potential for spellers Steady-state visually evoked potentials (SSVEP) Motor imagery with sensor i motor rhythm (mu/beta) changes Common spatial patterns (CSP) and LDA classification for motor imagery Note: SSVEP BCIs can achieve high information transfer rates with little training.,"EEG BCI Paradigms
-• P300 event-related potential for spellers
-• Steady-state visually evoked potentials (SSVEP)
-• Motor imagery with sensor i motor rhythm (mu/beta) changes
-• Common spatial patterns (CSP) and LDA classification for motor imagery
-Note: SSVEP BCIs can achieve high information transfer rates with little training.",lec7,topic_map
-L07S06,BIOM,7,Neural Interfaces Medical Device Regulation And Future Direc,6,"Intra cortical BCIs Micro electrode arrays (e.g., Utah array) record individual neurons Decoder s map firing rates to cursor or arm velocity (Kalman filter decoder s common) Brain Gate trials demonstrated control of computer cursors and robotic arms Speech decoding from cortical signals is an emerging application Note: Intra cortical BCIs provide high performance but require neurosurgery.","Intra cortical BCIs
-• Micro electrode arrays (e.g., Utah array) record individual neurons
-• Decoder s map firing rates to cursor or arm velocity (Kalman filter decoder s common)
-• Brain Gate trials demonstrated control of computer cursors and robotic arms
-• Speech decoding from cortical signals is an emerging application
-Note: Intra cortical BCIs provide high performance but require neurosurgery.",lec7,topic_map
-L07S07,BIOM,7,Neural Interfaces Medical Device Regulation And Future Direc,7,"Neuro modulation Devices Cochlea r implants stimulate the auditory nerve Deep brain stimulation (DBS) treats Parkinson's disease symptoms Functional electrical stimulation (FES) activates paralyzed muscles Spinal cord stimulation for pain and, in research, for walking recovery Note: FES can be combined with exoskeletons in hybrid systems.","Neuro modulation Devices
-• Cochlea r implants stimulate the auditory nerve
-• Deep brain stimulation (DBS) treats Parkinson's disease symptoms
-• Functional electrical stimulation (FES) activates paralyzed muscles
-• Spinal cord stimulation for pain and, in research, for walking recovery
-Note: FES can be combined with exoskeletons in hybrid systems.",lec7,topic_map
-L07S08,BIOM,7,Neural Interfaces Medical Device Regulation And Future Direc,8,"Bio compatibility and Implant Engineering Materials: titanium, platinum-iridium, silicone, par yle ne, poly imi de Foreign body response forms glial scar around brain implants Hermetic packaging protects electronics from body fluids Wireless power and data transmission avoid percutaneous connectors Note: ISO 10993 governs biological evaluation of medical device materials.","Bio compatibility and Implant Engineering
-• Materials: titanium, platinum-iridium, silicone, par yle ne, poly imi de
-• Foreign body response forms glial scar around brain implants
-• Hermetic packaging protects electronics from body fluids
-• Wireless power and data transmission avoid percutaneous connectors
-Note: ISO 10993 governs biological evaluation of medical device materials.",lec7,topic_map
-L07S09,BIOM,7,Neural Interfaces Medical Device Regulation And Future Direc,9,"Medical Device Regulation Overview Devices classified by risk (e.g., US Class I-III; EU Class I, IIa, IIb, III) US FDA pathways: 510(k), De Novo, Pre market Approval (PMA) EU Medical Device Regulation (MDR 2017/745) with CE marking Clinical evidence requirements increase with risk class Note: Implantable neural interfaces are generally highest-risk devices requiring extensive evidence.","Medical Device Regulation Overview
-• Devices classified by risk (e.g., US Class I-III; EU Class I, IIa, IIb, III)
-• US FDA pathways: 510(k), De Novo, Pre market Approval (PMA)
-• EU Medical Device Regulation (MDR 2017/745) with CE marking
-• Clinical evidence requirements increase with risk class
-Note: Implantable neural interfaces are generally highest-risk devices requiring extensive evidence.",lec7,topic_map
-L07S10,BIOM,7,Neural Interfaces Medical Device Regulation And Future Direc,10,Quality and Risk Standards ISO 13485: quality management systems for medical devices ISO 14971: risk management for medical devices IEC 60601-1: basic safety and essential performance of medical electrical equipment IEC 62304: medical device software lifecycle Note: These standards form the core regulatory toolkit for biome cha tronic product development.,"Quality and Risk Standards
-• ISO 13485: quality management systems for medical devices
-• ISO 14971: risk management for medical devices
-• IEC 60601-1: basic safety and essential performance of medical electrical equipment
-• IEC 62304: medical device software lifecycle
-Note: These standards form the core regulatory toolkit for biome cha tronic product development.",lec7,topic_map
-L07S11,BIOM,7,Neural Interfaces Medical Device Regulation And Future Direc,11,Software and AI in Medical Devices Software as a Medical Device (SaMD) concept AI-based devices require validation of training data and performance Regulators developing frameworks for adaptive algorithms Cyber security requirements for connected devices Note: FDA has published guidance on predetermined change control plans for AI-enabled devices.,"Software and AI in Medical Devices
-• Software as a Medical Device (SaMD) concept
-• AI-based devices require validation of training data and performance
-• Regulators developing frameworks for adaptive algorithms
-• Cyber security requirements for connected devices
-Note: FDA has published guidance on predetermined change control plans for AI-enabled devices.",lec7,topic_map
-L07S12,BIOM,7,Neural Interfaces Medical Device Regulation And Future Direc,12,"Ethics of Neuro technology Mental privacy and neural data protection Agency and identity questions with closed-loop stimulation Equity of access to costly technologies Long-term support obligations for implanted users Note: Some companies discontinuing implanted products have left users without support, highlighting this issue.","Ethics of Neuro technology
-• Mental privacy and neural data protection
-• Agency and identity questions with closed-loop stimulation
-• Equity of access to costly technologies
-• Long-term support obligations for implanted users
-Note: Some companies discontinuing implanted products have left users without support, highlighting this issue.",lec7,topic_map
-L07S13,BIOM,7,Neural Interfaces Medical Device Regulation And Future Direc,13,"Future Directions Bidirectional prostheses with natural sensation Soft, wearable and implantable electronics AI-driven personalized control Agricultural and animal bio mechatronics, bio-hybrid robots Note: The 2nd edition of the Popo vic textbook adds chapters on animal and plant bio mechatronics.","Future Directions
-• Bidirectional prostheses with natural sensation
-• Soft, wearable and implantable electronics
-• AI-driven personalized control
-• Agricultural and animal bio mechatronics, bio-hybrid robots
-Note: The 2nd edition of the Popo vic textbook adds chapters on animal and plant bio mechatronics.",lec7,topic_map
-L07S14,BIOM,7,Neural Interfaces Medical Device Regulation And Future Direc,14,"Career and Research Pathways Prosthetics and ortho tics industry, medical device companies Rehabilitation hospitals and research labs Regulatory affairs and clinical engineering Startup s in wearable s and neuro technology Note: Strong interdisciplinary communication with clinicians is a key professional skill.","Career and Research Pathways
-• Prosthetics and ortho tics industry, medical device companies
-• Rehabilitation hospitals and research labs
-• Regulatory affairs and clinical engineering
-• Startup s in wearable s and neuro technology
-Note: Strong interdisciplinary communication with clinicians is a key professional skill.",lec7,topic_map
-L07S15,BIOM,7,Neural Interfaces Medical Device Regulation And Future Direc,15,"Summary and Review Questions Neural interfaces range from non-invasive EEG to intra cortical arrays Medical devices must meet risk-based regulatory and quality standards Q1: Compare P300, SSVEP and motor imagery BCIs Q2: List the main standards for developing a powered prosthesis Note: This completes the bio mechatronics course. References: [1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024. [6] W ol paw, J.R., W ol paw, E.W. (Eds.) Brain-Computer Interfaces: Principles and Practice. Oxford University Press, 2012.","Summary and Review Questions
-• Neural interfaces range from non-invasive EEG to intra cortical arrays
-• Medical devices must meet risk-based regulatory and quality standards
-• Q1: Compare P300, SSVEP and motor imagery BCIs
-• Q2: List the main standards for developing a powered prosthesis
-Note: This completes the bio mechatronics course.
+Describe peripheral and central neural interfaces
+Explain brain-computer interface (BCI) paradigms
+Introduce medical device regulation and quality standards
+Discuss future trends and ethics
+Note:
+Neural interfaces offer the most direct communication channel between humans and machines.",lec7,topic_map
+L07S02,BIOM,7,Neural Interfaces Medical Device Regulation And Future Directions,2,"Types of Neural Interfaces Non-invasive: EEG, fNIRS, surface EMG Partially invasive: electro cor tico graph y (ECoG) on the brain surface Invasive: intra cortical micro electrode arrays Peripheral nerve interfaces: cuff, intra fa sci cula r and regenerative electrodes Note: Invasive ness trades off against signal quality and spatial resolution.","Types of Neural Interfaces
+Non-invasive: EEG, fNIRS, surface EMG
+Partially invasive: electro cor tico graph y (ECoG) on the brain surface
+Invasive: intra cortical micro electrode arrays
+Peripheral nerve interfaces: cuff, intra fa sci cula r and regenerative electrodes
+Note:
+Invasive ness trades off against signal quality and spatial resolution.",lec7,topic_map
+L07S03,BIOM,7,Neural Interfaces Medical Device Regulation And Future Directions,3,"Peripheral Nerve Interfaces Cuff electrodes wrap around the nerve, relatively safe but low selectivity Intra fa sci cula r electrodes (e.g., TIME, LIFE) offer higher selectivity Used for both recording motor signals and stimulating sensory fibers Long-term stability and bio compatibility are challenges Note: Peripheral interfaces have restored touch sensations in prosthetic hand users in research trials.","Peripheral Nerve Interfaces
+Cuff electrodes wrap around the nerve, relatively safe but low selectivity
+Intra fa sci cula r electrodes (e.g., TIME, LIFE) offer higher selectivity
+Used for both recording motor signals and stimulating sensory fibers
+Long-term stability and bio compatibility are challenges
+Note:
+Peripheral interfaces have restored touch sensations in prosthetic hand users in research trials.",lec7,topic_map
+L07S04,BIOM,7,Neural Interfaces Medical Device Regulation And Future Directions,4,"Brain-Computer Interfaces (BCI) Pipeline: signal acquisition, preprocessing, feature extraction, decoding, device output Applications: communication, prosthetic and wheelchair control, rehabilitation Can be synchronous (cue-based) or asynchronous (self-paced) Closed-loop BCIs include feedback to the user Note: W ol paw and W ol paw define a BCI as a system creating new non-muscular output for the CNS.","Brain-Computer Interfaces (BCI)
+Pipeline: signal acquisition, preprocessing, feature
+extraction, decoding, device output
+Applications: communication, prosthetic and
+wheelchair control, rehabilitation
+Can be synchronous (cue-based) or asynchronous
+(self-paced)
+Closed-loop BCIs include feedback to the user
+Note:
+W ol paw and W ol paw define a BCI as a system creating new non-muscular output for the CNS.",lec7,topic_map
+L07S05,BIOM,7,Neural Interfaces Medical Device Regulation And Future Directions,5,EEG BCI Paradigms P300 event-related potential for spellers Steady-state visually evoked potentials (SSVEP) Motor imagery with sensor i motor rhythm (mu/beta) changes Common spatial patterns (CSP) and LDA classification for motor imagery Note: SSVEP BCIs can achieve high information transfer rates with little training.,"EEG BCI Paradigms
+P300 event-related potential for spellers
+Steady-state visually evoked potentials (SSVEP)
+Motor imagery with sensor i motor rhythm (mu/beta)
+changes
+Common spatial patterns (CSP) and LDA classification
+for motor imagery
+Note:
+SSVEP BCIs can achieve high information transfer rates with little training.",lec7,topic_map
+L07S06,BIOM,7,Neural Interfaces Medical Device Regulation And Future Directions,6,"Intra cortical BCIs Micro electrode arrays (e.g., Utah array) record individual neurons Decoder s map firing rates to cursor or arm velocity (Kalman filter decoder s common) Brain Gate trials demonstrated control of computer cursors and robotic arms Speech decoding from cortical signals is an emerging application Note: Intra cortical BCIs provide high performance but require neurosurgery.","Intra cortical BCIs
+Micro electrode arrays (e.g., Utah array) record individual neurons
+Decoder s map firing rates to cursor or arm velocity (Kalman filter decoder s common)
+Brain Gate trials demonstrated control of computer cursors and robotic arms
+Speech decoding from cortical signals is an emerging application
+Note:
+Intra cortical BCIs provide high performance but require neurosurgery.",lec7,topic_map
+L07S07,BIOM,7,Neural Interfaces Medical Device Regulation And Future Directions,7,"Neuro modulation Devices Cochlea r implants stimulate the auditory nerve Deep brain stimulation (DBS) treats Parkinson's disease symptoms Functional electrical stimulation (FES) activates paralyzed muscles Spinal cord stimulation for pain and, in research, for walking recovery Note: FES can be combined with exoskeletons in hybrid systems.","Neuro modulation Devices
+Cochlea r implants stimulate the auditory nerve
+Deep brain stimulation (DBS) treats Parkinson's disease symptoms
+Functional electrical stimulation (FES) activates paralyzed muscles
+Spinal cord stimulation for pain and, in research, for walking recovery
+Note:
+FES can be combined with exoskeletons in hybrid systems.",lec7,topic_map
+L07S08,BIOM,7,Neural Interfaces Medical Device Regulation And Future Directions,8,"Bio compatibility and Implant Engineering Materials: titanium, platinum-iridium, silicone, par yle ne, poly imi de Foreign body response forms glial scar around brain implants Hermetic packaging protects electronics from body fluids Wireless power and data transmission avoid percutaneous connectors Note: ISO 10993 governs biological evaluation of medical device materials.","Bio compatibility and Implant Engineering
+Materials: titanium, platinum-iridium, silicone, par yle ne, poly imi de
+Foreign body response forms glial scar around brain implants
+Hermetic packaging protects electronics from body fluids
+Wireless power and data transmission avoid percutaneous connectors
+Note:
+ISO 10993 governs biological evaluation of medical device materials.",lec7,topic_map
+L07S09,BIOM,7,Neural Interfaces Medical Device Regulation And Future Directions,9,"Medical Device Regulation Overview Devices classified by risk (e.g., US Class I-III; EU Class I, IIa, IIb, III) US FDA pathways: 510(k), De Novo, Pre market Approval (PMA) EU Medical Device Regulation (MDR 2017/745) with CE marking Clinical evidence requirements increase with risk class Note: Implantable neural interfaces are generally highest-risk devices requiring extensive evidence.","Medical Device Regulation Overview
+Devices classified by risk (e.g., US Class I-III; EU Class
+I, IIa, IIb, III)
+US FDA pathways: 510(k), De Novo, Pre market
+Approval (PMA)
+EU Medical Device Regulation (MDR 2017/745) with
+CE marking
+Clinical evidence requirements increase with risk
+class
+Note:
+Implantable neural interfaces are generally highest-risk devices requiring extensive evidence.",lec7,topic_map
+L07S10,BIOM,7,Neural Interfaces Medical Device Regulation And Future Directions,10,Quality and Risk Standards ISO 13485: quality management systems for medical devices ISO 14971: risk management for medical devices IEC 60601-1: basic safety and essential performance of medical electrical equipment IEC 62304: medical device software lifecycle Note: These standards form the core regulatory toolkit for biome cha tronic product development.,"Quality and Risk Standards
+ISO 13485: quality management systems for medical
+devices
+ISO 14971: risk management for medical devices
+IEC 60601-1: basic safety and essential performance
+of medical electrical equipment
+IEC 62304: medical device software lifecycle
+Note:
+These standards form the core regulatory toolkit for biome cha tronic product development.",lec7,topic_map
+L07S11,BIOM,7,Neural Interfaces Medical Device Regulation And Future Directions,11,Software and AI in Medical Devices Software as a Medical Device (SaMD) concept AI-based devices require validation of training data and performance Regulators developing frameworks for adaptive algorithms Cyber security requirements for connected devices Note: FDA has published guidance on predetermined change control plans for AI-enabled devices.,"Software and AI in Medical Devices
+Software as a Medical Device (SaMD) concept
+AI-based devices require validation of training data and performance
+Regulators developing frameworks for adaptive algorithms
+Cyber security requirements for connected devices
+Note:
+FDA has published guidance on predetermined change control plans for AI-enabled devices.",lec7,topic_map
+L07S12,BIOM,7,Neural Interfaces Medical Device Regulation And Future Directions,12,"Ethics of Neuro technology Mental privacy and neural data protection Agency and identity questions with closed-loop stimulation Equity of access to costly technologies Long-term support obligations for implanted users Note: Some companies discontinuing implanted products have left users without support, highlighting this issue.","Ethics of Neuro technology
+Mental privacy and neural data protection
+Agency and identity questions with closed-loop stimulation
+Equity of access to costly technologies
+Long-term support obligations for implanted users
+Note:
+Some companies discontinuing implanted products have left users without support, highlighting this issue.",lec7,topic_map
+L07S13,BIOM,7,Neural Interfaces Medical Device Regulation And Future Directions,13,"Future Directions Bidirectional prostheses with natural sensation Soft, wearable and implantable electronics AI-driven personalized control Agricultural and animal bio mechatronics, bio-hybrid robots Note: The 2nd edition of the Popo vic textbook adds chapters on animal and plant bio mechatronics.","Future Directions
+Bidirectional prostheses with natural sensation
+Soft, wearable and implantable electronics
+AI-driven personalized control
+Agricultural and animal bio mechatronics, bio-hybrid robots
+Note:
+The 2nd edition of the Popo vic textbook adds chapters on animal and plant bio mechatronics.",lec7,topic_map
+L07S14,BIOM,7,Neural Interfaces Medical Device Regulation And Future Directions,14,"Career and Research Pathways Prosthetics and ortho tics industry, medical device companies Rehabilitation hospitals and research labs Regulatory affairs and clinical engineering Startup s in wearable s and neuro technology Note: Strong interdisciplinary communication with clinicians is a key professional skill.","Career and Research Pathways
+Prosthetics and ortho tics industry, medical device companies
+Rehabilitation hospitals and research labs
+Regulatory affairs and clinical engineering
+Startup s in wearable s and neuro technology
+Note:
+Strong interdisciplinary communication with clinicians is a key professional skill.",lec7,topic_map
+L07S15,BIOM,7,Neural Interfaces Medical Device Regulation And Future Directions,15,"Summary and Review Questions Neural interfaces range from non-invasive EEG to intra cortical arrays Medical devices must meet risk-based regulatory and quality standards Q1: Compare P300, SSVEP and motor imagery BCIs Q2: List the main standards for developing a powered prosthesis References: [1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024. Note: This completes the bio mechatronics course.","Summary and Review Questions
+Neural interfaces range from non-invasive EEG to intra cortical arrays
+Medical devices must meet risk-based regulatory and quality standards
+Q1: Compare P300, SSVEP and motor imagery BCIs
+Q2: List the main standards for developing a powered prosthesis
 References:
 [1] Popo vic, M.B. (Ed.) Bio mechatronics, 2nd Ed. Academic Press (Else vier), 2024.
-[6] W ol paw, J.R., W ol paw, E.W. (Eds.) Brain-Computer Interfaces: Principles and Practice. Oxford University Press, 2012.",lec7,topic_map
+Note:
+This completes the bio mechatronics course.",lec7,topic_map

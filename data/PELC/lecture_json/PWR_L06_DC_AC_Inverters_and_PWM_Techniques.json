@@ -1,0 +1,222 @@
+{
+  "subject": "Power Electronics",
+  "lecture_number": 6,
+  "lecture_title": "DC-AC Inverters and PWM Techniques",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Analyze single-phase and three-phase voltage-source inverters",
+        "Explain sinusoidal PWM and space vector PWM",
+        "Introduce multilevel inverters",
+        "Describe grid-connected inverter control"
+      ],
+      "note": "Inverters drive AC motors and connect renewables to the grid.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Single-Phase H-Bridge Inverter",
+      "bullets": [
+        "Four switches in two legs",
+        "Square-wave output fundamental = 4 V_dc / pi",
+        "Bipolar and unipolar PWM schemes",
+        "Unipolar PWM doubles effective ripple frequency"
+      ],
+      "note": "H-bridges also drive DC motors in four quadrants.",
+      "equations": [
+        "V_{o1,peak}=\\frac{4V_{dc}}{\\pi}\\quad(\\mathrm{square\\ wave})"
+      ],
+      "figure": "circuit | hbridge"
+    },
+    {
+      "slide_number": 3,
+      "title": "Three-Phase Voltage-Source Inverter",
+      "bullets": [
+        "Six switches in three legs with DC-link capacitor",
+        "Never turn on both switches of one leg (shoot-through)",
+        "Dead time between complementary switches",
+        "Six-step operation gives maximum but distorted output"
+      ],
+      "note": "The three-phase VSI is the core of every AC drive.",
+      "equations": [],
+      "figure": "circuit | three_phase_inverter"
+    },
+    {
+      "slide_number": 4,
+      "title": "Sinusoidal PWM",
+      "bullets": [
+        "Compare sinusoidal reference with triangular carrier",
+        "Modulation index m_a = V_ref / V_carrier",
+        "Linear range m_a ≤ 1; output fundamental ∝ m_a",
+        "Harmonics cluster around multiples of carrier frequency"
+      ],
+      "note": "High carrier frequency pushes harmonics away from the fundamental.",
+      "equations": [
+        "m_a=\\frac{\\hat V_{control}}{\\hat V_{tri}},\\qquad \\hat V_{a0,1}=m_a\\frac{V_{dc}}{2}"
+      ],
+      "figure": "plot | Sinusoidal PWM: reference vs carrier | time (ms) | normalized | 0,20 | 0.8*sin(2*pi*x/20) ; reference (ma = 0.8) | tri(x,2.0) ; triangular carrier (mf = 10) | where(0.8*sin(2*pi*x/20)>tri(x,2.0),1.15,-1.15) ; gate signal"
+    },
+    {
+      "slide_number": 5,
+      "title": "Overmodulation and Third-Harmonic Injection",
+      "bullets": [
+        "m_a > 1 increases output but adds low-order harmonics",
+        "Third-harmonic injection raises usable voltage by about 15%",
+        "Triplen harmonics cancel in line-to-line voltages",
+        "Allows smaller DC-link voltage for the same output"
+      ],
+      "note": "Better DC-bus utilization reduces cost.",
+      "equations": [
+        "\\hat V_{LL,1}=\\frac{\\sqrt3}{2}m_aV_{dc}\\le0.866V_{dc}\\ \\rightarrow\\ \\frac{V_{dc}}{\\sqrt3}\\cdot\\sqrt3"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Space Vector PWM",
+      "bullets": [
+        "Represents the three phases as a rotating vector",
+        "Eight switching states: six active, two zero vectors",
+        "Synthesizes reference by time-averaging adjacent vectors",
+        "Same voltage utilization as third-harmonic injection"
+      ],
+      "note": "SVPWM is standard in digital motor control firmware.",
+      "equations": [
+        "T_1=\\sqrt3\\,T_s\\,m\\,\\sin\\left(\\frac{\\pi}{3}-\\theta\\right),\\quad T_2=\\sqrt3\\,T_s\\,m\\,\\sin\\theta"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Dead Time Effects",
+      "bullets": [
+        "Prevents shoot-through during switch transitions",
+        "Causes output voltage error dependent on current direction",
+        "Distorts current at low speed and light load",
+        "Compensated in software using current polarity"
+      ],
+      "note": "Dead time is typically 0.5–3 µs for IGBTs.",
+      "equations": [
+        "\\Delta V\\approx\\frac{t_d}{T_s}V_{dc}\\,\\mathrm{sgn}(i)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Current Control",
+      "bullets": [
+        "Hysteresis control: simple, variable switching frequency",
+        "PI control in dq frame with PWM",
+        "Predictive and deadbeat control in digital drives",
+        "Current loop bandwidth often 1–3 kHz"
+      ],
+      "note": "Fast current control enables precise torque control.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Multilevel Inverters",
+      "bullets": [
+        "Neutral-point-clamped (NPC): three levels",
+        "Flying capacitor and cascaded H-bridge topologies",
+        "Lower dv/dt, lower THD, lower device voltage stress",
+        "Used in medium-voltage drives and STATCOMs"
+      ],
+      "note": "More levels approximate a sine wave more closely.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Output Filters",
+      "bullets": [
+        "L, LC and LCL filters attenuate switching harmonics",
+        "Sine-wave filters protect motors with long cables",
+        "dv/dt filters reduce insulation stress and bearing currents",
+        "Filter resonance needs damping"
+      ],
+      "note": "Filters trade size and cost against waveform quality.",
+      "equations": [
+        "f_c=\\frac{1}{2\\pi\\sqrt{LC}}\\ll f_{sw}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Grid-Connected Inverters",
+      "bullets": [
+        "PLL synchronizes to grid phase and frequency",
+        "MPPT maximizes PV power",
+        "Active and reactive power control via dq currents",
+        "Anti-islanding and grid-code compliance (fault ride-through)"
+      ],
+      "note": "Grid inverters must meet strict safety and quality standards.",
+      "equations": [],
+      "figure": "block | i_ref | i_grid | Inverter + LCL filter | Current sensor + PLL | PI current controller"
+    },
+    {
+      "slide_number": 12,
+      "title": "UPS and Standalone Inverters",
+      "bullets": [
+        "Online UPS: rectifier, battery, inverter always active",
+        "Offline UPS switches to inverter on failure",
+        "Standalone inverters regulate voltage and frequency",
+        "Output THD typically below 3–5%"
+      ],
+      "note": "Critical loads rely on inverter-based UPS systems.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Inverter Output Voltage",
+      "bullets": [
+        "DC link 600 V, SPWM with m_a = 0.9",
+        "Phase fundamental peak = m_a V_dc / 2 = 270 V",
+        "Line-to-line RMS ≈ 0.612 × m_a × V_dc ≈ 330 V",
+        "With SVPWM, up to about 15% more output is possible"
+      ],
+      "note": "DC-link voltage sets the maximum motor voltage.",
+      "equations": [
+        "V_{LL,rms}=0.612\\,m_aV_{dc}=0.612\\cdot0.9\\cdot600\\approx330\\,\\mathrm{V}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Servo and induction motor drives in robots and CNC",
+        "EV traction inverters",
+        "PV and wind grid interfaces",
+        "Induction heating and wireless power transfer"
+      ],
+      "note": "Inverters convert DC power into controlled AC motion.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "PWM inverters synthesize variable voltage and frequency AC",
+        "SVPWM and multilevel designs improve utilization and quality",
+        "Q1: Find the fundamental of a single-phase square-wave inverter at 200 V DC",
+        "Q2: Explain why dead time causes voltage distortion"
+      ],
+      "note": "Next lecture covers motor drives, gate drivers and thermal design.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Mohan, N., Undeland, T.M., Robbins, W.P. Power Electronics: Converters, Applications and Design, 3rd Ed. Wiley, 2003.",
+    "Erickson, R.W., Maksimović, D. Fundamentals of Power Electronics, 3rd Ed. Springer, 2020.",
+    "Rashid, M.H. Power Electronics: Devices, Circuits and Applications, 4th Ed. Pearson, 2014."
+  ]
+}

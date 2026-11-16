@@ -1,0 +1,223 @@
+{
+  "subject": "Manufacturing Processes and CNC",
+  "lecture_number": 3,
+  "lecture_title": "Metal Cutting Fundamentals",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Describe chip formation mechanics",
+        "Compute cutting speed, feed, depth and MRR",
+        "Estimate cutting forces and power",
+        "Apply Taylor's tool life equation"
+      ],
+      "note": "Machining is the most versatile shaping process.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Chip Formation",
+      "bullets": [
+        "Tool shears material along the shear plane",
+        "Chip types: continuous, segmented, discontinuous, built-up edge",
+        "Rake angle and clearance angle",
+        "Chip thickness ratio r = t0 / tc"
+      ],
+      "note": "Positive rake angles reduce cutting forces.",
+      "equations": [
+        "r=\\frac{t_0}{t_c},\\qquad \\tan\\phi=\\frac{r\\cos\\alpha}{1-r\\sin\\alpha}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Cutting Parameters",
+      "bullets": [
+        "Cutting speed v (m/min)",
+        "Feed f (mm/rev or mm/tooth)",
+        "Depth of cut d (mm)",
+        "Spindle speed N = 1000 v / (pi D)"
+      ],
+      "note": "Tool manufacturers recommend v and f for each material.",
+      "equations": [
+        "N=\\frac{1000\\,v}{\\pi D}\\ (\\mathrm{rpm})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Material Removal Rate",
+      "bullets": [
+        "Turning: MRR = v f d",
+        "Milling: MRR = w d v_f",
+        "Higher MRR shortens cycle time",
+        "Limited by power, tool life and surface finish"
+      ],
+      "note": "Roughing maximizes MRR; finishing prioritizes surface quality.",
+      "equations": [
+        "MRR_{turn}=v\\,f\\,d,\\qquad MRR_{mill}=w\\,d\\,v_f"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Cutting Forces",
+      "bullets": [
+        "Cutting force F_c (main), thrust force F_t",
+        "Merchant's circle relates forces and angles",
+        "Specific cutting energy u_s (J/mm^3)",
+        "F_c = u_s × chip cross-section"
+      ],
+      "note": "Specific energy depends on material and chip thickness.",
+      "equations": [
+        "F_c=u_s\\,f\\,d,\\qquad P_c=F_c\\,v=u_s\\,MRR"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Cutting Power",
+      "bullets": [
+        "P = u_s × MRR",
+        "Aluminum u_s ≈ 0.7 J/mm^3; steel ≈ 2-4 J/mm^3",
+        "Spindle power must exceed cutting power / efficiency",
+        "Power monitoring detects tool wear"
+      ],
+      "note": "Hard materials need much more power for the same MRR.",
+      "equations": [],
+      "figure": "plot | Cutting power vs MRR | material removal rate (cm³/min) | cutting power (kW) | 0,200 | 0.7*x/60 ; aluminum (u = 0.7 J/mm³) | 3*x/60 ; steel (u = 3 J/mm³) | 4.5*x/60 ; titanium (u ≈ 4.5 J/mm³)"
+    },
+    {
+      "slide_number": 7,
+      "title": "Heat in Machining",
+      "bullets": [
+        "Most cutting energy becomes heat",
+        "Chip carries most heat away",
+        "Tool temperature limits cutting speed",
+        "Coolants reduce temperature and friction"
+      ],
+      "note": "High temperatures accelerate tool wear.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Tool Wear Mechanisms",
+      "bullets": [
+        "Flank wear (VB) on clearance face",
+        "Crater wear on rake face",
+        "Notch wear, chipping and plastic deformation",
+        "Built-up edge at low speeds"
+      ],
+      "note": "Tools are replaced at a wear criterion such as VB = 0.3 mm.",
+      "equations": [],
+      "figure": "plot | Flank wear growth over cutting time | cutting time (min) | flank wear VB (mm) | 0,60 | where(x<5,0.06*x,where(x<45,0.3+0.004*(x-5),0.46+0.02*(x-45))) ; initial / steady / rapid wear | hline:0.3 ; tool-life criterion VB = 0.3 mm"
+    },
+    {
+      "slide_number": 9,
+      "title": "Taylor's Tool Life Equation",
+      "bullets": [
+        "v T^n = C",
+        "n: 0.1-0.15 HSS, 0.2-0.5 carbide, 0.6-1 ceramic",
+        "Higher speed drastically shortens tool life",
+        "Used for economic cutting speed selection"
+      ],
+      "note": "Carbide allows much higher cutting speeds than HSS.",
+      "equations": [
+        "vT^n=C"
+      ],
+      "figure": "plot | Taylor tool life curves | cutting speed v (m/min) | tool life T (min) | 40,500,logx,logy,0.1:2000 | (120/x)**(1/0.125) ; HSS (n = 0.125, C = 120) | (400/x)**(1/0.25) ; carbide (n = 0.25, C = 400)"
+    },
+    {
+      "slide_number": 10,
+      "title": "Cutting Tool Materials",
+      "bullets": [
+        "High-speed steel (HSS): tough, low speed",
+        "Cemented carbide: most common, coated (TiN, TiAlN)",
+        "Ceramics and CBN for hard materials",
+        "Polycrystalline diamond (PCD) for aluminum and composites"
+      ],
+      "note": "Zirconia dental milling uses diamond-coated tools.",
+      "equations": [],
+      "figure": "chain | HSS (toughest) > Carbide (coated) > Ceramic > CBN > PCD / diamond (hardest)"
+    },
+    {
+      "slide_number": 11,
+      "title": "Surface Finish in Machining",
+      "bullets": [
+        "Theoretical roughness in turning: Ra ≈ f^2 / (32 r)",
+        "Smaller feed and larger nose radius improve finish",
+        "Vibration and BUE degrade finish",
+        "Finishing passes use small depth and feed"
+      ],
+      "note": "Halving feed reduces theoretical Ra by four times.",
+      "equations": [
+        "R_a\\approx\\frac{f^2}{32\\,r_\\epsilon}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Machinability",
+      "bullets": [
+        "Ease of machining a material",
+        "Assessed by tool life, forces, finish and chip control",
+        "Free-machining steels contain sulfur or lead",
+        "Titanium and nickel alloys are difficult"
+      ],
+      "note": "Machinability ratings compare materials to a reference steel.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Turning Parameters",
+      "bullets": [
+        "Steel bar D = 50 mm, v = 150 m/min, f = 0.2 mm/rev, d = 2 mm",
+        "N = 1000 × 150 / (pi × 50) ≈ 955 rpm",
+        "MRR = 150000 × 0.2 × 2 = 60000 mm^3/min = 1 cm^3/s",
+        "Power (u = 3 J/mm^3) = 3 × 1000 = 3 kW"
+      ],
+      "note": "Check spindle power with motor efficiency.",
+      "equations": [
+        "N\\approx955\\ \\mathrm{rpm},\\quad MRR=60\\ \\mathrm{cm^3/min},\\quad P=3\\ \\mathrm{kW}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Selecting spindle motors for CNC machines",
+        "Tool wear monitoring with current and vibration sensors",
+        "Adaptive control of feed rate",
+        "Dental milling of zirconia and PMMA"
+      ],
+      "note": "Spindle current is a cheap tool-condition sensor.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "N = 1000 v / (pi D); MRR = v f d",
+        "P = u_s MRR",
+        "Taylor: v T^n = C",
+        "Q: Why does a small increase in speed greatly reduce tool life?"
+      ],
+      "note": "Next: machining operations and machine tools.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Kalpakjian, S., Schmid, S.R. Manufacturing Engineering and Technology, 8th Ed. Pearson, 2020.",
+    "Groover, M.P. Fundamentals of Modern Manufacturing, 7th Ed. Wiley, 2019.",
+    "Smid, P. CNC Programming Handbook, 3rd Ed. Industrial Press, 2008.",
+    "ISO 6983-1:2009 Numerical control of machines — Program format and definitions of address words."
+  ]
+}

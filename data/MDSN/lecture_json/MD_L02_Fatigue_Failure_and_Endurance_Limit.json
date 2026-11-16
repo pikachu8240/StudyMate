@@ -1,0 +1,228 @@
+{
+  "subject": "Machine Design",
+  "lecture_number": 2,
+  "lecture_title": "Fatigue Failure and Endurance Limit",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Explain fatigue failure mechanisms",
+        "Use S-N curves and endurance limit",
+        "Apply Marin factors",
+        "Design for fluctuating stresses"
+      ],
+      "note": "Most mechanical failures in service are fatigue failures.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Fatigue Failure Mechanism",
+      "bullets": [
+        "Crack initiation at stress concentrations",
+        "Crack propagation with each cycle (beach marks)",
+        "Sudden final fracture",
+        "Occurs below the yield strength"
+      ],
+      "note": "Fatigue gives little visible warning before failure.",
+      "equations": [],
+      "figure": "chain | Crack initiation (notch, defect) > Stable crack growth (beach marks) > Final fast fracture"
+    },
+    {
+      "slide_number": 3,
+      "title": "Loading Types",
+      "bullets": [
+        "Fully reversed: sigma_m = 0",
+        "Repeated: sigma_min = 0",
+        "Fluctuating with mean and alternating components",
+        "sigma_a = (max - min)/2, sigma_m = (max + min)/2"
+      ],
+      "note": "Mean stress reduces fatigue strength in tension.",
+      "equations": [
+        "\\sigma_a=\\frac{\\sigma_{max}-\\sigma_{min}}{2},\\qquad \\sigma_m=\\frac{\\sigma_{max}+\\sigma_{min}}{2}"
+      ],
+      "figure": "plot | Fluctuating stress histories | time (cycles) | stress (MPa) | 0,3 | 100*sin(2*pi*x) ; fully reversed (σm = 0) | 50+50*sin(2*pi*x)+200 ; repeated (σmin = 0), offset +200"
+    },
+    {
+      "slide_number": 4,
+      "title": "S-N Curve",
+      "bullets": [
+        "Stress amplitude vs number of cycles to failure (log-log)",
+        "Low-cycle fatigue below about 10^3 cycles",
+        "High-cycle fatigue 10^3 to 10^6 cycles",
+        "Steels show endurance limit near 10^6 cycles"
+      ],
+      "note": "Aluminum alloys have no true endurance limit.",
+      "equations": [],
+      "figure": "plot | S-N curve for steel (S_ut = 600 MPa) | cycles to failure N | fatigue strength S_f (MPa) | 1000,100000000,logx | where(x<1e6,540*(x/1e3)**(log10(300/540)/3),300) ; steel with endurance limit | 540*(x/1e3)**(-0.09) ; aluminum (no true endurance limit, schematic)"
+    },
+    {
+      "slide_number": 5,
+      "title": "Endurance Limit Estimate",
+      "bullets": [
+        "Steels: S'_e ≈ 0.5 S_ut for S_ut ≤ 1400 MPa",
+        "S'_e = 700 MPa for higher strengths",
+        "Rotating-beam specimen value",
+        "Must be corrected for real parts"
+      ],
+      "note": "Polished lab specimens overestimate real part endurance.",
+      "equations": [
+        "S'_e\\approx0.5\\,S_{ut}\\quad(S_{ut}\\le1400\\ \\mathrm{MPa})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Marin Correction Factors",
+      "bullets": [
+        "S_e = k_a k_b k_c k_d k_e k_f S'_e",
+        "k_a surface finish, k_b size",
+        "k_c load type, k_d temperature",
+        "k_e reliability, k_f miscellaneous effects"
+      ],
+      "note": "Surface finish often has the largest effect.",
+      "equations": [
+        "S_e=k_ak_bk_ck_dk_ek_f\\,S'_e"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Surface and Size Factors",
+      "bullets": [
+        "k_a = a S_ut^b (machined: a = 4.51, b = -0.265)",
+        "Rougher surfaces reduce fatigue strength",
+        "k_b decreases with diameter for bending and torsion",
+        "k_b = 1 for axial loading"
+      ],
+      "note": "Grinding and polishing improve fatigue life.",
+      "equations": [
+        "k_a=a\\,S_{ut}^{\\,b},\\qquad k_b=1.24\\,d^{-0.107}\\ (2.79\\le d\\le51\\ \\mathrm{mm})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Fatigue Stress Concentration",
+      "bullets": [
+        "K_f = 1 + q (K_t - 1)",
+        "Notch sensitivity q between 0 and 1",
+        "Higher strength steels are more notch sensitive",
+        "Apply K_f to alternating stress"
+      ],
+      "note": "Generous fillets are the cheapest fatigue fix.",
+      "equations": [
+        "K_f=1+q\\,(K_t-1)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Mean Stress Effects",
+      "bullets": [
+        "Goodman line: sigma_a/S_e + sigma_m/S_ut = 1/n",
+        "Gerber parabola fits data better",
+        "ASME-elliptic and Soderberg criteria",
+        "Compressive mean stress is beneficial"
+      ],
+      "note": "Goodman is conservative and simple; Gerber is less conservative.",
+      "equations": [
+        "\\frac{\\sigma_a}{S_e}+\\frac{\\sigma_m}{S_{ut}}=\\frac{1}{n}\\quad(\\mathrm{Goodman})"
+      ],
+      "figure": "plot | Fatigue failure diagram (S_e = 200, S_ut = 600, S_y = 450 MPa) | mean stress σm (MPa) | alternating stress σa (MPa) | 0,620,0:460 | 200*(1-x/600) ; Goodman | 200*(1-(x/600)**2) ; Gerber | where(x<450,450-x,nan) ; Langer (yield)"
+    },
+    {
+      "slide_number": 10,
+      "title": "Finite Life Design",
+      "bullets": [
+        "Basquin relation: S_f = a N^b",
+        "Constants from S_f at 10^3 and S_e at 10^6",
+        "Solve for life N at a given stress",
+        "Used when infinite life is not needed"
+      ],
+      "note": "Many products are designed for finite life to save weight.",
+      "equations": [
+        "S_f=aN^b,\\qquad a=\\frac{(fS_{ut})^2}{S_e},\\qquad b=-\\frac{1}{3}\\log\\frac{fS_{ut}}{S_e}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Cumulative Damage",
+      "bullets": [
+        "Variable amplitude loading",
+        "Miner's rule: sum n_i / N_i = 1 at failure",
+        "Simple but approximate",
+        "Rainflow counting extracts cycles from load histories"
+      ],
+      "note": "Real failures can occur at Miner sums between 0.7 and 2.2.",
+      "equations": [
+        "\\sum_i\\frac{n_i}{N_i}=1"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Combined Fatigue Loading",
+      "bullets": [
+        "Compute von Mises alternating and mean stresses",
+        "sigma'_a and sigma'_m from component stresses",
+        "Apply Goodman or other criterion",
+        "Typical for rotating shafts with torque"
+      ],
+      "note": "Rotating bending is fully reversed; steady torque is mean stress.",
+      "equations": [
+        "\\sigma'_a=\\sqrt{\\sigma_a^2+3\\tau_a^2},\\qquad \\sigma'_m=\\sqrt{\\sigma_m^2+3\\tau_m^2}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Improving Fatigue Life",
+      "bullets": [
+        "Reduce stress concentrations (fillets, relief grooves)",
+        "Improve surface finish",
+        "Shot peening and surface hardening (compressive residual stress)",
+        "Avoid corrosion and fretting"
+      ],
+      "note": "Shot peening can double fatigue life of springs.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Worked Example: Rotating Shaft",
+      "bullets": [
+        "Steel S_ut = 600 MPa, machined, d = 25 mm",
+        "S'_e = 300; k_a = 4.51 × 600^-0.265 ≈ 0.83; k_b ≈ 0.88",
+        "S_e ≈ 0.83 × 0.88 × 300 ≈ 219 MPa",
+        "sigma_a = 100 MPa (K_f included): n = 219 / 100 ≈ 2.2"
+      ],
+      "note": "Corrected endurance limit is much lower than 0.5 S_ut.",
+      "equations": [
+        "S_e\\approx0.83(0.88)(300)\\approx219\\ \\mathrm{MPa},\\qquad n=\\frac{219}{100}\\approx2.2"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "S'_e ≈ 0.5 S_ut for steels; correct with Marin factors",
+        "K_f = 1 + q (K_t - 1)",
+        "Goodman: sigma_a/S_e + sigma_m/S_ut = 1/n",
+        "Q: Why does shot peening improve fatigue life?"
+      ],
+      "note": "Next: shafts and connections.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Budynas, R.G., Nisbett, J.K. Shigley's Mechanical Engineering Design, 11th Ed. McGraw-Hill, 2020.",
+    "Norton, R.L. Machine Design: An Integrated Approach, 6th Ed. Pearson, 2019.",
+    "Juvinall, R.C., Marshek, K.M. Fundamentals of Machine Component Design, 6th Ed. Wiley, 2017."
+  ]
+}

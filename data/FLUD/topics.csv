@@ -1,0 +1,8 @@
+topic,name,name_ar,prerequisites,why
+lec1,L1: Fluid Properties and Fundamental Concepts,م1: خواص الموائع والمفاهيم الأساسية,,the introduction of the course
+lec2,L2: Fluid Statics and Hydrostatic Forces,م2: استاتيكا الموائع والقوى الهيدروستاتيكية,lec1,lecture 2 builds on lecture 1
+lec3,L3: Fluid Kinematics and the Continuity Equation,م3: كينماتيكا الموائع ومعادلة الاستمرارية,lec2,lecture 3 builds on lecture 2
+lec4,L4: Bernoulli and Energy Equations,م4: معادلتا برنولي والطاقة,lec3,lecture 4 builds on lecture 3
+lec5,L5: Momentum Analysis of Flow Systems,م5: تحليل كمية الحركة لأنظمة السريان,lec4,lecture 5 builds on lecture 4
+lec6,L6: Dimensional Analysis and Similitude,م6: التحليل البُعدي والتشابه,lec5,lecture 6 builds on lecture 5
+lec7,"L7: Viscous Pipe Flow, Losses and External Flow",م7: السريان اللزج في المواسير والفواقد والسريان الخارجي,lec6,lecture 7 builds on lecture 6

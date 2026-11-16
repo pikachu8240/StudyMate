@@ -74,21 +74,23 @@
   <form method="get" class="sbar" style="margin-bottom:14px"><input type="hidden" name="p" value="{{ period }}">
     {{ search_field(t('vis_search'), name='q', value=q) }}
     <button class="btn" type="submit">{{ icon('search') }}{{ t('vlt_find') }}</button></form>
-  {% if recent %}
-  <div class="table-wrap"><table class="vis-table">
-    <thead><tr><th>{{ t('vis_when') }}</th><th>{{ t('vis_who') }}</th><th>{{ t('vis_device') }}</th><th>{{ t('vis_ip') }}</th><th>{{ t('vis_place') }}</th><th>{{ t('vis_page') }}</th></tr></thead>
-    <tbody>{% for r in recent %}
-    <tr>
-      <td dir="ltr" class="small">{{ r.t[5:16] }}</td>
-      <td>{% if r.who %}<b dir="auto">{{ names[r.who][0] }}</b><small class="muted"> · {{ names[r.who][1] }}</small>{% else %}<span class="muted">{{ t('vis_guest') }}</span>{% endif %}</td>
-      <td><span class="vis-d">{{ icon({'phone': 'phone', 'tablet': 'tablet'}.get(r.dev, 'monitor'), 16) }}{{ r.os }} · {{ r.br }}</span></td>
-      <td dir="ltr"><a class="vis-ip" href="{{ url_for('visitors_page', p=period, q=r.ip) }}">{{ r.ip }}</a></td>
-      <td><span class="cc{{ ' eg' if r.cc == 'EG' }}">{{ r.cc if r.cc != '--' else '?' }}</span> <span dir="auto">{{ r.country }}</span>{% if r.net %}<small class="muted" dir="auto"> · {{ r.net }}</small>{% endif %}</td>
-      <td dir="ltr" class="small muted">{{ r.page }}</td>
-    </tr>{% endfor %}</tbody>
-  </table></div>
-  {% else %}{{ empty(t('vis_none'), 'list') }}{% endif %}
+  <div id="visRecent" data-live="{{ 1 if pg == 1 else 0 }}">{% include "visitors_recent.html" %}</div>
   {% if s.bots %}<p class="muted small">{{ icon('bot', 15) }}{{ t('vis_bots', n=s.bots) }}</p>{% endif %}
   <p class="muted small">{{ icon('help', 15) }}{{ t('vis_note', n=old_total) }}</p>
 </section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {                                                   // page 1 refreshes by itself: new visits appear at the top
+  var box = document.getElementById('visRecent');
+  if (!box || box.dataset.live !== '1') return;
+  setInterval(function () {
+    if (document.hidden) return;
+    var u = new URL(location.href); u.searchParams.set('part', 'recent'); u.searchParams.set('pg', '1');
+    fetch(u, {credentials: 'same-origin'}).then(function (r) { return r.ok ? r.text() : null; }).then(function (h) {
+      if (h && box.dataset.live === '1') box.innerHTML = h;
+    }).catch(function () {});
+  }, 20000);
+})();
+</script>
 {% endblock %}

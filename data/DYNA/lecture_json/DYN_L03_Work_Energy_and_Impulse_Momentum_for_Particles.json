@@ -1,0 +1,233 @@
+{
+  "subject": "Engineering Dynamics",
+  "lecture_number": 3,
+  "lecture_title": "Work-Energy and Impulse-Momentum for Particles",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Compute work done by forces",
+        "Apply the principle of work and energy",
+        "Use power and efficiency",
+        "Apply impulse-momentum and collision theory"
+      ],
+      "note": "Integrated forms avoid computing accelerations.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Work of a Force",
+      "bullets": [
+        "U = integral of F · dr along the path",
+        "Only the component along displacement does work",
+        "Normal forces on fixed surfaces do no work",
+        "Units: joule (N·m)"
+      ],
+      "note": "Work is a scalar.",
+      "equations": [
+        "U_{1\\to2}=\\int_{r_1}^{r_2}\\mathbf{F}\\cdot d\\mathbf{r}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Work of Weight and Spring",
+      "bullets": [
+        "Weight: U = -W Δy (negative when moving up)",
+        "Spring: U = -(k s2^2 / 2 - k s1^2 / 2)",
+        "Friction: U = -mu_k N d",
+        "Constant force: U = F d cos(theta)"
+      ],
+      "note": "Weight and spring forces are conservative; friction is not.",
+      "equations": [
+        "U_W=-W\\,\\Delta y,\\qquad U_s=-\\left(\\frac{1}{2}ks_2^2-\\frac{1}{2}ks_1^2\\right)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Principle of Work and Energy",
+      "bullets": [
+        "T1 + sum U(1-2) = T2",
+        "Kinetic energy T = m v^2 / 2",
+        "Solves for speed after a displacement directly",
+        "Avoids computing acceleration over time"
+      ],
+      "note": "Work-energy is ideal when forces depend on position.",
+      "equations": [
+        "T_1+\\sum U_{1\\to2}=T_2,\\qquad T=\\frac{1}{2}mv^2"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Power and Efficiency",
+      "bullets": [
+        "Power P = F · v",
+        "Efficiency eta = output power / input power",
+        "Motors are rated by power at a given speed",
+        "Drive trains multiply losses: eta_total = eta1 eta2 ..."
+      ],
+      "note": "Peak power, not average power, often sizes the motor.",
+      "equations": [
+        "P=\\mathbf{F}\\cdot\\mathbf{v},\\qquad \\eta=\\frac{P_{out}}{P_{in}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Conservative Forces and Potential Energy",
+      "bullets": [
+        "Gravitational potential V_g = W y",
+        "Elastic potential V_e = k s^2 / 2",
+        "Conservation: T1 + V1 = T2 + V2",
+        "Valid when no friction or other dissipative forces act"
+      ],
+      "note": "Energy conservation is a powerful check on simulation code.",
+      "equations": [
+        "T_1+V_1=T_2+V_2"
+      ],
+      "figure": "plot | Energy exchange in a dropped 1 kg mass (h0 = 10 m) | height y (m) | energy (J) | 0,10 | 9.81*x ; potential V | 9.81*(10-x) ; kinetic T | 98.1+0*x ; total E"
+    },
+    {
+      "slide_number": 7,
+      "title": "Linear Impulse and Momentum",
+      "bullets": [
+        "Impulse = integral of F dt",
+        "m v1 + sum integral F dt = m v2",
+        "Useful when force-time history is known",
+        "Average force = change in momentum / contact time"
+      ],
+      "note": "Padding increases contact time and lowers peak force.",
+      "equations": [
+        "m\\mathbf{v}_1+\\sum\\int_{t_1}^{t_2}\\mathbf{F}\\,dt=m\\mathbf{v}_2"
+      ],
+      "figure": "plot | Impact force pulse: same impulse, different duration | time (ms) | force (kN) | 0,20 | 10*sin(pi*x/4)*(x<4) ; hard impact (4 ms) | 2.5*sin(pi*x/16)*(x<16) ; padded impact (16 ms)"
+    },
+    {
+      "slide_number": 8,
+      "title": "Conservation of Linear Momentum",
+      "bullets": [
+        "If external impulses are zero, total momentum is conserved",
+        "Applies to explosions, recoil and coupling",
+        "Internal forces cancel in pairs",
+        "Energy may not be conserved"
+      ],
+      "note": "Momentum is conserved in collisions even when energy is lost.",
+      "equations": [
+        "\\sum m_i\\mathbf{v}_{i1}=\\sum m_i\\mathbf{v}_{i2}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Impact and Coefficient of Restitution",
+      "bullets": [
+        "e = (v_B2 - v_A2) / (v_A1 - v_B1)",
+        "e = 1 perfectly elastic, e = 0 perfectly plastic",
+        "Central impact: velocities along the line of impact",
+        "Oblique impact: tangential components unchanged if smooth"
+      ],
+      "note": "Real materials have 0 < e < 1.",
+      "equations": [
+        "e=\\frac{v_{B2}-v_{A2}}{v_{A1}-v_{B1}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Energy Loss in Collisions",
+      "bullets": [
+        "Kinetic energy lost to heat, sound and deformation",
+        "Plastic impact of equal masses loses half the kinetic energy",
+        "Loss increases as e decreases",
+        "Important in crash and drop testing"
+      ],
+      "note": "Crumple zones absorb energy to protect occupants.",
+      "equations": [
+        "\\Delta T=\\frac{1}{2}\\frac{m_Am_B}{m_A+m_B}(1-e^2)(v_{A1}-v_{B1})^2"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Angular Momentum of a Particle",
+      "bullets": [
+        "H_O = r × m v",
+        "Sum M_O = dH_O / dt",
+        "Conserved when moment about O is zero",
+        "Explains spinning skater and orbit behavior"
+      ],
+      "note": "Angular momentum is the rotational analog of linear momentum.",
+      "equations": [
+        "\\mathbf{H}_O=\\mathbf{r}\\times m\\mathbf{v},\\qquad \\sum\\mathbf{M}_O=\\dot{\\mathbf{H}}_O"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Steady Flow and Variable Mass",
+      "bullets": [
+        "Steady stream: sum F = m_dot (v_out - v_in)",
+        "Rocket thrust from ejected mass",
+        "Conveyor belts adding material",
+        "Jet forces on vanes"
+      ],
+      "note": "The same principle gives forces on pipe bends in fluid mechanics.",
+      "equations": [
+        "\\sum\\mathbf{F}=\\dot m(\\mathbf{v}_{out}-\\mathbf{v}_{in})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Spring Launcher",
+      "bullets": [
+        "Spring k = 2000 N/m compressed 0.1 m launches 0.2 kg ball horizontally",
+        "Spring energy = 0.5 × 2000 × 0.01 = 10 J",
+        "v = sqrt(2 × 10 / 0.2) = 10 m/s",
+        "With 20% friction loss: v = sqrt(2 × 8 / 0.2) ≈ 8.94 m/s"
+      ],
+      "note": "Energy methods give speed without time integration.",
+      "equations": [
+        "\\frac{1}{2}ks^2=\\frac{1}{2}mv^2\\ \\Rightarrow\\ v=s\\sqrt{\\frac{k}{m}}=10\\ \\mathrm{m/s}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Choosing the Right Method",
+      "bullets": [
+        "Force-acceleration: need acceleration or forces at an instant",
+        "Work-energy: forces vary with position, need speed",
+        "Impulse-momentum: forces vary with time, need velocity",
+        "Combine methods for multi-phase problems"
+      ],
+      "note": "The right method often turns a hard problem into one line.",
+      "equations": [],
+      "figure": "chain | Need a(t) or forces? → ΣF = ma > Forces depend on position? → work-energy > Forces depend on time / impact? → impulse-momentum"
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "T1 + sum U = T2; T1 + V1 = T2 + V2 for conservative forces",
+        "Impulse changes momentum",
+        "Coefficient of restitution characterizes impact",
+        "Q: Why is momentum conserved in a plastic collision but energy is not?"
+      ],
+      "note": "Next: rigid-body kinematics.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Hibbeler, R.C. Engineering Mechanics: Dynamics, 14th Ed. Pearson, 2016.",
+    "Meriam, J.L., Kraige, L.G., Bolton, J.N. Engineering Mechanics: Dynamics, 9th Ed. Wiley, 2020.",
+    "Beer, F.P., Johnston, E.R., Cornwell, P.J. Vector Mechanics for Engineers: Dynamics, 12th Ed. McGraw-Hill, 2019.",
+    "Rao, S.S. Mechanical Vibrations, 6th Ed. Pearson, 2017."
+  ]
+}

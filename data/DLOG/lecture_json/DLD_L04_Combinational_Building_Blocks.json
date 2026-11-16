@@ -1,0 +1,222 @@
+{
+  "subject": "Digital Logic Design",
+  "lecture_number": 4,
+  "lecture_title": "Combinational Building Blocks",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Design half and full adders",
+        "Build ripple-carry and fast adders",
+        "Use multiplexers, decoders and encoders",
+        "Apply comparators and ALUs"
+      ],
+      "note": "Building blocks are reused in all digital systems.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Half Adder",
+      "bullets": [
+        "Adds two bits A and B",
+        "Sum S = A XOR B",
+        "Carry C = A AND B",
+        "No carry input"
+      ],
+      "note": "Half adders are the simplest arithmetic circuit.",
+      "equations": [
+        "S=A\\oplus B,\\qquad C=AB"
+      ],
+      "figure": "circuit | half_adder"
+    },
+    {
+      "slide_number": 3,
+      "title": "Full Adder",
+      "bullets": [
+        "Adds A, B and carry-in C_in",
+        "S = A XOR B XOR C_in",
+        "C_out = AB + C_in (A XOR B)",
+        "Built from two half adders and an OR gate"
+      ],
+      "note": "Full adders chain to form multi-bit adders.",
+      "equations": [
+        "S=A\\oplus B\\oplus C_{in},\\qquad C_{out}=AB+C_{in}(A\\oplus B)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Ripple-Carry Adder",
+      "bullets": [
+        "n full adders in series",
+        "Carry ripples from LSB to MSB",
+        "Delay grows linearly with n",
+        "Simple but slow for wide words"
+      ],
+      "note": "A 32-bit ripple adder has 32 carry delays.",
+      "equations": [],
+      "figure": "chain | FA bit 0 > carry > FA bit 1 > carry > FA bit 2 > carry > FA bit 3"
+    },
+    {
+      "slide_number": 5,
+      "title": "Carry-Lookahead Adder",
+      "bullets": [
+        "Generate G = AB, propagate P = A XOR B",
+        "C_(i+1) = G_i + P_i C_i computed in parallel",
+        "Delay grows logarithmically",
+        "Used in processors"
+      ],
+      "note": "Fast adders trade area for speed.",
+      "equations": [
+        "C_{i+1}=G_i+P_iC_i,\\qquad G_i=A_iB_i,\\qquad P_i=A_i\\oplus B_i"
+      ],
+      "figure": "plot | Adder delay vs word length | number of bits n | delay (gate delays) | 4,64 | 2*x ; ripple-carry | 4+2*log2(x)*2 ; carry-lookahead (approx.)"
+    },
+    {
+      "slide_number": 6,
+      "title": "Subtractor and Adder-Subtractor",
+      "bullets": [
+        "A − B = A + B' + 1 (two's complement)",
+        "XOR gates conditionally invert B",
+        "Mode bit feeds carry-in",
+        "One circuit for both operations"
+      ],
+      "note": "ALUs use this trick to share hardware.",
+      "equations": [
+        "A-B=A+\\overline{B}+1"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Multiplexers",
+      "bullets": [
+        "Select one of 2^n inputs using n select lines",
+        "4:1 MUX: Y = S1'S0'I0 + S1'S0 I1 + S1S0'I2 + S1S0 I3",
+        "Implement any function of n+1 variables",
+        "Data routing in processors"
+      ],
+      "note": "MUXes are building blocks of FPGA logic.",
+      "equations": [
+        "Y=\\overline{S_1}\\,\\overline{S_0}I_0+\\overline{S_1}S_0I_1+S_1\\overline{S_0}I_2+S_1S_0I_3"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Demultiplexers and Decoders",
+      "bullets": [
+        "Decoder: n inputs to 2^n outputs, one active",
+        "3-to-8 decoder (74HC138)",
+        "Address decoding for memory and peripherals",
+        "Demultiplexer routes one input to one of many outputs"
+      ],
+      "note": "Chip-select generation uses decoders.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Encoders and Priority Encoders",
+      "bullets": [
+        "Encoder: 2^n inputs to n-bit code",
+        "Priority encoder outputs highest active input",
+        "Valid output flag",
+        "Interrupt controllers use priority encoding"
+      ],
+      "note": "Priority encoders resolve simultaneous requests.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Magnitude Comparators",
+      "bullets": [
+        "Compare A and B: A > B, A = B, A < B",
+        "Equality: XNOR of each bit pair ANDed",
+        "Cascadable for wide words",
+        "Used in limit checks and sorting"
+      ],
+      "note": "Digital comparators implement threshold detection.",
+      "equations": [
+        "(A=B)=\\prod_i\\overline{A_i\\oplus B_i}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Arithmetic Logic Unit (ALU)",
+      "bullets": [
+        "Performs arithmetic and logic operations",
+        "Operation selected by control inputs",
+        "Flags: zero, carry, overflow, negative",
+        "Heart of every processor"
+      ],
+      "note": "Microcontroller status registers hold ALU flags.",
+      "equations": [],
+      "figure": "chain | Operands A, B > Function select > Adder / logic units > Output MUX > Result + flags (Z, C, V, N)"
+    },
+    {
+      "slide_number": 12,
+      "title": "Code Converters",
+      "bullets": [
+        "BCD to seven-segment",
+        "Binary to Gray and back",
+        "BCD to binary",
+        "Implemented with gates or ROM lookup"
+      ],
+      "note": "Lookup tables trade logic for memory.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: 4-bit Addition",
+      "bullets": [
+        "A = 0110 (6), B = 0111 (7)",
+        "Sum = 1101 (13) with carry-out 0",
+        "As signed 4-bit: 6 + 7 = −3 → overflow",
+        "Overflow flag V = C3 XOR C4 = 1"
+      ],
+      "note": "Unsigned result is correct; signed result overflowed.",
+      "equations": [
+        "0110+0111=1101,\\qquad V=C_3\\oplus C_4=1"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Address decoding for memory-mapped I/O",
+        "Multiplexed sensor inputs to a single ADC",
+        "Seven-segment and LED display drivers",
+        "Encoder signal processing in FPGAs"
+      ],
+      "note": "Analog multiplexers share one ADC among many sensors.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Full adder: S = A ⊕ B ⊕ C_in",
+        "Carry-lookahead reduces delay",
+        "MUX, decoder, encoder, comparator, ALU",
+        "Q: Why is a ripple-carry adder slow for 64 bits?"
+      ],
+      "note": "Next: sequential logic.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Mano, M.M., Ciletti, M.D. Digital Design: With an Introduction to the Verilog HDL, VHDL, and SystemVerilog, 6th Ed. Pearson, 2018.",
+    "Harris, S.L., Harris, D.M. Digital Design and Computer Architecture: RISC-V Edition. Morgan Kaufmann, 2022.",
+    "Wakerly, J.F. Digital Design: Principles and Practices, 5th Ed. Pearson, 2018."
+  ]
+}

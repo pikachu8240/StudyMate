@@ -1,0 +1,224 @@
+{
+  "subject": "Digital Logic Design",
+  "lecture_number": 1,
+  "lecture_title": "Number Systems and Codes",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Distinguish analog and digital signals",
+        "Convert between binary, octal, decimal and hexadecimal",
+        "Represent signed numbers in two's complement",
+        "Use common binary codes"
+      ],
+      "note": "Digital systems represent everything with bits.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Analog vs Digital",
+      "bullets": [
+        "Analog: continuous values",
+        "Digital: discrete levels, usually two (0 and 1)",
+        "Noise immunity through thresholds",
+        "ADCs and DACs bridge the two worlds"
+      ],
+      "note": "Digital signals tolerate noise below the threshold margins.",
+      "equations": [],
+      "figure": "plot | Analog signal and its 3-bit quantized version | time | value | 0,1 | 3.5+3.4*sin(2*pi*x) ; analog | floor(3.5+3.4*sin(2*pi*x)+0.5) ; 3-bit digital levels"
+    },
+    {
+      "slide_number": 3,
+      "title": "Positional Number Systems",
+      "bullets": [
+        "Value = sum of d_i × r^i",
+        "Binary (r = 2), octal (r = 8), decimal (r = 10), hexadecimal (r = 16)",
+        "Hex digits 0-9, A-F",
+        "MSB and LSB"
+      ],
+      "note": "Hexadecimal is a compact way to write binary.",
+      "equations": [
+        "N=\\sum_{i=-m}^{n-1}d_i\\,r^i"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Binary to Decimal Conversion",
+      "bullets": [
+        "Multiply each bit by its power of two",
+        "1011.01 = 8 + 2 + 1 + 0.25 = 11.25",
+        "n bits represent 0 to 2^n − 1",
+        "8 bits: 0-255"
+      ],
+      "note": "Memorize powers of two up to 2^16.",
+      "equations": [
+        "1011.01_2=2^3+2^1+2^0+2^{-2}=11.25_{10}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Decimal to Binary Conversion",
+      "bullets": [
+        "Integer part: repeated division by 2, read remainders upward",
+        "Fraction: repeated multiplication by 2, read integer parts",
+        "25 = 11001",
+        "0.625 = 0.101"
+      ],
+      "note": "Some decimal fractions have infinite binary expansions (0.1).",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Octal and Hexadecimal",
+      "bullets": [
+        "Group binary bits in threes (octal) or fours (hex)",
+        "1101 0110 = D6 (hex)",
+        "Hex used in memory addresses and registers",
+        "Prefix 0x in C programming"
+      ],
+      "note": "Register maps in datasheets are written in hex.",
+      "equations": [
+        "11010110_2=\\mathrm{D6}_{16}=214_{10}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Signed Number Representations",
+      "bullets": [
+        "Sign-magnitude",
+        "One's complement",
+        "Two's complement (standard)",
+        "n-bit two's complement range: −2^(n−1) to 2^(n−1) − 1"
+      ],
+      "note": "8-bit signed range is −128 to +127.",
+      "equations": [
+        "-2^{n-1}\\le N\\le2^{n-1}-1"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Two's Complement",
+      "bullets": [
+        "Negate: invert bits and add 1",
+        "−5 in 8 bits = 11111011",
+        "Single zero representation",
+        "Same adder works for signed and unsigned"
+      ],
+      "note": "Two's complement simplifies arithmetic hardware.",
+      "equations": [],
+      "figure": "chain | +5 = 00000101 > Invert bits: 11111010 > Add 1: 11111011 = −5"
+    },
+    {
+      "slide_number": 9,
+      "title": "Binary Arithmetic",
+      "bullets": [
+        "Addition with carry",
+        "Subtraction by adding two's complement",
+        "Overflow when result exceeds range",
+        "Overflow if carry into MSB ≠ carry out of MSB"
+      ],
+      "note": "Overflow detection matters in embedded arithmetic.",
+      "equations": [
+        "V=C_{n}\\oplus C_{n-1}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Binary Codes: BCD",
+      "bullets": [
+        "Binary-coded decimal: each decimal digit in 4 bits",
+        "59 = 0101 1001 in BCD",
+        "Used in displays and real-time clocks",
+        "Less efficient than pure binary"
+      ],
+      "note": "Seven-segment displays are often driven from BCD.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Gray Code",
+      "bullets": [
+        "Adjacent values differ by one bit",
+        "Avoids glitches in encoders",
+        "Binary to Gray: g_i = b_i XOR b_(i+1)",
+        "Used in absolute encoders and FIFO pointers"
+      ],
+      "note": "Gray code prevents misreads at position boundaries.",
+      "equations": [
+        "g_i=b_i\\oplus b_{i+1}"
+      ],
+      "figure": "plot | 3-bit Gray code: one bit changes per step | count value | bit level (offset) | 0,8 | where(floor(x)%8>=4,1,0)*0.8+3 ; g2 | where(((floor(x)+2)%8)>=4,1,0)*0.8+1.5 ; g1 | where(((floor(x)+1)%4)>=2,1,0)*0.8 ; g0"
+    },
+    {
+      "slide_number": 12,
+      "title": "ASCII and Unicode",
+      "bullets": [
+        "ASCII: 7-bit character codes ('A' = 0x41)",
+        "Extended to 8 bits in many systems",
+        "Unicode (UTF-8) supports all languages",
+        "Used in serial communication and displays"
+      ],
+      "note": "UART terminals send ASCII characters.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Error Detection: Parity",
+      "bullets": [
+        "Even or odd parity bit added to data",
+        "Detects single-bit errors",
+        "Cannot correct errors",
+        "CRC and Hamming codes for stronger protection"
+      ],
+      "note": "CAN and Ethernet use CRCs for error detection.",
+      "equations": [
+        "p=b_0\\oplus b_1\\oplus\\cdots\\oplus b_{n-1}\\quad(\\mathrm{even\\ parity})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Worked Example: Conversions",
+      "bullets": [
+        "200 decimal = 11001000 binary = C8 hex",
+        "−56 in 8-bit two's complement: 56 = 00111000 → 11001000",
+        "Same bit pattern means 200 unsigned or −56 signed",
+        "Interpretation depends on the data type"
+      ],
+      "note": "Always know whether a variable is signed in C.",
+      "equations": [
+        "11001000_2=200\\ (\\mathrm{unsigned})=-56\\ (\\mathrm{signed})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Positional systems: binary, octal, decimal, hex",
+        "Two's complement: invert and add one",
+        "Gray code, BCD, ASCII, parity",
+        "Q: Why do absolute encoders use Gray code?"
+      ],
+      "note": "Next: Boolean algebra and logic gates.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Mano, M.M., Ciletti, M.D. Digital Design: With an Introduction to the Verilog HDL, VHDL, and SystemVerilog, 6th Ed. Pearson, 2018.",
+    "Harris, S.L., Harris, D.M. Digital Design and Computer Architecture: RISC-V Edition. Morgan Kaufmann, 2022.",
+    "Wakerly, J.F. Digital Design: Principles and Practices, 5th Ed. Pearson, 2018."
+  ]
+}

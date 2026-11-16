@@ -1,0 +1,337 @@
+﻿passage_id,question
+L03S04,Link length a_i can be negative in some conventions. ( ) True ✔ ( ) False
+L07S10,Nav2 is the navigation framework in ROS 2. ( ) True ✔ ( ) False
+L01S09,A robot's reach is:
+L07S06,Cartesian straight-line motion may pass through singularities. ( ) True ✔ ( ) False
+L05S15,The Jacobian transpose maps end-effector forces to joint torques. ( ) True ✔ ( ) False
+L02S09,The inverse of a rotation matrix R is:
+L02S01,Homogeneous transforms can represent non-uniform scaling for rigid bodies. ( ) True ( ) False ✔
+L06S11,Direct-drive robots:
+L02S06,Z-Y-X (yaw-pitch-roll) angles are common in:
+L05S05,"For a 2R arm, J at θ2 = 0 has:"
+L04S01,Joint limits never need to be checked after computing IK solutions. ( ) True ( ) False ✔
+L03S02,Joint angle offsets do not affect forward kinematics. ( ) True ( ) False ✔
+L07S13,Safety laser scanners can define warning and protective fields. ( ) True ✔ ( ) False
+L02S04,The elementary rotation Rx(θ) leaves unchanged:
+L05S01,The Jacobian relates joint velocities to end-effector velocities. ( ) True ✔ ( ) False
+L01S07,A teach pendant is used to:
+L05S06,A boundary singularity occurs when:
+L06S06,"Adaptive robot control (e.g., Slotine-Li) estimates online:"
+L03S01,Forward kinematics computes end-effector pose from joint variables. ( ) True ✔ ( ) False
+L06S05,Inverse dynamics is used for feedforward torque computation. ( ) True ✔ ( ) False
+L02S04,A rotation of θ about z is represented by Rz(θ) =:
+L05S08,Resolved-rate motion control computes joint velocities as:
+L02S09,Composite transforms are computed by matrix multiplication. ( ) True ✔ ( ) False
+L06S07,Friction can be modeled as Coulomb plus viscous terms. ( ) True ✔ ( ) False
+L04S13,Learning-based IK (neural networks) is mainly attractive for:
+L03S11,"In the product of exponentials formula, M represents:"
+L05S11,Static force analysis ignores inertial effects. ( ) True ✔ ( ) False
+L02S07,The adjoint representation Ad_T is used to:
+L02S06,Quaternion interpolation can avoid gimbal lock. ( ) True ✔ ( ) False
+L06S11,Hybrid position/force control was introduced by:
+L07S11,Risk assessment for machinery follows:
+L03S09,The Universal Robots UR5 has how many revolute joints?
+L03S01,"In the DH convention, joint axes are aligned with the z axes of the frames. ( ) True ✔ ( ) False"
+L03S13,RViz in ROS is used to:
+L02S13,A twist in screw theory combines:
+L04S05,"For a two-link planar arm, if cos θ2 computed from the target exceeds 1 in magnitude:"
+L02S04,The inverse of a pure rotation about z by θ is a rotation about z by −θ. ( ) True ✔ ( ) False
+L04S12,A planar 3R arm reaching a planar position has redundancy. ( ) True ✔ ( ) False
+L03S13,"A URDF file describes robot links, joints and their properties for ROS. ( ) True ✔ ( ) False"
+L07S06,SLERP is used to interpolate:
+L03S04,"For a prismatic joint, the variable DH parameter is:"
+L05S15,The Jacobian of a manipulator is constant for all configurations. ( ) True ( ) False ✔
+L01S10,Harmonic drives are known for large backlash. ( ) True ( ) False ✔
+L06S08,Inertial coupling is absent in multi-link manipulators. ( ) True ( ) False ✔
+L05S03,The Jacobian depends on:
+L02S09,Matrix multiplication of homogeneous transforms is commutative. ( ) True ( ) False ✔
+L07S09,Odometry of a differential-drive robot computes:
+L01S03,Industrial robots never require maintenance. ( ) True ( ) False ✔
+L05S02,Cartesian stiffness K_x relates to joint stiffness K_q by:
+L05S14,Workspace boundaries are never singular. ( ) True ( ) False ✔
+L03S07,"For a revolute joint, the variable DH parameter is:"
+L04S11,Damped least squares improves IK robustness near singularities. ( ) True ✔ ( ) False
+L06S06,Robot dynamics parameters can be identified experimentally. ( ) True ✔ ( ) False
+L07S13,The robot cell safety fence prevents:
+L02S06,Euler angles are unique for every orientation. ( ) True ( ) False ✔
+L05S10,Impedance control regulates the dynamic relationship between motion and contact force. ( ) True ✔ ( ) False
+L02S13,Chasles' theorem states any rigid motion can be represented as:
+L05S13,Cartesian impedance control computes joint torques as:
+L06S05,Newton's second law for rotation is:
+L05S03,The linear velocity column of the Jacobian for a prismatic joint i is:
+L01S08,Collaborative robots are designed to work alongside humans under specific safety conditions. ( ) True ✔ ( ) False
+L04S11,Damped least squares IK is mainly used to:
+L04S01,Analytical IK solutions are available for every possible robot geometry. ( ) True ( ) False ✔
+L06S05,Forward dynamics computes:
+L04S01,IK solutions should be checked for collisions as well as joint limits. ( ) True ✔ ( ) False
+L05S11,Static force relation τ = Jᵀ F is derived from:
+L03S06,"When consecutive z axes are parallel, the DH frame origin choice is:"
+L06S05,The recursive Newton-Euler algorithm has computational complexity:
+L01S06,A gantry robot has a cylindrical workspace. ( ) True ( ) False ✔
+L01S09,Robot repeatability is:
+L02S07,The skew-symmetric matrix [ω]× satisfies [ω]×v = :
+L06S01,High-gain PD control can compensate unknown dynamics completely without limits. ( ) True ( ) False ✔
+L01S05,Redundant manipulators have:
+L07S07,The circular interpolation command in robot languages is:
+L03S11,The PoE formula requires no knowledge of the home configuration M. ( ) True ( ) False ✔
+L07S04,A point-to-point (PTP) motion in industrial robots means:
+L05S06,"At a singularity, the robot loses the ability to move in some Cartesian directions. ( ) True ✔ ( ) False"
+L03S08,The FK of a prismatic joint changes position but not orientation along its axis. ( ) True ✔ ( ) False
+L04S01,Analytical IK solutions are faster to compute than iterative numerical solutions. ( ) True ✔ ( ) False
+L06S13,Robot dynamic equations are linear in the joint angles. ( ) True ( ) False ✔
+L04S01,"For a two-link planar arm, the two IK solutions are called:"
+L04S04,Multiple IK solutions for a 6-axis arm differ in:
+L01S06,A cylindrical robot has joint configuration:
+L07S09,A differential-drive robot is nonholonomic. ( ) True ✔ ( ) False
+L05S11,Gravity load on a manipulator at the tool can be converted to joint torques using:
+L07S09,Mecanum wheels enable:
+L01S07,Electric servo motors in robots usually require reducers to match load speed and torque. ( ) True ✔ ( ) False
+L01S07,Parallel robots generally have larger workspaces than serial robots of similar size. ( ) True ( ) False ✔
+L05S05,"Near a singularity, required joint velocities for a given Cartesian speed:"
+L02S09,In homogeneous coordinates a 3D point is written as:
+L04S03,A target on the outer workspace boundary of a 2R arm has:
+L07S08,RRT (Rapidly-exploring Random Tree) is suited for:
+L07S02,Trajectory planning must respect joint velocity and acceleration limits. ( ) True ✔ ( ) False
+L04S14,IK for a target outside the workspace has:
+L02S09,Angular velocity relates to rotation matrix derivative by:
+L01S07,Quadruped robots such as Spot are examples of:
+L06S08,Independent joint PID control works well when:
+L05S05,A 2R planar arm is singular when θ2 = 0 or 180°. ( ) True ✔ ( ) False
+L06S13,Dynamic parameter identification uses excitation trajectories and measured torques. ( ) True ✔ ( ) False
+L02S03,"A rotation matrix is orthogonal, so its inverse equals its transpose. ( ) True ✔ ( ) False"
+L03S13,A common software library for robot kinematics in ROS is:
+L01S10,Which reducer gives high reduction ratio with near-zero backlash and is common in robot joints?
+L05S06,A wrist singularity in a 6-axis arm occurs when:
+L07S01,Synchronized PTP motion means:
+L06S02,Coriolis and centrifugal terms are:
+L07S02,Time-optimal trajectory planning aims to:
+L06S08,Gravity torques on robot joints are independent of the configuration. ( ) True ( ) False ✔
+L05S06,A 6-axis F/T sensor at the wrist measures:
+L07S10,AMCL in ROS performs:
+L05S06,"Singularities can be inside the workspace, not only at its boundary. ( ) True ✔ ( ) False"
+L03S12,Changing the TCP definition changes the robot's joint kinematics (DH table). ( ) True ( ) False ✔
+L02S11,Right-hand rule determines:
+L04S05,"For a 2R planar arm, a target farther than l1 + l2 from the base is unreachable. ( ) True ✔ ( ) False"
+L07S12,ISO/TS 15066 defines four collaborative operation modes including power and force limiting. ( ) True ✔ ( ) False
+L07S07,An enabling device on a teach pendant typically has:
+L02S10,The ROS library that tracks time-stamped transforms between frames is:
+L04S04,"Shoulder left/right, elbow up/down and wrist flip/no-flip correspond to:"
+L01S04,An exoskeleton robot is:
+L02S03,The columns of a rotation matrix are unit vectors that are mutually orthogonal. ( ) True ✔ ( ) False
+L04S03,The position IK of a 3-DOF Cartesian (PPP) robot is:
+L06S07,Coulomb friction:
+L01S04,A gripper is part of the robot's base. ( ) True ( ) False ✔
+L06S04,"For a single pendulum link of mass m at distance l from the joint, gravity torque is:"
+L02S07,Rodrigues' formula computes:
+L04S05,"For a 2R arm with l1 = l2, the origin (0, 0) can be reached with:"
+L03S08,Joint offsets in robot controllers are used to:
+L04S04,The pseudoinverse provides the least-norm joint velocity solution. ( ) True ✔ ( ) False
+L07S13,Speed and separation monitoring in cobots:
+L03S04,Link twist α is the angle between consecutive z axes about the common normal. ( ) True ✔ ( ) False
+L04S12,Redundancy resolution can optimize secondary objectives such as:
+L05S06,Wrist singularities occur when two wrist axes become collinear. ( ) True ✔ ( ) False
+L07S01,Via points in a trajectory are:
+L04S13,Gradient-based IK may get stuck in:
+L01S06,A Cartesian (gantry) robot has joint configuration:
+L01S07,Hexapod (Stewart) platforms have:
+L06S10,Computed-torque control cancels nonlinear dynamics using a model. ( ) True ✔ ( ) False
+L06S13,Payload identification on a robot mainly estimates:
+L05S09,The geometric Jacobian of a 6-DOF arm is a 6×6 matrix. ( ) True ✔ ( ) False
+L05S15,The Jacobian maps:
+L03S11,The product of exponentials method requires DH frames at every link. ( ) True ( ) False ✔
+L07S11,Risk assessment is required by ISO 10218 for robot systems. ( ) True ✔ ( ) False
+L01S05,How many DOF are needed to position and orient a rigid body arbitrarily in 3D space?
+L03S06,DH parameters are unique for every robot without any choices. ( ) True ( ) False ✔
+L06S01,Series elastic actuators (SEA) include:
+L02S08,A unit quaternion has norm:
+L05S08,Redundant robots have Jacobians with more columns than rows. ( ) True ✔ ( ) False
+L07S08,OMPL is:
+L03S13,A good first check of an FK implementation is:
+L01S01,Soft grippers are well suited for:
+L05S08,The determinant of J is defined for any non-square Jacobian. ( ) True ( ) False ✔
+L04S09,Newton-Raphson IK typically finds:
+L07S01,Mobile robots can only navigate on pre-installed magnetic tape. ( ) True ( ) False ✔
+L07S09,Wheel odometry error grows over time mainly due to:
+L07S01,An occupancy grid map represents:
+L03S14,Kinematic calibration can improve a robot's absolute accuracy. ( ) True ✔ ( ) False
+L02S09,The determinant of a rotation matrix is −1. ( ) True ( ) False ✔
+L02S09,A 3×3 rotation matrix has nine independent parameters. ( ) True ( ) False ✔
+L07S11,Collaborative robots never require a risk assessment. ( ) True ( ) False ✔
+L01S02,ISO 8373 defines:
+L01S13,Historically the largest user of industrial robots has been:
+L06S09,Energy-based control uses Lyapunov functions to prove stability. ( ) True ✔ ( ) False
+L06S01,Joint-space control computes torques based on:
+L05S02,"For a prismatic joint, the angular-velocity column of the Jacobian is:"
+L06S11,Hybrid position/force control controls force in some directions and position in others. ( ) True ✔ ( ) False
+L01S06,A SCARA robot is well suited for fast planar pick-and-place and assembly. ( ) True ✔ ( ) False
+L05S14,"At a singular configuration, the Jacobian:"
+L06S07,Motor inertia reflected to the joint through a gear ratio N is:
+L03S08,"For a planar 2R arm, the end-effector orientation φ equals:"
+L05S06,Singularities are only a problem for robots with prismatic joints. ( ) True ( ) False ✔
+L02S07,The trace of a rotation matrix relates to the rotation angle by:
+L05S10,Joint torques required to apply an end-effector force are τ = Jᵀ F. ( ) True ✔ ( ) False
+L01S05,Grubler's formula is used to compute:
+L01S04,The wrist of an industrial arm mainly determines:
+L05S07,Yoshikawa's manipulability measure is:
+L06S04,The kinetic energy of a manipulator is:
+L06S04,Joint flexibility in harmonic drives may cause:
+L01S04,An articulated robot with an offset wrist (like UR arms) has:
+L03S02,Forward kinematics of a serial manipulator has:
+L05S10,The relation between end-effector wrench F and joint torques is:
+L01S12,Robot vision can be used for part localization and inspection. ( ) True ✔ ( ) False
+L04S08,Geometric IK solutions are derived using:
+L04S10,The Jacobian-transpose IK method is a form of:
+L06S09,PD control with gravity compensation is asymptotically stable for setpoint regulation. ( ) True ✔ ( ) False
+L01S05,A tool changer allows:
+L03S10,A 6R industrial robot can be described with a DH table of 6 rows. ( ) True ✔ ( ) False
+L04S04,Choosing the IK solution closest to the current configuration helps to:
+L05S13,Visual servoing uses image features to:
+L05S10,Joint-torque sensing allows estimation of external forces via:
+L06S09,Gravity torque is zero when a link hangs vertically downward. ( ) True ✔ ( ) False
+L06S10,Computed-torque control results in closed-loop error dynamics:
+L01S08,Robot workspace depends on link lengths and joint limits. ( ) True ✔ ( ) False
+L04S07,Pieper's method applies to robots with three consecutive intersecting axes. ( ) True ✔ ( ) False
+L07S12,Which standard defines collaborative robot operation modes and body-region contact limits?
+L04S13,IK for a SCARA robot is relatively simple. ( ) True ✔ ( ) False
+L02S09,A wrench combines:
+L03S11,The number of DH frames for an n-joint manipulator (excluding base) is:
+L07S05,"A trapezoidal velocity profile has acceleration, constant-velocity and deceleration phases. ( ) True ✔ ( ) False"
+L07S03,A cubic polynomial joint trajectory can satisfy which boundary conditions?
+L03S05,"In standard DH, the parameter d_i is measured along:"
+L03S15,How many DH parameters describe each link?
+L03S02,Forward kinematics can be computed symbolically or numerically. ( ) True ✔ ( ) False
+L04S13,Joint limits in IK:
+L05S03,The Jacobian time-derivative J̇ appears in:
+L05S09,"For a revolute joint, the angular-velocity column of the geometric Jacobian is:"
+L06S10,Robot dynamics are linear in:
+L02S03,A point p_B expressed in frame A is:
+L01S13,The automotive industry has historically been a major user of industrial robots. ( ) True ✔ ( ) False
+L02S01,"Euler angle Z-Y-Z sequences are used, for example, in:"
+L02S08,Quaternions q and −q represent:
+L01S12,Light curtains and laser scanners in a robot cell are:
+L03S15,The DH convention uses six parameters per link. ( ) True ( ) False ✔
+L01S09,Repeatability and accuracy of a robot are the same thing. ( ) True ( ) False ✔
+L02S06,Unit quaternions use four parameters to represent orientation without gimbal lock. ( ) True ✔ ( ) False
+L05S12,A robot pushing on a wall with its arm stretched (singular) can:
+L03S07,The last column of 0_T_n (first three entries) gives:
+L01S11,Vacuum grippers are best suited for:
+L01S06,A SCARA robot has joint configuration:
+L01S10,Harmonic drives have a characteristic component called:
+L02S12,Translating a free vector with a homogeneous transform changes its components. ( ) True ( ) False ✔
+L04S07,Euler-angle extraction from the wrist rotation matrix in Pieper's method gives:
+L07S02,A minimum-time trajectory with velocity and acceleration limits produces:
+L02S01,The number of independent parameters needed to represent 3D orientation is:
+L02S05,The order of applying a rotation and a translation never matters. ( ) True ( ) False ✔
+L01S03,Collaborative robots typically have lower payloads than heavy industrial robots. ( ) True ✔ ( ) False
+L07S09,"For a differential-drive robot with wheel radius r and wheel separation b, angular velocity is:"
+L04S04,A general 6R manipulator can have up to how many IK solutions?
+L04S01,Inverse kinematics for mobile manipulators must coordinate:
+L06S10,Robust control in robotics handles:
+L04S01,Orientation error in numerical IK is often computed using:
+L01S11,A gripper with two fingers moving symmetrically toward the center is called:
+L07S12,Power and force limiting relies on:
+L04S10,The Jacobian-transpose method can be used for iterative IK. ( ) True ✔ ( ) False
+L04S04,"Inverse kinematics may have no solution, one solution or multiple solutions. ( ) True ✔ ( ) False"
+L03S11,"The robot's ""home"" configuration typically refers to:"
+L04S03,"If |cos θ2| = 1 for a 2R target, then:"
+L02S12,Free vectors use homogeneous coordinate w = 0. ( ) True ✔ ( ) False
+L05S12,Force control requires no sensors. ( ) True ( ) False ✔
+L04S01,Orientation targets increase the dimension of the IK problem. ( ) True ✔ ( ) False
+L03S13,FK computations are needed for collision checking. ( ) True ✔ ( ) False
+L06S03,The Lagrangian approach automatically includes constraint forces. ( ) True ( ) False ✔
+L01S02,"The word ""robot"" originates from:"
+L02S09,A homogeneous transformation matrix in 3D is of size:
+L01S05,Humanoid robots have exactly one degree of freedom. ( ) True ( ) False ✔
+L01S04,The end-effector of a robot is:
+L01S09,Absolute encoders retain position information after power loss. ( ) True ✔ ( ) False
+L06S05,The recursive Newton-Euler algorithm computes inverse dynamics efficiently in O(n). ( ) True ✔ ( ) False
+L07S02,A* path planning uses:
+L07S04,Higher jerk improves positioning accuracy and reduces vibration. ( ) True ( ) False ✔
+L07S10,The ROS 2 integrated navigation stack is called:
+L07S10,Localization of mobile robots with lidar commonly uses:
+L07S09,Mecanum wheels allow omnidirectional motion. ( ) True ✔ ( ) False
+L06S12,Torque-controlled arms such as KUKA LBR iiwa support:
+L03S15,"For a planar two-link arm, the x coordinate of the end-effector is:"
+L05S12,The manipulability ellipsoid axes are given by:
+L07S10,"Mobile robot navigation needs localization, mapping and planning. ( ) True ✔ ( ) False"
+L01S13,Underwater robots are classified as ROVs (tethered) or AUVs (autonomous). ( ) True ✔ ( ) False
+L07S11,Reduced speed for manual (T1) mode in industrial robots is limited to:
+L06S05,Coriolis forces depend only on joint accelerations. ( ) True ( ) False ✔
+L01S10,The controller cabinet contains servo drives and the motion control computer. ( ) True ✔ ( ) False
+L06S14,Simulators like Gazebo or MuJoCo compute:
+L01S07,Robots used for space exploration face challenges such as:
+L05S13,Operational space control was formulated by:
+L06S09,Gravity compensation adds:
+L03S12,The end-effector frame is commonly called the tool frame. ( ) True ✔ ( ) False
+L01S03,Unimate was the first industrial robot installed on a production line. ( ) True ✔ ( ) False
+L05S08,Resolved-rate control uses the inverse Jacobian to convert Cartesian velocity into joint velocity. ( ) True ✔ ( ) False
+L05S14,SVD of J reveals singular directions as:
+L05S08,Joint velocity limits restrict achievable Cartesian speed. ( ) True ✔ ( ) False
+L02S09,The identity matrix represents no rotation. ( ) True ✔ ( ) False
+L07S07,Lead-through (hand-guiding) programming is typical for:
+L06S05,Inverse dynamics computes joint accelerations from applied torques. ( ) True ( ) False ✔
+L05S07,Manipulability is maximum at singular configurations. ( ) True ( ) False ✔
+L04S12,Null-space motion of a redundant arm:
+L02S07,The angle of rotation from a rotation matrix R is θ = :
+L07S09,A differential-drive robot cannot instantaneously move sideways because of:
+L04S01,Numerical IK methods always find all possible solutions. ( ) True ( ) False ✔
+L02S09,Quaternion multiplication composes:
+L06S12,Torque sensors in joints enable:
+L06S15,Feedforward torque in robot control is computed from:
+L02S06,Euler angle representations suffer from:
+L04S07,"In Pieper's method, the wrist center is computed by moving from the tool point:"
+L04S09,Numerical IK always converges in one iteration. ( ) True ( ) False ✔
+L06S11,Feedback linearization requires:
+L05S08,"Admittance control is suitable for stiff, position-controlled robots. ( ) True ✔ ( ) False"
+L02S02,"Rz(90°) applied to the vector [1, 0, 0] gives:"
+L01S04,Robot density is commonly reported as:
+L03S09,A spherical wrist is useful because it:
+L03S04,The joint offset d for a revolute joint is:
+L02S03,The determinant of a proper rotation matrix is:
+L07S11,ISO 10218-2 addresses:
+L05S13,Admittance control:
+L01S03,"The first industrial robot, installed at General Motors in 1961, was:"
+L03S12,The overall FK transform 0_T_n is obtained by:
+L07S09,The forward kinematics of a differential-drive robot gives v = r(ωR + ωL)/2. ( ) True ✔ ( ) False
+L03S12,The tool center point (TCP) is defined relative to the robot flange. ( ) True ✔ ( ) False
+L03S04,The link length a_i is measured along:
+L06S01,The gravity vector g(q) in manipulator dynamics depends on:
+L03S03,The workspace of a planar 2R arm with l1 > l2 is:
+L05S05,"For a planar two-link arm, det(J) = l1 l2 sin θ2. The arm is singular when:"
+L07S12,Emergency stop buttons on robots may be omitted when the robot is fenced. ( ) True ( ) False ✔
+L02S05,Matrix multiplication of rotations is generally:
+L06S06,The matrix M' − 2C is:
+L03S04,"When two consecutive z axes intersect, the link length a is:"
+L04S01,Inverse kinematics computes:
+L04S01,Inverse kinematics of a Stewart platform is:
+L04S13,TRAC-IK was developed mainly to:
+L03S06,"In standard DH, the z_i axis is placed along:"
+L03S12,The TCP (tool center point) transform:
+L06S14,Which physics engine became open-source and is widely used in robot learning?
+L03S02,"For an n-DOF serial robot, forward kinematics involves:"
+L07S03,Cubic trajectories guarantee zero acceleration at both ends. ( ) True ( ) False ✔
+L07S15,A quintic polynomial trajectory can specify:
+L01S08,Robot operating cost analysis often uses:
+L06S03,"In Lagrangian dynamics, L is defined as:"
+L05S14,A high condition number of J indicates good dexterity. ( ) True ( ) False ✔
+L03S15,A 7-DOF arm such as the Franka Emika Panda is:
+L01S01,"The term ""robotics"" was coined by:"
+L03S13,Checking FK at the zero configuration is a useful validation step. ( ) True ✔ ( ) False
+L02S05,Successive rotations about the current (moving) axes are composed by:
+L02S03,A unit quaternion for a rotation by θ about unit axis k is:
+L06S06,The Pinocchio and RBDL libraries are used for:
+L03S02,Forward kinematics of a serial manipulator usually has multiple solutions. ( ) True ( ) False ✔
+L02S05,Rotations about fixed axes are composed by pre-multiplication. ( ) True ✔ ( ) False
+L06S02,"In M(q)q'' + C(q,q')q' + g(q) = τ, the matrix M(q) is:"
+L04S09,Choosing a good initial guess improves numerical IK convergence. ( ) True ✔ ( ) False
+L04S01,Closed-form IK exists for most 6-DOF industrial robots because:
+L07S03,A cubic polynomial trajectory can match start and end positions and velocities. ( ) True ✔ ( ) False
+L02S09,A rotation matrix's rows are also orthonormal. ( ) True ✔ ( ) False
+L07S10,The Dynamic Window Approach is used for:
+L04S08,IKFast generates analytical IK solvers automatically. ( ) True ✔ ( ) False
+L03S13,Visualization tools display FK results as robot models. ( ) True ✔ ( ) False
+L04S10,The pseudoinverse J⁺ for redundant robots gives:
+L02S12,A rotation matrix maps vectors without changing their length. ( ) True ✔ ( ) False
+L04S04,Choosing the IK solution farthest from the current configuration minimizes joint motion. ( ) True ( ) False ✔
+L04S03,A redundant robot has fewer degrees of freedom than the task requires. ( ) True ( ) False ✔
+L02S01,SLERP gives smooth constant-speed interpolation between two orientations. ( ) True ✔ ( ) False

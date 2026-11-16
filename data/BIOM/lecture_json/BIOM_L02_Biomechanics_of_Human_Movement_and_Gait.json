@@ -1,0 +1,214 @@
+{
+  "subject": "Biomechatronics",
+  "lecture_number": 2,
+  "lecture_title": "Biomechanics of Human Movement and Gait",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Describe anatomical planes and joint motions",
+        "Apply rigid-body kinematics and kinetics to human segments",
+        "Explain inverse dynamics for joint moments",
+        "Analyze the human gait cycle"
+      ],
+      "note": "Biomechanics provides the target behavior that devices must reproduce or support.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Anatomical Reference System",
+      "bullets": [
+        "Planes: sagittal (left-right division), frontal/coronal (front-back), transverse (top-bottom)",
+        "Motions: flexion/extension, abduction/adduction, internal/external rotation",
+        "Anatomical position as zero reference",
+        "Joint angles defined between adjacent segments"
+      ],
+      "note": "Most gait analysis focuses on sagittal plane motion where joint angles are largest.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Link-Segment Model",
+      "bullets": [
+        "Body represented as rigid segments connected by joints",
+        "Each segment has mass, center of mass location and moment of inertia",
+        "Anthropometric tables give segment parameters as fractions of body mass and height",
+        "Winter's tables are a standard source"
+      ],
+      "note": "For example, thigh mass is about 10% of total body mass in common anthropometric tables.",
+      "equations": [
+        "\\sum F=m\\,a_{cm},\\qquad \\sum M_{cm}=I_{cm}\\,\\alpha"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Motion Capture",
+      "bullets": [
+        "Optical marker-based systems track reflective markers at 100+ Hz",
+        "Markerless video-based systems use deep learning pose estimation",
+        "IMU-based systems for outdoor and wearable use",
+        "Joint angles computed from segment orientations"
+      ],
+      "note": "Soft tissue artifact limits the accuracy of skin-mounted markers.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Force Plates and Ground Reaction Force",
+      "bullets": [
+        "Measure 3D ground reaction force (GRF) and center of pressure",
+        "Vertical GRF in walking shows two peaks above body weight (about 1.1-1.2 BW)",
+        "Running vertical GRF peaks around 2-3 times body weight",
+        "Used as boundary condition for inverse dynamics"
+      ],
+      "note": "The double-hump vertical force pattern is characteristic of normal walking.",
+      "equations": [],
+      "figure": "plot | Vertical ground reaction force in walking | % stance | Fz / body weight | 0,100 | 1.15*exp(-(x-25)**2/200)+1.1*exp(-(x-75)**2/200)+0.75*exp(-(x-50)**2/600)-0.05 ; walking"
+    },
+    {
+      "slide_number": 6,
+      "title": "Inverse Dynamics",
+      "bullets": [
+        "Compute net joint forces and moments from measured kinematics and external forces",
+        "Proceed segment by segment from the foot upward",
+        "Newton-Euler equations: sum F = m a, sum M = I alpha",
+        "Results are net moments; individual muscle forces remain unknown"
+      ],
+      "note": "Net joint moments combine contributions of all muscles and passive structures crossing the joint.",
+      "equations": [
+        "M_j=I\\alpha-\\sum(\\mathbf{r}\\times\\mathbf{F})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Joint Power",
+      "bullets": [
+        "Joint power = joint moment * joint angular velocity",
+        "Positive power: concentric muscle work generating energy",
+        "Negative power: eccentric work absorbing energy",
+        "Ankle push-off provides a large burst of positive power in walking"
+      ],
+      "note": "Powered ankle prostheses aim to replicate this push-off power.",
+      "equations": [
+        "P_j=M_j\\,\\omega_j"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "The Gait Cycle",
+      "bullets": [
+        "Defined from one heel strike to the next of the same foot",
+        "Stance phase about 60% and swing phase about 40% at normal speed",
+        "Double support periods when both feet are on the ground",
+        "Cadence of roughly 100-120 steps per minute in adult walking"
+      ],
+      "note": "Running eliminates double support and adds a flight phase.",
+      "equations": [],
+      "figure": "chain | Heel strike > Loading response > Mid-stance > Terminal stance > Pre-swing > Swing"
+    },
+    {
+      "slide_number": 9,
+      "title": "Stance Phase Events",
+      "bullets": [
+        "Initial contact (heel strike)",
+        "Loading response and mid-stance",
+        "Terminal stance with heel rise",
+        "Pre-swing ending with toe-off"
+      ],
+      "note": "These events are used to segment gait data and to trigger device control states.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Joint Kinematics in Gait",
+      "bullets": [
+        "Hip: flexion at contact, extension through stance, flexion in swing",
+        "Knee: small flexion in loading, larger flexion of about 60 degrees in swing",
+        "Ankle: plantarflexion at loading, dorsiflexion in mid-stance, strong plantarflexion at push-off",
+        "Patterns are consistent across healthy adults"
+      ],
+      "note": "Deviations from normal patterns help clinicians diagnose gait pathologies.",
+      "equations": [],
+      "figure": "plot | Typical knee flexion angle over the gait cycle | % gait cycle | knee flexion (deg) | 0,100 | 5+13*exp(-(x-15)**2/80)+55*exp(-(x-72)**2/150) ; knee"
+    },
+    {
+      "slide_number": 11,
+      "title": "Energetics of Walking",
+      "bullets": [
+        "Inverted pendulum model in stance exchanges kinetic and potential energy",
+        "Step-to-step transitions require positive work",
+        "Metabolic cost of transport is minimized near preferred walking speed",
+        "Muscle efficiency for positive work is roughly 25%"
+      ],
+      "note": "The inverted pendulum explains why walking is efficient at moderate speeds.",
+      "equations": [
+        "COT=\\frac{P}{m\\,g\\,v}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Balance and Posture",
+      "bullets": [
+        "Center of mass must stay over the base of support in static balance",
+        "Dynamic balance uses stepping and hip/ankle strategies",
+        "Zero moment point concept used in bipedal robot control",
+        "Older adults show reduced balance margins, increasing fall risk"
+      ],
+      "note": "Balance is a key challenge for lower-limb exoskeletons used without crutches.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Musculoskeletal Simulation",
+      "bullets": [
+        "Models with muscles as actuators (e.g., OpenSim)",
+        "Static optimization estimates muscle forces",
+        "Forward simulation predicts effects of assistive devices",
+        "Enables virtual prototyping of exoskeletons"
+      ],
+      "note": "OpenSim is open-source software developed at Stanford for musculoskeletal modeling.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Pathological Gait Examples",
+      "bullets": [
+        "Hemiparetic gait after stroke with reduced push-off",
+        "Crouch gait in cerebral palsy",
+        "Amputee gait asymmetry and compensation",
+        "Devices target specific deficits"
+      ],
+      "note": "Matching the device to a specific deficit is more effective than generic assistance.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Link-segment models and inverse dynamics yield joint moments and powers",
+        "The gait cycle has characteristic phases and joint patterns",
+        "Q1: Compute ankle joint power given moment and angular velocity",
+        "Q2: Describe the events of the stance phase"
+      ],
+      "note": "Next lecture studies muscles and the actuators designed to emulate them.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Popovic, M.B. (Ed.) Biomechatronics, 2nd Ed. Academic Press (Elsevier), 2024."
+  ]
+}

@@ -3,670 +3,812 @@ L01S01,SENA,1,Measurement Fundamentals And Sensor Characteristics,1,"SENSORS AND
 Measurement Fundamentals and Sensor
 Characteristics
 Lecture Overview and Objectives
-• Define sensors, transducers and measurement systems
-• Describe static characteristics: accuracy, precision, resolution, linearity
-• Describe dynamic characteristics: time constant, bandwidth
-• Analyze measurement errors and uncertainty
-Note: Understanding sensor specifications is essential for selecting the right device.",lec1,topic_map
+Define sensors, transducers and measurement systems
+Describe static characteristics: accuracy, precision, resolution, linearity
+Describe dynamic characteristics: time constant, bandwidth
+Analyze measurement errors and uncertainty
+Note:
+Understanding sensor specifications is essential for selecting the right device.",lec1,topic_map
 L01S02,SENA,1,Measurement Fundamentals And Sensor Characteristics,2,"Sensors and Transducers Transducer: converts energy from one form to another Sensor: transducer that produces a signal related to a measured quantity Actuator: transducer that converts a signal into physical action Measurement system: sensor, signal conditioning, display or recording Note: Some authors use sensor and transducer interchangeably.","Sensors and Transducers
-• Transducer: converts energy from one form to another
-• Sensor: transducer that produces a signal related to a measured quantity
-• Actuator: transducer that converts a signal into physical action
-• Measurement system: sensor, signal conditioning, display or recording
-Note: Some authors use sensor and transducer interchangeably.",lec1,topic_map
+Transducer: converts energy from one form to
+another
+Sensor: transducer that produces a signal related to
+a measured quantity
+Actuator: transducer that converts a signal into
+physical action
+Measurement system: sensor, signal conditioning,
+display or recording
+Note:
+Some authors use sensor and transducer interchangeably.",lec1,topic_map
 L01S03,SENA,1,Measurement Fundamentals And Sensor Characteristics,3,"Classification of Sensors By me a sur and: position, force, temperature, flow, light, etc. Active (self-generating, e.g., thermocouple) vs passive (need excitation, e.g., strain gauge) Analog vs digital output Contact vs non-contact Note: Fra den uses the terms direct and complex sensors depending on the conversion steps.","Classification of Sensors
-• By me a sur and: position, force, temperature, flow, light, etc.
-• Active (self-generating, e.g., thermocouple) vs passive (need excitation, e.g., strain
-gauge)
-• Analog vs digital output
-• Contact vs non-contact
-Note: Fra den uses the terms direct and complex sensors depending on the conversion steps.",lec1,topic_map
+By me a sur and: position, force, temperature, flow, light, etc.
+Active (self-generating, e.g., thermocouple) vs passive (need excitation, e.g., strain gauge)
+Analog vs digital output
+Contact vs non-contact
+Note:
+Fra den uses the terms direct and complex sensors depending on the conversion steps.",lec1,topic_map
 L01S04,SENA,1,Measurement Fundamentals And Sensor Characteristics,4,"Range, Span and Full Scale Range: minimum to maximum measurable values Span: difference between maximum and minimum Full-scale output (FSO): output at maximum input Specifications often given as percentage of full scale Note: An error of 1% FS on a 0-100 bar sensor means +/- 1 bar anywhere in its range.","Range, Span and Full Scale
-• Range: minimum to maximum measurable values
-• Span: difference between maximum and minimum
-• Full-scale output (FSO): output at maximum input
-• Specifications often given as percentage of full scale
-Note: An error of 1% FS on a 0-100 bar sensor means +/- 1 bar anywhere in its range.",lec1,topic_map
+Range: minimum to maximum measurable values
+Span: difference between maximum and minimum
+Full-scale output (FSO): output at maximum input
+Specifications often given as percentage of full scale
+Note:
+An error of 1% FS on a 0-100 bar sensor means +/- 1 bar anywhere in its range.",lec1,topic_map
 L01S05,SENA,1,Measurement Fundamentals And Sensor Characteristics,5,Accuracy and Precision Accuracy: closeness of measurement to the true value Precision (repeatability): closeness of repeated measurements to each other A sensor can be precise but inaccurate (systematic bias) Calibration corrects systematic errors Note: Target diagrams illustrate the difference between accuracy and precision.,"Accuracy and Precision
-• Accuracy: closeness of measurement to the true value
-• Precision (repeatability): closeness of repeated measurements to each other
-• A sensor can be precise but inaccurate (systematic bias)
-• Calibration corrects systematic errors
-Note: Target diagrams illustrate the difference between accuracy and precision.",lec1,topic_map
+Accuracy: closeness of measurement to the true value
+Precision (repeatability): closeness of repeated measurements to each other
+A sensor can be precise but inaccurate (systematic bias)
+Calibration corrects systematic errors
+Note:
+Target diagrams illustrate the difference between accuracy and precision.",lec1,topic_map
 L01S06,SENA,1,Measurement Fundamentals And Sensor Characteristics,6,Resolution and Sensitivity Resolution: smallest detectable change in input Sensitivity: change of output per unit input (slope of calibration curve) Threshold: smallest input producing a detectable output from zero Digital resolution set by number of bits or counts Note: Higher sensitivity simplifies signal conditioning but may reduce range.,"Resolution and Sensitivity
-• Resolution: smallest detectable change in input
-• Sensitivity: change of output per unit input (slope of calibration curve)
-• Threshold: smallest input producing a detectable output from zero
-• Digital resolution set by number of bits or counts
-Note: Higher sensitivity simplifies signal conditioning but may reduce range.",lec1,topic_map
+Resolution: smallest detectable change in input
+Sensitivity: change of output per unit input (slope of calibration curve)
+Threshold: smallest input producing a detectable output from zero
+Digital resolution set by number of bits or counts
+Note:
+Higher sensitivity simplifies signal conditioning but may reduce range.",lec1,topic_map
 L01S07,SENA,1,Measurement Fundamentals And Sensor Characteristics,7,Linearity and Hysteresis Non linearity: maximum deviation from a straight reference line Reference lines: end-point or best-fit straight line Hysteresis: different output for increasing vs decreasing input Dead band: range of input with no output change Note: Magnetic and mechanical friction effects commonly cause hysteresis.,"Linearity and Hysteresis
-• Non linearity: maximum deviation from a straight reference line
-• Reference lines: end-point or best-fit straight line
-• Hysteresis: different output for increasing vs decreasing input
-• Dead band: range of input with no output change
-Note: Magnetic and mechanical friction effects commonly cause hysteresis.",lec1,topic_map
+Non linearity: maximum deviation from a straight
+reference line
+Reference lines: end-point or best-fit straight line
+Hysteresis: different output for increasing vs
+decreasing input
+Dead band: range of input with no output change
+Note:
+Magnetic and mechanical friction effects commonly cause hysteresis.",lec1,topic_map
 L01S08,SENA,1,Measurement Fundamentals And Sensor Characteristics,8,Other Static Characteristics Offset (zero error) and drift over time Temperature sensitivity of zero and span Cross-sensitivity to other quantities Long-term stability and saturation Note: Temperature compensation is a common requirement in industrial sensors.,"Other Static Characteristics
-• Offset (zero error) and drift over time
-• Temperature sensitivity of zero and span
-• Cross-sensitivity to other quantities
-• Long-term stability and saturation
-Note: Temperature compensation is a common requirement in industrial sensors.",lec1,topic_map
+Offset (zero error) and drift over time
+Temperature sensitivity of zero and span
+Cross-sensitivity to other quantities
+Long-term stability and saturation
+Note:
+Temperature compensation is a common requirement in industrial sensors.",lec1,topic_map
 L01S09,SENA,1,Measurement Fundamentals And Sensor Characteristics,9,"Dynamic Characteristics Zero-order sensors respond instantly (idealized, e.g., potenti o meter) First-order sensors: tau y' + y = K x (e.g., thermometer) Second-order sensors: mass-spring-damper behavior (e.g., acc el ero meter) Specifications: response time, rise time, bandwidth, natural frequency Note: An acc el ero meter's usable bandwidth is typically well below its resonance frequency.","Dynamic Characteristics
-• Zero-order sensors respond instantly (idealized, e.g., potenti o meter)
-• First-order sensors: tau y' + y = K x (e.g., thermometer)
-• Second-order sensors: mass-spring-damper behavior (e.g., acc el ero meter)
-• Specifications: response time, rise time, bandwidth, natural frequency
-Note: An acc el ero meter's usable bandwidth is typically well below its resonance frequency.",lec1,topic_map
+Zero-order sensors respond instantly (idealized, e.g., potenti o meter)
+First-order sensors: tau y' + y = K x (e.g., thermometer)
+Second-order sensors: mass-spring-damper behavior (e.g., acc el ero meter)
+Specifications: response time, rise time, bandwidth, natural frequency
+Note:
+An acc el ero meter's usable bandwidth is typically well below its resonance frequency.",lec1,topic_map
 L01S10,SENA,1,Measurement Fundamentals And Sensor Characteristics,10,First-Order Sensor Example Thermometer in fluid: tau = m c / (h A) Step response reaches 63.2% in one time constant Frequency response: magnitude falls at 20 dB/decade above 1/tau Faster response requires smaller thermal mass Note: Thin thermocouple junctions respond faster than sheathed probes.,"First-Order Sensor Example
-• Thermometer in fluid: tau = m c / (h A)
-• Step response reaches 63.2% in one time constant
-• Frequency response: magnitude falls at 20 dB/decade above 1/tau
-• Faster response requires smaller thermal mass
-Note: Thin thermocouple junctions respond faster than sheathed probes.",lec1,topic_map
+Thermometer in fluid: tau = m c / (h A)
+Step response reaches 63.2% in one time constant
+Frequency response: magnitude falls at 20
+dB/decade above 1/tau
+Faster response requires smaller thermal mass
+Note:
+Thin thermocouple junctions respond faster than sheathed probes.",lec1,topic_map
 L01S11,SENA,1,Measurement Fundamentals And Sensor Characteristics,11,"Errors in Measurement Systematic errors: consistent bias from calibration, loading, environment Random errors: statistical variations, noise Gross errors: human mistakes or faults Loading effect: sensor alters the measured quantity Note: A voltmeter with low input impedance loads the circuit it measures.","Errors in Measurement
-• Systematic errors: consistent bias from calibration, loading, environment
-• Random errors: statistical variations, noise
-• Gross errors: human mistakes or faults
-• Loading effect: sensor alters the measured quantity
-Note: A voltmeter with low input impedance loads the circuit it measures.",lec1,topic_map
+Systematic errors: consistent bias from calibration, loading, environment
+Random errors: statistical variations, noise
+Gross errors: human mistakes or faults
+Loading effect: sensor alters the measured quantity
+Note:
+A voltmeter with low input impedance loads the circuit it measures.",lec1,topic_map
 L01S12,SENA,1,Measurement Fundamentals And Sensor Characteristics,12,"Statistical Analysis Mean and standard deviation of repeated measurements Standard error of the mean: sigma / sqrt(n) Confidence intervals from normal or t distribution Outlier detection (e.g., Chau venet's criterion) Note: Averaging n readings reduces random error by the factor sqrt(n).","Statistical Analysis
-• Mean and standard deviation of repeated measurements
-• Standard error of the mean: sigma / sqrt(n)
-• Confidence intervals from normal or t distribution
-• Outlier detection (e.g., Chau venet's criterion)
-Note: Averaging n readings reduces random error by the factor sqrt(n).",lec1,topic_map
+Mean and standard deviation of repeated
+measurements
+Standard error of the mean: sigma / sqrt(n)
+Confidence intervals from normal or t distribution
+Outlier detection (e.g., Chau venet's criterion)
+Note:
+Averaging n readings reduces random error by the factor sqrt(n).",lec1,topic_map
 L01S13,SENA,1,Measurement Fundamentals And Sensor Characteristics,13,Measurement Uncertainty GUM (Guide to the Expression of Uncertainty in Measurement) framework Type A (statistical) and Type B (other information) evaluations Combined standard uncertainty by root-sum-square of contributions Expanded uncertainty U = k u_c (k = 2 gives about 95% coverage) Note: The GUM is published by the BIPM Joint Committee for Guides in Metrology.,"Measurement Uncertainty
-• GUM (Guide to the Expression of Uncertainty in Measurement) framework
-• Type A (statistical) and Type B (other information) evaluations
-• Combined standard uncertainty by root-sum-square of contributions
-• Expanded uncertainty U = k u_c (k = 2 gives about 95% coverage)
-Note: The GUM is published by the BIPM Joint Committee for Guides in Metrology.",lec1,topic_map
+GUM (Guide to the Expression of Uncertainty in Measurement) framework
+Type A (statistical) and Type B (other information) evaluations
+Combined standard uncertainty by root-sum-square of contributions
+Expanded uncertainty U = k u_c (k = 2 gives about 95% coverage)
+Note:
+The GUM is published by the BIPM Joint Committee for Guides in Metrology.",lec1,topic_map
 L01S14,SENA,1,Measurement Fundamentals And Sensor Characteristics,14,Calibration Compare sensor to reference standard of higher accuracy Static calibration curve: output vs known input Trace ability to national or international standards Periodic re calibration intervals Note: Trace ability provides an unbroken chain of comparisons to SI units.,"Calibration
-• Compare sensor to reference standard of higher accuracy
-• Static calibration curve: output vs known input
-• Trace ability to national or international standards
-• Periodic re calibration intervals
-Note: Trace ability provides an unbroken chain of comparisons to SI units.",lec1,topic_map
-L01S15,SENA,1,Measurement Fundamentals And Sensor Characteristics,15,"Summary and Review Questions Static and dynamic characteristics define sensor performance Systematic and random errors require different treatments Q1: Distinguish accuracy, precision and resolution with an example Q2: Compute response time of a first-order sensor to reach 95% Note: Next lecture covers position and motion sensors. References: [1] Fra den, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016. [2] Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019. [3] Al cia tore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. Mc Graw-Hill, 2019.","Summary and Review Questions
-• Static and dynamic characteristics define sensor performance
-• Systematic and random errors require different treatments
-• Q1: Distinguish accuracy, precision and resolution with an example
-• Q2: Compute response time of a first-order sensor to reach 95%
-Note: Next lecture covers position and motion sensors.
+Compare sensor to reference standard of higher accuracy
+Static calibration curve: output vs known input
+Trace ability to national or international standards
+Periodic re calibration intervals
+Note:
+Trace ability provides an unbroken chain of comparisons to SI units.",lec1,topic_map
+L01S15,SENA,1,Measurement Fundamentals And Sensor Characteristics,15,"Summary and Review Questions Static and dynamic characteristics define sensor performance Systematic and random errors require different treatments Q1: Distinguish accuracy, precision and resolution with an example Q2: Compute response time of a first-order sensor to reach 95% References: [1] Fra den, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016. [2] Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019. [3] Al cia tore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. Mc Graw-Hill, 2019. Note: Next lecture covers position and motion sensors.","Summary and Review Questions
+Static and dynamic characteristics define sensor performance
+Systematic and random errors require different treatments
+Q1: Distinguish accuracy, precision and resolution with an example
+Q2: Compute response time of a first-order sensor to reach 95%
 References:
 [1] Fra den, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016.
 [2] Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019.
-[3] Al cia tore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. Mc Graw-Hill, 2019.",lec1,topic_map
+[3] Al cia tore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. Mc Graw-Hill, 2019.
+Note:
+Next lecture covers position and motion sensors.",lec1,topic_map
 L02S01,SENA,2,Position Displacement And Motion Sensors,1,"SENSORS AND ACTUATORS | OF 7 Position, Displacement and Motion Sensors Lecture Overview and Objectives Describe potenti o meters and LVDTs Explain incremental and absolute encoders Present Hall effect and proximity sensors Introduce velocity and acceleration sensors Note: Position and motion sensing is fundamental to almost every mecha tronic system.","SENSORS AND ACTUATORS | LECTURE 2 OF 7
 Position, Displacement and Motion Sensors
 Lecture Overview and Objectives
-• Describe potenti o meters and LVDTs
-• Explain incremental and absolute encoders
-• Present Hall effect and proximity sensors
-• Introduce velocity and acceleration sensors
-Note: Position and motion sensing is fundamental to almost every mecha tronic system.",lec2,topic_map
+Describe potenti o meters and LVDTs
+Explain incremental and absolute encoders
+Present Hall effect and proximity sensors
+Introduce velocity and acceleration sensors
+Note:
+Position and motion sensing is fundamental to almost every mecha tronic system.",lec2,topic_map
 L02S02,SENA,2,Position Displacement And Motion Sensors,2,"Potenti o meters Resistive element with sliding wiper; output voltage proportional to position Linear and rotary types Simple and low cost, absolute position Wear, noise and loading effects limit performance Note: Loading error occurs when the measuring circuit draws current from the wiper.","Potenti o meters
-• Resistive element with sliding wiper; output voltage proportional to position
-• Linear and rotary types
-• Simple and low cost, absolute position
-• Wear, noise and loading effects limit performance
-Note: Loading error occurs when the measuring circuit draws current from the wiper.",lec2,topic_map
+Resistive element with sliding wiper; output voltage proportional to position
+Linear and rotary types
+Simple and low cost, absolute position
+Wear, noise and loading effects limit performance
+Note:
+Loading error occurs when the measuring circuit draws current from the wiper.",lec2,topic_map
 L02S03,SENA,2,Position Displacement And Motion Sensors,3,"Linear Variable Differential Transformer (LVDT) Primary coil excited with AC; two secondary coils connected in opposition Movable ferromagnetic core changes coupling Output amplitude proportional to displacement, phase gives direction Friction less, high resolution, robust; needs AC signal conditioning Note: Rotary variable differential transformers (RVDTs) measure angles similarly.","Linear Variable Differential Transformer (LVDT)
-• Primary coil excited with AC; two secondary coils connected in opposition
-• Movable ferromagnetic core changes coupling
-• Output amplitude proportional to displacement, phase gives direction
-• Friction less, high resolution, robust; needs AC signal conditioning
-Note: Rotary variable differential transformers (RVDTs) measure angles similarly.",lec2,topic_map
+Primary coil excited with AC; two secondary coils
+connected in opposition
+Movable ferromagnetic core changes coupling
+Output amplitude proportional to displacement,
+phase gives direction
+Friction less, high resolution, robust; needs AC signal
+conditioning
+Note:
+Rotary variable differential transformers (RVDTs) measure angles similarly.",lec2,topic_map
 L02S04,SENA,2,Position Displacement And Motion Sensors,4,"Capacitive and Inductive Displacement Sensors Capacitance C = epsilon A / d changes with gap or area High resolution, nanometer-level in precision applications Inductive (eddy current) sensors measure distance to conductive targets Non-contact measurement suitable for vibration and shaft run out Note: Eddy-current probes are widely used to monitor rotating machinery shafts.","Capacitive and Inductive Displacement Sensors
-• Capacitance C = epsilon A / d changes with gap or area
-• High resolution, nanometer-level in precision applications
-• Inductive (eddy current) sensors measure distance to conductive targets
-• Non-contact measurement suitable for vibration and shaft run out
-Note: Eddy-current probes are widely used to monitor rotating machinery shafts.",lec2,topic_map
+Capacitance C = epsilon A / d changes with gap or area
+High resolution, nanometer-level in precision applications
+Inductive (eddy current) sensors measure distance to conductive targets
+Non-contact measurement suitable for vibration and shaft run out
+Note:
+Eddy-current probes are widely used to monitor rotating machinery shafts.",lec2,topic_map
 L02S05,SENA,2,Position Displacement And Motion Sensors,5,Optical Incremental Encoders Disk with slots between light source and photodetector s Two channels A and B in quadrature (90 degrees apart) determine direction Index pulse (Z) gives one reference per revolution Quadrature decoding yields 4 counts per line Note: A 1000-line encoder gives 4000 counts per revolution with 4x decoding.,"Optical Incremental Encoders
-• Disk with slots between light source and photodetector s
-• Two channels A and B in quadrature (90 degrees apart) determine direction
-• Index pulse (Z) gives one reference per revolution
-• Quadrature decoding yields 4 counts per line
-Note: A 1000-line encoder gives 4000 counts per revolution with 4x decoding.",lec2,topic_map
+Disk with slots between light source and
+photodetector s
+Two channels A and B in quadrature (90 degrees
+apart) determine direction
+Index pulse (Z) gives one reference per revolution
+Quadrature decoding yields 4 counts per line
+Note:
+A 1000-line encoder gives 4000 counts per revolution with 4x decoding.",lec2,topic_map
 L02S06,SENA,2,Position Displacement And Motion Sensors,6,Absolute Encoders Unique code for each position Gray code changes only one bit between adjacent positions Retains position after power loss Multi-turn versions count revolutions Note: Gray code avoids large errors from mis aligned bit transitions.,"Absolute Encoders
-• Unique code for each position
-• Gray code changes only one bit between adjacent positions
-• Retains position after power loss
-• Multi-turn versions count revolutions
-Note: Gray code avoids large errors from mis aligned bit transitions.",lec2,topic_map
+Unique code for each position
+Gray code changes only one bit between adjacent positions
+Retains position after power loss
+Multi-turn versions count revolutions
+Note:
+Gray code avoids large errors from mis aligned bit transitions.",lec2,topic_map
 L02S07,SENA,2,Position Displacement And Motion Sensors,7,"Magnetic Encoders and Resolver s Magnetic encoders use Hall or magnetoresistive sensors with magnetized targets Resolver s: rotary transformers producing sine and cosine signals Resolver s are very robust to temperature, vibration and contamination Used in electric vehicle motors and aerospace Note: Resolver-to-digital converters compute angle from the sine and cosine signals.","Magnetic Encoders and Resolver s
-• Magnetic encoders use Hall or magnetoresistive sensors with magnetized targets
-• Resolver s: rotary transformers producing sine and cosine signals
-• Resolver s are very robust to temperature, vibration and contamination
-• Used in electric vehicle motors and aerospace
-Note: Resolver-to-digital converters compute angle from the sine and cosine signals.",lec2,topic_map
+Magnetic encoders use Hall or magnetoresistive sensors with magnetized targets
+Resolver s: rotary transformers producing sine and cosine signals
+Resolver s are very robust to temperature, vibration and contamination
+Used in electric vehicle motors and aerospace
+Note:
+Resolver-to-digital converters compute angle from the sine and cosine signals.",lec2,topic_map
 L02S08,SENA,2,Position Displacement And Motion Sensors,8,"Hall Effect Sensors Voltage generated across a conductor in a magnetic field: V_H proportional to I B Linear Hall sensors measure field strength Digital Hall switches detect magnet presence Used for BLDC commutation, current sensing, proximity Note: BLDC motors commonly use three Hall sensors spaced 120 electrical degrees apart.","Hall Effect Sensors
-• Voltage generated across a conductor in a magnetic field: V_H proportional to I B
-• Linear Hall sensors measure field strength
-• Digital Hall switches detect magnet presence
-• Used for BLDC commutation, current sensing, proximity
-Note: BLDC motors commonly use three Hall sensors spaced 120 electrical degrees apart.",lec2,topic_map
+Voltage generated across a conductor in a magnetic field: V_H proportional to I B
+Linear Hall sensors measure field strength
+Digital Hall switches detect magnet presence
+Used for BLDC commutation, current sensing, proximity
+Note:
+BLDC motors commonly use three Hall sensors spaced 120 electrical degrees apart.",lec2,topic_map
 L02S09,SENA,2,Position Displacement And Motion Sensors,9,"Proximity Sensors Inductive: detect metal objects Capacitive: detect metallic and non-metallic objects Photoelectric: through-beam, retro-reflective, diffuse Ultrasonic: distance by time of flight Note: Proximity sensors are the most common discrete sensors in factory automation.","Proximity Sensors
-• Inductive: detect metal objects
-• Capacitive: detect metallic and non-metallic objects
-• Photoelectric: through-beam, retro-reflective, diffuse
-• Ultrasonic: distance by time of flight
-Note: Proximity sensors are the most common discrete sensors in factory automation.",lec2,topic_map
+Inductive: detect metal objects
+Capacitive: detect metallic and non-metallic objects
+Photoelectric: through-beam, retro-reflective, diffuse
+Ultrasonic: distance by time of flight
+Note:
+Proximity sensors are the most common discrete sensors in factory automation.",lec2,topic_map
 L02S10,SENA,2,Position Displacement And Motion Sensors,10,"Velocity Sensors Ta cho generator: DC voltage proportional to speed Encoder-based: count pulses per time or measure time between pulses Doppler radar and laser ve loci me try for non-contact measurement Velocity estimation from position requires filtering Note: At low speeds, measuring time between pulses gives better resolution than counting pulses.","Velocity Sensors
-• Ta cho generator: DC voltage proportional to speed
-• Encoder-based: count pulses per time or measure time between pulses
-• Doppler radar and laser ve loci me try for non-contact measurement
-• Velocity estimation from position requires filtering
-Note: At low speeds, measuring time between pulses gives better resolution than counting pulses.",lec2,topic_map
+Ta cho generator: DC voltage proportional to speed
+Encoder-based: count pulses per time or measure time between pulses
+Doppler radar and laser ve loci me try for non-contact measurement
+Velocity estimation from position requires filtering
+Note:
+At low speeds, measuring time between pulses gives better resolution than counting pulses.",lec2,topic_map
 L02S11,SENA,2,Position Displacement And Motion Sensors,11,"Acc el ero meters Seismic mass on spring; displacement proportional to acceleration below resonance Piezoelectric: high frequency, no DC response Piezo resistive and capacitive MEMS: DC capable, low cost Specifications: range (g), sensitivity, bandwidth, noise density Note: MEMS acc el ero meters are used in phones, airbags and vibration monitoring.","Acc el ero meters
-• Seismic mass on spring; displacement proportional to acceleration below resonance
-• Piezoelectric: high frequency, no DC response
-• Piezo resistive and capacitive MEMS: DC capable, low cost
-• Specifications: range (g), sensitivity, bandwidth, noise density
-Note: MEMS acc el ero meters are used in phones, airbags and vibration monitoring.",lec2,topic_map
+Seismic mass on spring; displacement proportional to acceleration below resonance
+Piezoelectric: high frequency, no DC response
+Piezo resistive and capacitive MEMS: DC capable, low cost
+Specifications: range (g), sensitivity, bandwidth, noise density
+Note:
+MEMS acc el ero meters are used in phones, airbags and vibration monitoring.",lec2,topic_map
 L02S12,SENA,2,Position Displacement And Motion Sensors,12,"Gyroscopes MEMS vibrator y gyroscopes use the Coriolis effect Fiber optic and ring laser gyroscopes for high accuracy navigation Key errors: bias, bias instability, angle random walk Combined with acc el ero meters in IMUs Note: Allan variance analysis characterizes gyroscope noise terms.","Gyroscopes
-• MEMS vibrator y gyroscopes use the Coriolis effect
-• Fiber optic and ring laser gyroscopes for high accuracy navigation
-• Key errors: bias, bias instability, angle random walk
-• Combined with acc el ero meters in IMUs
-Note: Allan variance analysis characterizes gyroscope noise terms.",lec2,topic_map
+MEMS vibrator y gyroscopes use the Coriolis effect
+Fiber optic and ring laser gyroscopes for high accuracy navigation
+Key errors: bias, bias instability, angle random walk
+Combined with acc el ero meters in IMUs
+Note:
+Allan variance analysis characterizes gyroscope noise terms.",lec2,topic_map
 L02S13,SENA,2,Position Displacement And Motion Sensors,13,Distance and Ranging Sensors Laser triangulation for short-range precise distance Time-of-flight sensors and lidar Ultrasonic range finders Structured light and stereo cameras for 3D sensing Note: Triangulation sensors achieve micrometer resolution over short ranges.,"Distance and Ranging Sensors
-• Laser triangulation for short-range precise distance
-• Time-of-flight sensors and lidar
-• Ultrasonic range finders
-• Structured light and stereo cameras for 3D sensing
-Note: Triangulation sensors achieve micrometer resolution over short ranges.",lec2,topic_map
+Laser triangulation for short-range precise distance
+Time-of-flight sensors and lidar
+Ultrasonic range finders
+Structured light and stereo cameras for 3D sensing
+Note:
+Triangulation sensors achieve micrometer resolution over short ranges.",lec2,topic_map
 L02S14,SENA,2,Position Displacement And Motion Sensors,14,"Selecting a Position Sensor Required range, resolution and accuracy Absolute vs incremental requirement Environment: dust, oil, temperature, vibration Interface, cost and size Note: Matching the sensor to environment often matters more than nominal resolution.","Selecting a Position Sensor
-• Required range, resolution and accuracy
-• Absolute vs incremental requirement
-• Environment: dust, oil, temperature, vibration
-• Interface, cost and size
-Note: Matching the sensor to environment often matters more than nominal resolution.",lec2,topic_map
-L02S15,SENA,2,Position Displacement And Motion Sensors,15,"Summary and Review Questions Encoders, LVDTs, potenti o meters and Hall sensors measure position MEMS acc el ero meters and gyroscopes measure motion Q1: Compute encoder resolution in degrees for a 2048-line encoder with 4x decoding Q2: Explain how quadrature signals reveal direction Note: Next lecture covers force, pressure, strain and temperature sensors. References: [1] Fra den, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016. [2] Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019. [4] de Silva, C.W. Sensors and Actuators: Engineering System Instrumentation, 2nd Ed. CRC Press, 2015.","Summary and Review Questions
-• Encoders, LVDTs, potenti o meters and Hall sensors measure position
-• MEMS acc el ero meters and gyroscopes measure motion
-• Q1: Compute encoder resolution in degrees for a 2048-line encoder with 4x decoding
-• Q2: Explain how quadrature signals reveal direction
-Note: Next lecture covers force, pressure, strain and temperature sensors.
+Required range, resolution and accuracy
+Absolute vs incremental requirement
+Environment: dust, oil, temperature, vibration
+Interface, cost and size
+Note:
+Matching the sensor to environment often matters more than nominal resolution.",lec2,topic_map
+L02S15,SENA,2,Position Displacement And Motion Sensors,15,"Summary and Review Questions Encoders, LVDTs, potenti o meters and Hall sensors measure position MEMS acc el ero meters and gyroscopes measure motion Q1: Compute encoder resolution in degrees for a 2048-line encoder with 4x decoding Q2: Explain how quadrature signals reveal direction References: [1] Fra den, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016. [2] Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019. [3] Al cia tore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. Mc Graw-Hill, 2019. Note: Next lecture covers force, pressure, strain and temperature sensors.","Summary and Review Questions
+Encoders, LVDTs, potenti o meters and Hall sensors measure position
+MEMS acc el ero meters and gyroscopes measure motion
+Q1: Compute encoder resolution in degrees for a 2048-line encoder with 4x decoding
+Q2: Explain how quadrature signals reveal direction
 References:
 [1] Fra den, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016.
 [2] Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019.
-[4] de Silva, C.W. Sensors and Actuators: Engineering System Instrumentation, 2nd Ed. CRC Press, 2015.",lec2,topic_map
+[3] Al cia tore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. Mc Graw-Hill, 2019.
+Note:
+Next lecture covers force, pressure, strain and temperature sensors.",lec2,topic_map
 L03S01,SENA,3,Force Strain Pressure Temperature And Flow Sensors,1,"SENSORS AND ACTUATORS | OF 7 Force, Strain, Pressure, Temperature and Flow Sensors Lecture Overview and Objectives Explain strain gauges and Wheat stone bridges Describe load cells and pressure sensors Present temperature sensors: thermocouples, RTDs, the rm is tors Introduce flow and level measurement Note: These sensors are essential in process control and machine monitoring.","SENSORS AND ACTUATORS | LECTURE 3 OF 7
-Force, Strain, Pressure, Temperature and Flow Sensors
+Force, Strain, Pressure, Temperature and Flow
+Sensors
 Lecture Overview and Objectives
-• Explain strain gauges and Wheat stone bridges
-• Describe load cells and pressure sensors
-• Present temperature sensors: thermocouples, RTDs, the rm is tors
-• Introduce flow and level measurement
-Note: These sensors are essential in process control and machine monitoring.",lec3,topic_map
+Explain strain gauges and Wheat stone bridges
+Describe load cells and pressure sensors
+Present temperature sensors: thermocouples, RTDs, the rm is tors
+Introduce flow and level measurement
+Note:
+These sensors are essential in process control and machine monitoring.",lec3,topic_map
 L03S02,SENA,3,Force Strain Pressure Temperature And Flow Sensors,2,Strain and Strain Gauges Strain epsilon = delta L / L Metal foil gauge resistance changes: delta R / R = GF * epsilon Gauge factor GF about 2 for metallic foil gauges Semiconductor gauges have much higher GF but more temperature sensitivity Note: A strain of 1000 micro strain with GF = 2 gives only a 0.2% resistance change.,"Strain and Strain Gauges
-• Strain epsilon = delta L / L
-• Metal foil gauge resistance changes: delta R / R = GF * epsilon
-• Gauge factor GF about 2 for metallic foil gauges
-• Semiconductor gauges have much higher GF but more temperature sensitivity
-Note: A strain of 1000 micro strain with GF = 2 gives only a 0.2% resistance change.",lec3,topic_map
+Strain epsilon = delta L / L
+Metal foil gauge resistance changes: delta R / R = GF * epsilon
+Gauge factor GF about 2 for metallic foil gauges
+Semiconductor gauges have much higher GF but more temperature sensitivity
+Note:
+A strain of 1000 micro strain with GF = 2 gives only a 0.2% resistance change.",lec3,topic_map
 L03S03,SENA,3,Force Strain Pressure Temperature And Flow Sensors,3,"Wheat stone Bridge Four resistors in a bridge, excitation voltage Vex Balanced bridge output is zero Quarter-bridge output approximately Vex * GF * epsilon / 4 Half- and full-bridge configurations increase sensitivity and compensate temperature Note: Full bridges with four active gauges give four times the quarter-bridge sensitivity.","Wheat stone Bridge
-• Four resistors in a bridge, excitation voltage Vex
-• Balanced bridge output is zero
-• Quarter-bridge output approximately Vex * GF * epsilon / 4
-• Half- and full-bridge configurations increase sensitivity and compensate temperature
-Note: Full bridges with four active gauges give four times the quarter-bridge sensitivity.",lec3,topic_map
+Four resistors in a bridge, excitation voltage Vex
+Balanced bridge output is zero
+Quarter-bridge output approximately Vex * GF *
+epsilon / 4
+Half- and full-bridge configurations increase
+sensitivity and compensate temperature
+Note:
+Full bridges with four active gauges give four times the quarter-bridge sensitivity.",lec3,topic_map
 L03S04,SENA,3,Force Strain Pressure Temperature And Flow Sensors,4,"Load Cells Elastic element with bonded strain gauges Types: beam, S-type, column, shear web Output specified in mV/V at rated load Used in weighing, force testing and robotics Note: A 2 mV/V load cell with 10 V excitation gives 20 mV at full load.","Load Cells
-• Elastic element with bonded strain gauges
-• Types: beam, S-type, column, shear web
-• Output specified in mV/V at rated load
-• Used in weighing, force testing and robotics
-Note: A 2 mV/V load cell with 10 V excitation gives 20 mV at full load.",lec3,topic_map
+Elastic element with bonded strain gauges
+Types: beam, S-type, column, shear web
+Output specified in mV/V at rated load
+Used in weighing, force testing and robotics
+Note:
+A 2 mV/V load cell with 10 V excitation gives 20 mV at full load.",lec3,topic_map
 L03S05,SENA,3,Force Strain Pressure Temperature And Flow Sensors,5,Piezoelectric Force Sensors Quartz or ceramic generates charge proportional to force Very high stiffness and bandwidth Not suitable for static measurements due to charge leakage Require charge amplifiers Note: Piezoelectric sensors are ideal for impact and dynamic force measurements.,"Piezoelectric Force Sensors
-• Quartz or ceramic generates charge proportional to force
-• Very high stiffness and bandwidth
-• Not suitable for static measurements due to charge leakage
-• Require charge amplifiers
-Note: Piezoelectric sensors are ideal for impact and dynamic force measurements.",lec3,topic_map
+Quartz or ceramic generates charge proportional to force
+Very high stiffness and bandwidth
+Not suitable for static measurements due to charge leakage
+Require charge amplifiers
+Note:
+Piezoelectric sensors are ideal for impact and dynamic force measurements.",lec3,topic_map
 L03S06,SENA,3,Force Strain Pressure Temperature And Flow Sensors,6,"Pressure Sensors Gauge, absolute and differential pressure Diaphragm deflection measured by strain gauges, capacitance or piezo resistors MEMS piezo resistive silicon sensors are common Bourdon tubes for mechanical gauges Note: Automotive manifold absolute pressure (MAP) sensors are MEMS piezo resistive devices.","Pressure Sensors
-• Gauge, absolute and differential pressure
-• Diaphragm deflection measured by strain gauges, capacitance or piezo resistors
-• MEMS piezo resistive silicon sensors are common
-• Bourdon tubes for mechanical gauges
-Note: Automotive manifold absolute pressure (MAP) sensors are MEMS piezo resistive devices.",lec3,topic_map
+Gauge, absolute and differential pressure
+Diaphragm deflection measured by strain gauges, capacitance or piezo resistors
+MEMS piezo resistive silicon sensors are common
+Bourdon tubes for mechanical gauges
+Note:
+Automotive manifold absolute pressure (MAP) sensors are MEMS piezo resistive devices.",lec3,topic_map
 L03S07,SENA,3,Force Strain Pressure Temperature And Flow Sensors,7,"Thermocouples See beck effect: junction of two dissimilar metals produces voltage Types: K (chromel-alum el) most common, J, T, E, etc. Type K sensitivity about 41 micro volts per degree C Requires cold junction compensation Note: Thermocouples cover very wide ranges, with type K usable to roughly 1250 C.","Thermocouples
-• See beck effect: junction of two dissimilar metals produces voltage
-• Types: K (chromel-alum el) most common, J, T, E, etc.
-• Type K sensitivity about 41 micro volts per degree C
-• Requires cold junction compensation
-Note: Thermocouples cover very wide ranges, with type K usable to roughly 1250 C.",lec3,topic_map
+See beck effect: junction of two dissimilar metals produces voltage
+Types: K (chromel-alum el) most common, J, T, E, etc.
+Type K sensitivity about 41 micro volts per degree C
+Requires cold junction compensation
+Note:
+Thermocouples cover very wide ranges, with type K usable to roughly 1250 C.",lec3,topic_map
 L03S08,SENA,3,Force Strain Pressure Temperature And Flow Sensors,8,"Resistance Temperature Detectors (RTDs) Platinum resistance increases nearly linearly with temperature Pt100: 100 ohm at 0 C, alpha about 0.00385 per degree C High accuracy and stability 3-wire and 4-wire connections compensate lead resistance Note: IEC 60751 defines tolerance classes and the standard Pt100 curve.","Resistance Temperature Detectors (RTDs)
-• Platinum resistance increases nearly linearly with temperature
-• Pt100: 100 ohm at 0 C, alpha about 0.00385 per degree C
-• High accuracy and stability
-• 3-wire and 4-wire connections compensate lead resistance
-Note: IEC 60751 defines tolerance classes and the standard Pt100 curve.",lec3,topic_map
+Platinum resistance increases nearly linearly with temperature
+Pt100: 100 ohm at 0 C, alpha about 0.00385 per degree C
+High accuracy and stability
+3-wire and 4-wire connections compensate lead resistance
+Note:
+IEC 60751 defines tolerance classes and the standard Pt100 curve.",lec3,topic_map
 L03S09,SENA,3,Force Strain Pressure Temperature And Flow Sensors,9,"The rm is tors and Semiconductor Sensors NTC the rm is tors: resistance decreases strongly with temperature Very sensitive but nonlinear (Steinh art-Hart equation) Integrated circuit sensors (e.g., LM35: 10 mV per degree C) Infrared thermometers for non-contact measurement Note: NTC the rm is tors are common in battery packs and consumer electronics.","The rm is tors and Semiconductor Sensors
-• NTC the rm is tors: resistance decreases strongly with temperature
-• Very sensitive but nonlinear (Steinh art-Hart equation)
-• Integrated circuit sensors (e.g., LM35: 10 mV per degree C)
-• Infrared thermometers for non-contact measurement
-Note: NTC the rm is tors are common in battery packs and consumer electronics.",lec3,topic_map
+NTC the rm is tors: resistance decreases strongly with
+temperature
+Very sensitive but nonlinear (Steinh art-Hart equation)
+Integrated circuit sensors (e.g., LM35: 10 mV per
+degree C)
+Infrared thermometers for non-contact measurement
+Note:
+NTC the rm is tors are common in battery packs and consumer electronics.",lec3,topic_map
 L03S10,SENA,3,Force Strain Pressure Temperature And Flow Sensors,10,"Flow Measurement Differential pressure: orifice plates, venturi tubes (Q proportional to sqrt(delta p)) Turbine and positive displacement meters Electromagnetic flow meters for conductive liquids (Faraday's law) Ultrasonic, Coriolis (mass flow) and thermal mass flow sensors Note: Coriolis meters directly measure mass flow and density.","Flow Measurement
-• Differential pressure: orifice plates, venturi tubes (Q proportional to sqrt(delta p))
-• Turbine and positive displacement meters
-• Electromagnetic flow meters for conductive liquids (Faraday's law)
-• Ultrasonic, Coriolis (mass flow) and thermal mass flow sensors
-Note: Coriolis meters directly measure mass flow and density.",lec3,topic_map
+Differential pressure: orifice plates, venturi tubes (Q proportional to sqrt(delta p))
+Turbine and positive displacement meters
+Electromagnetic flow meters for conductive liquids (Faraday's law)
+Ultrasonic, Coriolis (mass flow) and thermal mass flow sensors
+Note:
+Coriolis meters directly measure mass flow and density.",lec3,topic_map
 L03S11,SENA,3,Force Strain Pressure Temperature And Flow Sensors,11,Level Measurement Float switches and displace rs Hydrostatic pressure: level = p / (rho g) Ultrasonic and radar level transmitters Capacitive level sensors Note: Radar level sensors work well in dusty or vapor-filled tanks.,"Level Measurement
-• Float switches and displace rs
-• Hydrostatic pressure: level = p / (rho g)
-• Ultrasonic and radar level transmitters
-• Capacitive level sensors
-Note: Radar level sensors work well in dusty or vapor-filled tanks.",lec3,topic_map
+Float switches and displace rs
+Hydrostatic pressure: level = p / (rho g)
+Ultrasonic and radar level transmitters
+Capacitive level sensors
+Note:
+Radar level sensors work well in dusty or vapor-filled tanks.",lec3,topic_map
 L03S12,SENA,3,Force Strain Pressure Temperature And Flow Sensors,12,Humidity and Gas Sensors Capacitive humidity sensors use moisture-absorbing dielectric s Metal-oxide gas sensors change resistance with gas concentration Electrochemical cells for toxic gases NDIR sensors for CO2 Note: NDIR sensors measure absorption of infrared light at gas-specific wavelengths.,"Humidity and Gas Sensors
-• Capacitive humidity sensors use moisture-absorbing dielectric s
-• Metal-oxide gas sensors change resistance with gas concentration
-• Electrochemical cells for toxic gases
-• NDIR sensors for CO2
-Note: NDIR sensors measure absorption of infrared light at gas-specific wavelengths.",lec3,topic_map
+Capacitive humidity sensors use moisture-absorbing dielectric s
+Metal-oxide gas sensors change resistance with gas concentration
+Electrochemical cells for toxic gases
+NDIR sensors for CO2
+Note:
+NDIR sensors measure absorption of infrared light at gas-specific wavelengths.",lec3,topic_map
 L03S13,SENA,3,Force Strain Pressure Temperature And Flow Sensors,13,"Optical Sensors Photodiode s, photo transistors and photoresistors Image sensors: CCD and CMOS Color sensors and spectrometers Fiber optic sensors including fiber Bragg gratings for strain and temperature Note: Fiber Bragg gratings are immune to electromagnetic interference.","Optical Sensors
-• Photodiode s, photo transistors and photoresistors
-• Image sensors: CCD and CMOS
-• Color sensors and spectrometers
-• Fiber optic sensors including fiber Bragg gratings for strain and temperature
-Note: Fiber Bragg gratings are immune to electromagnetic interference.",lec3,topic_map
+Photodiode s, photo transistors and photoresistors
+Image sensors: CCD and CMOS
+Color sensors and spectrometers
+Fiber optic sensors including fiber Bragg gratings for strain and temperature
+Note:
+Fiber Bragg gratings are immune to electromagnetic interference.",lec3,topic_map
 L03S14,SENA,3,Force Strain Pressure Temperature And Flow Sensors,14,Smart Sensors and Industrial Interfaces Integrated signal processing and digital output 4-20 mA current loop with HART communication IO-Link point-to-point digital interface Self-diagnostics and configuration Note: 4-20 mA loops use a live zero so a broken wire (0 mA) is detectable.,"Smart Sensors and Industrial Interfaces
-• Integrated signal processing and digital output
-• 4-20 mA current loop with HART communication
-• IO-Link point-to-point digital interface
-• Self-diagnostics and configuration
-Note: 4-20 mA loops use a live zero so a broken wire (0 mA) is detectable.",lec3,topic_map
-L03S15,SENA,3,Force Strain Pressure Temperature And Flow Sensors,15,"Summary and Review Questions Strain gauges in bridges underlie load cells and pressure sensors Thermocouples, RTDs and the rm is tors measure temperature with different trade-offs Q1: Compute bridge output for a quarter bridge with given strain Q2: Why does a thermocouple need cold junction compensation? Note: Next lecture covers signal conditioning and data acquisition. References: [1] Fra den, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016. [2] Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019. [3] Al cia tore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. Mc Graw-Hill, 2019.","Summary and Review Questions
-• Strain gauges in bridges underlie load cells and pressure sensors
-• Thermocouples, RTDs and the rm is tors measure temperature with different trade-offs
-• Q1: Compute bridge output for a quarter bridge with given strain
-• Q2: Why does a thermocouple need cold junction compensation?
-Note: Next lecture covers signal conditioning and data acquisition.
+Integrated signal processing and digital output
+4-20 mA current loop with HART communication
+IO-Link point-to-point digital interface
+Self-diagnostics and configuration
+Note:
+4-20 mA loops use a live zero so a broken wire (0 mA) is detectable.",lec3,topic_map
+L03S15,SENA,3,Force Strain Pressure Temperature And Flow Sensors,15,"Summary and Review Questions Strain gauges in bridges underlie load cells and pressure sensors Thermocouples, RTDs and the rm is tors measure temperature with different trade-offs Q1: Compute bridge output for a quarter bridge with given strain Q2: Why does a thermocouple need cold junction compensation? References: [1] Fra den, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016. [2] Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019. [3] Al cia tore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. Mc Graw-Hill, 2019. Note: Next lecture covers signal conditioning and data acquisition.","Summary and Review Questions
+Strain gauges in bridges underlie load cells and pressure sensors
+Thermocouples, RTDs and the rm is tors measure temperature with different trade-offs
+Q1: Compute bridge output for a quarter bridge with given strain
+Q2: Why does a thermocouple need cold junction compensation?
 References:
 [1] Fra den, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016.
 [2] Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019.
-[3] Al cia tore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. Mc Graw-Hill, 2019.",lec3,topic_map
+[3] Al cia tore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. Mc Graw-Hill, 2019.
+Note:
+Next lecture covers signal conditioning and data acquisition.",lec3,topic_map
 L04S01,SENA,4,Signal Conditioning And Data Acquisition,1,"SENSORS AND ACTUATORS | OF 7 Signal Conditioning and Data Acquisition Lecture Overview and Objectives Design amplification and filtering stages using op-amps Explain ADC and DAC principles and specifications Address noise, grounding and shielding Configure a data acquisition (DAQ) system Note: Signal conditioning bridges the gap between raw sensor signals and digital processing.","SENSORS AND ACTUATORS | LECTURE 4 OF 7
 Signal Conditioning and Data Acquisition
 Lecture Overview and Objectives
-• Design amplification and filtering stages using op-amps
-• Explain ADC and DAC principles and specifications
-• Address noise, grounding and shielding
-• Configure a data acquisition (DAQ) system
-Note: Signal conditioning bridges the gap between raw sensor signals and digital processing.",lec4,topic_map
+Design amplification and filtering stages using op-amps
+Explain ADC and DAC principles and specifications
+Address noise, grounding and shielding
+Configure a data acquisition (DAQ) system
+Note:
+Signal conditioning bridges the gap between raw sensor signals and digital processing.",lec4,topic_map
 L04S02,SENA,4,Signal Conditioning And Data Acquisition,2,"Signal Conditioning Functions Amplification and attenuation Filtering of noise and interference Isolation for safety and ground loop prevention Excitation, linear iz ation and conversion (e.g., current to voltage) Note: Proper conditioning often determines overall measurement accuracy.","Signal Conditioning Functions
-• Amplification and attenuation
-• Filtering of noise and interference
-• Isolation for safety and ground loop prevention
-• Excitation, linear iz ation and conversion (e.g., current to voltage)
-Note: Proper conditioning often determines overall measurement accuracy.",lec4,topic_map
+Amplification and attenuation
+Filtering of noise and interference
+Isolation for safety and ground loop prevention
+Excitation, linear iz ation and conversion (e.g., current to voltage)
+Note:
+Proper conditioning often determines overall measurement accuracy.",lec4,topic_map
 L04S03,SENA,4,Signal Conditioning And Data Acquisition,3,"Operational Amplifier Basics Ideal op-amp: infinite gain and input impedance, zero output impedance Golden rules with negative feedback: no input current, equal input voltages Real limitations: offset voltage, bias currents, gain-bandwidth product, slew rate Rail-to-rail op-amps for single-supply systems Note: Gain-bandwidth product limits how much gain is available at high frequency.","Operational Amplifier Basics
-• Ideal op-amp: infinite gain and input impedance, zero output impedance
-• Golden rules with negative feedback: no input current, equal input voltages
-• Real limitations: offset voltage, bias currents, gain-bandwidth product, slew rate
-• Rail-to-rail op-amps for single-supply systems
-Note: Gain-bandwidth product limits how much gain is available at high frequency.",lec4,topic_map
+Ideal op-amp: infinite gain and input impedance, zero output impedance
+Golden rules with negative feedback: no input current, equal input voltages
+Real limitations: offset voltage, bias currents, gain-bandwidth product, slew rate
+Rail-to-rail op-amps for single-supply systems
+Note:
+Gain-bandwidth product limits how much gain is available at high frequency.",lec4,topic_map
 L04S04,SENA,4,Signal Conditioning And Data Acquisition,4,"Basic Op-Amp Circuits Inverting amplifier: gain = -Rf / Rin Non-inverting amplifier: gain = 1 + Rf / Rg Voltage follower (buffer): unity gain, high input impedance Summing, integrator and different i at or circuits Note: Buffers prevent loading of high-impedance sensors.","Basic Op-Amp Circuits
-• Inverting amplifier: gain = -Rf / Rin
-• Non-inverting amplifier: gain = 1 + Rf / Rg
-• Voltage follower (buffer): unity gain, high input impedance
-• Summing, integrator and different i at or circuits
-Note: Buffers prevent loading of high-impedance sensors.",lec4,topic_map
+Inverting amplifier: gain = -Rf / Rin
+Non-inverting amplifier: gain = 1 + Rf / Rg
+Voltage follower (buffer): unity gain, high input
+impedance
+Summing, integrator and different i at or circuits
+Note:
+Buffers prevent loading of high-impedance sensors.",lec4,topic_map
 L04S05,SENA,4,Signal Conditioning And Data Acquisition,5,"Instrumentation Amplifiers Three op-amp configuration with high CMRR Gain set by a single resistor Amplifies small differential signals like bridge outputs Integrated devices (e.g., INA128, AD620) simplify design Note: Instrumentation amplifiers reject noise common to both input lines.","Instrumentation Amplifiers
-• Three op-amp configuration with high CMRR
-• Gain set by a single resistor
-• Amplifies small differential signals like bridge outputs
-• Integrated devices (e.g., INA128, AD620) simplify design
-Note: Instrumentation amplifiers reject noise common to both input lines.",lec4,topic_map
+Three op-amp configuration with high CMRR
+Gain set by a single resistor
+Amplifies small differential signals like bridge outputs
+Integrated devices (e.g., INA128, AD620) simplify
+design
+Note:
+Instrumentation amplifiers reject noise common to both input lines.",lec4,topic_map
 L04S06,SENA,4,Signal Conditioning And Data Acquisition,6,"Analog Filters Low-pass, high-pass, band-pass and notch filters Passive RC filter cutoff: fc = 1 / (2 pi R C) Active filters (Sallen-Key, multiple feedback) Butterworth (flat pass band), Chebyshev (sharper roll-off), Bessel (linear phase) Note: Anti-aliasing filters must attenuate content above half the sampling frequency.","Analog Filters
-• Low-pass, high-pass, band-pass and notch filters
-• Passive RC filter cutoff: fc = 1 / (2 pi R C)
-• Active filters (Sallen-Key, multiple feedback)
-• Butterworth (flat pass band), Chebyshev (sharper roll-off), Bessel (linear phase)
-Note: Anti-aliasing filters must attenuate content above half the sampling frequency.",lec4,topic_map
+Low-pass, high-pass, band-pass and notch filters
+Passive RC filter cutoff: fc = 1 / (2 pi R C)
+Active filters (Sallen-Key, multiple feedback)
+Butterworth (flat pass band), Chebyshev (sharper
+roll-off), Bessel (linear phase)
+Note:
+Anti-aliasing filters must attenuate content above half the sampling frequency.",lec4,topic_map
 L04S07,SENA,4,Signal Conditioning And Data Acquisition,7,"Analog-to-Digital Conversion Sampling at rate fs, quantization into 2^n levels Resolution: LSB = V_FS / 2^n Quantization noise RMS = LSB / sqrt(12) Ideal SNR = 6.02 n + 1.76 dB Note: A 16-bit ideal ADC has a theoretical SNR of about 98 dB.","Analog-to-Digital Conversion
-• Sampling at rate fs, quantization into 2^n levels
-• Resolution: LSB = V_FS / 2^n
-• Quantization noise RMS = LSB / sqrt(12)
-• Ideal SNR = 6.02 n + 1.76 dB
-Note: A 16-bit ideal ADC has a theoretical SNR of about 98 dB.",lec4,topic_map
+Sampling at rate fs, quantization into 2^n levels
+Resolution: LSB = V_FS / 2^n
+Quantization noise RMS = LSB / sqrt(12)
+Ideal SNR = 6.02 n + 1.76 dB
+Note:
+A 16-bit ideal ADC has a theoretical SNR of about 98 dB.",lec4,topic_map
 L04S08,SENA,4,Signal Conditioning And Data Acquisition,8,"ADC Architectures Successive approximation (SAR): moderate speed, good resolution, common in MCUs Delta-sigma: high resolution, lower speed, used in precision and audio Flash: very high speed, low resolution Pipeline: high speed with moderate resolution Note: SAR ADCs dominate embedded control applications.","ADC Architectures
-• Successive approximation (SAR): moderate speed, good resolution, common in MCUs
-• Delta-sigma: high resolution, lower speed, used in precision and audio
-• Flash: very high speed, low resolution
-• Pipeline: high speed with moderate resolution
-Note: SAR ADCs dominate embedded control applications.",lec4,topic_map
+Successive approximation (SAR): moderate speed,
+good resolution, common in MCUs
+Delta-sigma: high resolution, lower speed, used in
+precision and audio
+Flash: very high speed, low resolution
+Pipeline: high speed with moderate resolution
+Note:
+SAR ADCs dominate embedded control applications.",lec4,topic_map
 L04S09,SENA,4,Signal Conditioning And Data Acquisition,9,"ADC Specifications Effective number of bits (ENOB) Integral and differential non linearity (INL, DNL) Sample-and-hold, input range and input impedance Conversion time and throughput Note: ENOB is often 1-3 bits lower than nominal resolution due to noise and distortion.","ADC Specifications
-• Effective number of bits (ENOB)
-• Integral and differential non linearity (INL, DNL)
-• Sample-and-hold, input range and input impedance
-• Conversion time and throughput
-Note: ENOB is often 1-3 bits lower than nominal resolution due to noise and distortion.",lec4,topic_map
+Effective number of bits (ENOB)
+Integral and differential non linearity (INL, DNL)
+Sample-and-hold, input range and input impedance
+Conversion time and throughput
+Note:
+ENOB is often 1-3 bits lower than nominal resolution due to noise and distortion.",lec4,topic_map
 L04S10,SENA,4,Signal Conditioning And Data Acquisition,10,"Digital-to-Analog Conversion R-2R ladder and string DACs Output reconstruction filter smooths staircase output PWM with low-pass filtering as low-cost DAC Specifications: resolution, settling time, glitch energy Note: Many microcontrollers generate analog outputs using PWM and RC filters.","Digital-to-Analog Conversion
-• R-2R ladder and string DACs
-• Output reconstruction filter smooths staircase output
-• PWM with low-pass filtering as low-cost DAC
-• Specifications: resolution, settling time, glitch energy
-Note: Many microcontrollers generate analog outputs using PWM and RC filters.",lec4,topic_map
+R-2R ladder and string DACs
+Output reconstruction filter smooths staircase output
+PWM with low-pass filtering as low-cost DAC
+Specifications: resolution, settling time, glitch energy
+Note:
+Many microcontrollers generate analog outputs using PWM and RC filters.",lec4,topic_map
 L04S11,SENA,4,Signal Conditioning And Data Acquisition,11,"Noise Sources Thermal (Johnson) noise: v_rms = sqrt(4 k T R B) Shot noise and flicker (1/f) noise Electromagnetic interference from motors, switching supplies, mains Ground loops causing interference currents Note: Reducing bandwidth to what is needed directly reduces noise.","Noise Sources
-• Thermal (Johnson) noise: v_rms = sqrt(4 k T R B)
-• Shot noise and flicker (1/f) noise
-• Electromagnetic interference from motors, switching supplies, mains
-• Ground loops causing interference currents
-Note: Reducing bandwidth to what is needed directly reduces noise.",lec4,topic_map
+Thermal (Johnson) noise: v_rms = sqrt(4 k T R B)
+Shot noise and flicker (1/f) noise
+Electromagnetic interference from motors, switching supplies, mains
+Ground loops causing interference currents
+Note:
+Reducing bandwidth to what is needed directly reduces noise.",lec4,topic_map
 L04S12,SENA,4,Signal Conditioning And Data Acquisition,12,"Grounding and Shielding Single-point grounding for low-frequency analog systems Shielded twisted-pair cables reduce magnetic and electric pickup Shield grounded at one end for low-frequency signals Separate analog and digital grounds joined at one point Note: Twisting reduces loop area, which reduces magnetically induced voltages.","Grounding and Shielding
-• Single-point grounding for low-frequency analog systems
-• Shielded twisted-pair cables reduce magnetic and electric pickup
-• Shield grounded at one end for low-frequency signals
-• Separate analog and digital grounds joined at one point
-Note: Twisting reduces loop area, which reduces magnetically induced voltages.",lec4,topic_map
+Single-point grounding for low-frequency analog systems
+Shielded twisted-pair cables reduce magnetic and electric pickup
+Shield grounded at one end for low-frequency signals
+Separate analog and digital grounds joined at one point
+Note:
+Twisting reduces loop area, which reduces magnetically induced voltages.",lec4,topic_map
 L04S13,SENA,4,Signal Conditioning And Data Acquisition,13,"Isolation Op to couplers, digital isolators and isolation amplifiers Protect equipment and people from high voltages Break ground loops between systems Required in medical, motor drive and industrial systems Note: Isolated sensors are needed when measuring signals at high common-mode voltages.","Isolation
-• Op to couplers, digital isolators and isolation amplifiers
-• Protect equipment and people from high voltages
-• Break ground loops between systems
-• Required in medical, motor drive and industrial systems
-Note: Isolated sensors are needed when measuring signals at high common-mode voltages.",lec4,topic_map
+Op to couplers, digital isolators and isolation amplifiers
+Protect equipment and people from high voltages
+Break ground loops between systems
+Required in medical, motor drive and industrial systems
+Note:
+Isolated sensors are needed when measuring signals at high common-mode voltages.",lec4,topic_map
 L04S14,SENA,4,Signal Conditioning And Data Acquisition,14,"Data Acquisition Systems Components: sensors, conditioning, multiplexer, ADC, computer interface Sampling strategies: simultaneous vs multiplexed sampling Software: Lab VIEW, Python with NI-DAQmx, MAT LAB Data Acquisition Toolbox Triggering, buffering and data logging Note: Simultaneous sampling is important when phase between channels matters.","Data Acquisition Systems
-• Components: sensors, conditioning, multiplexer, ADC, computer interface
-• Sampling strategies: simultaneous vs multiplexed sampling
-• Software: Lab VIEW, Python with NI-DAQmx, MAT LAB Data Acquisition Toolbox
-• Triggering, buffering and data logging
-Note: Simultaneous sampling is important when phase between channels matters.",lec4,topic_map
-L04S15,SENA,4,Signal Conditioning And Data Acquisition,15,"Summary and Review Questions Op-amp circuits amplify, filter and buffer sensor signals ADC resolution, sampling rate and noise determine digital measurement quality Q1: Design a non-inverting amplifier with gain 101 Q2: Compute the LSB size of a 12-bit ADC with a 5 V range Note: Next lecture covers electric actuators. References: [2] Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019. [3] Al cia tore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. Mc Graw-Hill, 2019.","Summary and Review Questions
-• Op-amp circuits amplify, filter and buffer sensor signals
-• ADC resolution, sampling rate and noise determine digital measurement quality
-• Q1: Design a non-inverting amplifier with gain 101
-• Q2: Compute the LSB size of a 12-bit ADC with a 5 V range
-Note: Next lecture covers electric actuators.
+Components: sensors, conditioning, multiplexer, ADC, computer interface
+Sampling strategies: simultaneous vs multiplexed sampling
+Software: Lab VIEW, Python with NI-DAQmx, MAT LAB Data Acquisition Toolbox
+Triggering, buffering and data logging
+Note:
+Simultaneous sampling is important when phase between channels matters.",lec4,topic_map
+L04S15,SENA,4,Signal Conditioning And Data Acquisition,15,"Summary and Review Questions Op-amp circuits amplify, filter and buffer sensor signals ADC resolution, sampling rate and noise determine digital measurement quality Q1: Design a non-inverting amplifier with gain 101 Q2: Compute the LSB size of a 12-bit ADC with a 5 V range References: [1] Fra den, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016. [2] Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019. [3] Al cia tore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. Mc Graw-Hill, 2019. Note: Next lecture covers electric actuators.","Summary and Review Questions
+Op-amp circuits amplify, filter and buffer sensor signals
+ADC resolution, sampling rate and noise determine digital measurement quality
+Q1: Design a non-inverting amplifier with gain 101
+Q2: Compute the LSB size of a 12-bit ADC with a 5 V range
 References:
+[1] Fra den, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016.
 [2] Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019.
-[3] Al cia tore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. Mc Graw-Hill, 2019.",lec4,topic_map
+[3] Al cia tore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. Mc Graw-Hill, 2019.
+Note:
+Next lecture covers electric actuators.",lec4,topic_map
 L05S01,SENA,5,Electric Actuators Dc Brushless Stepper And Ac Motors,1,"SENSORS AND ACTUATORS | OF 7 Electric Actuators: DC, Brush less, Step per and AC Motors Lecture Overview and Objectives Explain electromagnetic principles of motors Analyze brushed DC motor characteristics Describe BLDC, step per and AC induction motors Introduce solenoids and actuator selection Note: Electric motors are the most common actuators in mecha tronic systems.","SENSORS AND ACTUATORS | LECTURE 5 OF 7
 Electric Actuators: DC, Brush less, Step per and AC
 Motors
 Lecture Overview and Objectives
-• Explain electromagnetic principles of motors
-• Analyze brushed DC motor characteristics
-• Describe BLDC, step per and AC induction motors
-• Introduce solenoids and actuator selection
-Note: Electric motors are the most common actuators in mecha tronic systems.",lec5,topic_map
+Explain electromagnetic principles of motors
+Analyze brushed DC motor characteristics
+Describe BLDC, step per and AC induction motors
+Introduce solenoids and actuator selection
+Note:
+Electric motors are the most common actuators in mecha tronic systems.",lec5,topic_map
 L05S02,SENA,5,Electric Actuators Dc Brushless Stepper And Ac Motors,2,Electromagnetic Principles Lorentz force: F = B I L on a current-carrying conductor Faraday's law: induced EMF from changing flux Torque produced by interaction of magnetic fields Back-EMF opposes applied voltage as the motor turns Note: Motors and generators are the same machine operated in different directions of energy flow.,"Electromagnetic Principles
-• Lorentz force: F = B I L on a current-carrying conductor
-• Faraday's law: induced EMF from changing flux
-• Torque produced by interaction of magnetic fields
-• Back-EMF opposes applied voltage as the motor turns
-Note: Motors and generators are the same machine operated in different directions of energy flow.",lec5,topic_map
+Lorentz force: F = B I L on a current-carrying conductor
+Faraday's law: induced EMF from changing flux
+Torque produced by interaction of magnetic fields
+Back-EMF opposes applied voltage as the motor turns
+Note:
+Motors and generators are the same machine operated in different directions of energy flow.",lec5,topic_map
 L05S03,SENA,5,Electric Actuators Dc Brushless Stepper And Ac Motors,3,Brushed DC Motor Permanent magnet stator and wound rotor with commutator and brushes Torque T = Kt I; back-EMF E = Ke omega Steady state: V = R I + Ke omega Linear torque-speed curve from no-load speed to stall torque Note: Brush wear and sparking limit lifetime and electrical noise performance.,"Brushed DC Motor
-• Permanent magnet stator and wound rotor with commutator and brushes
-• Torque T = Kt I; back-EMF E = Ke omega
-• Steady state: V = R I + Ke omega
-• Linear torque-speed curve from no-load speed to stall torque
-Note: Brush wear and sparking limit lifetime and electrical noise performance.",lec5,topic_map
+Permanent magnet stator and wound rotor with
+commutator and brushes
+Torque T = Kt I; back-EMF E = Ke omega
+Steady state: V = R I + Ke omega
+Linear torque-speed curve from no-load speed to stall
+torque
+Note:
+Brush wear and sparking limit lifetime and electrical noise performance.",lec5,topic_map
 L05S04,SENA,5,Electric Actuators Dc Brushless Stepper And Ac Motors,4,"DC Motor Characteristics No-load speed: omega_0 = V / Ke Stall torque: T_stall = Kt V / R Maximum mechanical power at half the stall torque Efficiency highest at relatively low torque, high speed Note: These relations allow quick motor selection from data sheets.","DC Motor Characteristics
-• No-load speed: omega_0 = V / Ke
-• Stall torque: T_stall = Kt V / R
-• Maximum mechanical power at half the stall torque
-• Efficiency highest at relatively low torque, high speed
-Note: These relations allow quick motor selection from data sheets.",lec5,topic_map
+No-load speed: omega_0 = V / Ke
+Stall torque: T_stall = Kt V / R
+Maximum mechanical power at half the stall torque
+Efficiency highest at relatively low torque, high speed
+Note:
+These relations allow quick motor selection from data sheets.",lec5,topic_map
 L05S05,SENA,5,Electric Actuators Dc Brushless Stepper And Ac Motors,5,Speed Control with PWM and H-Bridges PWM varies average voltage by duty cycle H-bridge allows bidirectional current and braking Switching frequency typically above audible range (above about 20 k Hz) Dead time prevents shoot-through in bridge legs Note: Shoot-through shorts the supply through both switches of one leg.,"Speed Control with PWM and H-Bridges
-• PWM varies average voltage by duty cycle
-• H-bridge allows bidirectional current and braking
-• Switching frequency typically above audible range (above about 20 k Hz)
-• Dead time prevents shoot-through in bridge legs
-Note: Shoot-through shorts the supply through both switches of one leg.",lec5,topic_map
+PWM varies average voltage by duty cycle
+H-bridge allows bidirectional current and braking
+Switching frequency typically above audible range
+(above about 20 k Hz)
+Dead time prevents shoot-through in bridge legs
+Note:
+Shoot-through shorts the supply through both switches of one leg.",lec5,topic_map
 L05S06,SENA,5,Electric Actuators Dc Brushless Stepper And Ac Motors,6,"Brush less DC (BLDC) and PMSM Motors Permanent magnets on rotor, windings on stator Electronic commutation replaces brushes Trapezoidal (BLDC) or sinusoidal (PMSM) back-EMF High efficiency, long life, high power density Note: Drones, EVs and robot joints mostly use brush less motors.","Brush less DC (BLDC) and PMSM Motors
-• Permanent magnets on rotor, windings on stator
-• Electronic commutation replaces brushes
-• Trapezoidal (BLDC) or sinusoidal (PMSM) back-EMF
-• High efficiency, long life, high power density
-Note: Drones, EVs and robot joints mostly use brush less motors.",lec5,topic_map
+Permanent magnets on rotor, windings on stator
+Electronic commutation replaces brushes
+Trapezoidal (BLDC) or sinusoidal (PMSM) back-EMF
+High efficiency, long life, high power density
+Note:
+Drones, EVs and robot joints mostly use brush less motors.",lec5,topic_map
 L05S07,SENA,5,Electric Actuators Dc Brushless Stepper And Ac Motors,7,"BLDC Commutation and Control Six-step commutation using Hall sensors Field-oriented control (FOC) for smooth torque Clarke and Park transforms convert three-phase currents to d-q frame Sensor less control estimates rotor position from back-EMF Note: In FOC, the q-axis current controls torque and the d-axis current controls flux.","BLDC Commutation and Control
-• Six-step commutation using Hall sensors
-• Field-oriented control (FOC) for smooth torque
-• Clarke and Park transforms convert three-phase currents to d-q frame
-• Sensor less control estimates rotor position from back-EMF
-Note: In FOC, the q-axis current controls torque and the d-axis current controls flux.",lec5,topic_map
+Six-step commutation using Hall sensors
+Field-oriented control (FOC) for smooth torque
+Clarke and Park transforms convert three-phase currents to d-q frame
+Sensor less control estimates rotor position from back-EMF
+Note:
+In FOC, the q-axis current controls torque and the d-axis current controls flux.",lec5,topic_map
 L05S08,SENA,5,Electric Actuators Dc Brushless Stepper And Ac Motors,8,Step per Motors Rotor moves in discrete steps with each pulse Common step angle 1.8 degrees (200 steps per revolution) Micro stepping increases smoothness and resolution Open-loop position control but can lose steps if overloaded Note: Step per motors are common in 3D printers and small CNC machines.,"Step per Motors
-• Rotor moves in discrete steps with each pulse
-• Common step angle 1.8 degrees (200 steps per revolution)
-• Micro stepping increases smoothness and resolution
-• Open-loop position control but can lose steps if overloaded
-Note: Step per motors are common in 3D printers and small CNC machines.",lec5,topic_map
+Rotor moves in discrete steps with each pulse
+Common step angle 1.8 degrees (200 steps per revolution)
+Micro stepping increases smoothness and resolution
+Open-loop position control but can lose steps if overloaded
+Note:
+Step per motors are common in 3D printers and small CNC machines.",lec5,topic_map
 L05S09,SENA,5,Electric Actuators Dc Brushless Stepper And Ac Motors,9,"Step per Motor Types and Drives Permanent magnet, variable reluctance and hybrid types Unipolar and bipolar winding configurations Chopper drives regulate current for higher speed performance Torque decreases with speed due to inductance Note: Closed-loop steppers add encoders to detect and correct missed steps.","Step per Motor Types and Drives
-• Permanent magnet, variable reluctance and hybrid types
-• Unipolar and bipolar winding configurations
-• Chopper drives regulate current for higher speed performance
-• Torque decreases with speed due to inductance
-Note: Closed-loop steppers add encoders to detect and correct missed steps.",lec5,topic_map
+Permanent magnet, variable reluctance and hybrid types
+Unipolar and bipolar winding configurations
+Chopper drives regulate current for higher speed performance
+Torque decreases with speed due to inductance
+Note:
+Closed-loop steppers add encoders to detect and correct missed steps.",lec5,topic_map
 L05S10,SENA,5,Electric Actuators Dc Brushless Stepper And Ac Motors,10,"AC Induction Motors Rotating magnetic field from three-phase stator windings Synchronous speed: ns = 120 f / p (rpm), p = number of poles Rotor turns slower than field; slip s = (ns - n) / ns Rugged and low cost, dominant in industry Note: A 4-pole motor on 50 Hz supply has a synchronous speed of 1500 rpm.","AC Induction Motors
-• Rotating magnetic field from three-phase stator windings
-• Synchronous speed: ns = 120 f / p (rpm), p = number of poles
-• Rotor turns slower than field; slip s = (ns - n) / ns
-• Rugged and low cost, dominant in industry
-Note: A 4-pole motor on 50 Hz supply has a synchronous speed of 1500 rpm.",lec5,topic_map
+Rotating magnetic field from three-phase stator
+windings
+Synchronous speed: ns = 120 f / p (rpm), p = number
+of poles
+Rotor turns slower than field; slip s = (ns - n) / ns
+Rugged and low cost, dominant in industry
+Note:
+A 4-pole motor on 50 Hz supply has a synchronous speed of 1500 rpm.",lec5,topic_map
 L05S11,SENA,5,Electric Actuators Dc Brushless Stepper And Ac Motors,11,"Variable Frequency Drives (VFDs) Rectifier, DC link and inverter stages Volts-per-hertz (scalar) control for simple applications Vector control for high dynamic performance Energy savings in pumps and fans Note: Pump and fan power varies roughly with the cube of speed, so speed control saves energy.","Variable Frequency Drives (VFDs)
-• Rectifier, DC link and inverter stages
-• Volts-per-hertz (scalar) control for simple applications
-• Vector control for high dynamic performance
-• Energy savings in pumps and fans
-Note: Pump and fan power varies roughly with the cube of speed, so speed control saves energy.",lec5,topic_map
+Rectifier, DC link and inverter stages
+Volts-per-hertz (scalar) control for simple applications
+Vector control for high dynamic performance
+Energy savings in pumps and fans
+Note:
+Pump and fan power varies roughly with the cube of speed, so speed control saves energy.",lec5,topic_map
 L05S12,SENA,5,Electric Actuators Dc Brushless Stepper And Ac Motors,12,"Servo Motors and Servo Systems Motor with feedback device and closed-loop drive Cascade control: current, velocity and position loops Hobby servos: position control with PWM pulse width (about 1-2 ms) Industrial servo drives with high-resolution encoders Note: Industrial servo systems achieve high bandwidth and precise positioning.","Servo Motors and Servo Systems
-• Motor with feedback device and closed-loop drive
-• Cascade control: current, velocity and position loops
-• Hobby servos: position control with PWM pulse width (about 1-2 ms)
-• Industrial servo drives with high-resolution encoders
-Note: Industrial servo systems achieve high bandwidth and precise positioning.",lec5,topic_map
+Motor with feedback device and closed-loop drive
+Cascade control: current, velocity and position loops
+Hobby servos: position control with PWM pulse width (about 1-2 ms)
+Industrial servo drives with high-resolution encoders
+Note:
+Industrial servo systems achieve high bandwidth and precise positioning.",lec5,topic_map
 L05S13,SENA,5,Electric Actuators Dc Brushless Stepper And Ac Motors,13,"Solenoids and Linear Actuators Solenoid: electromagnet pulls a plunger, short stroke Voice coil actuators: linear, high bandwidth, low force Linear motors: direct drive for precise motion stages Ball-screw and belt drives convert rotary to linear motion Note: Ball-screw lead determines the trade-off between force and speed.","Solenoids and Linear Actuators
-• Solenoid: electromagnet pulls a plunger, short stroke
-• Voice coil actuators: linear, high bandwidth, low force
-• Linear motors: direct drive for precise motion stages
-• Ball-screw and belt drives convert rotary to linear motion
-Note: Ball-screw lead determines the trade-off between force and speed.",lec5,topic_map
+Solenoid: electromagnet pulls a plunger, short stroke
+Voice coil actuators: linear, high bandwidth, low force
+Linear motors: direct drive for precise motion stages
+Ball-screw and belt drives convert rotary to linear motion
+Note:
+Ball-screw lead determines the trade-off between force and speed.",lec5,topic_map
 L05S14,SENA,5,Electric Actuators Dc Brushless Stepper And Ac Motors,14,"Motor Selection Determine load torque, inertia, speed profile and duty cycle Compute RMS torque for thermal sizing and peak torque Inertia ratio between load and motor (commonly kept below about 10:1) Consider gearbox ratio, efficiency and environment Note: Gearing reflects load inertia by the square of the gear ratio.","Motor Selection
-• Determine load torque, inertia, speed profile and duty cycle
-• Compute RMS torque for thermal sizing and peak torque
-• Inertia ratio between load and motor (commonly kept below about 10:1)
-• Consider gearbox ratio, efficiency and environment
-Note: Gearing reflects load inertia by the square of the gear ratio.",lec5,topic_map
-L05S15,SENA,5,Electric Actuators Dc Brushless Stepper And Ac Motors,15,"Summary and Review Questions DC, BLDC, step per and induction motors serve different needs Drives and control methods determine performance Q1: Find stall torque and no-load speed from motor constants Q2: Compute synchronous speed and slip for an induction motor Note: Next lecture covers hydraulic and pneumatic actuators. References: [2] Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019. [5] Hughes, A., Drury, B. Electric Motors and Drives: Fundamentals, Types and Applications, 5th Ed. Newnes, 2019.","Summary and Review Questions
-• DC, BLDC, step per and induction motors serve different needs
-• Drives and control methods determine performance
-• Q1: Find stall torque and no-load speed from motor constants
-• Q2: Compute synchronous speed and slip for an induction motor
-Note: Next lecture covers hydraulic and pneumatic actuators.
+Determine load torque, inertia, speed profile and duty cycle
+Compute RMS torque for thermal sizing and peak torque
+Inertia ratio between load and motor (commonly kept below about 10:1)
+Consider gearbox ratio, efficiency and environment
+Note:
+Gearing reflects load inertia by the square of the gear ratio.",lec5,topic_map
+L05S15,SENA,5,Electric Actuators Dc Brushless Stepper And Ac Motors,15,"Summary and Review Questions DC, BLDC, step per and induction motors serve different needs Drives and control methods determine performance Q1: Find stall torque and no-load speed from motor constants Q2: Compute synchronous speed and slip for an induction motor References: [1] Fra den, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016. [2] Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019. [3] Al cia tore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. Mc Graw-Hill, 2019. Note: Next lecture covers hydraulic and pneumatic actuators.","Summary and Review Questions
+DC, BLDC, step per and induction motors serve different needs
+Drives and control methods determine performance
+Q1: Find stall torque and no-load speed from motor constants
+Q2: Compute synchronous speed and slip for an induction motor
 References:
+[1] Fra den, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016.
 [2] Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019.
-[5] Hughes, A., Drury, B. Electric Motors and Drives: Fundamentals, Types and Applications, 5th Ed. Newnes, 2019.",lec5,topic_map
+[3] Al cia tore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. Mc Graw-Hill, 2019.
+Note:
+Next lecture covers hydraulic and pneumatic actuators.",lec5,topic_map
 L06S01,SENA,6,Fluid Power Actuators Hydraulics And Pneumatics,1,SENSORS AND ACTUATORS | OF 7 Fluid Power Actuators: Hydraulics and Pneumatics Lecture Overview and Objectives Explain fluid power principles Describe hydraulic system components Describe pneumatic system components Compare fluid power with electric act u ation Note: Fluid power provides high force and robust act u ation in heavy and industrial machines.,"SENSORS AND ACTUATORS | LECTURE 6 OF 7
 Fluid Power Actuators: Hydraulics and Pneumatics
 Lecture Overview and Objectives
-• Explain fluid power principles
-• Describe hydraulic system components
-• Describe pneumatic system components
-• Compare fluid power with electric act u ation
-Note: Fluid power provides high force and robust act u ation in heavy and industrial machines.",lec6,topic_map
+Explain fluid power principles
+Describe hydraulic system components
+Describe pneumatic system components
+Compare fluid power with electric act u ation
+Note:
+Fluid power provides high force and robust act u ation in heavy and industrial machines.",lec6,topic_map
 L06S02,SENA,6,Fluid Power Actuators Hydraulics And Pneumatics,2,"Fluid Power Fundamentals Pascal's law: pressure applied to a confined fluid acts equally in all directions Force F = p A; flow rate Q = A v Hydraulic power P = p Q Hydraulics use liquids (oil); pneumatics use compressed air Note: At 200 bar, a piston of 50 mm diameter produces about 39 kN.","Fluid Power Fundamentals
-• Pascal's law: pressure applied to a confined fluid acts equally in all directions
-• Force F = p A; flow rate Q = A v
-• Hydraulic power P = p Q
-• Hydraulics use liquids (oil); pneumatics use compressed air
-Note: At 200 bar, a piston of 50 mm diameter produces about 39 kN.",lec6,topic_map
+Pascal's law: pressure applied to a confined fluid acts equally in all directions
+Force F = p A; flow rate Q = A v
+Hydraulic power P = p Q
+Hydraulics use liquids (oil); pneumatics use compressed air
+Note:
+At 200 bar, a piston of 50 mm diameter produces about 39 kN.",lec6,topic_map
 L06S03,SENA,6,Fluid Power Actuators Hydraulics And Pneumatics,3,"Hydraulic System Components Reservoir, pump, prime mover (electric motor or engine) Valves: directional, pressure and flow control Actuators: cylinders and hydraulic motors Filters, accumulators, coolers and hoses Note: Clean oil is critical; contamination is a leading cause of hydraulic failures.","Hydraulic System Components
-• Reservoir, pump, prime mover (electric motor or engine)
-• Valves: directional, pressure and flow control
-• Actuators: cylinders and hydraulic motors
-• Filters, accumulators, coolers and hoses
-Note: Clean oil is critical; contamination is a leading cause of hydraulic failures.",lec6,topic_map
+Reservoir, pump, prime mover (electric motor or engine)
+Valves: directional, pressure and flow control
+Actuators: cylinders and hydraulic motors
+Filters, accumulators, coolers and hoses
+Note:
+Clean oil is critical; contamination is a leading cause of hydraulic failures.",lec6,topic_map
 L06S04,SENA,6,Fluid Power Actuators Hydraulics And Pneumatics,4,"Hydraulic Pumps Gear pumps: simple, fixed displacement Vane pumps: quieter, fixed or variable displacement Piston pumps (axial/radial): high pressure and efficiency, variable displacement Flow Q = displacement * speed * volumetric efficiency Note: Variable displacement pumps adjust flow to demand, improving efficiency.","Hydraulic Pumps
-• Gear pumps: simple, fixed displacement
-• Vane pumps: quieter, fixed or variable displacement
-• Piston pumps (axial/radial): high pressure and efficiency, variable displacement
-• Flow Q = displacement * speed * volumetric efficiency
-Note: Variable displacement pumps adjust flow to demand, improving efficiency.",lec6,topic_map
+Gear pumps: simple, fixed displacement
+Vane pumps: quieter, fixed or variable displacement
+Piston pumps (axial/radial): high pressure and efficiency, variable displacement
+Flow Q = displacement * speed * volumetric efficiency
+Note:
+Variable displacement pumps adjust flow to demand, improving efficiency.",lec6,topic_map
 L06S05,SENA,6,Fluid Power Actuators Hydraulics And Pneumatics,5,Hydraulic Cylinders and Motors Single-acting and double-acting cylinders Extension force uses full bore area; retraction uses annul us area Hydraulic motors convert flow to rotation with high torque Cushioning prevents impact at end of stroke Note: Retraction is faster but weaker than extension for the same flow and pressure.,"Hydraulic Cylinders and Motors
-• Single-acting and double-acting cylinders
-• Extension force uses full bore area; retraction uses annul us area
-• Hydraulic motors convert flow to rotation with high torque
-• Cushioning prevents impact at end of stroke
-Note: Retraction is faster but weaker than extension for the same flow and pressure.",lec6,topic_map
+Single-acting and double-acting cylinders
+Extension force uses full bore area; retraction uses annul us area
+Hydraulic motors convert flow to rotation with high torque
+Cushioning prevents impact at end of stroke
+Note:
+Retraction is faster but weaker than extension for the same flow and pressure.",lec6,topic_map
 L06S06,SENA,6,Fluid Power Actuators Hydraulics And Pneumatics,6,"Hydraulic Valves Directional control valves described by ports and positions (e.g., 4/3 valve) Pressure relief valves protect the system Flow control valves set actuator speed Center configurations: closed, open, tandem, float Note: ISO 1219 defines graphical symbols for fluid power circuits.","Hydraulic Valves
-• Directional control valves described by ports and positions (e.g., 4/3 valve)
-• Pressure relief valves protect the system
-• Flow control valves set actuator speed
-• Center configurations: closed, open, tandem, float
-Note: ISO 1219 defines graphical symbols for fluid power circuits.",lec6,topic_map
+Directional control valves described by ports and positions (e.g., 4/3 valve)
+Pressure relief valves protect the system
+Flow control valves set actuator speed
+Center configurations: closed, open, tandem, float
+Note:
+ISO 1219 defines graphical symbols for fluid power circuits.",lec6,topic_map
 L06S07,SENA,6,Fluid Power Actuators Hydraulics And Pneumatics,7,"Servo and Proportional Valves Proportional valves: spool position proportional to solenoid current Servo valves: high bandwidth, precise flow control (e.g., flapper-nozzle) Enable closed-loop position, velocity and force control Require clean fluid and careful tuning Note: Electro hydraulic servo systems are used in flight simulators and test rigs.","Servo and Proportional Valves
-• Proportional valves: spool position proportional to solenoid current
-• Servo valves: high bandwidth, precise flow control (e.g., flapper-nozzle)
-• Enable closed-loop position, velocity and force control
-• Require clean fluid and careful tuning
-Note: Electro hydraulic servo systems are used in flight simulators and test rigs.",lec6,topic_map
+Proportional valves: spool position proportional to solenoid current
+Servo valves: high bandwidth, precise flow control (e.g., flapper-nozzle)
+Enable closed-loop position, velocity and force control
+Require clean fluid and careful tuning
+Note:
+Electro hydraulic servo systems are used in flight simulators and test rigs.",lec6,topic_map
 L06S08,SENA,6,Fluid Power Actuators Hydraulics And Pneumatics,8,"Pneumatic Systems Compressor, air treatment (filter, regulator, lubricator), receiver tank Typical working pressure around 6 bar Actuators: cylinders, rotary actuators, gripper s, vacuum cups Clean, fast and inexpensive for light loads Note: Air compress i bil it y makes precise position control difficult.","Pneumatic Systems
-• Compressor, air treatment (filter, regulator, lubricator), receiver tank
-• Typical working pressure around 6 bar
-• Actuators: cylinders, rotary actuators, gripper s, vacuum cups
-• Clean, fast and inexpensive for light loads
-Note: Air compress i bil it y makes precise position control difficult.",lec6,topic_map
+Compressor, air treatment (filter, regulator, lubricator), receiver tank
+Typical working pressure around 6 bar
+Actuators: cylinders, rotary actuators, gripper s, vacuum cups
+Clean, fast and inexpensive for light loads
+Note:
+Air compress i bil it y makes precise position control difficult.",lec6,topic_map
 L06S09,SENA,6,Fluid Power Actuators Hydraulics And Pneumatics,9,"Pneumatic Valves and Logic Directional valves: 3/2, 5/2, 5/3 solenoid-operated valves Speed control by throttling exhaust air (meter-out) Pneumatic logic elements (AND, OR) and sequence circuits Electro-pneumatic control with PLCs Note: Meter-out control gives smoother cylinder motion than meter-in for pneumatics.","Pneumatic Valves and Logic
-• Directional valves: 3/2, 5/2, 5/3 solenoid-operated valves
-• Speed control by throttling exhaust air (meter-out)
-• Pneumatic logic elements (AND, OR) and sequence circuits
-• Electro-pneumatic control with PLCs
-Note: Meter-out control gives smoother cylinder motion than meter-in for pneumatics.",lec6,topic_map
+Directional valves: 3/2, 5/2, 5/3 solenoid-operated valves
+Speed control by throttling exhaust air (meter-out)
+Pneumatic logic elements (AND, OR) and sequence circuits
+Electro-pneumatic control with PLCs
+Note:
+Meter-out control gives smoother cylinder motion than meter-in for pneumatics.",lec6,topic_map
 L06S10,SENA,6,Fluid Power Actuators Hydraulics And Pneumatics,10,"Circuit Design Example Double-acting cylinder controlled by a 5/2 solenoid valve Limit switches or reed sensors detect end positions PLC sequence: extend, dwell, retract Add flow controls for speed adjustment Note: Displacement-step diagrams document sequences in multi-cylinder circuits.","Circuit Design Example
-• Double-acting cylinder controlled by a 5/2 solenoid valve
-• Limit switches or reed sensors detect end positions
-• PLC sequence: extend, dwell, retract
-• Add flow controls for speed adjustment
-Note: Displacement-step diagrams document sequences in multi-cylinder circuits.",lec6,topic_map
+Double-acting cylinder controlled by a 5/2 solenoid
+valve
+Limit switches or reed sensors detect end positions
+PLC sequence: extend, dwell, retract
+Add flow controls for speed adjustment
+Note:
+Displacement-step diagrams document sequences in multi-cylinder circuits.",lec6,topic_map
 L06S11,SENA,6,Fluid Power Actuators Hydraulics And Pneumatics,11,"Hydraulic System Modeling Fluid compress i bil it y described by bulk modulus beta Pressure dynamics: p' = (beta / V)(Q_in - Q_out - A x') Orifice equation: Q = Cd A sqrt(2 delta p / rho) Hydraulic natural frequency limits control bandwidth Note: Oil bulk modulus is often taken around 1.4-1.8 GPa in calculations, reduced by entrained air.","Hydraulic System Modeling
-• Fluid compress i bil it y described by bulk modulus beta
-• Pressure dynamics: p' = (beta / V)(Q_in - Q_out - A x')
-• Orifice equation: Q = Cd A sqrt(2 delta p / rho)
-• Hydraulic natural frequency limits control bandwidth
-Note: Oil bulk modulus is often taken around 1.4-1.8 GPa in calculations, reduced by entrained air.",lec6,topic_map
+Fluid compress i bil it y described by bulk modulus beta
+Pressure dynamics: p' = (beta / V)(Q_in - Q_out - A x')
+Orifice equation: Q = Cd A sqrt(2 delta p / rho)
+Hydraulic natural frequency limits control bandwidth
+Note:
+Oil bulk modulus is often taken around 1.4-1.8 GPa in calculations, reduced by entrained air.",lec6,topic_map
 L06S12,SENA,6,Fluid Power Actuators Hydraulics And Pneumatics,12,"Energy Efficiency in Fluid Power Throttling losses in valves generate heat Load-sensing systems match pump pressure to load demand Electro-hydrostatic actuators (EHA) combine motor, pump and cylinder Compressed air leaks are a major energy waste in plants Note: Air leak audits often yield substantial energy savings in factories.","Energy Efficiency in Fluid Power
-• Throttling losses in valves generate heat
-• Load-sensing systems match pump pressure to load demand
-• Electro-hydrostatic actuators (EHA) combine motor, pump and cylinder
-• Compressed air leaks are a major energy waste in plants
-Note: Air leak audits often yield substantial energy savings in factories.",lec6,topic_map
+Throttling losses in valves generate heat
+Load-sensing systems match pump pressure to load demand
+Electro-hydrostatic actuators (EHA) combine motor, pump and cylinder
+Compressed air leaks are a major energy waste in plants
+Note:
+Air leak audits often yield substantial energy savings in factories.",lec6,topic_map
 L06S13,SENA,6,Fluid Power Actuators Hydraulics And Pneumatics,13,Safety in Fluid Power High-pressure injection injuries from hydraulic leaks Stored energy in accumulators must be released before maintenance Lockout/tag out procedures ISO 4413 (hydraulics) and ISO 4414 (pneumatics) safety requirements Note: Never search for hydraulic leaks with bare hands.,"Safety in Fluid Power
-• High-pressure injection injuries from hydraulic leaks
-• Stored energy in accumulators must be released before maintenance
-• Lockout/tag out procedures
-• ISO 4413 (hydraulics) and ISO 4414 (pneumatics) safety requirements
-Note: Never search for hydraulic leaks with bare hands.",lec6,topic_map
+High-pressure injection injuries from hydraulic leaks
+Stored energy in accumulators must be released before maintenance
+Lockout/tag out procedures
+ISO 4413 (hydraulics) and ISO 4414 (pneumatics) safety requirements
+Note:
+Never search for hydraulic leaks with bare hands.",lec6,topic_map
 L06S14,SENA,6,Fluid Power Actuators Hydraulics And Pneumatics,14,"Electric vs Fluid Power Act u ation Hydraulics: highest force density, robust, but leaks and noise Pneumatics: cheap, fast, clean, but hard to control precisely Electric: precise, efficient, clean, easy to network Trend toward electrification of actuators where feasible Note: Electromechanical actuators are replacing hydraulics in some aircraft and machines.","Electric vs Fluid Power Act u ation
-• Hydraulics: highest force density, robust, but leaks and noise
-• Pneumatics: cheap, fast, clean, but hard to control precisely
-• Electric: precise, efficient, clean, easy to network
-• Trend toward electrification of actuators where feasible
-Note: Electromechanical actuators are replacing hydraulics in some aircraft and machines.",lec6,topic_map
-L06S15,SENA,6,Fluid Power Actuators Hydraulics And Pneumatics,15,"Summary and Review Questions Fluid power uses pressure and flow to deliver high force Valves, pumps and actuators form hydraulic and pneumatic circuits Q1: Compute extension and retraction forces of a cylinder Q2: Compare meter-in and meter-out speed control Note: Final lecture covers smart material actuators, MEMS and actuator selection. References: [2] Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019. [6] Esposito, A. Fluid Power with Applications, 7th Ed. Pearson, 2009.","Summary and Review Questions
-• Fluid power uses pressure and flow to deliver high force
-• Valves, pumps and actuators form hydraulic and pneumatic circuits
-• Q1: Compute extension and retraction forces of a cylinder
-• Q2: Compare meter-in and meter-out speed control
-Note: Final lecture covers smart material actuators, MEMS and actuator selection.
+Hydraulics: highest force density, robust, but leaks and noise
+Pneumatics: cheap, fast, clean, but hard to control precisely
+Electric: precise, efficient, clean, easy to network
+Trend toward electrification of actuators where feasible
+Note:
+Electromechanical actuators are replacing hydraulics in some aircraft and machines.",lec6,topic_map
+L06S15,SENA,6,Fluid Power Actuators Hydraulics And Pneumatics,15,"Summary and Review Questions Fluid power uses pressure and flow to deliver high force Valves, pumps and actuators form hydraulic and pneumatic circuits Q1: Compute extension and retraction forces of a cylinder Q2: Compare meter-in and meter-out speed control References: [1] Fra den, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016. [2] Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019. [3] Al cia tore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. Mc Graw-Hill, 2019. Note: Final lecture covers smart material actuators, MEMS and actuator selection.","Summary and Review Questions
+Fluid power uses pressure and flow to deliver high force
+Valves, pumps and actuators form hydraulic and pneumatic circuits
+Q1: Compute extension and retraction forces of a cylinder
+Q2: Compare meter-in and meter-out speed control
 References:
+[1] Fra den, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016.
 [2] Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019.
-[6] Esposito, A. Fluid Power with Applications, 7th Ed. Pearson, 2009.",lec6,topic_map
+[3] Al cia tore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. Mc Graw-Hill, 2019.
+Note:
+Final lecture covers smart material actuators, MEMS and actuator selection.",lec6,topic_map
 L07S01,SENA,7,Smart Materials Mems And Actuator Selection,1,"SENSORS AND ACTUATORS | OF 7 Smart Materials, MEMS and Actuator Selection Lecture Overview and Objectives Describe piezoelectric, shape memory and magneto strict ive actuators Introduce MEMS sensors and actuators Present electro active polymers and micro fluid ic act u ation Develop a systematic actuator selection method Note: Smart materials enable compact, precise and novel act u ation.","SENSORS AND ACTUATORS | LECTURE 7 OF 7
 Smart Materials, MEMS and Actuator Selection
 Lecture Overview and Objectives
-• Describe piezoelectric, shape memory and magneto strict ive actuators
-• Introduce MEMS sensors and actuators
-• Present electro active polymers and micro fluid ic act u ation
-• Develop a systematic actuator selection method
-Note: Smart materials enable compact, precise and novel act u ation.",lec7,topic_map
+Describe piezoelectric, shape memory and magneto strict ive actuators
+Introduce MEMS sensors and actuators
+Present electro active polymers and micro fluid ic act u ation
+Develop a systematic actuator selection method
+Note:
+Smart materials enable compact, precise and novel act u ation.",lec7,topic_map
 L07S02,SENA,7,Smart Materials Mems And Actuator Selection,2,"Piezoelectric Actuators Inverse piezoelectric effect: voltage produces strain Very small strain (about 0.1%) but high force and fast response Stack actuators multiply displacement Used in nano positioning, fuel injectors and ultrasonic motors Note: Piezo stacks can reach displacements of tens of micrometers with high stiffness.","Piezoelectric Actuators
-• Inverse piezoelectric effect: voltage produces strain
-• Very small strain (about 0.1%) but high force and fast response
-• Stack actuators multiply displacement
-• Used in nano positioning, fuel injectors and ultrasonic motors
-Note: Piezo stacks can reach displacements of tens of micrometers with high stiffness.",lec7,topic_map
+Inverse piezoelectric effect: voltage produces strain
+Very small strain (about 0.1%) but high force and fast response
+Stack actuators multiply displacement
+Used in nano positioning, fuel injectors and ultrasonic motors
+Note:
+Piezo stacks can reach displacements of tens of micrometers with high stiffness.",lec7,topic_map
 L07S03,SENA,7,Smart Materials Mems And Actuator Selection,3,Piezoelectric Motors and Amplification Ultrasonic motors use traveling waves to drive rotors Flex ure amplifiers increase displacement at reduced force Inch worm and stick-slip motors for long travel with nm resolution Hysteresis and creep require closed-loop control Note: Camera autofocus mechanisms commonly use piezo or voice coil actuators.,"Piezoelectric Motors and Amplification
-• Ultrasonic motors use traveling waves to drive rotors
-• Flex ure amplifiers increase displacement at reduced force
-• Inch worm and stick-slip motors for long travel with nm resolution
-• Hysteresis and creep require closed-loop control
-Note: Camera autofocus mechanisms commonly use piezo or voice coil actuators.",lec7,topic_map
+Ultrasonic motors use traveling waves to drive rotors
+Flex ure amplifiers increase displacement at reduced force
+Inch worm and stick-slip motors for long travel with nm resolution
+Hysteresis and creep require closed-loop control
+Note:
+Camera autofocus mechanisms commonly use piezo or voice coil actuators.",lec7,topic_map
 L07S04,SENA,7,Smart Materials Mems And Actuator Selection,4,"Shape Memory Alloys (SMA) Nickel-titanium (N it in ol) alloys recover shape when heated Phase transformation between marten site and austen it e Strain up to several percent, high energy density Slow cycle times and low energy efficiency Note: SMA wires are heated electrically by passing current through them.","Shape Memory Alloys (SMA)
-• Nickel-titanium (N it in ol) alloys recover shape when heated
-• Phase transformation between marten site and austen it e
-• Strain up to several percent, high energy density
-• Slow cycle times and low energy efficiency
-Note: SMA wires are heated electrically by passing current through them.",lec7,topic_map
+Nickel-titanium (N it in ol) alloys recover shape when
+heated
+Phase transformation between marten site and
+austen it e
+Strain up to several percent, high energy density
+Slow cycle times and low energy efficiency
+Note:
+SMA wires are heated electrically by passing current through them.",lec7,topic_map
 L07S05,SENA,7,Smart Materials Mems And Actuator Selection,5,"Magneto strict ive and Magnet or heo logical Materials Magneto strict ive (e.g., Ter f enol-D) change shape in magnetic fields MR fluids change viscosity with magnetic field in milliseconds MR dampers enable semi-active suspensions ER (electro r heo logical) fluids respond to electric fields Note: MR dampers are used in some car suspensions and seismic protection.","Magneto strict ive and Magnet or heo logical Materials
-• Magneto strict ive (e.g., Ter f enol-D) change shape in magnetic fields
-• MR fluids change viscosity with magnetic field in milliseconds
-• MR dampers enable semi-active suspensions
-• ER (electro r heo logical) fluids respond to electric fields
-Note: MR dampers are used in some car suspensions and seismic protection.",lec7,topic_map
+Magneto strict ive (e.g., Ter f enol-D) change shape in magnetic fields
+MR fluids change viscosity with magnetic field in milliseconds
+MR dampers enable semi-active suspensions
+ER (electro r heo logical) fluids respond to electric fields
+Note:
+MR dampers are used in some car suspensions and seismic protection.",lec7,topic_map
 L07S06,SENA,7,Smart Materials Mems And Actuator Selection,6,"Electro active Polymers Dielectric elastomers: large strain under high electric field Ionic polymer-metal composites: low voltage, bending act u ation Lightweight and soft, suitable for soft robotics Challenges: durability and high voltages Note: Electro active polymers are often called artificial muscles.","Electro active Polymers
-• Dielectric elastomers: large strain under high electric field
-• Ionic polymer-metal composites: low voltage, bending act u ation
-• Lightweight and soft, suitable for soft robotics
-• Challenges: durability and high voltages
-Note: Electro active polymers are often called artificial muscles.",lec7,topic_map
+Dielectric elastomers: large strain under high electric field
+Ionic polymer-metal composites: low voltage, bending act u ation
+Lightweight and soft, suitable for soft robotics
+Challenges: durability and high voltages
+Note:
+Electro active polymers are often called artificial muscles.",lec7,topic_map
 L07S07,SENA,7,Smart Materials Mems And Actuator Selection,7,"MEMS Overview Micro-electro-mechanical systems built with semiconductor fabrication Processes: bulk micro machining, surface micro machining, LIGA Batch fabrication gives low cost and high volume Integration of mechanics and electronics on a chip Note: MEMS acc el ero meters became mass-market products in automotive airbags.","MEMS Overview
-• Micro-electro-mechanical systems built with semiconductor fabrication
-• Processes: bulk micro machining, surface micro machining, LIGA
-• Batch fabrication gives low cost and high volume
-• Integration of mechanics and electronics on a chip
-Note: MEMS acc el ero meters became mass-market products in automotive airbags.",lec7,topic_map
+Micro-electro-mechanical systems built with semiconductor fabrication
+Processes: bulk micro machining, surface micro machining, LIGA
+Batch fabrication gives low cost and high volume
+Integration of mechanics and electronics on a chip
+Note:
+MEMS acc el ero meters became mass-market products in automotive airbags.",lec7,topic_map
 L07S08,SENA,7,Smart Materials Mems And Actuator Selection,8,"MEMS Sensors Acc el ero meters and gyroscopes (capacitive sensing of proof mass) Pressure sensors (piezo resistive diaphragms) Microphones and environmental sensors Present in smartphones, cars, wearable s Note: A modern smartphone contains many MEMS sensors.","MEMS Sensors
-• Acc el ero meters and gyroscopes (capacitive sensing of proof mass)
-• Pressure sensors (piezo resistive diaphragms)
-• Microphones and environmental sensors
-• Present in smartphones, cars, wearable s
-Note: A modern smartphone contains many MEMS sensors.",lec7,topic_map
+Acc el ero meters and gyroscopes (capacitive sensing of proof mass)
+Pressure sensors (piezo resistive diaphragms)
+Microphones and environmental sensors
+Present in smartphones, cars, wearable s
+Note:
+A modern smartphone contains many MEMS sensors.",lec7,topic_map
 L07S09,SENA,7,Smart Materials Mems And Actuator Selection,9,MEMS Actuators Electrostatic comb drives Thermal actuators using differential expansion Digital micro mirror devices (DMD) for projectors Inkjet print heads and micro valves Note: Texas Instruments DLP technology uses millions of tiny tilting mirrors.,"MEMS Actuators
-• Electrostatic comb drives
-• Thermal actuators using differential expansion
-• Digital micro mirror devices (DMD) for projectors
-• Inkjet print heads and micro valves
-Note: Texas Instruments DLP technology uses millions of tiny tilting mirrors.",lec7,topic_map
+Electrostatic comb drives
+Thermal actuators using differential expansion
+Digital micro mirror devices (DMD) for projectors
+Inkjet print heads and micro valves
+Note:
+Texas Instruments DLP technology uses millions of tiny tilting mirrors.",lec7,topic_map
 L07S10,SENA,7,Smart Materials Mems And Actuator Selection,10,"Scaling Laws Surface forces (electrostatic, friction) dominate at small scales Volume forces (gravity, inertia) become less significant Electrostatic act u ation favored in MEMS; electromagnetic favored at macro scale Stic tion is a common failure mode in MEMS Note: Scaling analysis explains why micro and macro actuators use different principles.","Scaling Laws
-• Surface forces (electrostatic, friction) dominate at small scales
-• Volume forces (gravity, inertia) become less significant
-• Electrostatic act u ation favored in MEMS; electromagnetic favored at macro scale
-• Stic tion is a common failure mode in MEMS
-Note: Scaling analysis explains why micro and macro actuators use different principles.",lec7,topic_map
+Surface forces (electrostatic, friction) dominate at
+small scales
+Volume forces (gravity, inertia) become less
+significant
+Electrostatic act u ation favored in MEMS;
+electromagnetic favored at macro scale
+Stic tion is a common failure mode in MEMS
+Note:
+Scaling analysis explains why micro and macro actuators use different principles.",lec7,topic_map
 L07S11,SENA,7,Smart Materials Mems And Actuator Selection,11,"Actuator Performance Metrics Force or torque, stroke or rotation range Speed and bandwidth Power density, energy density and efficiency Precision, stiffness, cost, size and lifetime Note: Comparing actuators on these metrics reveals which technologies suit each task.","Actuator Performance Metrics
-• Force or torque, stroke or rotation range
-• Speed and bandwidth
-• Power density, energy density and efficiency
-• Precision, stiffness, cost, size and lifetime
-Note: Comparing actuators on these metrics reveals which technologies suit each task.",lec7,topic_map
+Force or torque, stroke or rotation range
+Speed and bandwidth
+Power density, energy density and efficiency
+Precision, stiffness, cost, size and lifetime
+Note:
+Comparing actuators on these metrics reveals which technologies suit each task.",lec7,topic_map
 L07S12,SENA,7,Smart Materials Mems And Actuator Selection,12,"Actuator Selection Process Define requirements from the task: force-stroke-speed profile Screen technologies using performance charts (e.g., stress vs strain) Consider power source availability and environment Evaluate control complexity, cost and safety Note: Ashby-style charts plotting act u ation stress vs strain help compare actuator classes.","Actuator Selection Process
-• Define requirements from the task: force-stroke-speed profile
-• Screen technologies using performance charts (e.g., stress vs strain)
-• Consider power source availability and environment
-• Evaluate control complexity, cost and safety
-Note: Ashby-style charts plotting act u ation stress vs strain help compare actuator classes.",lec7,topic_map
+Define requirements from the task: force-stroke-speed profile
+Screen technologies using performance charts (e.g., stress vs strain)
+Consider power source availability and environment
+Evaluate control complexity, cost and safety
+Note:
+Ashby-style charts plotting act u ation stress vs strain help compare actuator classes.",lec7,topic_map
 L07S13,SENA,7,Smart Materials Mems And Actuator Selection,13,"Sensor-Actuator Integration Collocated sensors and actuators simplify stable control Self-sensing actuators (e.g., piezo, SMA resistance) Smart actuators with integrated drive electronics and networking Mecha tronic design considers sensing and act u ation together Note: Integrated smart actuators reduce wiring and simplify system design.","Sensor-Actuator Integration
-• Collocated sensors and actuators simplify stable control
-• Self-sensing actuators (e.g., piezo, SMA resistance)
-• Smart actuators with integrated drive electronics and networking
-• Mecha tronic design considers sensing and act u ation together
-Note: Integrated smart actuators reduce wiring and simplify system design.",lec7,topic_map
+Collocated sensors and actuators simplify stable control
+Self-sensing actuators (e.g., piezo, SMA resistance)
+Smart actuators with integrated drive electronics and networking
+Mecha tronic design considers sensing and act u ation together
+Note:
+Integrated smart actuators reduce wiring and simplify system design.",lec7,topic_map
 L07S14,SENA,7,Smart Materials Mems And Actuator Selection,14,Case Study: Precision Positioning Stage Coarse stage with linear motor and fine stage with piezo actuator Capacitive or inter fer o metric position sensing Dual-stage control architecture Achieves long travel with nanometer precision Note: Semiconductor lithography machines use such dual-stage systems.,"Case Study: Precision Positioning Stage
-• Coarse stage with linear motor and fine stage with piezo actuator
-• Capacitive or inter fer o metric position sensing
-• Dual-stage control architecture
-• Achieves long travel with nanometer precision
-Note: Semiconductor lithography machines use such dual-stage systems.",lec7,topic_map
-L07S15,SENA,7,Smart Materials Mems And Actuator Selection,15,"Summary and Review Questions Smart materials and MEMS extend act u ation to micro and precision domains Systematic selection balances performance, cost and integration Q1: Compare piezo, SMA and electromagnetic actuators on speed and stroke Q2: Explain why electrostatic act u ation is favored in MEMS Note: This completes the sensors and actuators course. References: [1] Fra den, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016. [4] de Silva, C.W. Sensors and Actuators: Engineering System Instrumentation, 2nd Ed. CRC Press, 2015.","Summary and Review Questions
-• Smart materials and MEMS extend act u ation to micro and precision domains
-• Systematic selection balances performance, cost and integration
-• Q1: Compare piezo, SMA and electromagnetic actuators on speed and stroke
-• Q2: Explain why electrostatic act u ation is favored in MEMS
-Note: This completes the sensors and actuators course.
+Coarse stage with linear motor and fine stage with piezo actuator
+Capacitive or inter fer o metric position sensing
+Dual-stage control architecture
+Achieves long travel with nanometer precision
+Note:
+Semiconductor lithography machines use such dual-stage systems.",lec7,topic_map
+L07S15,SENA,7,Smart Materials Mems And Actuator Selection,15,"Summary and Review Questions Smart materials and MEMS extend act u ation to micro and precision domains Systematic selection balances performance, cost and integration Q1: Compare piezo, SMA and electromagnetic actuators on speed and stroke Q2: Explain why electrostatic act u ation is favored in MEMS References: [1] Fra den, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016. [2] Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019. [3] Al cia tore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. Mc Graw-Hill, 2019. Note: This completes the sensors and actuators course.","Summary and Review Questions
+Smart materials and MEMS extend act u ation to micro and precision domains
+Systematic selection balances performance, cost and integration
+Q1: Compare piezo, SMA and electromagnetic actuators on speed and stroke
+Q2: Explain why electrostatic act u ation is favored in MEMS
 References:
 [1] Fra den, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016.
-[4] de Silva, C.W. Sensors and Actuators: Engineering System Instrumentation, 2nd Ed. CRC Press, 2015.",lec7,topic_map
+[2] Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019.
+[3] Al cia tore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. Mc Graw-Hill, 2019.
+Note:
+This completes the sensors and actuators course.",lec7,topic_map

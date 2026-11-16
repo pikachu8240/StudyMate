@@ -3,7 +3,7 @@
  "train_questions": 336,
  "test_questions": 84,
  "slides": 105,
- "slide_texts_added_to_training": 105,
+ "slide_texts_added_to_training": 630,
  "topics": {
   "lec1": "Introduction to Biomechatronics",
   "lec2": "Biomechanics of Human Movement and Gait",
@@ -15,12 +15,12 @@
  },
  "classifier": {
   "nb": {
-   "accuracy": 0.881,
-   "macro_f1": 0.881,
-   "macro_precision": 0.8878,
-   "macro_recall": 0.881,
-   "cv5_accuracy": 0.7571,
-   "cv5_std": 0.0307,
+   "accuracy": 0.9167,
+   "macro_f1": 0.9159,
+   "macro_precision": 0.9208,
+   "macro_recall": 0.9167,
+   "cv5_accuracy": 0.8721,
+   "cv5_std": 0.0257,
    "per_topic": {
     "lec1": {
      "precision": 0.833,
@@ -29,9 +29,9 @@
      "n": 12
     },
     "lec2": {
-     "precision": 0.909,
-     "recall": 0.833,
-     "f1": 0.87,
+     "precision": 1.0,
+     "recall": 0.917,
+     "f1": 0.957,
      "n": 12
     },
     "lec3": {
@@ -41,9 +41,9 @@
      "n": 12
     },
     "lec4": {
-     "precision": 0.846,
-     "recall": 0.917,
-     "f1": 0.88,
+     "precision": 0.857,
+     "recall": 1.0,
+     "f1": 0.923,
      "n": 12
     },
     "lec5": {
@@ -53,15 +53,15 @@
      "n": 12
     },
     "lec6": {
-     "precision": 0.8,
+     "precision": 0.923,
      "recall": 1.0,
-     "f1": 0.889,
+     "f1": 0.96,
      "n": 12
     },
     "lec7": {
-     "precision": 0.917,
-     "recall": 0.917,
-     "f1": 0.917,
+     "precision": 0.923,
+     "recall": 1.0,
+     "f1": 0.96,
      "n": 12
     }
    },
@@ -76,28 +76,28 @@
      1
     ],
     [
-     1,
-     10,
-     0,
-     1,
-     0,
-     0,
-     0
-    ],
-    [
-     1,
-     0,
-     10,
-     0,
-     0,
-     1,
-     0
-    ],
-    [
-     0,
-     1,
      0,
      11,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     10,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     12,
      0,
      0,
      0
@@ -126,7 +126,161 @@
      0,
      0,
      0,
+     0,
+     12
+    ]
+   ],
+   "errors": [
+    {
+     "question": "A cochlear implant electrode array is placed in:",
+     "true": "lec1",
+     "pred": "lec7"
+    },
+    {
+     "question": "The K-level classification of amputees describes:",
+     "true": "lec5",
+     "pred": "lec4"
+    },
+    {
+     "question": "A common benchmark for exoskeleton performance is reduction in:",
+     "true": "lec1",
+     "pred": "lec6"
+    },
+    {
+     "question": "Agonist-antagonist myoneural interface (AMI) aims to:",
+     "true": "lec5",
+     "pred": "lec3"
+    },
+    {
+     "question": "Hydrogel actuators respond to stimuli such as:",
+     "true": "lec3",
+     "pred": "lec1"
+    },
+    {
+     "question": "Smooth muscle is under voluntary control. ( ) True ( ) False ✔",
+     "true": "lec3",
+     "pred": "lec1"
+    },
+    {
+     "question": "Inertial sensor-based gait analysis advantages include:",
+     "true": "lec2",
+     "pred": "lec4"
+    }
+   ]
+  },
+  "logreg": {
+   "accuracy": 0.8929,
+   "macro_f1": 0.8926,
+   "macro_precision": 0.897,
+   "macro_recall": 0.8929,
+   "cv5_accuracy": 0.8691,
+   "cv5_std": 0.0141,
+   "per_topic": {
+    "lec1": {
+     "precision": 0.75,
+     "recall": 0.75,
+     "f1": 0.75,
+     "n": 12
+    },
+    "lec2": {
+     "precision": 0.909,
+     "recall": 0.833,
+     "f1": 0.87,
+     "n": 12
+    },
+    "lec3": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 12
+    },
+    "lec4": {
+     "precision": 0.846,
+     "recall": 0.917,
+     "f1": 0.88,
+     "n": 12
+    },
+    "lec5": {
+     "precision": 1.0,
+     "recall": 0.833,
+     "f1": 0.909,
+     "n": 12
+    },
+    "lec6": {
+     "precision": 0.857,
+     "recall": 1.0,
+     "f1": 0.923,
+     "n": 12
+    },
+    "lec7": {
+     "precision": 0.917,
+     "recall": 0.917,
+     "f1": 0.917,
+     "n": 12
+    }
+   },
+   "confusion": [
+    [
+     9,
+     0,
+     0,
+     0,
+     0,
+     2,
+     1
+    ],
+    [
      1,
+     10,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     12,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     11,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     1,
+     10,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
      11
     ]
    ],
@@ -157,62 +311,57 @@
      "pred": "lec6"
     },
     {
-     "question": "Agonist-antagonist myoneural interface (AMI) aims to:",
-     "true": "lec5",
-     "pred": "lec3"
-    },
-    {
-     "question": "Hydrogel actuators respond to stimuli such as:",
-     "true": "lec3",
+     "question": "Clinical evaluation compiles evidence on a device's safety and performance. ( ) True ✔ ( ) False",
+     "true": "lec7",
      "pred": "lec1"
     },
     {
-     "question": "Cable-driven (Bowden) transmissions in soft exosuits help to:",
-     "true": "lec3",
+     "question": "Agonist-antagonist myoneural interface (AMI) aims to:",
+     "true": "lec5",
+     "pred": "lec1"
+    },
+    {
+     "question": "A powered wheelchair cannot be considered an assistive technology. ( ) True ( ) False ✔",
+     "true": "lec1",
      "pred": "lec6"
     },
     {
      "question": "Inertial sensor-based gait analysis advantages include:",
      "true": "lec2",
      "pred": "lec4"
-    },
-    {
-     "question": "ISO 13485 specifies requirements for:",
-     "true": "lec7",
-     "pred": "lec6"
     }
    ]
   },
-  "logreg": {
-   "accuracy": 0.8452,
-   "macro_f1": 0.8451,
-   "macro_precision": 0.8575,
-   "macro_recall": 0.8452,
-   "cv5_accuracy": 0.7524,
-   "cv5_std": 0.0117,
+  "ens": {
+   "accuracy": 0.9167,
+   "macro_f1": 0.9159,
+   "macro_precision": 0.9208,
+   "macro_recall": 0.9167,
+   "cv5_accuracy": 0.875,
+   "cv5_std": 0.0177,
    "per_topic": {
     "lec1": {
-     "precision": 0.9,
-     "recall": 0.75,
-     "f1": 0.818,
+     "precision": 0.833,
+     "recall": 0.833,
+     "f1": 0.833,
      "n": 12
     },
     "lec2": {
-     "precision": 0.9,
-     "recall": 0.75,
-     "f1": 0.818,
+     "precision": 1.0,
+     "recall": 0.917,
+     "f1": 0.957,
      "n": 12
     },
     "lec3": {
-     "precision": 0.917,
-     "recall": 0.917,
-     "f1": 0.917,
+     "precision": 0.909,
+     "recall": 0.833,
+     "f1": 0.87,
      "n": 12
     },
     "lec4": {
-     "precision": 0.786,
-     "recall": 0.917,
-     "f1": 0.846,
+     "precision": 0.857,
+     "recall": 1.0,
+     "f1": 0.923,
      "n": 12
     },
     "lec5": {
@@ -222,63 +371,63 @@
      "n": 12
     },
     "lec6": {
-     "precision": 0.75,
+     "precision": 0.923,
      "recall": 1.0,
-     "f1": 0.857,
+     "f1": 0.96,
      "n": 12
     },
     "lec7": {
-     "precision": 0.75,
-     "recall": 0.75,
-     "f1": 0.75,
+     "precision": 0.923,
+     "recall": 1.0,
+     "f1": 0.96,
      "n": 12
     }
    },
    "confusion": [
     [
-     9,
+     10,
      0,
      0,
      0,
      0,
      1,
-     2
+     1
     ],
     [
      0,
-     9,
+     11,
+     0,
      1,
+     0,
+     0,
+     0
+    ],
+    [
      2,
      0,
+     10,
+     0,
+     0,
      0,
      0
     ],
     [
      0,
      0,
-     11,
+     0,
+     12,
+     0,
+     0,
+     0
+    ],
+    [
      0,
      0,
      1,
-     0
-    ],
-    [
-     0,
-     1,
-     0,
-     11,
-     0,
-     0,
-     0
-    ],
-    [
-     0,
-     0,
-     0,
      1,
      10,
      0,
-     1
+     0
     ],
     [
      0,
@@ -290,35 +439,20 @@
      0
     ],
     [
-     1,
      0,
      0,
      0,
      0,
-     2,
-     9
+     0,
+     0,
+     12
     ]
    ],
    "errors": [
     {
-     "question": "Spinal cord circuits are mainly responsible for:",
-     "true": "lec1",
-     "pred": "lec7"
-    },
-    {
-     "question": "Gait analysis has no clinical use. ( ) True ( ) False ✔",
-     "true": "lec2",
-     "pred": "lec4"
-    },
-    {
      "question": "A cochlear implant electrode array is placed in:",
      "true": "lec1",
      "pred": "lec7"
-    },
-    {
-     "question": "Thigh mass is roughly what fraction of total body mass in anthropometric tables?",
-     "true": "lec2",
-     "pred": "lec3"
     },
     {
      "question": "The K-level classification of amputees describes:",
@@ -326,65 +460,50 @@
      "pred": "lec4"
     },
     {
-     "question": "Pressure insoles in gait devices detect:",
-     "true": "lec4",
-     "pred": "lec2"
-    },
-    {
      "question": "A common benchmark for exoskeleton performance is reduction in:",
      "true": "lec1",
      "pred": "lec6"
     },
     {
-     "question": "Clinical evaluation compiles evidence on a device's safety and performance. ( ) True ✔ ( ) False",
-     "true": "lec7",
+     "question": "Agonist-antagonist myoneural interface (AMI) aims to:",
+     "true": "lec5",
+     "pred": "lec3"
+    },
+    {
+     "question": "Hydrogel actuators respond to stimuli such as:",
+     "true": "lec3",
      "pred": "lec1"
     },
     {
-     "question": "Agonist-antagonist myoneural interface (AMI) aims to:",
-     "true": "lec5",
-     "pred": "lec7"
-    },
-    {
-     "question": "ISO 14971 specifies risk management for medical devices. ( ) True ✔ ( ) False",
-     "true": "lec7",
-     "pred": "lec6"
-    },
-    {
-     "question": "Cable-driven (Bowden) transmissions in soft exosuits help to:",
+     "question": "Smooth muscle is under voluntary control. ( ) True ( ) False ✔",
      "true": "lec3",
-     "pred": "lec6"
+     "pred": "lec1"
     },
     {
      "question": "Inertial sensor-based gait analysis advantages include:",
      "true": "lec2",
      "pred": "lec4"
-    },
-    {
-     "question": "ISO 13485 specifies requirements for:",
-     "true": "lec7",
-     "pred": "lec6"
     }
    ]
   }
  },
- "best_model": "nb",
+ "best_model": "ens",
  "search": {
   "questions": 420,
-  "lecture_top1": 0.6786,
-  "lecture_top3": 0.7381,
-  "refused_course_questions": 101,
+  "lecture_top1": 0.9595,
+  "lecture_top3": 0.9786,
+  "refused_course_questions": 7,
   "test_questions": 84,
-  "test_top1": 0.7024,
-  "test_top3": 0.75,
-  "test_refused": 21,
+  "test_top1": 0.8095,
+  "test_top3": 0.9048,
+  "test_refused": 6,
   "threshold": {
-   "similarity": 0.14,
-   "coverage": 0.3,
+   "similarity": 0.09,
+   "coverage": 0.6,
    "tuned_on": "336 training questions + 20 off-topic"
   },
   "offtopic_total": 20,
-  "offtopic_refused": 20
+  "offtopic_refused": 19
  },
  "bank": {
   "total": 420,

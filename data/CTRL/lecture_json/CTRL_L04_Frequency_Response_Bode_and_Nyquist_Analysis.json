@@ -1,0 +1,224 @@
+{
+  "subject": "Control Systems Engineering",
+  "lecture_number": 4,
+  "lecture_title": "Frequency Response: Bode and Nyquist Analysis",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Define frequency response of LTI systems",
+        "Construct Bode magnitude and phase plots",
+        "Apply the Nyquist stability criterion",
+        "Use gain and phase margins to assess robustness"
+      ],
+      "note": "Frequency methods relate directly to measurable sinusoidal responses and robustness.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Frequency Response Definition",
+      "bullets": [
+        "Sinusoidal input produces sinusoidal output at same frequency in steady state",
+        "Magnitude ratio |G(j omega)| and phase shift angle G(j omega)",
+        "Obtained by substituting s = j omega",
+        "Can be measured experimentally with a signal analyzer"
+      ],
+      "note": "Experimental frequency response can identify plants without detailed physics.",
+      "equations": [
+        "y_{ss}(t)=A\\,|G(j\\omega)|\\,\\sin\\left(\\omega t+\\angle G(j\\omega)\\right)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Bode Plot Basics",
+      "bullets": [
+        "Magnitude in decibels: 20 log10 |G(j omega)|",
+        "Phase in degrees; both versus log frequency",
+        "Products of factors become sums in dB and degrees",
+        "Asymptotic straight-line approximations"
+      ],
+      "note": "The logarithmic scale lets us add contributions of individual poles and zeros.",
+      "equations": [
+        "|G|_{dB}=20\\log_{10}|G(j\\omega)|"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Bode Plots of Basic Factors",
+      "bullets": [
+        "Constant gain K: flat magnitude 20 log K, zero phase",
+        "Integrator 1/s: -20 dB/decade slope, -90 degrees phase",
+        "First-order pole 1/(tau s + 1): break at 1/tau, -20 dB/decade after, phase to -90",
+        "First-order zero: +20 dB/decade, phase to +90"
+      ],
+      "note": "Asymptotic plots are accurate within 3 dB at the break frequency for first-order factors.",
+      "equations": [],
+      "figure": "plot | Bode magnitude of G(s) = 10 / (s(0.1s + 1)) | ω (rad/s) | magnitude (dB) | 0.1,1000,logx | 20*log10(10/(x*sqrt(1+(0.1*x)**2))) ; exact | where(x<10,20*log10(10/x),20*log10(100/x**2)) ; asymptotes"
+    },
+    {
+      "slide_number": 5,
+      "title": "Second-Order Factors",
+      "bullets": [
+        "Break frequency at wn with -40 dB/decade slope",
+        "Resonant peak for zeta < 0.707: Mr = 1 / (2 zeta sqrt(1 - zeta^2))",
+        "Phase goes from 0 to -180 degrees, -90 at wn",
+        "Low damping gives sharp phase transition"
+      ],
+      "note": "Lightly damped resonances in mechanical structures appear as sharp peaks in Bode plots.",
+      "equations": [
+        "M_r=\\frac{1}{2\\zeta\\sqrt{1-\\zeta^2}},\\quad \\omega_r=\\omega_n\\sqrt{1-2\\zeta^2}"
+      ],
+      "figure": "plot | Second-order resonance | ω/ωn | magnitude (dB) | 0.1,10,logx | 20*log10(1/sqrt((1-x**2)**2+(2*0.1*x)**2)) ; ζ = 0.1 | 20*log10(1/sqrt((1-x**2)**2+(2*0.3*x)**2)) ; ζ = 0.3 | 20*log10(1/sqrt((1-x**2)**2+(2*0.7*x)**2)) ; ζ = 0.7"
+    },
+    {
+      "slide_number": 6,
+      "title": "Bandwidth",
+      "bullets": [
+        "Frequency where closed-loop magnitude drops 3 dB below its low-frequency value",
+        "Higher bandwidth gives faster response",
+        "For second-order systems bandwidth relates to wn and zeta",
+        "Limited by actuator saturation, sensor noise and unmodeled dynamics"
+      ],
+      "note": "Rise time is roughly inversely proportional to bandwidth.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Nyquist Plot",
+      "bullets": [
+        "Polar plot of G(j omega)H(j omega) as omega varies from -infinity to infinity",
+        "Based on Cauchy's argument principle",
+        "Encirclements of the -1 point relate to closed-loop stability",
+        "Handles open-loop unstable systems and time delays"
+      ],
+      "note": "The Nyquist criterion is more general than Bode-based margin rules.",
+      "equations": [],
+      "figure": "plot | Nyquist plot of G(s) = 1/(s+1)^3 | Re | Im | -1.2,1.1,-0.8:0.8 | param:real(1/(1j*10**(2*t)+1)**3),imag(1/(1j*10**(2*t)+1)**3) ; ω ≥ 0 | param:real(1/(-1j*10**(2*t)+1)**3),imag(1/(-1j*10**(2*t)+1)**3) ; ω ≤ 0 | pts:-1,0 ; critical point -1"
+    },
+    {
+      "slide_number": 8,
+      "title": "Nyquist Stability Criterion",
+      "bullets": [
+        "Z=N+P",
+        "Z: closed-loop RHP poles; P: open-loop RHP poles",
+        "N: clockwise encirclements of -1 by the Nyquist plot",
+        "Stable if Z = 0, i.e., N = -P (counterclockwise encirclements equal P)"
+      ],
+      "note": "For open-loop stable plants, the plot must not encircle -1.",
+      "equations": [
+        "Z=N+P"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Gain Margin",
+      "bullets": [
+        "Factor by which gain can increase before instability",
+        "Measured at phase crossover frequency where phase = -180 degrees",
+        "GM (dB) = -20 log10 |G(j omega_pc)|",
+        "Typical requirement: GM greater than about 6 dB"
+      ],
+      "note": "Gain margin protects against uncertainty in plant gain.",
+      "equations": [
+        "GM=\\frac{1}{|G(j\\omega_{pc})|},\\quad \\angle G(j\\omega_{pc})=-180^\\circ"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Phase Margin",
+      "bullets": [
+        "Additional phase lag allowed before instability",
+        "Measured at gain crossover frequency where |G| = 1 (0 dB)",
+        "PM = 180 + angle G(j omega_gc)",
+        "Typical requirement: PM roughly 45-60 degrees"
+      ],
+      "note": "For second-order systems, PM approximately equals 100 zeta for PM below about 70 degrees.",
+      "equations": [
+        "PM=180^\\circ+\\angle G(j\\omega_{gc}),\\quad |G(j\\omega_{gc})|=1"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Time Delay in Frequency Domain",
+      "bullets": [
+        "e^(-j omega T) has unit magnitude and phase -omega T (radians)",
+        "Delay reduces phase margin increasingly at high frequency",
+        "Maximum tolerable delay = PM (rad) / omega_gc",
+        "Explains why delay limits bandwidth"
+      ],
+      "note": "This simple formula is useful for networked and digital control design.",
+      "equations": [
+        "\\angle e^{-j\\omega T}=-\\omega T\\ \\mathrm{rad},\\quad |e^{-j\\omega T}|=1"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Loop Shaping Principles",
+      "bullets": [
+        "High loop gain at low frequencies for tracking and disturbance rejection",
+        "Low loop gain at high frequencies for noise attenuation and robustness",
+        "Crossover with slope about -20 dB/decade for good phase margin",
+        "Bode's gain-phase relationship links slope and phase for minimum-phase systems"
+      ],
+      "note": "Loop shaping is the foundation of classical frequency-domain design.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Sensitivity Functions",
+      "bullets": [
+        "Sensitivity S = 1 / (1 + L); complementary sensitivity T = L / (1 + L)",
+        "S + T = 1 at every frequency",
+        "Small S needed at low frequency, small T at high frequency",
+        "Peak of |S| (Ms) is a robustness measure; Ms below about 2 is common"
+      ],
+      "note": "1/Ms equals the shortest distance from the Nyquist curve to the -1 point.",
+      "equations": [
+        "S=\\frac{1}{1+L},\\quad T=\\frac{L}{1+L},\\quad S+T=1"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Experimental Frequency Response",
+      "bullets": [
+        "Apply sine sweeps or chirp signals to a plant",
+        "Measure input and output, compute FFT-based transfer function",
+        "Identify resonances and delays",
+        "Fit models for controller design"
+      ],
+      "note": "Mechatronic servo axes are often tuned using measured frequency responses.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Bode and Nyquist plots characterize frequency response",
+        "Gain and phase margins quantify robustness",
+        "Q1: Sketch the Bode plot of 10 / (s (s + 1)(0.1 s + 1))",
+        "Q2: Compute the maximum delay given PM = 50 degrees at 10 rad/s"
+      ],
+      "note": "Next lecture applies these tools to PID and compensator design.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Ogata, K. Modern Control Engineering, 5th Ed. Prentice Hall, 2010.",
+    "Nise, N.S. Control Systems Engineering, 8th Ed. Wiley, 2019.",
+    "Astrom, K.J., Murray, R.M. Feedback Systems: An Introduction for Scientists and Engineers, 2nd Ed. Princeton University Press, 2021."
+  ]
+}

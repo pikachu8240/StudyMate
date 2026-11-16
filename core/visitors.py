@@ -182,7 +182,7 @@ def summary(rows, lang="en"):
             pass
     known = sum(n for c, n in cc.items() if c not in ("--", "LAN"))
     recent = []
-    for r in reversed(people[-300:]):
+    for r in reversed(people[-5000:]):
         x = g[r["ip"]]
         recent.append({**r, "cc": x["cc"], "country": country_name(x, lang), "net": x["net"]})
     return {"views": len(people), "visitors": len(vis), "signed": len({r["who"] for r in people if r.get("who")}),

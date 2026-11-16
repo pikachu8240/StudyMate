@@ -1,0 +1,224 @@
+{
+  "subject": "Electric Circuits",
+  "lecture_number": 6,
+  "lecture_title": "Sinusoidal Steady-State Analysis",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Describe sinusoids and phasors",
+        "Define impedance and admittance",
+        "Apply circuit laws in the phasor domain",
+        "Analyze frequency response and resonance"
+      ],
+      "note": "Phasors turn differential equations into algebra.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Sinusoids",
+      "bullets": [
+        "v(t) = V_m cos(omega t + phi)",
+        "omega = 2 pi f; period T = 1/f",
+        "Phase angle phi",
+        "RMS value V_rms = V_m / sqrt(2)"
+      ],
+      "note": "Mains voltage 230 V rms has peak 325 V.",
+      "equations": [
+        "v(t)=V_m\\cos(\\omega t+\\phi),\\qquad V_{rms}=\\frac{V_m}{\\sqrt2}"
+      ],
+      "figure": "plot | Two sinusoids with phase difference | ωt (deg) | amplitude | 0,720 | cos(x*pi/180) ; v(t) | 0.7*cos((x-60)*pi/180) ; i(t) lagging by 60°"
+    },
+    {
+      "slide_number": 3,
+      "title": "Phasors",
+      "bullets": [
+        "Complex representation V = V_m ∠ phi",
+        "Euler: e^(j theta) = cos(theta) + j sin(theta)",
+        "Differentiation becomes multiplication by j omega",
+        "Valid for steady-state sinusoidal response"
+      ],
+      "note": "Phasors capture amplitude and phase together.",
+      "equations": [
+        "\\mathbf{V}=V_m\\angle\\phi=V_me^{j\\phi},\\qquad \\frac{d}{dt}\\leftrightarrow j\\omega"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Impedance",
+      "bullets": [
+        "Resistor: Z_R = R (in phase)",
+        "Inductor: Z_L = j omega L (current lags 90°)",
+        "Capacitor: Z_C = 1/(j omega C) (current leads 90°)",
+        "Ohm's law V = I Z"
+      ],
+      "note": "Inductors block high frequency; capacitors block low frequency.",
+      "equations": [
+        "Z_R=R,\\qquad Z_L=j\\omega L,\\qquad Z_C=\\frac{1}{j\\omega C}"
+      ],
+      "figure": "plot | Reactance vs frequency (L = 10 mH, C = 10 µF) | frequency (Hz) | reactance (Ω) | 10,10000,logx,logy | 2*pi*x*0.01 ; X_L = ωL | 1/(2*pi*x*10e-6) ; X_C = 1/ωC"
+    },
+    {
+      "slide_number": 5,
+      "title": "Admittance and Combinations",
+      "bullets": [
+        "Admittance Y = 1/Z = G + jB",
+        "Series impedances add",
+        "Parallel admittances add",
+        "Same rules as resistors with complex numbers"
+      ],
+      "note": "Complex arithmetic replaces differential equations.",
+      "equations": [
+        "Y=\\frac{1}{Z}=G+jB"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Phasor Circuit Analysis",
+      "bullets": [
+        "KCL and KVL hold for phasors",
+        "Nodal and mesh analysis with complex impedances",
+        "Thevenin and superposition apply",
+        "Different frequencies require superposition in time domain"
+      ],
+      "note": "All DC techniques extend directly to AC.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Phasor Diagrams",
+      "bullets": [
+        "Show voltage and current phasors graphically",
+        "Resistive: in phase; inductive: V leads I",
+        "Capacitive: I leads V",
+        "Useful for power factor visualization"
+      ],
+      "note": "ELI the ICE man: inductor V leads I; capacitor I leads V.",
+      "equations": [],
+      "figure": "vectors | V:4,0 ; I (inductive load):2.6,-1.5 ; V_L:0,2"
+    },
+    {
+      "slide_number": 8,
+      "title": "Frequency Response and Transfer Functions",
+      "bullets": [
+        "H(j omega) = V_out / V_in",
+        "Magnitude and phase vs frequency",
+        "Bode plots on log scales",
+        "Cutoff frequency at −3 dB"
+      ],
+      "note": "−3 dB means half power.",
+      "equations": [
+        "H(j\\omega)=\\frac{V_o}{V_i}=\\frac{1}{1+j\\omega RC}"
+      ],
+      "figure": "plot | RC low-pass: magnitude and phase (fc = 159 Hz) | frequency (Hz) | dB / degrees | 1,100000,logx | 20*log10(1/sqrt(1+(x/159)**2)) ; magnitude (dB) | -arctan(x/159)*180/pi ; phase (deg)"
+    },
+    {
+      "slide_number": 9,
+      "title": "Series Resonance",
+      "bullets": [
+        "Z = R + j(omega L − 1/(omega C))",
+        "At omega_0, reactances cancel: Z = R",
+        "Current maximum at resonance",
+        "Bandwidth B = R / L; Q = omega_0 / B"
+      ],
+      "note": "Higher R broadens and lowers the resonance peak.",
+      "equations": [
+        "\\omega_0=\\frac{1}{\\sqrt{LC}},\\qquad B=\\frac{R}{L},\\qquad Q=\\frac{\\omega_0}{B}"
+      ],
+      "figure": "plot | Series RLC current near resonance (f0 ≈ 503 Hz) | frequency (Hz) | current magnitude (A) for 1 V | 100,2500,logx | 1/sqrt(10**2+(2*pi*x*0.01-1/(2*pi*x*10e-6))**2) ; R = 10 Ω | 1/sqrt(30**2+(2*pi*x*0.01-1/(2*pi*x*10e-6))**2) ; R = 30 Ω"
+    },
+    {
+      "slide_number": 10,
+      "title": "Passive Filters",
+      "bullets": [
+        "Low-pass: RC or RL",
+        "High-pass: CR or LR",
+        "Band-pass and band-stop: RLC",
+        "Order sets roll-off rate (20 dB/decade per order)"
+      ],
+      "note": "Filter choice depends on noise and signal frequencies.",
+      "equations": [],
+      "figure": "circuit | rc_highpass"
+    },
+    {
+      "slide_number": 11,
+      "title": "AC Measurement",
+      "bullets": [
+        "RMS meters (true RMS vs average-responding)",
+        "Oscilloscopes display waveforms and phase",
+        "LCR meters measure impedance at test frequency",
+        "Phase measured from zero crossings"
+      ],
+      "note": "Average-responding meters read wrong on non-sinusoidal waveforms.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Worked Example: RC Low-Pass",
+      "bullets": [
+        "R = 1 kΩ, C = 1 µF: f_c = 159 Hz",
+        "At 1 kHz: |H| = 1/sqrt(1 + (1000/159)^2) ≈ 0.157 (−16 dB)",
+        "Phase = −arctan(6.28) ≈ −81°",
+        "Attenuates PWM ripple at higher frequencies"
+      ],
+      "note": "Higher PWM frequency gives better smoothing.",
+      "equations": [
+        "f_c=\\frac{1}{2\\pi(1000)(10^{-6})}\\approx159\\ \\mathrm{Hz},\\quad |H(1\\,\\mathrm{kHz})|\\approx0.157"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Sensor signal filtering",
+        "Motor impedance and current ripple",
+        "Resonant inductive sensors",
+        "AC power interfaces"
+      ],
+      "note": "Phasor analysis underlies AC motor and drive theory.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Reactive Components in Motor Models",
+      "bullets": [
+        "Motor winding modeled as R in series with L",
+        "Impedance Z = R + j omega L rises with frequency",
+        "PWM ripple current reduced by winding inductance",
+        "Back-EMF modeled as a voltage source"
+      ],
+      "note": "Higher PWM frequency reduces current ripple.",
+      "equations": [
+        "Z_{motor}=R+j\\omega L"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Z_L = j omega L; Z_C = 1/(j omega C)",
+        "Phasors convert ODEs into algebra",
+        "Resonance at omega_0 = 1/sqrt(LC)",
+        "Q: Why does a capacitor block DC but pass high frequencies?"
+      ],
+      "note": "Next: AC power and three-phase circuits.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Alexander, C.K., Sadiku, M.N.O. Fundamentals of Electric Circuits, 7th Ed. McGraw-Hill, 2021.",
+    "Nilsson, J.W., Riedel, S.A. Electric Circuits, 11th Ed. Pearson, 2019.",
+    "Hayt, W.H., Kemmerly, J.E., Phillips, J.D., Durbin, S.M. Engineering Circuit Analysis, 9th Ed. McGraw-Hill, 2019."
+  ]
+}

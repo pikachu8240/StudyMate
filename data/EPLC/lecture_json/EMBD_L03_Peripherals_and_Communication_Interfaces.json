@@ -1,0 +1,213 @@
+{
+  "subject": "Embedded Systems and PLC Automation",
+  "lecture_number": 3,
+  "lecture_title": "Peripherals and Communication Interfaces",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Use ADC and DAC peripherals",
+        "Explain UART serial communication",
+        "Compare SPI and I2C buses",
+        "Introduce CAN, USB and wireless interfaces"
+      ],
+      "note": "Communication peripherals connect the MCU to sensors, actuators and other systems.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "On-Chip ADC",
+      "bullets": [
+        "Typically 10- to 16-bit SAR converters",
+        "Multiple channels via analog multiplexer",
+        "Sampling time must allow input capacitor to charge",
+        "DMA transfers samples without CPU intervention"
+      ],
+      "note": "High source impedance requires longer sampling time for accurate conversion.",
+      "equations": [
+        "V_{in}=\\frac{\\mathrm{ADC}}{2^N-1}\\,V_{ref}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "ADC Usage Patterns",
+      "bullets": [
+        "Single conversion, continuous and scan modes",
+        "Timer-triggered conversions for fixed sampling rate",
+        "Oversampling and averaging improve effective resolution",
+        "Calibration of offset and gain"
+      ],
+      "note": "Timer-triggered sampling avoids jitter caused by software timing.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "DMA Controller",
+      "bullets": [
+        "Moves data between peripherals and memory without the CPU",
+        "Reduces CPU load for high-rate data streams",
+        "Circular buffers and half-transfer interrupts",
+        "Common with ADC, UART, SPI"
+      ],
+      "note": "DMA lets the CPU process one half of a buffer while the other half fills.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "UART Serial Communication",
+      "bullets": [
+        "Asynchronous: start bit, data bits, optional parity, stop bits",
+        "Baud rate agreed by both sides (e.g., 9600, 115200)",
+        "Full duplex with TX and RX lines",
+        "Physical layers: TTL, RS-232, RS-485"
+      ],
+      "note": "8N1 framing uses 10 bits per byte, so 115200 baud carries about 11.5 kB/s.",
+      "equations": [
+        "\\mathrm{baud}=\\frac{f_{clk}}{16\\,(\\mathrm{UBRR}+1)}"
+      ],
+      "figure": "plot | UART frame: 0x55, 8N1 | bit time | line level | 0,11,-0.3:1.4 | where(x<1,1,where(x<2,0,where(x<10,(floor(x-2)%2==0)*1.0,1))) ; start, 8 data bits LSB first, stop"
+    },
+    {
+      "slide_number": 6,
+      "title": "RS-485 and Modbus",
+      "bullets": [
+        "RS-485: differential, multi-drop, long distances (up to about 1200 m)",
+        "Half-duplex with direction control",
+        "Modbus RTU: master-slave protocol widely used in industry",
+        "Function codes for reading and writing coils and registers"
+      ],
+      "note": "Modbus is simple and open, which explains its long-lasting popularity.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "SPI Bus",
+      "bullets": [
+        "Synchronous, full-duplex: SCLK, MOSI, MISO, CS (chip select)",
+        "Master generates clock; one CS line per slave",
+        "High speed (tens of MHz)",
+        "Clock polarity and phase modes (CPOL, CPHA)"
+      ],
+      "note": "SPI is common for displays, SD cards, fast ADCs and flash memories.",
+      "equations": [],
+      "figure": "chain | Master (SCLK, MOSI) > Slave select (CS low) > Full-duplex shift > Slave (MISO)"
+    },
+    {
+      "slide_number": 8,
+      "title": "I2C Bus",
+      "bullets": [
+        "Two wires: SDA (data) and SCL (clock) with pull-up resistors",
+        "Addressed devices (7-bit addresses typical)",
+        "Speeds: 100 kHz standard, 400 kHz fast, 1 MHz fast-plus",
+        "Start, address, ACK/NACK, data, stop sequence"
+      ],
+      "note": "Pull-up resistor values trade off speed against power consumption.",
+      "equations": [
+        "R_{pull\\text{-}up,min}=\\frac{V_{DD}-V_{OL}}{I_{OL}},\\qquad R_{max}=\\frac{t_r}{0.847\\,C_b}"
+      ],
+      "figure": "chain | START > 7-bit address + R/W > ACK > Data byte(s) + ACK > STOP"
+    },
+    {
+      "slide_number": 9,
+      "title": "Comparing UART, SPI and I2C",
+      "bullets": [
+        "UART: point-to-point, asynchronous, simple",
+        "SPI: fastest, more pins, no addressing protocol",
+        "I2C: fewest pins, multiple devices, slower",
+        "Choice depends on speed, distance and pin availability"
+      ],
+      "note": "Many sensors offer both SPI and I2C interfaces.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "CAN in Embedded Systems",
+      "bullets": [
+        "Many MCUs integrate CAN or CAN FD controllers",
+        "External transceiver converts logic levels to differential bus",
+        "Message filtering in hardware reduces CPU load",
+        "Used in vehicles, robots and industrial machines"
+      ],
+      "note": "CANopen and J1939 are higher-layer protocols built on CAN.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "USB and Ethernet",
+      "bullets": [
+        "USB device classes: CDC (virtual COM port), HID, mass storage",
+        "USB provides power and high data rates",
+        "Ethernet with TCP/IP stacks (e.g., lwIP) for networked devices",
+        "Industrial Ethernet protocols build on Ethernet hardware"
+      ],
+      "note": "USB CDC is convenient for debugging and data logging to a PC.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Wireless Interfaces",
+      "bullets": [
+        "Bluetooth Low Energy for low-power short-range links",
+        "Wi-Fi for higher bandwidth IoT connectivity",
+        "LoRa/LoRaWAN for long-range, low-data-rate sensors",
+        "Zigbee and Thread for mesh networks"
+      ],
+      "note": "ESP32 combines Wi-Fi and Bluetooth in a low-cost module.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Display and Human Interface",
+      "bullets": [
+        "Character LCDs (HD44780 controller) with 4- or 8-bit interface",
+        "Graphic OLED/TFT displays over SPI or I2C",
+        "Keypad scanning by rows and columns",
+        "Touch sensing with capacitive peripherals"
+      ],
+      "note": "A 16x2 HD44780 LCD and 4x4 keypad are classic interfaces in microcontroller labs.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Interfacing Example: Sensor Node",
+      "bullets": [
+        "I2C temperature/humidity sensor read periodically",
+        "Data processed and averaged in firmware",
+        "Transmitted via UART or BLE",
+        "Sleep between measurements to save power"
+      ],
+      "note": "This simple pattern underlies many IoT devices.",
+      "equations": [],
+      "figure": "chain | I²C temp / humidity sensor > MCU: read + average > UART or BLE transmit > Sleep until next sample"
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "ADC, DMA and serial buses are core peripherals",
+        "UART, SPI, I2C and CAN suit different communication needs",
+        "Q1: Compute bytes per second over UART at 9600 baud 8N1",
+        "Q2: Draw the I2C transaction for reading one register"
+      ],
+      "note": "Next lecture covers real-time operating systems and software design.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Mazidi, M.A., Mazidi, J.G., McKinlay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006.",
+    "Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014."
+  ]
+}

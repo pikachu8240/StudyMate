@@ -1,0 +1,15 @@
+{
+ "name_en": "Engineering Thermodynamics",
+ "name_ar": "الديناميكا الحرارية",
+ "full": false,
+ "curated": true,
+ "source": "Mechatronics course material + question bank (Mechatronics_Question_Banks_v7)",
+ "examples_en": [
+  "Which is an intensive property?",
+  "Which is an extensive property?",
+  "Water at 150 kPa and 200 °C is in which state (T_sat ≈ 111 °C)?",
+  "In turbines and compressors, which terms are usually negligible?",
+  "Which is a source of irreversibility?"
+ ],
+ "examples_ar": []
+}

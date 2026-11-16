@@ -1,0 +1,224 @@
+{
+  "subject": "Electrical Machines",
+  "lecture_number": 4,
+  "lecture_title": "DC Motors and Speed Control",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Analyze DC motor equivalent circuits",
+        "Derive torque-speed characteristics",
+        "Compare shunt, series and PM motors",
+        "Apply speed control methods and starting"
+      ],
+      "note": "DC motors remain common in small mechatronic systems.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "DC Motor Equivalent Circuit",
+      "bullets": [
+        "V_T = E_A + I_A R_A",
+        "E_A = K phi omega (back-EMF)",
+        "T = K phi I_A",
+        "Field circuit separate or shared"
+      ],
+      "note": "Back-EMF limits current as the motor speeds up.",
+      "equations": [
+        "V_T=E_A+I_AR_A"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Torque-Speed Characteristic (Shunt/PM)",
+      "bullets": [
+        "omega = V_T/(K phi) − R_A T/(K phi)^2",
+        "Nearly constant speed with load",
+        "No-load speed omega_0 = V_T / (K phi)",
+        "Stall torque T_stall = K phi V_T / R_A"
+      ],
+      "note": "PM motors have linear torque-speed curves.",
+      "equations": [
+        "\\omega=\\frac{V_T}{K\\phi}-\\frac{R_A}{(K\\phi)^2}\\,T"
+      ],
+      "figure": "plot | DC motor torque-speed lines at different voltages | torque (N·m) | speed (rad/s) | 0,2.5 | where(300-120*x>0,300-120*x,nan) ; 24 V | where(200-120*x>0,200-120*x,nan) ; 16 V | where(100-120*x>0,100-120*x,nan) ; 8 V"
+    },
+    {
+      "slide_number": 4,
+      "title": "Power and Efficiency Curves",
+      "bullets": [
+        "Mechanical power P = T omega",
+        "Maximum power at half stall torque (half no-load speed)",
+        "Maximum efficiency at low torque",
+        "Operate in the high-efficiency region"
+      ],
+      "note": "Peak power and peak efficiency occur at different torques.",
+      "equations": [],
+      "figure": "plot | PM DC motor characteristics vs torque | torque / stall torque | normalized value | 0,1 | 1-x ; speed | 4*x*(1-x) ; mechanical power | where(x>0.02,(1-x)*x/(x+0.03),nan) ; efficiency (with no-load loss)"
+    },
+    {
+      "slide_number": 5,
+      "title": "Series DC Motor",
+      "bullets": [
+        "Flux proportional to armature current",
+        "Torque ∝ I_A^2 at low saturation",
+        "Very high starting torque",
+        "Speed rises dangerously at no load"
+      ],
+      "note": "Series motors must never run without load.",
+      "equations": [
+        "T\\propto I_A^2,\\qquad \\omega\\propto\\frac{1}{\\sqrt T}"
+      ],
+      "figure": "plot | Series vs shunt DC motor characteristics | torque (relative) | speed (relative) | 0.05,2 | 1/sqrt(x) ; series motor | 1.05-0.08*x ; shunt motor"
+    },
+    {
+      "slide_number": 6,
+      "title": "Starting DC Motors",
+      "bullets": [
+        "At start E_A = 0, current V_T / R_A is very large",
+        "Starting resistors limit current",
+        "Electronic drives use current limiting",
+        "Prevents commutator damage and supply dips"
+      ],
+      "note": "Starting current can be 10-20 times rated.",
+      "equations": [
+        "I_{start}=\\frac{V_T}{R_A}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Speed Control: Armature Voltage",
+      "bullets": [
+        "Vary V_T with constant field",
+        "Speed proportional to voltage",
+        "Constant torque capability below base speed",
+        "Implemented with PWM choppers"
+      ],
+      "note": "Armature voltage control is the standard method.",
+      "equations": [
+        "\\omega_0=\\frac{V_T}{K\\phi}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Speed Control: Field Weakening",
+      "bullets": [
+        "Reduce field current to increase speed above base speed",
+        "Torque capability decreases",
+        "Constant power region",
+        "Not available for PM motors"
+      ],
+      "note": "Field weakening extends speed range.",
+      "equations": [],
+      "figure": "plot | Torque and power capability: armature vs field control | speed / base speed | normalized | 0,2.5 | where(x<1,1,1/x) ; torque capability | where(x<1,x,1) ; power capability"
+    },
+    {
+      "slide_number": 9,
+      "title": "Speed Control: Armature Resistance",
+      "bullets": [
+        "Add series resistance to reduce speed",
+        "Simple but wasteful",
+        "Poor speed regulation",
+        "Historically used in traction"
+      ],
+      "note": "Electronic control has replaced resistance control.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "PWM and H-Bridge Drives",
+      "bullets": [
+        "H-bridge allows four-quadrant operation",
+        "Average voltage = D V_DC",
+        "Current ripple filtered by armature inductance",
+        "Regenerative braking returns energy"
+      ],
+      "note": "H-bridges drive most small DC motors.",
+      "equations": [
+        "V_{avg}=(2D-1)V_{DC}\\quad(\\mathrm{bipolar\\ PWM})"
+      ],
+      "figure": "circuit | hbridge"
+    },
+    {
+      "slide_number": 11,
+      "title": "Dynamic Model of a DC Motor",
+      "bullets": [
+        "Electrical: L di/dt + R i + K omega = v",
+        "Mechanical: J d omega/dt + b omega = K i − T_L",
+        "Transfer function omega(s)/V(s)",
+        "Electrical and mechanical time constants"
+      ],
+      "note": "The model is the basis of servo controller design.",
+      "equations": [
+        "\\frac{\\Omega(s)}{V(s)}=\\frac{K}{(Js+b)(Ls+R)+K^2}"
+      ],
+      "figure": "circuit | dc_motor"
+    },
+    {
+      "slide_number": 12,
+      "title": "Four-Quadrant Operation",
+      "bullets": [
+        "Quadrant I: forward motoring",
+        "Quadrant II: forward braking (regeneration)",
+        "Quadrant III: reverse motoring",
+        "Quadrant IV: reverse braking"
+      ],
+      "note": "Servo drives operate in all four quadrants.",
+      "equations": [],
+      "figure": "chain | Q1 forward motoring > Q2 forward braking > Q3 reverse motoring > Q4 reverse braking"
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: PM DC Motor",
+      "bullets": [
+        "24 V motor, R_A = 1 Ω, k = 0.05 V·s/rad",
+        "No-load speed = 24/0.05 = 480 rad/s (4584 rpm)",
+        "Stall current = 24 A, stall torque = 1.2 N·m",
+        "At 0.3 N·m: I = 6 A, omega = (24 − 6)/0.05 = 360 rad/s"
+      ],
+      "note": "Datasheets give k_t, R and no-load speed.",
+      "equations": [
+        "\\omega=\\frac{V-IR}{k}=\\frac{24-6}{0.05}=360\\ \\mathrm{rad/s}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Small robots, toys and actuators",
+        "Automotive windows, wipers and seats",
+        "Servo systems with encoders",
+        "Gear motors for high torque at low speed"
+      ],
+      "note": "DC motors are simple to control with PWM.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "V_T = E_A + I_A R_A; omega = V/(K phi) − R T/(K phi)^2",
+        "Series motor: high starting torque, runaway at no load",
+        "Speed control: armature voltage, field weakening, PWM",
+        "Q: Why is starting current so high in DC motors?"
+      ],
+      "note": "Next: induction motors.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Chapman, S.J. Electric Machinery Fundamentals, 5th Ed. McGraw-Hill, 2012.",
+    "Umans, S.D. Fitzgerald & Kingsley's Electric Machinery, 7th Ed. McGraw-Hill, 2014.",
+    "Hughes, A., Drury, B. Electric Motors and Drives, 5th Ed. Newnes, 2019."
+  ]
+}

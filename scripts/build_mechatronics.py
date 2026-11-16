@@ -75,6 +75,46 @@ COURSES = {
         "مقدمة في النظم المدمجة ومعمارية المتحكمات الدقيقة", "برمجة C المدمجة والمداخل والمخارج والمقاطعات والمؤقتات",
         "الطرفيات وواجهات الاتصال", "أنظمة التشغيل في الزمن الحقيقي وتصميم البرمجيات المدمجة", "أساسيات المتحكمات المنطقية المبرمجة PLC",
         "برمجة PLC بمعيار IEC 61131-3", "الشبكات الصناعية وSCADA والسلامة والصناعة 4.0"]),
+    "08_fluid_mechanics": ("FLUD", "Fluid Mechanics", "ميكانيكا الموائع", [
+        "خواص الموائع والمفاهيم الأساسية", "استاتيكا الموائع والقوى الهيدروستاتيكية", "كينماتيكا الموائع ومعادلة الاستمرارية",
+        "معادلتا برنولي والطاقة", "تحليل كمية الحركة لأنظمة السريان", "التحليل البُعدي والتشابه", "السريان اللزج في المواسير والفواقد والسريان الخارجي"]),
+    "09_power_electronics": ("PELC", "Power Electronics", "إلكترونيات القدرة", [
+        "مقدمة في إلكترونيات القدرة وأشباه موصلات القدرة", "مقومات الدايود", "المقومات المتحكم في زاوية إطلاقها",
+        "محولات DC-DC: الخافض والرافع والخافض-الرافع", "محولات DC-DC المعزولة ومصادر القدرة ذات التبديل", "العواكس DC-AC وتقنيات PWM",
+        "مشغلات المحركات ومشغلات البوابات والتصميم الحراري والتطبيقات"]),
+    "10_statics": ("STAT", "Statics", "الاستاتيكا", [
+        "مقدمة في الاستاتيكا والوحدات ومتجهات القوة", "اتزان الجسيم", "العزوم وأنظمة القوى المكافئة", "اتزان الأجسام الجاسئة",
+        "التحليل الإنشائي: الجمالونات والإطارات والآلات", "الأحمال الموزعة والمراكز الهندسية ومراكز الثقل", "الاحتكاك وعزوم القصور الذاتي للمساحات"]),
+    "11_dynamics": ("DYNA", "Engineering Dynamics", "الديناميكا الهندسية", [
+        "كينماتيكا الجسيمات", "كيناتيكا الجسيمات: قانون نيوتن الثاني", "الشغل والطاقة والدفع وكمية الحركة للجسيمات",
+        "الكينماتيكا المستوية للأجسام الجاسئة", "الكيناتيكا المستوية للأجسام الجاسئة", "طرق الطاقة وكمية الحركة للأجسام الجاسئة", "الاهتزازات الميكانيكية"]),
+    "12_strength_of_materials": ("STRM", "Strength of Materials", "مقاومة المواد", [
+        "أساسيات الإجهاد والانفعال", "الخواص الميكانيكية والتشوه المحوري", "لي الأعمدة", "مخططات قوى القص وعزوم الانحناء",
+        "إجهادات الانحناء والقص في الكمرات", "تحويل الإجهادات ودائرة مور والأحمال المركبة", "انحراف الكمرات وانبعاج الأعمدة"]),
+    "13_thermodynamics": ("THRM", "Engineering Thermodynamics", "الديناميكا الحرارية", [
+        "المفاهيم الأساسية والخواص والطاقة", "خواص المواد النقية", "القانون الأول للأنظمة المغلقة", "القانون الأول لأحجام التحكم",
+        "القانون الثاني والآلات الحرارية", "الإنتروبي والكفاءة الأيزنتروبية", "دورات القدرة والتبريد"]),
+    "14_heat_transfer": ("HEAT", "Heat Transfer", "انتقال الحرارة", [
+        "مقدمة وأنماط انتقال الحرارة", "التوصيل المستقر أحادي البعد والمقاومة الحرارية", "الأسطح الممتدة: الزعانف ومشتتات الحرارة",
+        "التوصيل العابر", "أساسيات الحمل والسريان الخارجي", "السريان الداخلي والحمل الطبيعي", "الإشعاع والمبادلات الحرارية"]),
+    "15_machine_design": ("MDSN", "Machine Design", "تصميم الآلات", [
+        "عملية التصميم والمواد ومعامل الأمان", "الفشل بالكلال وحد التحمل", "الأعمدة والخوابير والوصلات", "رولمان البلي والكراسي الانزلاقية",
+        "التروس", "وسائل الربط وأعمدة القدرة اللولبية والياي", "السيور والجنازير والقوابض والفرامل"]),
+    "16_electric_circuits": ("CIRC", "Electric Circuits", "الدوائر الكهربية", [
+        "متغيرات الدائرة والقوانين الأساسية", "طرق تحليل الدوائر والنظريات", "مكبرات العمليات", "المكثفات والملفات ودوائر الرتبة الأولى",
+        "دوائر الرتبة الثانية", "تحليل الحالة المستقرة الجيبية", "القدرة المترددة والدوائر ثلاثية الأوجه"]),
+    "17_electrical_machines": ("EMCH", "Electrical Machines", "الآلات الكهربية", [
+        "الدوائر المغناطيسية وتحويل الطاقة الكهروميكانيكي", "المحولات", "آلات التيار المستمر: التركيب والمولدات",
+        "محركات التيار المستمر والتحكم في السرعة", "المحركات الحثية ثلاثية الأوجه", "الآلات التزامنية", "الآلات الخاصة: BLDC والخطوية والسيرفو واختيار المحرك"]),
+    "18_digital_logic": ("DLOG", "Digital Logic Design", "التصميم المنطقي الرقمي", [
+        "أنظمة العد والأكواد", "الجبر البولياني والبوابات المنطقية", "تبسيط الدوائر التوافقية", "وحدات البناء التوافقية",
+        "المنطق التتابعي: الماسكات والقلابات", "العدادات والمسجلات وآلات الحالة المحدودة", "الذاكرة والمنطق القابل للبرمجة ولغات وصف العتاد"]),
+    "19_signals_systems": ("SIGS", "Signals and Systems", "الإشارات والنظم", [
+        "الإشارات: التصنيف والعمليات", "النظم الخطية الثابتة زمنيًا والالتفاف", "متسلسلة فورييه", "تحويل فورييه",
+        "تحويل لابلاس وتحليل النظم", "أخذ العينات والنظم المتقطعة", "المرشحات الرقمية وتحويل فورييه المتقطع"]),
+    "20_manufacturing_cnc": ("MCNC", "Manufacturing Processes and CNC", "عمليات التصنيع والتحكم الرقمي CNC", [
+        "مقدمة في التصنيع وتشغيل المواد", "السباكة والتشكيل وعمليات الصاج", "أساسيات قطع المعادن", "عمليات التشغيل وماكينات العدد",
+        "أساسيات CNC", "برمجة CNC وCAM", "التصنيع الإضافي والقياسات والصناعة 4.0"]),
 }
 
 OFFTOPIC = ["who won the last football world cup", "how do i cook koshari at home", "what is the capital of australia",
@@ -119,6 +159,12 @@ def _keywords(text):
 
 
 # ------------------------------------------------------------------ one course
+def _sub(root, base):
+    """The newest version of a material folder: <base>_v7, <base>_v5 … or <base>."""
+    cands = sorted(root.glob(base + "*"), key=lambda p: int((re.search(r"_v(\d+)$", p.name) or [0, 0])[1]), reverse=True)
+    return next((c for c in cands if c.is_dir()), root / base)
+
+
 def build_course(folder: str, root: Path, log):
     code, name_en, name_ar, ar_titles = COURSES[folder]
     P = config.course_paths(code)
@@ -128,12 +174,16 @@ def build_course(folder: str, root: Path, log):
     shutil.rmtree(P.reports, ignore_errors=True)
     P.data.mkdir(parents=True)
     # 1) lectures
-    for f in sorted((root / "Mechatronics_Lectures" / folder).glob("*.pdf")):
+    for f in sorted((_sub(root, "Mechatronics_Lectures") / folder).glob("*.pdf")):
         m = re.search(r"_L(\d+)_(.*)\.pdf$", f.name)
         save_lecture(code, f.name, f.read_bytes(), number=int(m.group(1)), title=m.group(2).replace("_", " "))
+    js = P.data / "lecture_json"
+    js.mkdir()
+    for f in sorted((_sub(root, "Mechatronics_Lectures") / folder).glob("*.json")):
+        shutil.copy(f, js / f.name)                                         # slide titles / bullets / notes (structured text)
     src = P.data / "question_bank_source"
     src.mkdir()
-    for f in (root / "Mechatronics_Question_Banks_v5" / folder).glob("*.pdf"):
+    for f in (_sub(root, "Mechatronics_Question_Banks") / folder).glob("*.pdf"):
         shutil.copy(f, src / f.name)
     bank_pdf = next(src.glob("*_Questions_and_Answers_EN.pdf"))
     qs, counts = parse_bank(bank_pdf)
@@ -144,7 +194,7 @@ def build_course(folder: str, root: Path, log):
             titles_en[int(m.group(1))] = m.group(2).strip()
     # 2) course.json + topics (one per lecture) before the automatic build, so it keeps them
     P.info.write_text(json.dumps({"name_en": name_en, "name_ar": name_ar, "full": False, "curated": True,
-                                  "source": "Mechatronics course material + question bank v5",
+                                  "source": "Mechatronics course material + question bank (" + _sub(root, "Mechatronics_Question_Banks").name + ")",
                                   "examples_en": [q["question"] for q in qs if q["question"].endswith("?") and len(q["question"]) < 70][:5],
                                   "examples_ar": []}, ensure_ascii=False, indent=1), encoding="utf-8")
     nums = sorted(titles_en)
@@ -190,15 +240,21 @@ def train_and_evaluate(code, qs, titles):
     tr, te = lab.loc[tr_idx], lab.loc[te_idx]
     lab["split"] = ["test" if i in set(te_idx) else "train" for i in lab.index]
     lab.to_csv(P.labeled, index=False, encoding="utf-8-sig")             # which questions trained the model and which tested it
-    extra = passages.rename(columns={"text": "question"})[["question", "topic"]]
+    extra = pd.concat([passages.rename(columns={"text": "question"})[["question", "topic"]], slide_texts(code)], ignore_index=True)
     train_df = pd.concat([tr[["question", "topic"]], extra], ignore_index=True)
     labels = sorted(lab.topic.unique(), key=lambda t: int(t[3:]))
     names = [f"L{t[3:]}" for t in labels]
     res = {}
-    for kind in ("nb", "logreg"):
+    for kind in KINDS:
         pipe = make_pipeline(kind).fit(train_df.question, train_df.topic)
         pred = pipe.predict(te.question)
-        cv = cross_val_score(make_pipeline(kind), lab.question, lab.topic, cv=StratifiedKFold(5, shuffle=True, random_state=SEED))
+        # model choice uses only the training questions: 5-fold CV on them (each fold also gets the slide texts)
+        cvs = []
+        for a, b in StratifiedKFold(5, shuffle=True, random_state=SEED).split(tr.question, tr.topic):
+            f_tr = pd.concat([tr.iloc[a][["question", "topic"]], extra], ignore_index=True)
+            m_ = make_pipeline(kind).fit(f_tr.question, f_tr.topic)
+            cvs.append(accuracy_score(tr.iloc[b].topic, m_.predict(tr.iloc[b].question)))
+        cv = np.array(cvs)
         rep = classification_report(te.topic, pred, labels=labels, output_dict=True, zero_division=0)
         res[kind] = {"accuracy": round(accuracy_score(te.topic, pred), 4), "macro_f1": round(f1_score(te.topic, pred, average="macro"), 4),
                      "macro_precision": round(rep["macro avg"]["precision"], 4), "macro_recall": round(rep["macro avg"]["recall"], 4),
@@ -207,20 +263,32 @@ def train_and_evaluate(code, qs, titles):
                                        "f1": round(rep[t]["f1-score"], 3), "n": int(rep[t]["support"])} for t in labels},
                      "confusion": confusion_matrix(te.topic, pred, labels=labels).tolist()}
         res[kind]["errors"] = [{"question": q, "true": t, "pred": p} for q, t, p in zip(te.question, te.topic, pred) if t != p][:15]
-        if kind == "logreg":
-            final = pipe
-    best = max(res, key=lambda k: (res[k]["macro_f1"], k == "logreg"))
+    best = max(res, key=lambda k: (res[k]["cv5_accuracy"], k == "ens"))          # chosen on training CV, never on the test set
     # the model kept by the site: the best kind, trained on ALL labelled questions + slides
     full = make_pipeline(best).fit(pd.concat([lab[["question", "topic"]], extra]).question, pd.concat([lab[["question", "topic"]], extra]).topic)
     TopicClassifier(full, best).save(best=True, course=code)
+    for extra in P.models.glob("topic_classifier_*.joblib"):          # one copy is enough: the site loads topic_classifier.joblib
+        extra.unlink()
+    # search index expansion: every TRAINING question is attached to the best slide of its own lecture
+    # (data/<CODE>/question_variants.csv); test questions are never added
+    expand_index(code, passages, tr)
     # the "Not found" gate: tuned on the TRAINING questions + half of the off-topic set, reported on the rest (no leakage)
     eng = SearchEngine.load(code)
     rng = np.random.RandomState(SEED)
     off_all = list(OFFTOPIC); rng.shuffle(off_all)
     off_tune, off_test = off_all[: len(off_all) // 2], off_all[len(off_all) // 2:]
     tune_q = list(tr.question)
-    feats = lambda qq: [(eng.best_score(q, "tfidf"), eng.coverage(q)) for q in qq]
-    f_in, f_off = feats(tune_q), feats(off_tune)
+    feats = lambda e, qq: [(e.best_score(q, "tfidf"), e.coverage(q)) for q in qq]
+    # a training question is in the expanded index, so it would match itself: score each half of the training
+    # questions on an index expanded with the OTHER half only (2-fold cross-fitting)
+    var = pd.read_csv(P.data / "question_variants.csv", encoding="utf-8-sig")
+    half = np.arange(len(tr)) % 2
+    f_in = []
+    for h in (0, 1):
+        keep = set(np.array(tune_q)[half != h])
+        e_h = engine_with(code, passages, var[var.question.isin(keep)])
+        f_in += feats(e_h, list(np.array(tune_q)[half == h]))
+    f_off = feats(eng, off_tune)
     best_t = (-1, 0.1, 0.5)
     for th in np.arange(0.02, 0.32, 0.01):
         for cov in (0.3, 0.4, 0.5, 0.6, 0.7, 0.8):
@@ -265,8 +333,50 @@ def train_and_evaluate(code, qs, titles):
     return metrics
 
 
+KINDS = ("nb", "logreg", "ens")
+
+
+def slide_texts(code):
+    """Training text from the structured slide files: one row per slide (title + bullets + note) and one per bullet."""
+    rows = []
+    for f in sorted((config.course_paths(code).data / "lecture_json").glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        lec = f"lec{int(d['lecture_number'])}"
+        for sl in d.get("slides", []):
+            title = sl.get("title", "")
+            rows.append((" ".join([title] + sl.get("bullets", []) + [sl.get("note", "")] + sl.get("equations", [])), lec))
+            rows += [(title + " " + b, lec) for b in sl.get("bullets", [])]
+    return pd.DataFrame(rows, columns=["question", "topic"])
+
+
+def engine_with(code, passages, variants):
+    """An in-memory search engine whose slides are expanded with these (passage_id, question) rows only."""
+    from core.topics import topic_names
+    p = passages.copy()
+    p["topic_name"] = p["topic"].map(topic_names(code)).fillna("")
+    p["index_extra"] = p["passage_id"].map(variants.groupby("passage_id")["question"].apply(" ".join).to_dict()).fillna("")
+    return SearchEngine(p)
+
+
+def expand_index(code, passages, train):
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.metrics.pairwise import cosine_similarity
+    from core.search import build_index
+    vec = TfidfVectorizer(stop_words="english", sublinear_tf=True).fit(passages.text)
+    M = vec.transform(passages.text)
+    rows = []
+    for q, t in zip(train.question, train.topic):
+        idx = np.where(passages.lecture.values == int(t[3:]))[0]
+        if not len(idx):
+            continue
+        sims = cosine_similarity(vec.transform([q]), M[idx]).ravel()
+        rows.append({"passage_id": passages.passage_id.values[idx[sims.argmax()]], "question": q})
+    pd.DataFrame(rows).to_csv(config.course_paths(code).data / "question_variants.csv", index=False, encoding="utf-8-sig")
+    build_index(course=code)
+
+
 def _charts(out, code, res, names, labels, search):
-    for kind, title in (("logreg", "Logistic Regression"), ("nb", "Multinomial Naive Bayes")):
+    for kind, title in (("logreg", "Logistic Regression"), ("nb", "Multinomial Naive Bayes"), ("ens", "Ensemble NB + LR")):
         cm = np.array(res[kind]["confusion"])
         fig, ax = plt.subplots(figsize=(5.4, 4.6), dpi=150)
         im = ax.imshow(cm, cmap="Blues")
@@ -279,24 +389,26 @@ def _charts(out, code, res, names, labels, search):
         fig.colorbar(im, fraction=0.046); fig.tight_layout(); fig.savefig(out / f"confusion_matrix_{kind}.png"); plt.close(fig)
     fig, ax = plt.subplots(figsize=(6, 3.4), dpi=150)
     x = np.arange(len(names)); w = 0.38
-    ax.bar(x - w / 2, [res["nb"]["per_topic"][t]["f1"] for t in labels], w, label="Naive Bayes", color="#94a3b8")
-    ax.bar(x + w / 2, [res["logreg"]["per_topic"][t]["f1"] for t in labels], w, label="Logistic Regression", color="#2f5d9e")
+    w = 0.27
+    ax.bar(x - w, [res["nb"]["per_topic"][t]["f1"] for t in labels], w, label="Naive Bayes", color="#94a3b8")
+    ax.bar(x, [res["logreg"]["per_topic"][t]["f1"] for t in labels], w, label="Logistic Regression", color="#2f5d9e")
+    ax.bar(x + w, [res["ens"]["per_topic"][t]["f1"] for t in labels], w, label="Ensemble", color="#3d9970")
     ax.set_xticks(x, names); ax.set_ylim(0, 1.05); ax.set_ylabel("F1"); ax.set_title(f"{code} · F1 per lecture (test set)", fontsize=10)
     ax.legend(fontsize=8, loc="lower right"); ax.grid(axis="y", alpha=.3); fig.tight_layout(); fig.savefig(out / "per_class_f1.png"); plt.close(fig)
 
 
 def summary(all_metrics, docs: Path):
     codes = [m["course"] for m in all_metrics]
-    fig, ax = plt.subplots(figsize=(8, 3.8), dpi=150)
+    fig, ax = plt.subplots(figsize=(max(8, len(codes) * 0.62), 3.8), dpi=150)
     x = np.arange(len(codes)); w = 0.2
-    series = [("NB accuracy", [m["classifier"]["nb"]["accuracy"] for m in all_metrics], "#94a3b8"),
-              ("LR accuracy", [m["classifier"]["logreg"]["accuracy"] for m in all_metrics], "#2f5d9e"),
+    series = [("Kept model accuracy", [m["classifier"][m["best_model"]]["accuracy"] for m in all_metrics], "#2f5d9e"),
+              ("Kept model macro-F1", [m["classifier"][m["best_model"]]["macro_f1"] for m in all_metrics], "#94a3b8"),
               ("Search lecture Top-1", [m["search"]["test_top1"] for m in all_metrics], "#f2a541"),
               ("Search lecture Top-3", [m["search"]["test_top3"] for m in all_metrics], "#3d9970")]
     for i, (lab, vals, col) in enumerate(series):
         ax.bar(x + (i - 1.5) * w, vals, w, label=lab, color=col)
     ax.set_xticks(x, codes); ax.set_ylim(0, 1.05); ax.grid(axis="y", alpha=.3); ax.legend(fontsize=7, ncol=4, loc="lower center")
-    ax.set_title("Seven Mechatronics courses: topic classifier and search (held-out bank questions)", fontsize=10)
+    ax.set_title("Mechatronics courses: topic classifier and search (held-out bank questions)", fontsize=10)
     fig.tight_layout(); fig.savefig(config.REPORTS_DIR / "mechatronics_summary.png"); plt.close(fig)
     (config.REPORTS_DIR / "mechatronics_summary.json").write_text(json.dumps(all_metrics, ensure_ascii=False, indent=1), encoding="utf-8")
 

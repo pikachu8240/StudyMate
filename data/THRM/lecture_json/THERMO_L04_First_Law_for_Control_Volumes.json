@@ -1,0 +1,230 @@
+{
+  "subject": "Engineering Thermodynamics",
+  "lecture_number": 4,
+  "lecture_title": "First Law for Control Volumes",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Apply conservation of mass to control volumes",
+        "Include flow work and enthalpy",
+        "Analyze steady-flow devices",
+        "Introduce unsteady filling and discharging"
+      ],
+      "note": "Most engineering devices are open systems.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Conservation of Mass",
+      "bullets": [
+        "m_dot = rho V A",
+        "Steady flow: sum m_dot_in = sum m_dot_out",
+        "Volume flow rate V_dot = V A",
+        "Incompressible: V_dot_in = V_dot_out"
+      ],
+      "note": "Mass balance comes before energy balance.",
+      "equations": [
+        "\\dot m=\\rho VA,\\qquad \\sum\\dot m_{in}=\\sum\\dot m_{out}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Flow Work and Enthalpy",
+      "bullets": [
+        "Energy needed to push fluid into the control volume: P v",
+        "Flowing fluid energy θ = h + V^2/2 + g z",
+        "Enthalpy accounts for flow work automatically",
+        "Basis of steady-flow energy equation"
+      ],
+      "note": "Flow work is why enthalpy appears in open-system analysis.",
+      "equations": [
+        "\\theta=h+\\frac{V^2}{2}+gz"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Steady-Flow Energy Equation",
+      "bullets": [
+        "Q_dot - W_dot = sum m_dot (h + V^2/2 + g z)_out - sum m_dot (...)_in",
+        "Single stream: q - w = Δh + ΔV^2/2 + g Δz",
+        "Steady: no change of mass or energy inside CV",
+        "Units: kJ/kg × kg/s = kW"
+      ],
+      "note": "Kinetic energy terms need V^2/2000 to convert to kJ/kg.",
+      "equations": [
+        "\\dot Q-\\dot W=\\dot m\\left[(h_2-h_1)+\\frac{V_2^2-V_1^2}{2}+g(z_2-z_1)\\right]"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Nozzles and Diffusers",
+      "bullets": [
+        "Nozzle: increases velocity, decreases pressure",
+        "Diffuser: decreases velocity, increases pressure",
+        "No work, usually adiabatic, Δpe ≈ 0",
+        "h1 + V1^2/2 = h2 + V2^2/2"
+      ],
+      "note": "Jet engines and rocket nozzles use this relation.",
+      "equations": [
+        "V_2=\\sqrt{V_1^2+2(h_1-h_2)}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Turbines and Compressors",
+      "bullets": [
+        "Turbine: fluid does work on the shaft",
+        "Compressor and pump: work input raises pressure",
+        "Usually adiabatic, kinetic and potential changes small",
+        "w = h1 - h2 (turbine), w_in = h2 - h1 (compressor)"
+      ],
+      "note": "Turbines in power plants produce hundreds of megawatts.",
+      "equations": [
+        "\\dot W_{turb}=\\dot m(h_1-h_2),\\qquad \\dot W_{comp}=\\dot m(h_2-h_1)"
+      ],
+      "figure": "chain | Compressor (work in, P rises) > Combustor / boiler (heat in) > Turbine (work out) > Heat rejection"
+    },
+    {
+      "slide_number": 7,
+      "title": "Pumps",
+      "bullets": [
+        "Liquids are nearly incompressible",
+        "w_pump = v (P2 - P1) for ideal pumps",
+        "Pump work is small compared with compressors",
+        "Hydraulic power P = V_dot ΔP"
+      ],
+      "note": "Pumping liquid is far cheaper than compressing gas.",
+      "equations": [
+        "\\dot W_{pump}=\\dot V\\,\\Delta P/\\eta_p"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Throttling Valves",
+      "bullets": [
+        "Large pressure drop, no work, negligible heat",
+        "h1 = h2 (isenthalpic)",
+        "Temperature drop for real gases and refrigerants",
+        "Expansion valves in refrigerators"
+      ],
+      "note": "Throttling is irreversible and wastes pressure energy.",
+      "equations": [
+        "h_1=h_2"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Mixing Chambers",
+      "bullets": [
+        "Streams mix, typically adiabatic, no work",
+        "Mass: m3 = m1 + m2",
+        "Energy: m1 h1 + m2 h2 = m3 h3",
+        "Hot and cold water mixing"
+      ],
+      "note": "Mixing chambers are common in HVAC and process plants.",
+      "equations": [
+        "\\dot m_1h_1+\\dot m_2h_2=\\dot m_3h_3"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Heat Exchangers",
+      "bullets": [
+        "Two fluids exchange heat without mixing",
+        "Energy lost by hot stream = gained by cold stream",
+        "m_h c_ph ΔT_h = m_c c_pc ΔT_c",
+        "Radiators, condensers, evaporators"
+      ],
+      "note": "Heat exchanger sizing is detailed in heat transfer.",
+      "equations": [
+        "\\dot m_hc_{p,h}(T_{h,in}-T_{h,out})=\\dot m_cc_{p,c}(T_{c,out}-T_{c,in})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Pipe and Duct Flow",
+      "bullets": [
+        "Heat transfer along pipes may be important",
+        "Work from pumps or fans",
+        "Pressure losses from friction",
+        "Energy balance determines outlet temperature"
+      ],
+      "note": "Long pipelines need insulation to limit heat loss.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Unsteady Flow: Tank Filling",
+      "bullets": [
+        "Mass in a CV changes with time",
+        "Energy: m_in h_in = m2 u2 - m1 u1 (adiabatic, no work)",
+        "Filling an empty tank: u2 = h_in → T2 = k T_in",
+        "Gas heats up when filling a tank"
+      ],
+      "note": "Scuba tanks get hot when filled quickly.",
+      "equations": [
+        "m_{in}h_{in}+Q=m_2u_2-m_1u_1,\\qquad T_2=kT_{in}\\ (\\mathrm{evacuated\\ tank})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Air Compressor",
+      "bullets": [
+        "Air 0.1 kg/s compressed from 300 K to 480 K",
+        "w = c_p ΔT = 1.005 × 180 = 180.9 kJ/kg",
+        "Power = 0.1 × 180.9 = 18.1 kW",
+        "Heat losses ignored (adiabatic)"
+      ],
+      "note": "Compressed air is an expensive energy carrier.",
+      "equations": [
+        "\\dot W=\\dot m\\,c_p(T_2-T_1)=0.1(1.005)(180)\\approx18.1\\ \\mathrm{kW}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Pneumatic supply and compressor sizing",
+        "Cooling fans and liquid cooling loops",
+        "Hydraulic power units",
+        "Throttling in valves and flow control"
+      ],
+      "note": "Pneumatic systems have overall efficiencies often below 20%.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Mass balance: sum in = sum out (steady)",
+        "Steady-flow energy equation uses enthalpy",
+        "Throttling: h1 = h2; nozzle: velocity from Δh",
+        "Q: Why does a gas tank heat up during filling?"
+      ],
+      "note": "Next: the second law of thermodynamics.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Cengel, Y.A., Boles, M.A., Kanoglu, M. Thermodynamics: An Engineering Approach, 9th Ed. McGraw-Hill, 2019.",
+    "Moran, M.J., Shapiro, H.N., Boettner, D.D., Bailey, M.B. Fundamentals of Engineering Thermodynamics, 9th Ed. Wiley, 2018.",
+    "Borgnakke, C., Sonntag, R.E. Fundamentals of Thermodynamics, 10th Ed. Wiley, 2019."
+  ]
+}

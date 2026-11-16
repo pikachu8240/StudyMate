@@ -1,0 +1,224 @@
+{
+  "subject": "Power Electronics",
+  "lecture_number": 4,
+  "lecture_title": "DC-DC Converters: Buck, Boost and Buck-Boost",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Derive buck, boost and buck-boost conversion ratios",
+        "Apply volt-second and charge balance",
+        "Compute ripple and size inductors and capacitors",
+        "Introduce converter control methods"
+      ],
+      "note": "DC-DC converters power almost every embedded system.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "PWM Switching Principle",
+      "bullets": [
+        "Switch period T_s = 1 / f_s, duty cycle D = t_on / T_s",
+        "Average output set by D",
+        "LC filter removes switching ripple",
+        "Typical f_s: 50 kHz to several MHz"
+      ],
+      "note": "Higher frequency shrinks passive components.",
+      "equations": [
+        "D=\\frac{t_{on}}{T_s},\\qquad V_o=D\\,V_{in}\\ (\\mathrm{buck})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Steady-State Analysis Tools",
+      "bullets": [
+        "Inductor volt-second balance: average v_L = 0",
+        "Capacitor charge balance: average i_C = 0",
+        "Small-ripple approximation for capacitor voltages",
+        "Gives conversion ratio M(D) in CCM"
+      ],
+      "note": "These two principles derive all basic converter equations.",
+      "equations": [
+        "\\langle v_L\\rangle=0,\\qquad \\langle i_C\\rangle=0"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Buck Converter",
+      "bullets": [
+        "Step-down: V_out = D V_in",
+        "Inductor current = load current on average",
+        "Ripple Δi = (V_in − V_out) D / (L f_s)",
+        "Output ripple ≈ Δi / (8 f_s C)"
+      ],
+      "note": "Buck converters supply processors and FPGAs (POL).",
+      "equations": [],
+      "figure": "plot | Buck inductor current and switch node (D = 0.4) | time (µs) | normalized | 0,30 | 0.9*sq(x,0.4,10)+1.3 ; switch node v_x | 0.6+0.2*where((x%10)<4,(x%10)/4,1-((x%10)-4)/6)-0.1 ; inductor current i_L"
+    },
+    {
+      "slide_number": 5,
+      "title": "Boost Converter",
+      "bullets": [
+        "Step-up: V_out = V_in / (1 − D)",
+        "Inductor current = input current on average",
+        "Continuous input current, pulsating output current",
+        "Right-half-plane zero limits control bandwidth"
+      ],
+      "note": "Boost stages power LEDs, PFC and PV front ends.",
+      "equations": [
+        "V_o=\\frac{V_{in}}{1-D}"
+      ],
+      "figure": "circuit | boost"
+    },
+    {
+      "slide_number": 6,
+      "title": "Buck-Boost Converter",
+      "bullets": [
+        "V_out = −D V_in / (1 − D) (inverted polarity)",
+        "Can step up or step down",
+        "Pulsating input and output currents",
+        "Basis of the isolated flyback converter"
+      ],
+      "note": "Polarity inversion requires attention in grounding.",
+      "equations": [
+        "V_o=-\\frac{D}{1-D}V_{in}"
+      ],
+      "figure": "plot | Ideal conversion ratios vs duty cycle | duty cycle D | Vo / Vin (magnitude) | 0,0.9,0:6 | x ; buck | 1/(1-x) ; boost | x/(1-x) ; buck-boost (magnitude)"
+    },
+    {
+      "slide_number": 7,
+      "title": "Other Topologies",
+      "bullets": [
+        "Ćuk: continuous input and output currents, inverted output",
+        "SEPIC: non-inverted step-up/down",
+        "Zeta converter",
+        "Interleaved multiphase converters for high current"
+      ],
+      "note": "Topology choice balances ripple, polarity and component count.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Continuous and Discontinuous Conduction",
+      "bullets": [
+        "CCM: inductor current never reaches zero",
+        "DCM at light load: conversion ratio depends on load",
+        "Boundary inductance L_crit = (1 − D) R / (2 f_s) for buck",
+        "DCM can simplify control and reduce diode recovery loss"
+      ],
+      "note": "Many converters enter DCM at light load.",
+      "equations": [
+        "L_{crit}=\\frac{(1-D)R}{2f_s}\\quad(\\mathrm{buck})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Component Sizing",
+      "bullets": [
+        "Choose ripple Δi ≈ 20–40% of load current",
+        "Inductor saturation current above peak current",
+        "Capacitor ripple current rating and ESR",
+        "Switch and diode voltage and current stresses"
+      ],
+      "note": "Ratings with margin improve reliability.",
+      "equations": [
+        "\\Delta i_L=\\frac{(V_{in}-V_o)D}{Lf_s},\\qquad \\Delta V_o=\\frac{\\Delta i_L}{8Cf_s}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Synchronous Rectification and Dead Time",
+      "bullets": [
+        "Replace diode with MOSFET to cut conduction loss",
+        "Dead time prevents shoot-through",
+        "Body diode conducts during dead time",
+        "Enables bidirectional power flow"
+      ],
+      "note": "Synchronous buck converters exceed 95% efficiency.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Losses and Efficiency",
+      "bullets": [
+        "Conduction losses in switches, inductor DCR and capacitor ESR",
+        "Switching and gate drive losses",
+        "Inductor core losses",
+        "Efficiency curves vary with load and frequency"
+      ],
+      "note": "Light-load efficiency matters for battery devices.",
+      "equations": [
+        "\\eta=\\frac{P_o}{P_o+P_{cond}+P_{sw}+P_{core}}"
+      ],
+      "figure": "plot | Typical converter efficiency vs load | output power (% rated) | efficiency (%) | 2,100 | 100*x/(x+2.1+0.0004*x**2) ; fixed losses dominate at light load"
+    },
+    {
+      "slide_number": 12,
+      "title": "Control Methods",
+      "bullets": [
+        "Voltage-mode control with PWM comparator",
+        "Peak current-mode control with slope compensation (D > 0.5)",
+        "Average current-mode control for PFC and chargers",
+        "Digital control with microcontrollers and DSPs"
+      ],
+      "note": "Current-mode control provides inherent current limiting.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Buck Design",
+      "bullets": [
+        "V_in = 12 V, V_out = 5 V, I_out = 2 A, f_s = 200 kHz",
+        "D = 5/12 ≈ 0.417",
+        "For Δi = 0.6 A: L = (12 − 5) × 0.417 / (0.6 × 200e3) ≈ 24 µH",
+        "For 10 mV ripple: C ≈ 0.6 / (8 × 200e3 × 0.01) ≈ 38 µF"
+      ],
+      "note": "Real designs add margin for ESR and tolerances.",
+      "equations": [
+        "D=\\frac{5}{12}=0.417,\\quad L=\\frac{(12-5)\\,0.417}{0.6\\cdot200\\,\\mathrm{k}}\\approx24\\,\\mu\\mathrm{H}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Point-of-load supplies for MCUs, sensors and FPGAs",
+        "Battery-powered robots and drones",
+        "LED drivers and motor pre-regulators",
+        "Bidirectional converters for battery systems"
+      ],
+      "note": "DC-DC converters create every rail on a control board.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Buck steps down, boost steps up, buck-boost inverts",
+        "Volt-second and charge balance yield steady-state relations",
+        "Q1: Find D for a boost converting 12 V to 48 V",
+        "Q2: Compute inductor ripple for a buck 24 V to 12 V, L = 47 µH, f = 100 kHz"
+      ],
+      "note": "Next lecture covers isolated DC-DC converters and SMPS.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Mohan, N., Undeland, T.M., Robbins, W.P. Power Electronics: Converters, Applications and Design, 3rd Ed. Wiley, 2003.",
+    "Erickson, R.W., Maksimović, D. Fundamentals of Power Electronics, 3rd Ed. Springer, 2020.",
+    "Rashid, M.H. Power Electronics: Devices, Circuits and Applications, 4th Ed. Pearson, 2014."
+  ]
+}

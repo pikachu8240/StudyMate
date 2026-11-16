@@ -1,0 +1,337 @@
+﻿passage_id,question
+L03S15,Pumping losses increase at part load in throttled gasoline engines. ( ) True ✔ ( ) False
+L07S12,UNECE R155 requires a cybersecurity management system for vehicle type approval. ( ) True ✔ ( ) False
+L01S01,Euro NCAP mainly evaluates:
+L07S03,Controllability C0 means the hazard is generally controllable. ( ) True ✔ ( ) False
+L05S06,A sideslip angle is the angle between the vehicle heading and its velocity direction. ( ) True ✔ ( ) False
+L02S03,Aerodynamic drag power grows with vehicle speed as:
+L02S02,The equivalent mass factor is largest in top gear. ( ) True ( ) False ✔
+L06S07,FlexRay's static segment is:
+L02S09,"For a front-wheel-drive car accelerating hard, longitudinal load transfer:"
+L05S02,Toe-out on turns is a consequence of:
+L04S09,Thermal runaway is a self-accelerating exothermic failure of lithium-ion cells. ( ) True ✔ ( ) False
+L03S13,A torque converter provides a rigid mechanical connection at all times. ( ) True ( ) False ✔
+L07S10,Cybersecurity attacks on vehicles can be performed via wireless interfaces. ( ) True ✔ ( ) False
+L02S02,The rotating inertia effect on acceleration is largest in:
+L05S02,The suspension isolates the body from road disturbances while keeping the tires in contact with the road. ( ) True ✔ ( ) False
+L01S03,The wiring harness is part of which architecture?
+L05S07,EPS assist torque is typically reduced at higher vehicle speeds to:
+L06S03,OSEK/VDX is:
+L03S02,A four-stroke engine completes one power stroke per cylinder every two crankshaft revolutions. ( ) True ✔ ( ) False
+L06S11,OBD-II has been mandatory for light vehicles in the US since 1996. ( ) True ✔ ( ) False
+L02S13,The tractive effort required at constant speed on a level road equals:
+L05S13,A vehicle in which the rear axle saturates first in a turn exhibits:
+L02S04,Rolling resistance is the dominant road load at very high highway speeds. ( ) True ( ) False ✔
+L06S08,Automotive Ethernet requires the same four-pair cabling as office Ethernet. ( ) True ( ) False ✔
+L04S12,"In ECMS, battery energy is converted into equivalent fuel using:"
+L03S14,"With an open differential on a split-friction surface, total tractive force is limited by:"
+L05S05,"Semi-active suspensions can only adjust damping, not add energy. ( ) True ✔ ( ) False"
+L02S13,The FTP-75 drive cycle is used in:
+L02S10,The maximum acceleration of a vehicle can be limited by either engine power or tire adhesion. ( ) True ✔ ( ) False
+L06S12,ISO 14229 defines:
+L07S14,"Euro 7 introduces, for the first time, limits on:"
+L03S07,Stoichiometric air-fuel ratio for gasoline is about:
+L03S04,Increasing the compression ratio generally increases the theoretical thermal efficiency of the Otto cycle. ( ) True ✔ ( ) False
+L03S14,CV joints in the driveline allow:
+L02S12,Doubling vehicle speed changes braking distance by a factor of:
+L04S05,"Above base speed, an electric traction motor operates in the constant-power region using:"
+L02S11,Brake proportioning valves reduce rear brake pressure to prevent rear-wheel lock. ( ) True ✔ ( ) False
+L04S03,A parallel hybrid can drive the wheels with the engine and motor simultaneously. ( ) True ✔ ( ) False
+L03S09,A turbocharger is driven by exhaust gas energy. ( ) True ✔ ( ) False
+L07S06,SOTIF (ISO 21448) addresses hazards caused by:
+L03S07,A gasoline engine with a three-way catalyst must operate close to:
+L05S03,A softer suspension spring increases the body natural frequency. ( ) True ( ) False ✔
+L01S07,A lower center of gravity height reduces lateral load transfer during cornering. ( ) True ✔ ( ) False
+L06S10,A LIN network supports multiple masters arbitrating like CAN. ( ) True ( ) False ✔
+L05S13,A vehicle with neutral steer:
+L02S05,Grade resistance on a slope is independent of vehicle mass. ( ) True ( ) False ✔
+L07S07,Traffic sign recognition relies mainly on:
+L01S13,Digital mock-ups and CAE simulation reduce the number of physical prototypes. ( ) True ✔ ( ) False
+L05S09,An electronic parking brake is actuated by:
+L05S08,"The steering ratio is the ratio of wheel steer angle to steering wheel angle, typically about 15. ( ) True ( ) False ✔"
+L03S05,Brake power P equals:
+L04S11,Regenerative braking converts kinetic energy back into electrical energy stored in the battery. ( ) True ✔ ( ) False
+L06S06,"A body control module typically handles lights, locks and windows. ( ) True ✔ ( ) False"
+L07S12,The EU General Safety Regulation (GSR2) mandates features such as:
+L02S03,Reducing the drag coefficient improves highway range of electric vehicles. ( ) True ✔ ( ) False
+L05S02,An anti-roll bar connects the left and right wheels to reduce body roll. ( ) True ✔ ( ) False
+L02S07,The peak friction coefficient on ice is approximately:
+L05S08,The main safety challenge of steer-by-wire is:
+L06S04,The CAN bit rate of classical high-speed CAN is up to:
+L05S05,The wheel rate of a suspension differs from the spring rate because of:
+L01S04,cost. Front-engine front-wheel-drive layouts are popular in compact cars because they save cabin space and ( ) True ✔ ( ) False
+L04S08,Which function is NOT performed by a battery management system (BMS)?
+L04S07,Lithium-ion cells have a flat voltage curve that makes SOC estimation from voltage trivial for LFP. ( ) True ( ) False ✔
+L06S11,"The DTC ""P0300"" indicates:"
+L04S04,Permanent magnet synchronous motors are the most common EV traction motors. ( ) True ✔ ( ) False
+L05S09,Brake fade is caused by:
+L03S08,Gasoline direct injection (GDI) injects fuel:
+L06S04,Classical CAN carries a maximum data payload per frame of:
+L01S01,"NVH stands for noise, vibration and harshness. ( ) True ✔ ( ) False"
+L01S05,Which drivetrain feature actively splits torque between left and right wheels to influence yaw motion?
+L02S08,Longitudinal tire stiffness is:
+L06S05,CAN error frames are transmitted only by the node that sent the message. ( ) True ( ) False ✔
+L01S07,The yaw moment of inertia Iz mainly influences:
+L07S01,FMEA is used to:
+L03S05,CO2 emissions are independent of fuel consumption. ( ) True ( ) False ✔
+L07S02,Exposure (E) in ISO 26262 HARA rates:
+L05S05,Active suspension can add energy to the system using actuators. ( ) True ✔ ( ) False
+L03S10,Diesel engines usually operate with a lean overall air-fuel ratio. ( ) True ✔ ( ) False
+L04S07,Battery pack energy in kWh equals pack voltage times capacity in Ah divided by 1000. ( ) True ✔ ( ) False
+L06S10,AUTOSAR Classic is designed mainly for high-performance computers running POSIX operating systems. ( ) True ( ) False ✔
+L04S06,The 12 V network in an EV is supplied by:
+L04S14,Range-extended EVs use an engine mainly to:
+L01S06,"In vehicle dynamics, ""pitch"" is rotation about the:"
+L07S11,"At SAE Level 3, the driver never needs to take over. ( ) True ( ) False ✔"
+L05S14,"To correct an oversteering car turning left, ESC typically brakes:"
+L07S08,Automotive radar for ADAS commonly operates at:
+L01S10,Increasing vehicle mass always improves fuel economy. ( ) True ( ) False ✔
+L01S06,Roll is the rotation of the vehicle body about its longitudinal (x) axis. ( ) True ✔ ( ) False
+L05S02,Toe-in means:
+L02S04,Typical rolling resistance coefficient of a passenger car tire on asphalt is about:
+L04S14,Pack energy (kWh) equals:
+L07S08,Lidar has historically been limited in production cars mainly by:
+L07S04,"ASIL decomposition allows splitting a requirement into redundant, independent elements. ( ) True ✔ ( ) False"
+L04S04,Which motor type is most common in modern EV traction because of high efficiency and power density?
+L02S11,"During braking, ideal brake force distribution is proportional to:"
+L01S03,Torsional stiffness of a body structure is important for:
+L06S11,OBD-II became mandatory in the US starting with model year:
+L05S06,Positive caster angle helps the steering wheel return to center. ( ) True ✔ ( ) False
+L06S13,Over-the-air (OTA) software updates are impossible for vehicle ECUs. ( ) True ( ) False ✔
+L02S03,Aerodynamic drag force increases with the square of vehicle speed. ( ) True ✔ ( ) False
+L03S02,A diesel particulate filter (DPF) traps:
+L01S13,Hardware-in-the-loop (HIL) testing in the V-model means:
+L05S06,Caster angle mainly provides:
+L07S03,Controllability C3 means:
+L06S05,Bit stuffing in CAN inserts a complementary bit after:
+L07S05,ECC memory is a safety mechanism that:
+L06S05,"In CAN arbitration, the message with the highest numeric identifier wins. ( ) True ( ) False ✔"
+L05S12,A positive understeer gradient K_us means the vehicle:
+L07S09,Typical ACC time-gap settings are around:
+L05S06,Four-wheel steering can reduce turning radius at low speed by steering rear wheels opposite to the front. ( ) True ✔ ( ) False
+L03S03,Exhaust gas recirculation (EGR) is used mainly to reduce NOx emissions. ( ) True ✔ ( ) False
+L02S04,Which force dominates losses at low urban speeds?
+L04S01,A plug-in hybrid cannot be driven in electric-only mode. ( ) True ( ) False ✔
+L07S10,Cameras are better than radar at measuring distance in heavy fog. ( ) True ( ) False ✔
+L07S07,Cooperative adaptive cruise control (CACC) improves on ACC by:
+L02S13,Which drive cycle is used for EU vehicle type approval?
+L04S10,Which charging standard is common in Europe for DC fast charging?
+L01S13,Which vehicle test checks ECU software against a real-time plant model?
+L02S12,Braking distance from a given speed is proportional to the square of that speed under constant deceleration. ( ) True ✔ ( ) False
+L04S13,Hydrogen fuel cell vehicles produce electricity from:
+L06S08,100BASE-T1 Automotive Ethernet uses:
+L01S12,"Software-defined vehicles move toward fewer, more powerful zonal or central computers. ( ) True ✔ ( ) False"
+L06S04,Standard CAN identifiers are:
+L02S05,A 10% grade corresponds to an angle whose tangent is:
+L04S07,Cells are connected in parallel mainly to increase:
+L03S14,A limited-slip differential improves:
+L04S11,Regenerative braking can recover all the vehicle's kinetic energy. ( ) True ( ) False ✔
+L07S13,C-V2X is based on:
+L03S06,Lower brake-specific fuel consumption (BSFC) indicates a more efficient engine operating point. ( ) True ✔ ( ) False
+L04S08,Solid-state batteries replace the liquid electrolyte with:
+L05S07,"Electric power steering consumes energy continuously even when not steering, like hydraulic systems. ( ) True ( ) False ✔"
+L07S05,The single-point fault metric quantifies:
+L04S01,The Peukert effect describes:
+L01S03,Which subsystem includes the crash structure and closures?
+L01S08,Ground clearance mainly affects:
+L06S04,CAN bus is terminated with 120 Ω resistors at both ends. ( ) True ✔ ( ) False
+L06S06,A gateway ECU is used to:
+L05S14,An understeering vehicle needs more steering angle as lateral acceleration increases. ( ) True ✔ ( ) False
+L05S03,The sprung mass in a quarter-car model represents:
+L03S07,A three-way catalytic converter works best with a very lean air-fuel mixture. ( ) True ( ) False ✔
+L07S03,Fault tolerant time interval is the time from fault occurrence to possible hazard. ( ) True ✔ ( ) False
+L01S06,"In the ISO 8855 vehicle coordinate system, rotation about the vertical z axis is called:"
+L03S07,Variable valve timing can improve both power and efficiency across the speed range. ( ) True ✔ ( ) False
+L06S11,The OBD-II connector standard is:
+L02S07,The friction ellipse (circle) of a tire describes:
+L05S09,Disc brakes generally dissipate heat better than drum brakes. ( ) True ✔ ( ) False
+L07S05,A lockstep microcontroller core is a safety mechanism that:
+L03S12,Modern automatic transmissions use 8–10 speeds mainly to:
+L01S14,Domain controllers group functions by:
+L05S06,Increasing tire cornering stiffness on the front axle increases understeer. ( ) True ( ) False ✔
+L04S07,Nominal cell voltage of an LFP lithium-ion cell is about:
+L07S01,ADAS sensors never need recalibration after windshield replacement. ( ) True ( ) False ✔
+L07S07,Lane Departure Warning (LDW) differs from Lane Keeping Assist (LKA) because LDW:
+L07S05,A safe state for a faulty EPS system could be:
+L03S14,An open differential always sends more torque to the wheel with more grip. ( ) True ( ) False ✔
+L02S04,Rolling resistance force is approximately proportional to the square of speed at normal driving speeds. ( ) True ( ) False ✔
+L02S03,Reducing frontal area has no effect on aerodynamic drag. ( ) True ( ) False ✔
+L07S02,SOTIF (ISO 21448) deals only with random hardware failures. ( ) True ( ) False ✔
+L01S03,"The ""body-in-white"" (BIW) refers to:"
+L01S02,A typical premium modern car can contain approximately how many ECUs?
+L06S01,Electromagnetic compatibility testing is required for automotive electronics. ( ) True ✔ ( ) False
+L06S06,MOST bus was historically used for:
+L05S04,Humans are most sensitive to vertical vibration around:
+L06S02,"An ECU typically contains a microcontroller, input conditioning, output drivers and communication transceivers. ( ) True ✔ ( ) False"
+L01S06,"In the ISO 8855 vehicle axis system, the z axis points downward. ( ) True ( ) False ✔"
+L05S06,Camber angle is:
+L06S06,"Which network is low-cost, single-wire, up to 20 kbit/s and used for windows and mirrors?"
+L03S06,Spark timing is usually advanced at higher engine speeds to:
+L05S09,Ventilated brake discs are used to increase brake temperature. ( ) True ( ) False ✔
+L02S11,Maximum deceleration on a level road with all wheels at peak friction is approximately:
+L05S06,A MacPherson strut combines the damper and a structural steering pivot in one unit. ( ) True ✔ ( ) False
+L01S06,"In the classic SAE J670 convention, the z axis points:"
+L01S01,A platform (architecture) shared across vehicle models mainly allows:
+L05S14,Electronic stability control (ESC) generates a corrective yaw moment mainly by:
+L06S05,"A node entering ""bus-off"" state:"
+L06S11,The malfunction indicator lamp (MIL) informs the driver of:
+L01S07,Advanced high-strength steels and aluminum are used in bodies mainly to:
+L03S13,Maximum torque multiplication of a typical torque converter at stall is about:
+L05S05,Skyhook control is a classic strategy for:
+L01S04,A body-on-frame construction is common in heavy-duty pickups and trucks. ( ) True ✔ ( ) False
+L04S08,Cell balancing in a BMS aims to:
+L04S12,Mild hybrids typically use a system voltage of:
+L06S11,"OBD-II diagnostic trouble codes starting with ""P"" relate to the powertrain. ( ) True ✔ ( ) False"
+L01S01,The overhang of a vehicle is:
+L03S03,Higher octane fuel resists knock better. ( ) True ✔ ( ) False
+L04S13,PEM fuel cell vehicles store hydrogen typically at:
+L05S08,Steer-by-wire systems remove:
+L05S10,ABS modulator phases are:
+L06S04,CAN FD allows a faster bit rate during the data phase. ( ) True ✔ ( ) False
+L06S09,"In AUTOSAR Classic, the layer that connects application software components to basic software is the:"
+L01S13,Software-in-the-loop (SIL) testing requires the real ECU hardware. ( ) True ( ) False ✔
+L04S07,Connecting cells in series increases the pack capacity in Ah. ( ) True ( ) False ✔
+L07S09,"With a constant time-gap ACC policy, the desired gap at speed v is:"
+L04S14,EV range is unaffected by driving speed. ( ) True ( ) False ✔
+L02S13,Road-load power at constant speed equals:
+L03S04,The Atkinson cycle improves efficiency by:
+L07S03,"ASIL is determined from severity, exposure and controllability. ( ) True ✔ ( ) False"
+L07S01,"In ISO 26262, the most stringent ASIL is:"
+L03S02,In the intake stroke of a four-stroke engine:
+L03S04,The ideal Otto cycle efficiency for compression ratio 10 and γ = 1.4 is approximately:
+L03S07,A lambda (oxygen) sensor measures coolant temperature. ( ) True ( ) False ✔
+L04S08,State of health (SOH) of a battery describes:
+L05S12,"In the linear bicycle model, tire lateral force is:"
+L05S11,Reducing unsprung mass generally improves:
+L06S08,FlexRay offers up to how much bandwidth per channel?
+L02S03,The power required to overcome aerodynamic drag varies with speed as:
+L01S04,A vehicle's curb weight includes the driver and full payload. ( ) True ( ) False ✔
+L02S01,Gradeability of a vehicle is:
+L02S02,The term m·a·h/L represents:
+L01S10,Ride comfort is commonly evaluated using:
+L03S15,Diesel engines ignite the fuel using spark plugs. ( ) True ( ) False ✔
+L01S08,Moving the center of gravity rearward increases the static load on the rear axle. ( ) True ✔ ( ) False
+L02S08,"The Pacejka ""Magic Formula"" is an empirical tire model. ( ) True ✔ ( ) False"
+L05S01,Rack-and-pinion steering converts:
+L03S10,"In a CVT, the ratio is varied using:"
+L01S12,OBD and airbags became widespread in which decade?
+L01S08,A 1500 kg car has wheelbase L = 2.7 m and its CG is a = 1.1 m behind the front axle. The fraction of weight on the front axle is about:
+L01S14,Formula Student projects are valuable for mechatronics students mainly because they provide:
+L02S09,"During acceleration, load transfers from the rear axle to the front axle. ( ) True ( ) False ✔"
+L04S04,Induction motors are attractive for EVs because they:
+L07S02,Severity S3 in ISO 26262 corresponds to:
+L02S08,The Pacejka Magic Formula is:
+L02S07,Tire load sensitivity means the friction coefficient increases with vertical load. ( ) True ( ) False ✔
+L01S12,Airbags are part of the vehicle's passive safety systems. ( ) True ✔ ( ) False
+L07S04,The ASIL is determined from which three ratings in HARA?
+L04S14,A BEV with 75 kWh usable energy consuming 17 kWh/100 km has a range of about:
+L04S10,"CCS, CHAdeMO and NACS are:"
+L06S08,SOME/IP is a middleware protocol used over:
+L04S10,Typical AC on-board charger power ranges:
+L01S05,AWD with a center clutch differs from part-time 4WD because AWD:
+L07S12,Over-the-air updates in vehicles are regulated by:
+L04S06,Silicon carbide (SiC) inverters reduce switching losses compared with silicon IGBTs. ( ) True ✔ ( ) False
+L04S04,Electric motors can deliver high torque from zero speed. ( ) True ✔ ( ) False
+L03S13,The lock-up clutch in a torque converter:
+L04S09,Battery C-rate of 2C means:
+L02S03,Headwind increases the effective aerodynamic drag on a vehicle. ( ) True ✔ ( ) False
+L05S06,Shock absorbers store energy like springs. ( ) True ( ) False ✔
+L04S09,Battery thermal management systems may use liquid cooling plates. ( ) True ✔ ( ) False
+L03S11,Planetary gear sets are widely used in automatic transmissions. ( ) True ✔ ( ) False
+L06S14,Hardware security modules (HSM) in ECUs store keys and accelerate cryptography. ( ) True ✔ ( ) False
+L01S08,Which body/vehicle parameter most directly affects rollover tendency and load transfer?
+L02S03,Air density at sea level is about:
+L01S13,Pedestrian protection requirements influence hood and bumper design. ( ) True ✔ ( ) False
+L01S01,Gradeability is:
+L01S08,The wheelbase is the distance between the left and right wheels on the same axle. ( ) True ( ) False ✔
+L06S07,FlexRay provides deterministic time-triggered communication. ( ) True ✔ ( ) False
+L07S10,Euro NCAP AEB tests include scenarios with:
+L07S06,Functional safety and SOTIF address exactly the same hazards. ( ) True ( ) False ✔
+L07S11,"According to SAE J3016, at which level does the system (not the human) perform the driving task when engaged, with a fallback-ready user?"
+L07S07,Blind spot detection typically uses:
+L07S09,Adaptive cruise control maintains a set speed and a time gap to the vehicle ahead. ( ) True ✔ ( ) False
+L06S14,SecOC in AUTOSAR provides:
+L03S02,"In a four-stroke engine, one power stroke occurs every:"
+L05S06,Kingpin inclination (steering axis inclination) helps:
+L07S07,Lane departure warning only alerts the driver without steering intervention. ( ) True ✔ ( ) False
+L01S07,A vehicle's static stability factor relates track width to center-of-gravity height. ( ) True ✔ ( ) False
+L07S14,Battery second-life use means:
+L06S01,A gateway ECU routes messages between different in-vehicle networks. ( ) True ✔ ( ) False
+L01S04,The approach angle is measured at the rear of the vehicle. ( ) True ( ) False ✔
+L06S02,An automotive microcontroller often must comply with:
+L01S01,A vehicle's GVWR is:
+L05S09,Electronic brake-force distribution (EBD) adjusts:
+L06S01,A DBC file describes:
+L03S03,Knock is uncontrolled auto-ignition of the end gas in spark-ignition engines. ( ) True ✔ ( ) False
+L01S01,"A conventional vehicle is commonly divided into body, chassis, powertrain and electrical/electronic subsystems. ( ) True ✔ ( ) False"
+L05S14,Electronic Stability Control (ESC) works only by reducing engine torque. ( ) True ( ) False ✔
+L05S11,Traction control (TCS) reduces wheel spin by:
+L05S06,"Unsprung mass includes wheels, tires and brake components. ( ) True ✔ ( ) False"
+L02S07,"Beyond peak friction, tire force continues to increase with slip. ( ) True ( ) False ✔"
+L07S12,UNECE R156 regulates:
+L06S08,Automotive Ethernet is mainly used for low-bandwidth body functions such as door locks. ( ) True ( ) False ✔
+L05S06,Toe-in means the front of the wheels points outward away from the vehicle centerline. ( ) True ( ) False ✔
+L04S10,DC fast charging bypasses:
+L02S06,The slip ratio during traction is defined using:
+L07S04,ASIL decomposition such as ASIL D → ASIL B(D) + ASIL B(D) requires:
+L04S03,A power-split hybrid such as the Toyota THS uses a planetary gear set. ( ) True ✔ ( ) False
+L02S09,Weight distribution of an RWD car under hard acceleration shifts toward:
+L06S08,Time-Sensitive Networking (TSN) in vehicles provides:
+L06S10,AUTOSAR Adaptive Platform targets:
+L02S06,A locked wheel during braking corresponds to slip ratio:
+L04S09,Li-ion cells generally prefer operating temperatures of about:
+L04S08,Battery degradation is accelerated by high temperatures and high state of charge storage. ( ) True ✔ ( ) False
+L06S13,Zonal E/E architectures organize ECUs by:
+L05S08,Bump steer is undesired steering caused by suspension travel. ( ) True ✔ ( ) False
+L02S13,Top speed is reached where:
+L01S01,The main role of an actuator in a vehicle mechatronic system is to:
+L03S11,Which transmission uses two clutches for odd and even gears to achieve very fast shifts?
+L03S06,The firing order of an inline four-cylinder engine is commonly:
+L02S04,Rolling resistance coefficients of car tires on asphalt are typically:
+L07S13,V2X communication provides information:
+L05S14,ESC became mandatory on new passenger cars in:
+L01S03,Which of the following is NOT one of the four main vehicle subsystems?
+L03S08,Knock sensors are typically:
+L07S09,Radar measures relative speed directly using the Doppler effect. ( ) True ✔ ( ) False
+L03S12,A CVT allows the engine to operate near its most efficient speed over a wide range of vehicle speeds. ( ) True ✔ ( ) False
+L03S02,The ideal thermodynamic cycle for CI engines is the:
+L06S05,The voltage difference representing a dominant bit on a CAN bus is about:
+L03S04,Cylinder deactivation improves efficiency at:
+L05S03,"In the quarter-car model, the typical body (sprung mass) natural frequency of a passenger car is about:"
+L07S07,Lane keeping assist is classified as SAE Level 4 automation. ( ) True ( ) False ✔
+L02S06,"During pure wheel spin with the vehicle stationary, the traction slip ratio is:"
+L06S04,CAN FD increases the data payload to:
+L03S05,Volumetric efficiency compares:
+L04S06,The inverter in an EV converts:
+L04S11,Brake blending coordinates:
+L04S10,Charging power usually tapers at high SOC because:
+L03S05,Brake mean effective pressure (bmep) is useful because it:
+L03S09,A wastegate on a turbocharger controls:
+L06S02,AEC-Q100 is a qualification standard for:
+L03S09,Engine downsizing with turbocharging aims to:
+L07S04,ASIL A represents the highest safety integrity requirements. ( ) True ( ) False ✔
+L07S02,QM in ISO 26262 means:
+L01S07,The track width of a vehicle influences mainly:
+L06S04,CAN bus termination uses:
+L05S10,ABS keeps the wheels near the slip ratio of peak friction to preserve steerability. ( ) True ✔ ( ) False
+L03S09,Variable geometry turbochargers control boost by:
+L01S07,Track width mainly affects:
+L03S10,The final drive ratio has no effect on vehicle top speed or acceleration. ( ) True ( ) False ✔
+L02S12,Approximate braking distance from 100 km/h with μ = 0.8 (ignoring reaction time) is:
+L02S08,"In the Pacejka ""Magic Formula"" tire model, the parameter D represents:"
+L06S08,Automotive Ethernet is mainly driven by the bandwidth needs of:
+L03S11,A dual-clutch transmission pre-selects the next gear on the second clutch shaft for fast shifts. ( ) True ✔ ( ) False
+L02S07,The peak tire-road friction coefficient on ice is typically similar to that on dry asphalt. ( ) True ( ) False ✔
+L06S05,"In CAN bus arbitration, which message wins?"
+L04S02,Vehicle-to-grid (V2G) allows EVs to return energy to the power grid. ( ) True ✔ ( ) False
+L04S14,Typical EV energy consumption is in the range of:
+L07S02,ISO 26262 is the functional safety standard for road vehicle E/E systems. ( ) True ✔ ( ) False
+L02S07,Wet roads typically reduce the available tire-road friction coefficient. ( ) True ✔ ( ) False
+L07S08,Which ADAS sensor is most robust in fog and rain?
+L04S06,The traction inverter converts DC battery voltage into variable-frequency AC for the motor. ( ) True ✔ ( ) False
+L03S13,A viscous coupling transfers torque depending on speed difference. ( ) True ✔ ( ) False
+L04S07,A 400 V pack built from NMC cells (≈3.7 V nominal) needs approximately how many cells in series?
+L02S07,Tire longitudinal force increases roughly linearly with slip at small slip ratios. ( ) True ✔ ( ) False
+L04S10,Fast DC charging to 100% SOC is as fast as charging from 10% to 80%. ( ) True ( ) False ✔
+L04S08,Cell balancing in a BMS equalizes the state of charge of series-connected cells. ( ) True ✔ ( ) False
+L02S13,The WLTP replaced the NEDC for European vehicle type-approval testing. ( ) True ✔ ( ) False

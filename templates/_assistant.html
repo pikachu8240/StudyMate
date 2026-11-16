@@ -17,6 +17,7 @@
     <input type="text" id="asInput" maxlength="300" placeholder="{{ t('as_ph') }}" aria-label="{{ t('as_ph') }}">
     <button type="submit" class="as-send" aria-label="{{ t('as_send') }}">{{ icon('send', 18) }}</button>
   </form>
+  <p class="as-note">{{ icon('shield', 12) }}{{ t('as_kept_note') }}</p>
 </section>
 <script>window.STUDYMATE_AS = {url: "{{ url_for('assistant_api') }}", hist: "{{ url_for('assistant_history') }}", clear: "{{ url_for('assistant_clear') }}", ask_clear: {{ t('as_new_q')|tojson }}, err: {{ t('as_err')|tojson }}, wait: {{ t('as_wait')|tojson }}, you: {{ t('as_you')|tojson }}};</script>
 <script src="{{ url_for('static', filename='js/assistant.js') }}"></script>

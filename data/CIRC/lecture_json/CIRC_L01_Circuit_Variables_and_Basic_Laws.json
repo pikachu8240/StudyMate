@@ -1,0 +1,230 @@
+{
+  "subject": "Electric Circuits",
+  "lecture_number": 1,
+  "lecture_title": "Circuit Variables and Basic Laws",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Define charge, current, voltage, power and energy",
+        "Introduce ideal sources and resistors",
+        "Apply Ohm's law and Kirchhoff's laws",
+        "Analyze series and parallel resistors and dividers"
+      ],
+      "note": "These laws are the foundation of all circuit analysis.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Charge and Current",
+      "bullets": [
+        "Charge measured in coulombs (C)",
+        "Current i = dq/dt, unit ampere (A)",
+        "Direct current (DC) and alternating current (AC)",
+        "Conventional current flows from + to − externally"
+      ],
+      "note": "Electron flow is opposite to conventional current.",
+      "equations": [
+        "i=\\frac{dq}{dt}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Voltage, Power and Energy",
+      "bullets": [
+        "Voltage: energy per unit charge, v = dw/dq",
+        "Power p = v i (watts)",
+        "Passive sign convention: current enters + terminal",
+        "p > 0 absorbed, p < 0 supplied"
+      ],
+      "note": "Power balance: sum of absorbed power equals zero.",
+      "equations": [
+        "v=\\frac{dw}{dq},\\qquad p=vi,\\qquad w=\\int p\\,dt"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Circuit Elements",
+      "bullets": [
+        "Independent voltage and current sources",
+        "Dependent (controlled) sources: VCVS, CCCS, VCCS, CCVS",
+        "Passive elements: R, L, C",
+        "Ideal sources supply any current or voltage required"
+      ],
+      "note": "Dependent sources model transistors and amplifiers.",
+      "equations": [],
+      "figure": "chain | Independent sources (V, I) > Dependent sources (VCVS, CCCS, VCCS, CCVS) > Passive elements (R, L, C)"
+    },
+    {
+      "slide_number": 5,
+      "title": "Ohm's Law",
+      "bullets": [
+        "v = i R",
+        "Conductance G = 1/R (siemens)",
+        "Resistor power p = i^2 R = v^2 / R",
+        "Short circuit R = 0; open circuit R = infinity"
+      ],
+      "note": "Resistors convert electrical energy to heat.",
+      "equations": [
+        "v=iR,\\qquad p=i^2R=\\frac{v^2}{R}"
+      ],
+      "figure": "plot | I-V characteristics | voltage (V) | current (mA) | 0,10 | x/1 ; R = 1 kΩ | x/2.2 ; R = 2.2 kΩ | 10*(exp(x/0.8)-1)/(exp(10/0.8)-1)*8 ; nonlinear element (schematic)"
+    },
+    {
+      "slide_number": 6,
+      "title": "Nodes, Branches and Loops",
+      "bullets": [
+        "Branch: single element",
+        "Node: connection point of two or more branches",
+        "Loop: closed path",
+        "b = l + n - 1 for a connected network"
+      ],
+      "note": "Identifying nodes correctly prevents errors.",
+      "equations": [
+        "b=l+n-1"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Kirchhoff's Current Law (KCL)",
+      "bullets": [
+        "Algebraic sum of currents at a node is zero",
+        "Based on conservation of charge",
+        "Currents entering = currents leaving",
+        "Basis of nodal analysis"
+      ],
+      "note": "KCL also applies to closed surfaces (supernodes).",
+      "equations": [
+        "\\sum_{n=1}^{N}i_n=0"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Kirchhoff's Voltage Law (KVL)",
+      "bullets": [
+        "Algebraic sum of voltages around a loop is zero",
+        "Based on conservation of energy",
+        "Voltage rises equal voltage drops",
+        "Basis of mesh analysis"
+      ],
+      "note": "Walk around the loop consistently with signs.",
+      "equations": [
+        "\\sum_{m=1}^{M}v_m=0"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Series Resistors and Voltage Divider",
+      "bullets": [
+        "R_eq = R1 + R2 + ...",
+        "Same current through all elements",
+        "v_1 = v R1 / (R1 + R2)",
+        "Used for sensor biasing and level shifting"
+      ],
+      "note": "Divider output changes when loaded.",
+      "equations": [
+        "R_{eq}=\\sum R_i,\\qquad v_1=\\frac{R_1}{R_1+R_2}v"
+      ],
+      "figure": "circuit | voltage_divider"
+    },
+    {
+      "slide_number": 10,
+      "title": "Parallel Resistors and Current Divider",
+      "bullets": [
+        "1/R_eq = 1/R1 + 1/R2 + ...",
+        "Two resistors: R_eq = R1 R2 / (R1 + R2)",
+        "Same voltage across all elements",
+        "i_1 = i R2 / (R1 + R2)"
+      ],
+      "note": "Parallel resistance is always smaller than the smallest resistor.",
+      "equations": [
+        "R_{eq}=\\frac{R_1R_2}{R_1+R_2},\\qquad i_1=\\frac{R_2}{R_1+R_2}i"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Wye-Delta Transformations",
+      "bullets": [
+        "Convert networks that are neither series nor parallel",
+        "Delta to wye: R1 = Rb Rc / (Ra + Rb + Rc)",
+        "Wye to delta: Ra = (R1R2 + R2R3 + R3R1) / R1",
+        "Balanced: R_Y = R_Δ / 3"
+      ],
+      "note": "Useful for bridge circuits.",
+      "equations": [
+        "R_Y=\\frac{R_\\Delta}{3}\\quad(\\mathrm{balanced})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Wheatstone Bridge",
+      "bullets": [
+        "Balanced when R1/R2 = R3/R4",
+        "Output voltage zero at balance",
+        "Small resistance changes give small output voltages",
+        "Strain gauges and RTD measurement"
+      ],
+      "note": "Bridges measure small changes precisely.",
+      "equations": [
+        "V_o=V_s\\left(\\frac{R_3}{R_3+R_4}-\\frac{R_2}{R_1+R_2}\\right)"
+      ],
+      "figure": "circuit | wheatstone"
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Divider with Load",
+      "bullets": [
+        "12 V source, R1 = R2 = 10 kΩ",
+        "Unloaded output = 6 V",
+        "Load 10 kΩ in parallel with R2: 5 kΩ",
+        "Loaded output = 12 × 5/15 = 4 V"
+      ],
+      "note": "Use a buffer amplifier to avoid loading errors.",
+      "equations": [
+        "v_o=12\\cdot\\frac{10\\parallel10}{10+10\\parallel10}=12\\cdot\\frac{5}{15}=4\\ \\mathrm{V}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Sensor biasing with dividers and bridges",
+        "LED current-limiting resistors",
+        "Power budgets for embedded boards",
+        "Pull-up and pull-down resistors in digital inputs"
+      ],
+      "note": "Basic laws solve most everyday interface problems.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "p = v i; Ohm's law v = i R",
+        "KCL: currents at a node sum to zero; KVL: voltages around a loop sum to zero",
+        "Series add resistances; parallel add conductances",
+        "Q: Why does loading change a voltage divider output?"
+      ],
+      "note": "Next: systematic analysis methods.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Alexander, C.K., Sadiku, M.N.O. Fundamentals of Electric Circuits, 7th Ed. McGraw-Hill, 2021.",
+    "Nilsson, J.W., Riedel, S.A. Electric Circuits, 11th Ed. Pearson, 2019.",
+    "Hayt, W.H., Kemmerly, J.E., Phillips, J.D., Durbin, S.M. Engineering Circuit Analysis, 9th Ed. McGraw-Hill, 2019."
+  ]
+}

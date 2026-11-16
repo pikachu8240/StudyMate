@@ -1,0 +1,783 @@
+﻿passage_id,course,lecture,lecture_title,slide,text,display,topic,topic_source
+L01S01,CIRC,1,Circuit Variables And Basic Laws,1,"ELECTRIC CIRCUITS | OF 7 Circuit Variables and Basic Laws Lecture Overview and Objectives Define charge, current, voltage, power and energy Introduce ideal sources and resistors Apply Ohm's law and Kirchhoff's laws Analyze series and parallel resistors and dividers Note: These laws are the foundation of all circuit analysis.","ELECTRIC CIRCUITS | LECTURE 1 OF 7
+Circuit Variables and Basic Laws
+Lecture Overview and Objectives
+Define charge, current, voltage, power and energy
+Introduce ideal sources and resistors
+Apply Ohm's law and Kirchhoff's laws
+Analyze series and parallel resistors and dividers
+Note:
+These laws are the foundation of all circuit analysis.",lec1,topic_map
+L01S02,CIRC,1,Circuit Variables And Basic Laws,2,"Charge and Current Charge measured in coulombs (C) Current i = dq/dt, unit ampere (A) Direct current (DC) and alternating current (AC) Conventional current flows from + to − externally Note: Electron flow is opposite to conventional current.","Charge and Current
+Charge measured in coulombs (C)
+Current i = dq/dt, unit ampere (A)
+Direct current (DC) and alternating current (AC)
+Conventional current flows from + to − externally
+Note:
+Electron flow is opposite to conventional current.",lec1,topic_map
+L01S03,CIRC,1,Circuit Variables And Basic Laws,3,"Voltage, Power and Energy Voltage: energy per unit charge, v = dw/dq Power p = v i (watts) Passive sign convention: current enters + terminal p > 0 absorbed, p < 0 supplied Note: Power balance: sum of absorbed power equals zero.","Voltage, Power and Energy
+Voltage: energy per unit charge, v = dw/dq
+Power p = v i (watts)
+Passive sign convention: current enters + terminal
+p > 0 absorbed, p < 0 supplied
+Note:
+Power balance: sum of absorbed power equals zero.",lec1,topic_map
+L01S04,CIRC,1,Circuit Variables And Basic Laws,4,"Circuit Elements Independent voltage and current sources Dependent (controlled) sources: VCVS, CCCS, VCCS, CCVS Passive elements: R, L, C Ideal sources supply any current or voltage required Note: Dependent sources model transistors and amplifiers.","Circuit Elements
+Independent voltage and current sources
+Dependent (controlled) sources: VCVS, CCCS, VCCS,
+CCVS
+Passive elements: R, L, C
+Ideal sources supply any current or voltage required
+Note:
+Dependent sources model transistors and amplifiers.",lec1,topic_map
+L01S05,CIRC,1,Circuit Variables And Basic Laws,5,Ohm's Law v = i R Conductance G = 1/R (siemens) Resistor power p = i^2 R = v^2 / R Short circuit R = 0; open circuit R = infinity Note: Resistors convert electrical energy to heat.,"Ohm's Law
+v = i R
+Conductance G = 1/R (siemens)
+Resistor power p = i^2 R = v^2 / R
+Short circuit R = 0; open circuit R = infinity
+Note:
+Resistors convert electrical energy to heat.",lec1,topic_map
+L01S06,CIRC,1,Circuit Variables And Basic Laws,6,"Nodes, Branches and Loops Branch: single element Node: connection point of two or more branches Loop: closed path b = l + n - 1 for a connected network Note: Identifying nodes correctly prevents errors.","Nodes, Branches and Loops
+Branch: single element
+Node: connection point of two or more branches
+Loop: closed path
+b = l + n - 1 for a connected network
+Note:
+Identifying nodes correctly prevents errors.",lec1,topic_map
+L01S07,CIRC,1,Circuit Variables And Basic Laws,7,Kirchhoff's Current Law (KCL) Algebraic sum of currents at a node is zero Based on conservation of charge Currents entering = currents leaving Basis of nodal analysis Note: KCL also applies to closed surfaces (super nodes).,"Kirchhoff's Current Law (KCL)
+Algebraic sum of currents at a node is zero
+Based on conservation of charge
+Currents entering = currents leaving
+Basis of nodal analysis
+Note:
+KCL also applies to closed surfaces (super nodes).",lec1,topic_map
+L01S08,CIRC,1,Circuit Variables And Basic Laws,8,Kirchhoff's Voltage Law (KVL) Algebraic sum of voltages around a loop is zero Based on conservation of energy Voltage rises equal voltage drops Basis of mesh analysis Note: Walk around the loop consistently with signs.,"Kirchhoff's Voltage Law (KVL)
+Algebraic sum of voltages around a loop is zero
+Based on conservation of energy
+Voltage rises equal voltage drops
+Basis of mesh analysis
+Note:
+Walk around the loop consistently with signs.",lec1,topic_map
+L01S09,CIRC,1,Circuit Variables And Basic Laws,9,Series Resistors and Voltage Divider R_eq = R1 + R2 + ... Same current through all elements v_1 = v R1 / (R1 + R2) Used for sensor biasing and level shifting Note: Divider output changes when loaded.,"Series Resistors and Voltage Divider
+R_eq = R1 + R2 + ...
+Same current through all elements
+v_1 = v R1 / (R1 + R2)
+Used for sensor biasing and level shifting
+Note:
+Divider output changes when loaded.",lec1,topic_map
+L01S10,CIRC,1,Circuit Variables And Basic Laws,10,Parallel Resistors and Current Divider 1/R_eq = 1/R1 + 1/R2 + ... Two resistors: R_eq = R1 R2 / (R1 + R2) Same voltage across all elements i_1 = i R2 / (R1 + R2) Note: Parallel resistance is always smaller than the smallest resistor.,"Parallel Resistors and Current Divider
+1/R_eq = 1/R1 + 1/R2 + ...
+Two resistors: R_eq = R1 R2 / (R1 + R2)
+Same voltage across all elements
+i_1 = i R2 / (R1 + R2)
+Note:
+Parallel resistance is always smaller than the smallest resistor.",lec1,topic_map
+L01S11,CIRC,1,Circuit Variables And Basic Laws,11,Wye-Delta Transformations Convert networks that are neither series nor parallel Delta to wye: R1 = Rb Rc / (Ra + Rb + Rc) Wye to delta: Ra = (R1R2 + R2R3 + R3R1) / R1 Balanced: R_Y = R_Δ / 3 Note: Useful for bridge circuits.,"Wye-Delta Transformations
+Convert networks that are neither series nor parallel
+Delta to wye: R1 = Rb Rc / (Ra + Rb + Rc)
+Wye to delta: Ra = (R1R2 + R2R3 + R3R1) / R1
+Balanced: R_Y = R_Δ / 3
+Note:
+Useful for bridge circuits.",lec1,topic_map
+L01S12,CIRC,1,Circuit Variables And Basic Laws,12,Wheat stone Bridge Balanced when R1/R2 = R3/R4 Output voltage zero at balance Small resistance changes give small output voltages Strain gauges and RTD measurement Note: Bridges measure small changes precisely.,"Wheat stone Bridge
+Balanced when R1/R2 = R3/R4
+Output voltage zero at balance
+Small resistance changes give small output voltages
+Strain gauges and RTD measurement
+Note:
+Bridges measure small changes precisely.",lec1,topic_map
+L01S13,CIRC,1,Circuit Variables And Basic Laws,13,"Worked Example: Divider with Load 12 V source, R1 = R2 = 10 kΩ Unloaded output = 6 V Load 10 kΩ in parallel with R2: 5 kΩ Loaded output = 12 × 5/15 = 4 V Note: Use a buffer amplifier to avoid loading errors.","Worked Example: Divider with Load
+12 V source, R1 = R2 = 10 kΩ
+Unloaded output = 6 V
+Load 10 kΩ in parallel with R2: 5 kΩ
+Loaded output = 12 × 5/15 = 4 V
+Note:
+Use a buffer amplifier to avoid loading errors.",lec1,topic_map
+L01S14,CIRC,1,Circuit Variables And Basic Laws,14,Applications in Mechatronics Sensor biasing with dividers and bridges LED current-limiting resistors Power budgets for embedded boards Pull-up and pull-down resistors in digital inputs Note: Basic laws solve most everyday interface problems.,"Applications in Mechatronics
+Sensor biasing with dividers and bridges
+LED current-limiting resistors
+Power budgets for embedded boards
+Pull-up and pull-down resistors in digital inputs
+Note:
+Basic laws solve most everyday interface problems.",lec1,topic_map
+L01S15,CIRC,1,Circuit Variables And Basic Laws,15,"Summary and Review Questions p = v i; Ohm's law v = i R KCL: currents at a node sum to zero; KVL: voltages around a loop sum to zero Series add resistances; parallel add conductance s Q: Why does loading change a voltage divider output? References: [1] Alexander, C.K., Sadi ku, M.N.O. Fundamentals of Electric Circuits, 7th Ed. Mc Graw-Hill, 2021. [2] Nilsson, J.W., Rie del, S.A. Electric Circuits, 11th Ed. Pearson, 2019. [3] Hayt, W.H., K emme rly, J.E., Phillips, J.D., Durbin, S.M. Engineering Circuit Analysis, 9th Ed. Mc Graw-Hill, 2019. Note: Next: systematic analysis methods.","Summary and Review Questions
+p = v i; Ohm's law v = i R
+KCL: currents at a node sum to zero; KVL: voltages around a loop sum to zero
+Series add resistances; parallel add conductance s
+Q: Why does loading change a voltage divider output?
+References:
+[1] Alexander, C.K., Sadi ku, M.N.O. Fundamentals of Electric Circuits, 7th Ed. Mc Graw-Hill, 2021.
+[2] Nilsson, J.W., Rie del, S.A. Electric Circuits, 11th Ed. Pearson, 2019.
+[3] Hayt, W.H., K emme rly, J.E., Phillips, J.D., Durbin, S.M. Engineering Circuit Analysis, 9th Ed. Mc Graw-Hill, 2019.
+Note:
+Next: systematic analysis methods.",lec1,topic_map
+L02S01,CIRC,2,Circuit Analysis Techniques And Theorems,1,ELECTRIC CIRCUITS | OF 7 Circuit Analysis Techniques and Theorems Lecture Overview and Objectives Apply nodal and mesh analysis Use superposition and source transformation Find The ven in and Norton equivalents Apply maximum power transfer Note: Systematic methods solve circuits of any size.,"ELECTRIC CIRCUITS | LECTURE 2 OF 7
+Circuit Analysis Techniques and Theorems
+Lecture Overview and Objectives
+Apply nodal and mesh analysis
+Use superposition and source transformation
+Find The ven in and Norton equivalents
+Apply maximum power transfer
+Note:
+Systematic methods solve circuits of any size.",lec2,topic_map
+L02S02,CIRC,2,Circuit Analysis Techniques And Theorems,2,Nodal Analysis Choose a reference (ground) node Assign node voltages Apply KCL at each non-reference node Solve linear equations G v = i Note: Nodal analysis suits circuits with many parallel elements.,"Nodal Analysis
+Choose a reference (ground) node
+Assign node voltages
+Apply KCL at each non-reference node
+Solve linear equations G v = i
+Note:
+Nodal analysis suits circuits with many parallel elements.",lec2,topic_map
+L02S03,CIRC,2,Circuit Analysis Techniques And Theorems,3,Super nodes Voltage source between two non-reference nodes Enclose source and nodes in a super node Apply KCL to the super node Add constraint equation for the source voltage Note: Super nodes avoid unknown source currents.,"Super nodes
+Voltage source between two non-reference nodes
+Enclose source and nodes in a super node
+Apply KCL to the super node
+Add constraint equation for the source voltage
+Note:
+Super nodes avoid unknown source currents.",lec2,topic_map
+L02S04,CIRC,2,Circuit Analysis Techniques And Theorems,4,Mesh Analysis Assign mesh currents in planar circuits Apply KVL around each mesh Solve R i = v Super mesh for current sources shared by meshes Note: Mesh analysis suits circuits with many series elements.,"Mesh Analysis
+Assign mesh currents in planar circuits
+Apply KVL around each mesh
+Solve R i = v
+Super mesh for current sources shared by meshes
+Note:
+Mesh analysis suits circuits with many series elements.",lec2,topic_map
+L02S05,CIRC,2,Circuit Analysis Techniques And Theorems,5,Choosing Nodal or Mesh Fewer nodes than meshes: use nodal Fewer meshes than nodes: use mesh Op-amp circuits: nodal is natural Simulation tools (SPICE) use modified nodal analysis Note: SPICE builds node equations automatically.,"Choosing Nodal or Mesh
+Fewer nodes than meshes: use nodal
+Fewer meshes than nodes: use mesh
+Op-amp circuits: nodal is natural
+Simulation tools (SPICE) use modified nodal analysis
+Note:
+SPICE builds node equations automatically.",lec2,topic_map
+L02S06,CIRC,2,Circuit Analysis Techniques And Theorems,6,Linearity and Superposition Linear circuits: output proportional to input Superposition: response = sum of responses to each source alone Turn off voltage sources (short) and current sources (open) Not valid for power directly Note: Dependent sources stay active during superposition.,"Linearity and Superposition
+Linear circuits: output proportional to input
+Superposition: response = sum of responses to each source alone
+Turn off voltage sources (short) and current sources (open)
+Not valid for power directly
+Note:
+Dependent sources stay active during superposition.",lec2,topic_map
+L02S07,CIRC,2,Circuit Analysis Techniques And Theorems,7,Source Transformation Voltage source v_s in series with R Equivalent to current source v_s/R in parallel with R Simplifies circuits step by step Valid for both independent and dependent sources Note: Source transformation is a quick simplification tool.,"Source Transformation
+Voltage source v_s in series with R
+Equivalent to current source v_s/R in parallel with R
+Simplifies circuits step by step
+Valid for both independent and dependent sources
+Note:
+Source transformation is a quick simplification tool.",lec2,topic_map
+L02S08,CIRC,2,Circuit Analysis Techniques And Theorems,8,The ven in's Theorem Any linear two-terminal network equals V_Th in series with R_Th V_Th: open-circuit voltage R_Th: resistance with independent sources turned off Or R_Th = V_oc / I_sc Note: The ven in models simplify sensor and load interfacing.,"The ven in's Theorem
+Any linear two-terminal network equals V_Th in series
+with R_Th
+V_Th: open-circuit voltage
+R_Th: resistance with independent sources turned off
+Or R_Th = V_oc / I_sc
+Note:
+The ven in models simplify sensor and load interfacing.",lec2,topic_map
+L02S09,CIRC,2,Circuit Analysis Techniques And Theorems,9,Norton's Theorem Equivalent current source I_N in parallel with R_N I_N = I_sc; R_N = R_Th V_Th = I_N R_N Interchangeable with The ven in form Note: Choose whichever form simplifies the analysis.,"Norton's Theorem
+Equivalent current source I_N in parallel with R_N
+I_N = I_sc; R_N = R_Th
+V_Th = I_N R_N
+Interchangeable with The ven in form
+Note:
+Choose whichever form simplifies the analysis.",lec2,topic_map
+L02S10,CIRC,2,Circuit Analysis Techniques And Theorems,10,"Maximum Power Transfer Load receives maximum power when R_L = R_Th P_max = V_Th^2 / (4 R_Th) Efficiency at maximum power is only 50% Used in communications, not in power systems Note: Power systems maximize efficiency instead.","Maximum Power Transfer
+Load receives maximum power when R_L = R_Th
+P_max = V_Th^2 / (4 R_Th)
+Efficiency at maximum power is only 50%
+Used in communications, not in power systems
+Note:
+Power systems maximize efficiency instead.",lec2,topic_map
+L02S11,CIRC,2,Circuit Analysis Techniques And Theorems,11,The ven in Equivalent with Dependent Sources Cannot simply turn off dependent sources Apply a test source v_t at the terminals R_Th = v_t / i_t R_Th can even be negative in active circuits Note: Test-source method handles any linear circuit.,"The ven in Equivalent with Dependent Sources
+Cannot simply turn off dependent sources
+Apply a test source v_t at the terminals
+R_Th = v_t / i_t
+R_Th can even be negative in active circuits
+Note:
+Test-source method handles any linear circuit.",lec2,topic_map
+L02S12,CIRC,2,Circuit Analysis Techniques And Theorems,12,Measuring The ven in Parameters Measure open-circuit voltage Measure voltage with a known load R_Th = R_L (V_oc / V_L - 1) Battery internal resistance estimation Note: Avoid shorting real sources to measure I_sc.,"Measuring The ven in Parameters
+Measure open-circuit voltage
+Measure voltage with a known load
+R_Th = R_L (V_oc / V_L - 1)
+Battery internal resistance estimation
+Note:
+Avoid shorting real sources to measure I_sc.",lec2,topic_map
+L02S13,CIRC,2,Circuit Analysis Techniques And Theorems,13,"Worked Example: The ven in Equivalent 12 V source with 4 Ω series, 12 Ω to ground at output V_Th = 12 × 12/16 = 9 V R_Th = 4 || 12 = 3 Ω A 3 Ω load receives 9^2 / 12 = 6.75 W maximum Note: The ven in reduces any linear source network to two numbers.","Worked Example: The ven in Equivalent
+12 V source with 4 Ω series, 12 Ω to ground at output
+V_Th = 12 × 12/16 = 9 V
+R_Th = 4 || 12 = 3 Ω
+A 3 Ω load receives 9^2 / 12 = 6.75 W maximum
+Note:
+The ven in reduces any linear source network to two numbers.",lec2,topic_map
+L02S14,CIRC,2,Circuit Analysis Techniques And Theorems,14,Applications in Mechatronics Sensor output impedance and ADC loading Battery modeling (EMF plus internal resistance) Interfacing microcontroller pins to loads Circuit simulation with SPICE Note: The ven in thinking explains most interface problems.,"Applications in Mechatronics
+Sensor output impedance and ADC loading
+Battery modeling (EMF plus internal resistance)
+Interfacing microcontroller pins to loads
+Circuit simulation with SPICE
+Note:
+The ven in thinking explains most interface problems.",lec2,topic_map
+L02S15,CIRC,2,Circuit Analysis Techniques And Theorems,15,"Summary and Review Questions Nodal: KCL at nodes; mesh: KVL around meshes Superposition for linear circuits The ven in: V_oc and R_Th; maximum power at R_L = R_Th Q: Why is efficiency only 50% at maximum power transfer? References: [1] Alexander, C.K., Sadi ku, M.N.O. Fundamentals of Electric Circuits, 7th Ed. Mc Graw-Hill, 2021. [2] Nilsson, J.W., Rie del, S.A. Electric Circuits, 11th Ed. Pearson, 2019. [3] Hayt, W.H., K emme rly, J.E., Phillips, J.D., Durbin, S.M. Engineering Circuit Analysis, 9th Ed. Mc Graw-Hill, 2019. Note: Next: operational amplifiers.","Summary and Review Questions
+Nodal: KCL at nodes; mesh: KVL around meshes
+Superposition for linear circuits
+The ven in: V_oc and R_Th; maximum power at R_L = R_Th
+Q: Why is efficiency only 50% at maximum power transfer?
+References:
+[1] Alexander, C.K., Sadi ku, M.N.O. Fundamentals of Electric Circuits, 7th Ed. Mc Graw-Hill, 2021.
+[2] Nilsson, J.W., Rie del, S.A. Electric Circuits, 11th Ed. Pearson, 2019.
+[3] Hayt, W.H., K emme rly, J.E., Phillips, J.D., Durbin, S.M. Engineering Circuit Analysis, 9th Ed. Mc Graw-Hill, 2019.
+Note:
+Next: operational amplifiers.",lec2,topic_map
+L03S01,CIRC,3,Operational Amplifiers,1,"ELECTRIC CIRCUITS | OF 7 Operational Amplifiers Lecture Overview and Objectives Describe the op-amp model and ideal assumptions Analyze inverting and non-inverting amplifiers Design summing, difference and instrumentation amplifiers Recognize practical limitations Note: Op-amps are the workhorse of analog signal conditioning.","ELECTRIC CIRCUITS | LECTURE 3 OF 7
+Operational Amplifiers
+Lecture Overview and Objectives
+Describe the op-amp model and ideal assumptions
+Analyze inverting and non-inverting amplifiers
+Design summing, difference and instrumentation amplifiers
+Recognize practical limitations
+Note:
+Op-amps are the workhorse of analog signal conditioning.",lec3,topic_map
+L03S02,CIRC,3,Operational Amplifiers,2,"Op-Amp Model Differential input, single output Very high open-loop gain A (10^5-10^6) High input resistance, low output resistance v_o = A (v_+ − v_−), limited by supply rails Note: Negative feedback makes the gain predictable.","Op-Amp Model
+Differential input, single output
+Very high open-loop gain A (10^5-10^6)
+High input resistance, low output resistance
+v_o = A (v_+ − v_−), limited by supply rails
+Note:
+Negative feedback makes the gain predictable.",lec3,topic_map
+L03S03,CIRC,3,Operational Amplifiers,3,"Ideal Op-Amp Rules Infinite gain, input resistance; zero output resistance With negative feedback: v_+ = v_− (virtual short) No current into input terminals Output saturates at supply rails Note: These two rules solve most op-amp circuits.","Ideal Op-Amp Rules
+Infinite gain, input resistance; zero output resistance
+With negative feedback: v_+ = v_− (virtual short)
+No current into input terminals
+Output saturates at supply rails
+Note:
+These two rules solve most op-amp circuits.",lec3,topic_map
+L03S04,CIRC,3,Operational Amplifiers,4,Inverting Amplifier Input through R_i to inverting input Feedback R_f from output to inverting input Gain = −R_f / R_i Input resistance = R_i Note: Virtual ground at the inverting input.,"Inverting Amplifier
+Input through R_i to inverting input
+Feedback R_f from output to inverting input
+Gain = −R_f / R_i
+Input resistance = R_i
+Note:
+Virtual ground at the inverting input.",lec3,topic_map
+L03S05,CIRC,3,Operational Amplifiers,5,Non-Inverting Amplifier Input to non-inverting terminal Gain = 1 + R_f / R_g Very high input resistance Voltage follower: gain 1 (buffer) Note: Buffers prevent loading of high-impedance sources.,"Non-Inverting Amplifier
+Input to non-inverting terminal
+Gain = 1 + R_f / R_g
+Very high input resistance
+Voltage follower: gain 1 (buffer)
+Note:
+Buffers prevent loading of high-impedance sources.",lec3,topic_map
+L03S06,CIRC,3,Operational Amplifiers,6,Summing Amplifier Multiple inputs to inverting node v_o = −R_f (v1/R1 + v2/R2 + ...) Weighted addition Audio mixers and DAC circuits Note: Binary-weighted resistors form a simple DAC.,"Summing Amplifier
+Multiple inputs to inverting node
+v_o = −R_f (v1/R1 + v2/R2 + ...)
+Weighted addition
+Audio mixers and DAC circuits
+Note:
+Binary-weighted resistors form a simple DAC.",lec3,topic_map
+L03S07,CIRC,3,Operational Amplifiers,7,Difference Amplifier Amplifies v2 − v1 Matched resistors: v_o = (R2/R1)(v2 − v1) Rejects common-mode voltage Resistor mismatch limits CMRR Note: Precise matching is essential.,"Difference Amplifier
+Amplifies v2 − v1
+Matched resistors: v_o = (R2/R1)(v2 − v1)
+Rejects common-mode voltage
+Resistor mismatch limits CMRR
+Note:
+Precise matching is essential.",lec3,topic_map
+L03S08,CIRC,3,Operational Amplifiers,8,Instrumentation Amplifier Three op-amps: two buffers plus difference stage Gain set by a single resistor R_G High input impedance and high CMRR Used for bridges and biomedical signals Note: In-amps are standard for strain gauge bridges.,"Instrumentation Amplifier
+Three op-amps: two buffers plus difference stage
+Gain set by a single resistor R_G
+High input impedance and high CMRR
+Used for bridges and biomedical signals
+Note:
+In-amps are standard for strain gauge bridges.",lec3,topic_map
+L03S09,CIRC,3,Operational Amplifiers,9,"Integrator and Different i at or Integrator: capacitor in feedback, v_o = −(1/RC) integral v_i dt Different i at or: capacitor at input, v_o = −RC dv_i/dt Integrator s need DC feedback path in practice Different i at or s amplify noise Note: Integrator s form the basis of analog PI controllers.","Integrator and Different i at or
+Integrator: capacitor in feedback, v_o = −(1/RC) integral v_i dt
+Different i at or: capacitor at input, v_o = −RC dv_i/dt
+Integrator s need DC feedback path in practice
+Different i at or s amplify noise
+Note:
+Integrator s form the basis of analog PI controllers.",lec3,topic_map
+L03S10,CIRC,3,Operational Amplifiers,10,Comparator s and Schmitt Triggers Open-loop op-amp acts as comparator Output switches when inputs cross Positive feedback adds hysteresis (Schmitt trigger) Prevents chattering with noisy inputs Note: Hysteresis cleans up slowly varying or noisy signals.,"Comparator s and Schmitt Triggers
+Open-loop op-amp acts as comparator
+Output switches when inputs cross
+Positive feedback adds hysteresis (Schmitt trigger)
+Prevents chattering with noisy inputs
+Note:
+Hysteresis cleans up slowly varying or noisy signals.",lec3,topic_map
+L03S11,CIRC,3,Operational Amplifiers,11,"Active Filters Op-amp with RC networks Low-pass, high-pass, band-pass Sallen-Key second-order topology No inductors needed Note: Anti-aliasing filters precede ADCs.","Active Filters
+Op-amp with RC networks
+Low-pass, high-pass, band-pass
+Sallen-Key second-order topology
+No inductors needed
+Note:
+Anti-aliasing filters precede ADCs.",lec3,topic_map
+L03S12,CIRC,3,Operational Amplifiers,12,Practical Limitations Finite gain-bandwidth product (GBW) Slew rate limits large fast signals Input offset voltage and bias currents Output swing limited near rails (rail-to-rail types better) Note: Check GBW and slew rate against signal requirements.,"Practical Limitations
+Finite gain-bandwidth product (GBW)
+Slew rate limits large fast signals
+Input offset voltage and bias currents
+Output swing limited near rails (rail-to-rail types better)
+Note:
+Check GBW and slew rate against signal requirements.",lec3,topic_map
+L03S13,CIRC,3,Operational Amplifiers,13,Worked Example: Sensor Amplifier Sensor gives 0-50 mV; ADC input range 0-3.3 V Required gain ≈ 66 Non-inverting: 1 + R_f/R_g = 66 → R_f = 65 kΩ with R_g = 1 kΩ Use GBW > 66 × signal bandwidth Note: Choose standard resistors and verify full-scale output.,"Worked Example: Sensor Amplifier
+Sensor gives 0-50 mV; ADC input range 0-3.3 V
+Required gain ≈ 66
+Non-inverting: 1 + R_f/R_g = 66 → R_f = 65 kΩ with R_g = 1 kΩ
+Use GBW > 66 × signal bandwidth
+Note:
+Choose standard resistors and verify full-scale output.",lec3,topic_map
+L03S14,CIRC,3,Operational Amplifiers,14,Applications in Mechatronics Strain-gauge and thermocouple amplifiers Analog PID controllers Current sensing with shunt amplifiers Signal conditioning before ADCs Note: Most sensors need an op-amp stage.,"Applications in Mechatronics
+Strain-gauge and thermocouple amplifiers
+Analog PID controllers
+Current sensing with shunt amplifiers
+Signal conditioning before ADCs
+Note:
+Most sensors need an op-amp stage.",lec3,topic_map
+L03S15,CIRC,3,Operational Amplifiers,15,"Summary and Review Questions Ideal rules: v_+ = v_−, no input current Inverting gain −R_f/R_i; non-inverting 1 + R_f/R_g In-amps give high CMRR for bridges Q: Why does a buffer prevent loading? References: [1] Alexander, C.K., Sadi ku, M.N.O. Fundamentals of Electric Circuits, 7th Ed. Mc Graw-Hill, 2021. [2] Nilsson, J.W., Rie del, S.A. Electric Circuits, 11th Ed. Pearson, 2019. [3] Hayt, W.H., K emme rly, J.E., Phillips, J.D., Durbin, S.M. Engineering Circuit Analysis, 9th Ed. Mc Graw-Hill, 2019. Note: Next: capacitors, inductors and first-order circuits.","Summary and Review Questions
+Ideal rules: v_+ = v_−, no input current
+Inverting gain −R_f/R_i; non-inverting 1 + R_f/R_g
+In-amps give high CMRR for bridges
+Q: Why does a buffer prevent loading?
+References:
+[1] Alexander, C.K., Sadi ku, M.N.O. Fundamentals of Electric Circuits, 7th Ed. Mc Graw-Hill, 2021.
+[2] Nilsson, J.W., Rie del, S.A. Electric Circuits, 11th Ed. Pearson, 2019.
+[3] Hayt, W.H., K emme rly, J.E., Phillips, J.D., Durbin, S.M. Engineering Circuit Analysis, 9th Ed. Mc Graw-Hill, 2019.
+Note:
+Next: capacitors, inductors and first-order circuits.",lec3,topic_map
+L04S01,CIRC,4,Capacitors Inductors And First Order Circuits,1,"ELECTRIC CIRCUITS | OF 7 Capacitors, Inductors and First-Order Circuits Lecture Overview and Objectives Describe capacitor and inductor behavior Compute stored energy Analyze natural and step responses of RC and RL circuits Use time constants in design Note: Energy storage elements give circuits memory.","ELECTRIC CIRCUITS | LECTURE 4 OF 7
+Capacitors, Inductors and First-Order Circuits
+Lecture Overview and Objectives
+Describe capacitor and inductor behavior
+Compute stored energy
+Analyze natural and step responses of RC and RL circuits
+Use time constants in design
+Note:
+Energy storage elements give circuits memory.",lec4,topic_map
+L04S02,CIRC,4,Capacitors Inductors And First Order Circuits,2,Capacitors i = C dv/dt Voltage cannot change instantaneously Open circuit to DC in steady state Energy w = C v^2 / 2 Note: Capacitors smooth voltage changes.,"Capacitors
+i = C dv/dt
+Voltage cannot change instantaneously
+Open circuit to DC in steady state
+Energy w = C v^2 / 2
+Note:
+Capacitors smooth voltage changes.",lec4,topic_map
+L04S03,CIRC,4,Capacitors Inductors And First Order Circuits,3,Inductors v = L di/dt Current cannot change instantaneously Short circuit to DC in steady state Energy w = L i^2 / 2 Note: Interrupting inductor current causes voltage spikes.,"Inductors
+v = L di/dt
+Current cannot change instantaneously
+Short circuit to DC in steady state
+Energy w = L i^2 / 2
+Note:
+Interrupting inductor current causes voltage spikes.",lec4,topic_map
+L04S04,CIRC,4,Capacitors Inductors And First Order Circuits,4,"Series and Parallel Combinations Capacitors in parallel add; in series combine like resistors in parallel Inductors combine like resistors C_eq,parallel = C1 + C2 L_eq,series = L1 + L2 Note: Capacitors combine opposite to resistors.","Series and Parallel Combinations
+Capacitors in parallel add; in series combine like resistors in parallel
+Inductors combine like resistors
+C_eq,parallel = C1 + C2
+L_eq,series = L1 + L2
+Note:
+Capacitors combine opposite to resistors.",lec4,topic_map
+L04S05,CIRC,4,Capacitors Inductors And First Order Circuits,5,Source-Free RC Circuit Charged capacitor discharging through R v(t) = V0 exp(−t/tau) Time constant tau = R C 99% decayed after 5 tau Note: Time constant sets circuit speed.,"Source-Free RC Circuit
+Charged capacitor discharging through R
+v(t) = V0 exp(−t/tau)
+Time constant tau = R C
+99% decayed after 5 tau
+Note:
+Time constant sets circuit speed.",lec4,topic_map
+L04S06,CIRC,4,Capacitors Inductors And First Order Circuits,6,Source-Free RL Circuit i(t) = I0 exp(−t/tau) tau = L / R Energy dissipated in resistor Fly back diodes provide a discharge path Note: Relay coils need fly back diodes.,"Source-Free RL Circuit
+i(t) = I0 exp(−t/tau)
+tau = L / R
+Energy dissipated in resistor
+Fly back diodes provide a discharge path
+Note:
+Relay coils need fly back diodes.",lec4,topic_map
+L04S07,CIRC,4,Capacitors Inductors And First Order Circuits,7,"Step Response of RC Circuits General: x(t) = x(inf) + [x(0) − x(inf)] exp(−t/tau) Charging: v(t) = V_s (1 − exp(−t/RC)) 63.2% after one tau Same form for all first-order circuits Note: Find initial value, final value and tau, then write the answer.","Step Response of RC Circuits
+General: x(t) = x(inf) + [x(0) − x(inf)] exp(−t/tau)
+Charging: v(t) = V_s (1 − exp(−t/RC))
+63.2% after one tau
+Same form for all first-order circuits
+Note:
+Find initial value, final value and tau, then write the answer.",lec4,topic_map
+L04S08,CIRC,4,Capacitors Inductors And First Order Circuits,8,Step Response of RL Circuits i(t) = I_final (1 − exp(−t R/L)) Motor winding current rises with electrical time constant Inductive loads delay current in PWM drives Current ripple depends on L and switching frequency Note: Electrical time constant limits torque response.,"Step Response of RL Circuits
+i(t) = I_final (1 − exp(−t R/L))
+Motor winding current rises with electrical time
+constant
+Inductive loads delay current in PWM drives
+Current ripple depends on L and switching frequency
+Note:
+Electrical time constant limits torque response.",lec4,topic_map
+L04S09,CIRC,4,Capacitors Inductors And First Order Circuits,9,"Initial and Final Conditions Before switching: capacitor voltage and inductor current These are preserved at t = 0+ Final: capacitor open, inductor short Then use the general first-order formula Note: Continuity of capacitor voltage and inductor current is the key.","Initial and Final Conditions
+Before switching: capacitor voltage and inductor
+current
+These are preserved at t = 0+
+Final: capacitor open, inductor short
+Then use the general first-order formula
+Note:
+Continuity of capacitor voltage and inductor current is the key.",lec4,topic_map
+L04S10,CIRC,4,Capacitors Inductors And First Order Circuits,10,RC Circuits as Filters and Timers RC low-pass filter smooths PWM outputs De bounce circuits for switches 555 timer uses RC charging Power-on reset delays Note: RC filters convert PWM to analog voltage.,"RC Circuits as Filters and Timers
+RC low-pass filter smooths PWM outputs
+De bounce circuits for switches
+555 timer uses RC charging
+Power-on reset delays
+Note:
+RC filters convert PWM to analog voltage.",lec4,topic_map
+L04S11,CIRC,4,Capacitors Inductors And First Order Circuits,11,"Switching Inductive Loads Opening a switch forces di/dt to be large v = L di/dt produces high voltage spikes Fly back diodes and snub be rs protect switches Essential for relays, solenoids and motors Note: Always add a fly back path for inductive loads.","Switching Inductive Loads
+Opening a switch forces di/dt to be large
+v = L di/dt produces high voltage spikes
+Fly back diodes and snub be rs protect switches
+Essential for relays, solenoids and motors
+Note:
+Always add a fly back path for inductive loads.",lec4,topic_map
+L04S12,CIRC,4,Capacitors Inductors And First Order Circuits,12,"Capacitor Selection Ceramic: small, low ESR, decoupling Electrolytic: large capacitance, polarized Film: precise, low loss Voltage rating and ESR matter Note: Decoupling capacitors near ICs suppress supply noise.","Capacitor Selection
+Ceramic: small, low ESR, decoupling
+Electrolytic: large capacitance, polarized
+Film: precise, low loss
+Voltage rating and ESR matter
+Note:
+Decoupling capacitors near ICs suppress supply noise.",lec4,topic_map
+L04S13,CIRC,4,Capacitors Inductors And First Order Circuits,13,Worked Example: Capacitor Discharge 100 µF charged to 10 V discharges through 10 kΩ tau = 1 s After 2 s: v = 10 exp(−2) ≈ 1.35 V Energy initially stored = 0.5 × 100e-6 × 100 = 5 mJ Note: Bleeder resistors discharge capacitors for safety.,"Worked Example: Capacitor Discharge
+100 µF charged to 10 V discharges through 10 kΩ
+tau = 1 s
+After 2 s: v = 10 exp(−2) ≈ 1.35 V
+Energy initially stored = 0.5 × 100e-6 × 100 = 5 mJ
+Note:
+Bleeder resistors discharge capacitors for safety.",lec4,topic_map
+L04S14,CIRC,4,Capacitors Inductors And First Order Circuits,14,Applications in Mechatronics PWM-to-analog conversion with RC filters Motor current dynamics in drives Switch de bouncing and reset circuits Relay and solenoid driver protection Note: Time constants appear in every interface circuit.,"Applications in Mechatronics
+PWM-to-analog conversion with RC filters
+Motor current dynamics in drives
+Switch de bouncing and reset circuits
+Relay and solenoid driver protection
+Note:
+Time constants appear in every interface circuit.",lec4,topic_map
+L04S15,CIRC,4,Capacitors Inductors And First Order Circuits,15,"Summary and Review Questions i = C dv/dt, v = L di/dt First-order response: x(inf) + [x(0) − x(inf)] e^(−t/tau) tau = RC or L/R Q: Why must inductive loads have a fly back diode? References: [1] Alexander, C.K., Sadi ku, M.N.O. Fundamentals of Electric Circuits, 7th Ed. Mc Graw-Hill, 2021. [2] Nilsson, J.W., Rie del, S.A. Electric Circuits, 11th Ed. Pearson, 2019. [3] Hayt, W.H., K emme rly, J.E., Phillips, J.D., Durbin, S.M. Engineering Circuit Analysis, 9th Ed. Mc Graw-Hill, 2019. Note: Next: second-order circuits.","Summary and Review Questions
+i = C dv/dt, v = L di/dt
+First-order response: x(inf) + [x(0) − x(inf)] e^(−t/tau)
+tau = RC or L/R
+Q: Why must inductive loads have a fly back diode?
+References:
+[1] Alexander, C.K., Sadi ku, M.N.O. Fundamentals of Electric Circuits, 7th Ed. Mc Graw-Hill, 2021.
+[2] Nilsson, J.W., Rie del, S.A. Electric Circuits, 11th Ed. Pearson, 2019.
+[3] Hayt, W.H., K emme rly, J.E., Phillips, J.D., Durbin, S.M. Engineering Circuit Analysis, 9th Ed. Mc Graw-Hill, 2019.
+Note:
+Next: second-order circuits.",lec4,topic_map
+L05S01,CIRC,5,Second Order Circuits,1,"ELECTRIC CIRCUITS | OF 7 Second-Order Circuits Lecture Overview and Objectives Formulate second-order differential equations Classify over damped, critically damped and under damped responses Analyze series and parallel RLC circuits Connect to mechanical vibration analogs Note: RLC circuits behave like mass-spring-damper systems.","ELECTRIC CIRCUITS | LECTURE 5 OF 7
+Second-Order Circuits
+Lecture Overview and Objectives
+Formulate second-order differential equations
+Classify over damped, critically damped and under damped responses
+Analyze series and parallel RLC circuits
+Connect to mechanical vibration analogs
+Note:
+RLC circuits behave like mass-spring-damper systems.",lec5,topic_map
+L05S02,CIRC,5,Second Order Circuits,2,"Series RLC Circuit KVL: L di/dt + R i + (1/C) integral i dt = v Characteristic equation s^2 + (R/L) s + 1/(LC) = 0 alpha = R / (2L), omega_0 = 1 / sqrt(LC) Roots determine response type Note: Same form as m x'' + c x' + k x = 0.","Series RLC Circuit
+KVL: L di/dt + R i + (1/C) integral i dt = v
+Characteristic equation s^2 + (R/L) s + 1/(LC) = 0
+alpha = R / (2L), omega_0 = 1 / sqrt(LC)
+Roots determine response type
+Note:
+Same form as m x'' + c x' + k x = 0.",lec5,topic_map
+L05S03,CIRC,5,Second Order Circuits,3,Parallel RLC Circuit KCL gives similar equation alpha = 1 / (2 R C) omega_0 = 1 / sqrt(LC) High R means low damping in parallel circuits Note: Series and parallel circuits have different damping expressions.,"Parallel RLC Circuit
+KCL gives similar equation
+alpha = 1 / (2 R C)
+omega_0 = 1 / sqrt(LC)
+High R means low damping in parallel circuits
+Note:
+Series and parallel circuits have different damping expressions.",lec5,topic_map
+L05S04,CIRC,5,Second Order Circuits,4,Damping Classification Over damped: alpha > omega_0 (two real roots) Critically damped: alpha = omega_0 Under damped: alpha < omega_0 (complex roots) Damped frequency omega_d = sqrt(omega_0^2 − alpha^2) Note: Under damped circuits ring.,"Damping Classification
+Over damped: alpha > omega_0 (two real roots)
+Critically damped: alpha = omega_0
+Under damped: alpha < omega_0 (complex roots)
+Damped frequency omega_d = sqrt(omega_0^2 − alpha^2)
+Note:
+Under damped circuits ring.",lec5,topic_map
+L05S05,CIRC,5,Second Order Circuits,5,"Step Responses Final value plus transient Under damped: oscillation with exponential envelope Critically damped: fastest without overshoot Over damped: slow, no overshoot Note: Ringing in power supplies comes from LC resonance.","Step Responses
+Final value plus transient
+Under damped: oscillation with exponential envelope
+Critically damped: fastest without overshoot
+Over damped: slow, no overshoot
+Note:
+Ringing in power supplies comes from LC resonance.",lec5,topic_map
+L05S06,CIRC,5,Second Order Circuits,6,"Damping Ratio and Quality Factor zeta = alpha / omega_0 Q = 1 / (2 zeta) Series RLC: Q = (1/R) sqrt(L/C) High Q: sharp resonance, little damping Note: Filters and oscillators are designed by choosing Q.","Damping Ratio and Quality Factor
+zeta = alpha / omega_0
+Q = 1 / (2 zeta)
+Series RLC: Q = (1/R) sqrt(L/C)
+High Q: sharp resonance, little damping
+Note:
+Filters and oscillators are designed by choosing Q.",lec5,topic_map
+L05S07,CIRC,5,Second Order Circuits,7,"Electrical-Mechanical Analogy Inductance ↔ mass Resistance ↔ damping 1/C ↔ stiffness Voltage ↔ force, current ↔ velocity Note: The analogy lets circuit tools solve mechanical problems.","Electrical-Mechanical Analogy
+Inductance ↔ mass
+Resistance ↔ damping
+1/C ↔ stiffness
+Voltage ↔ force, current ↔ velocity
+Note:
+The analogy lets circuit tools solve mechanical problems.",lec5,topic_map
+L05S08,CIRC,5,Second Order Circuits,8,Initial Conditions for Second-Order Circuits Need two: v_C(0) and i_L(0) Also derivatives: dv_C/dt(0) = i_C(0)/C di_L/dt(0) = v_L(0)/L Solve for constants in the general solution Note: Careful initial conditions avoid wrong constants.,"Initial Conditions for Second-Order Circuits
+Need two: v_C(0) and i_L(0)
+Also derivatives: dv_C/dt(0) = i_C(0)/C
+di_L/dt(0) = v_L(0)/L
+Solve for constants in the general solution
+Note:
+Careful initial conditions avoid wrong constants.",lec5,topic_map
+L05S09,CIRC,5,Second Order Circuits,9,LC Oscillation and Resonance Lossless LC exchanges energy between L and C Oscillates at omega_0 = 1/sqrt(LC) Resistance damps oscillation Used in tuned circuits and wireless power Note: Oscillators replace losses with active gain.,"LC Oscillation and Resonance
+Lossless LC exchanges energy between L and C
+Oscillates at omega_0 = 1/sqrt(LC)
+Resistance damps oscillation
+Used in tuned circuits and wireless power
+Note:
+Oscillators replace losses with active gain.",lec5,topic_map
+L05S10,CIRC,5,Second Order Circuits,10,Second-Order Op-Amp Circuits Sallen-Key low-pass filter Two capacitors give second-order response Q set by component ratios Butterworth Q = 0.707 Note: Active second-order filters avoid inductors.,"Second-Order Op-Amp Circuits
+Sallen-Key low-pass filter
+Two capacitors give second-order response
+Q set by component ratios
+Butterworth Q = 0.707
+Note:
+Active second-order filters avoid inductors.",lec5,topic_map
+L05S11,CIRC,5,Second Order Circuits,11,Snub ber and Damping Circuits Parasitic L and C in switching circuits cause ringing RC snub be rs add damping Reduce EMI and voltage overshoot Choose R near sqrt(L/C) Note: Critical damping of parasitic s improves reliability.,"Snub ber and Damping Circuits
+Parasitic L and C in switching circuits cause ringing
+RC snub be rs add damping
+Reduce EMI and voltage overshoot
+Choose R near sqrt(L/C)
+Note:
+Critical damping of parasitic s improves reliability.",lec5,topic_map
+L05S12,CIRC,5,Second Order Circuits,12,"Duality Series ↔ parallel, L ↔ C, V ↔ I, KVL ↔ KCL Series RLC dual to parallel RLC Solutions mirror each other Simplifies learning and analysis Note: Duality halves the number of cases to learn.","Duality
+Series ↔ parallel, L ↔ C, V ↔ I, KVL ↔ KCL
+Series RLC dual to parallel RLC
+Solutions mirror each other
+Simplifies learning and analysis
+Note:
+Duality halves the number of cases to learn.",lec5,topic_map
+L05S13,CIRC,5,Second Order Circuits,13,"Worked Example: Series RLC R = 10 Ω, L = 10 mH, C = 10 µF omega_0 = 1/sqrt(1e-7) ≈ 3162 rad/s alpha = 10/(2 × 0.01) = 500 s^-1 → under damped omega_d = sqrt(3162^2 − 500^2) ≈ 3122 rad/s Note: Light damping gives visible ringing.","Worked Example: Series RLC
+R = 10 Ω, L = 10 mH, C = 10 µF
+omega_0 = 1/sqrt(1e-7) ≈ 3162 rad/s
+alpha = 10/(2 × 0.01) = 500 s^-1 → under damped
+omega_d = sqrt(3162^2 − 500^2) ≈ 3122 rad/s
+Note:
+Light damping gives visible ringing.",lec5,topic_map
+L05S14,CIRC,5,Second Order Circuits,14,"Applications in Mechatronics Motor drive LC output filters Supply ringing and decoupling Resonant sensors (LVDT excitation, inductive proximity) Modeling mechanical resonance with circuit simulators Note: Second-order behavior appears in both electrical and mechanical systems.","Applications in Mechatronics
+Motor drive LC output filters
+Supply ringing and decoupling
+Resonant sensors (LVDT excitation, inductive proximity)
+Modeling mechanical resonance with circuit simulators
+Note:
+Second-order behavior appears in both electrical and mechanical systems.",lec5,topic_map
+L05S15,CIRC,5,Second Order Circuits,15,"Summary and Review Questions s^2 + 2 alpha s + omega_0^2 = 0 Over-, critically and under damped responses Q = 1/(2 zeta); electrical-mechanical analogy Q: How does increasing R affect a series RLC response? References: [1] Alexander, C.K., Sadi ku, M.N.O. Fundamentals of Electric Circuits, 7th Ed. Mc Graw-Hill, 2021. [2] Nilsson, J.W., Rie del, S.A. Electric Circuits, 11th Ed. Pearson, 2019. [3] Hayt, W.H., K emme rly, J.E., Phillips, J.D., Durbin, S.M. Engineering Circuit Analysis, 9th Ed. Mc Graw-Hill, 2019. Note: Next: sinusoidal steady state.","Summary and Review Questions
+s^2 + 2 alpha s + omega_0^2 = 0
+Over-, critically and under damped responses
+Q = 1/(2 zeta); electrical-mechanical analogy
+Q: How does increasing R affect a series RLC response?
+References:
+[1] Alexander, C.K., Sadi ku, M.N.O. Fundamentals of Electric Circuits, 7th Ed. Mc Graw-Hill, 2021.
+[2] Nilsson, J.W., Rie del, S.A. Electric Circuits, 11th Ed. Pearson, 2019.
+[3] Hayt, W.H., K emme rly, J.E., Phillips, J.D., Durbin, S.M. Engineering Circuit Analysis, 9th Ed. Mc Graw-Hill, 2019.
+Note:
+Next: sinusoidal steady state.",lec5,topic_map
+L06S01,CIRC,6,Sinusoidal Steady State Analysis,1,ELECTRIC CIRCUITS | OF 7 Sinusoidal Steady-State Analysis Lecture Overview and Objectives Describe sinus oid s and p has or s Define impedance and admittance Apply circuit laws in the p has or domain Analyze frequency response and resonance Note: P has or s turn differential equations into algebra.,"ELECTRIC CIRCUITS | LECTURE 6 OF 7
+Sinusoidal Steady-State Analysis
+Lecture Overview and Objectives
+Describe sinus oid s and p has or s
+Define impedance and admittance
+Apply circuit laws in the p has or domain
+Analyze frequency response and resonance
+Note:
+P has or s turn differential equations into algebra.",lec6,topic_map
+L06S02,CIRC,6,Sinusoidal Steady State Analysis,2,Sinus oid s v(t) = V_m cos(omega t + phi) omega = 2 pi f; period T = 1/f Phase angle phi RMS value V_rms = V_m / sqrt(2) Note: Mains voltage 230 V rms has peak 325 V.,"Sinus oid s
+v(t) = V_m cos(omega t + phi)
+omega = 2 pi f; period T = 1/f
+Phase angle phi
+RMS value V_rms = V_m / sqrt(2)
+Note:
+Mains voltage 230 V rms has peak 325 V.",lec6,topic_map
+L06S03,CIRC,6,Sinusoidal Steady State Analysis,3,P has or s Complex representation V = V_m ∠ phi Euler: e^(j theta) = cos(theta) + j sin(theta) Differentiation becomes multiplication by j omega Valid for steady-state sinusoidal response Note: P has or s capture amplitude and phase together.,"P has or s
+Complex representation V = V_m ∠ phi
+Euler: e^(j theta) = cos(theta) + j sin(theta)
+Differentiation becomes multiplication by j omega
+Valid for steady-state sinusoidal response
+Note:
+P has or s capture amplitude and phase together.",lec6,topic_map
+L06S04,CIRC,6,Sinusoidal Steady State Analysis,4,Impedance Resistor: Z_R = R (in phase) Inductor: Z_L = j omega L (current lags 90°) Capacitor: Z_C = 1/(j omega C) (current leads 90°) Ohm's law V = I Z Note: Inductors block high frequency; capacitors block low frequency.,"Impedance
+Resistor: Z_R = R (in phase)
+Inductor: Z_L = j omega L (current lags 90°)
+Capacitor: Z_C = 1/(j omega C) (current leads 90°)
+Ohm's law V = I Z
+Note:
+Inductors block high frequency; capacitors block low frequency.",lec6,topic_map
+L06S05,CIRC,6,Sinusoidal Steady State Analysis,5,Admittance and Combinations Admittance Y = 1/Z = G + jB Series impedance s add Parallel admittance s add Same rules as resistors with complex numbers Note: Complex arithmetic replaces differential equations.,"Admittance and Combinations
+Admittance Y = 1/Z = G + jB
+Series impedance s add
+Parallel admittance s add
+Same rules as resistors with complex numbers
+Note:
+Complex arithmetic replaces differential equations.",lec6,topic_map
+L06S06,CIRC,6,Sinusoidal Steady State Analysis,6,P has or Circuit Analysis KCL and KVL hold for p has or s Nodal and mesh analysis with complex impedance s The ven in and superposition apply Different frequencies require superposition in time domain Note: All DC techniques extend directly to AC.,"P has or Circuit Analysis
+KCL and KVL hold for p has or s
+Nodal and mesh analysis with complex impedance s
+The ven in and superposition apply
+Different frequencies require superposition in time domain
+Note:
+All DC techniques extend directly to AC.",lec6,topic_map
+L06S07,CIRC,6,Sinusoidal Steady State Analysis,7,P has or Diagrams Show voltage and current p has or s graphically Resistive: in phase; inductive: V leads I Capacitive: I leads V Useful for power factor visualization Note: ELI the ICE man: inductor V leads I; capacitor I leads V.,"P has or Diagrams
+Show voltage and current p has or s graphically
+Resistive: in phase; inductive: V leads I
+Capacitive: I leads V
+Useful for power factor visualization
+Note:
+ELI the ICE man: inductor V leads I; capacitor I leads V.",lec6,topic_map
+L06S08,CIRC,6,Sinusoidal Steady State Analysis,8,Frequency Response and Transfer Functions H(j omega) = V_out / V_in Magnitude and phase vs frequency Bode plots on log scales Cutoff frequency at −3 dB Note: −3 dB means half power.,"Frequency Response and Transfer Functions
+H(j omega) = V_out / V_in
+Magnitude and phase vs frequency
+Bode plots on log scales
+Cutoff frequency at −3 dB
+Note:
+−3 dB means half power.",lec6,topic_map
+L06S09,CIRC,6,Sinusoidal Steady State Analysis,9,"Series Resonance Z = R + j(omega L − 1/(omega C)) At omega_0, react ances cancel: Z = R Current maximum at resonance Bandwidth B = R / L; Q = omega_0 / B Note: Higher R broadens and lowers the resonance peak.","Series Resonance
+Z = R + j(omega L − 1/(omega C))
+At omega_0, react ances cancel: Z = R
+Current maximum at resonance
+Bandwidth B = R / L; Q = omega_0 / B
+Note:
+Higher R broadens and lowers the resonance peak.",lec6,topic_map
+L06S10,CIRC,6,Sinusoidal Steady State Analysis,10,Passive Filters Low-pass: RC or RL High-pass: CR or LR Band-pass and band-stop: RLC Order sets roll-off rate (20 dB/decade per order) Note: Filter choice depends on noise and signal frequencies.,"Passive Filters
+Low-pass: RC or RL
+High-pass: CR or LR
+Band-pass and band-stop: RLC
+Order sets roll-off rate (20 dB/decade per order)
+Note:
+Filter choice depends on noise and signal frequencies.",lec6,topic_map
+L06S11,CIRC,6,Sinusoidal Steady State Analysis,11,AC Measurement RMS meters (true RMS vs average-responding) Oscilloscopes display waveforms and phase LCR meters measure impedance at test frequency Phase measured from zero crossings Note: Average-responding meters read wrong on non-sinusoidal waveforms.,"AC Measurement
+RMS meters (true RMS vs average-responding)
+Oscilloscopes display waveforms and phase
+LCR meters measure impedance at test frequency
+Phase measured from zero crossings
+Note:
+Average-responding meters read wrong on non-sinusoidal waveforms.",lec6,topic_map
+L06S12,CIRC,6,Sinusoidal Steady State Analysis,12,"Worked Example: RC Low-Pass R = 1 kΩ, C = 1 µF: f_c = 159 Hz At 1 k Hz: |H| = 1/sqrt(1 + (1000/159)^2) ≈ 0.157 (−16 dB) Phase = −arc tan(6.28) ≈ −81° Attenuates PWM ripple at higher frequencies Note: Higher PWM frequency gives better smoothing.","Worked Example: RC Low-Pass
+R = 1 kΩ, C = 1 µF: f_c = 159 Hz
+At 1 k Hz: |H| = 1/sqrt(1 + (1000/159)^2) ≈ 0.157 (−16 dB)
+Phase = −arc tan(6.28) ≈ −81°
+Attenuates PWM ripple at higher frequencies
+Note:
+Higher PWM frequency gives better smoothing.",lec6,topic_map
+L06S13,CIRC,6,Sinusoidal Steady State Analysis,13,Applications in Mechatronics Sensor signal filtering Motor impedance and current ripple Resonant inductive sensors AC power interfaces Note: P has or analysis underlies AC motor and drive theory.,"Applications in Mechatronics
+Sensor signal filtering
+Motor impedance and current ripple
+Resonant inductive sensors
+AC power interfaces
+Note:
+P has or analysis underlies AC motor and drive theory.",lec6,topic_map
+L06S14,CIRC,6,Sinusoidal Steady State Analysis,14,Reactive Components in Motor Models Motor winding modeled as R in series with L Impedance Z = R + j omega L rises with frequency PWM ripple current reduced by winding inductance Back-EMF modeled as a voltage source Note: Higher PWM frequency reduces current ripple.,"Reactive Components in Motor Models
+Motor winding modeled as R in series with L
+Impedance Z = R + j omega L rises with frequency
+PWM ripple current reduced by winding inductance
+Back-EMF modeled as a voltage source
+Note:
+Higher PWM frequency reduces current ripple.",lec6,topic_map
+L06S15,CIRC,6,Sinusoidal Steady State Analysis,15,"Summary and Review Questions Z_L = j omega L; Z_C = 1/(j omega C) P has or s convert ODEs into algebra Resonance at omega_0 = 1/sqrt(LC) Q: Why does a capacitor block DC but pass high frequencies? References: [1] Alexander, C.K., Sadi ku, M.N.O. Fundamentals of Electric Circuits, 7th Ed. Mc Graw-Hill, 2021. [2] Nilsson, J.W., Rie del, S.A. Electric Circuits, 11th Ed. Pearson, 2019. [3] Hayt, W.H., K emme rly, J.E., Phillips, J.D., Durbin, S.M. Engineering Circuit Analysis, 9th Ed. Mc Graw-Hill, 2019. Note: Next: AC power and three-phase circuits.","Summary and Review Questions
+Z_L = j omega L; Z_C = 1/(j omega C)
+P has or s convert ODEs into algebra
+Resonance at omega_0 = 1/sqrt(LC)
+Q: Why does a capacitor block DC but pass high frequencies?
+References:
+[1] Alexander, C.K., Sadi ku, M.N.O. Fundamentals of Electric Circuits, 7th Ed. Mc Graw-Hill, 2021.
+[2] Nilsson, J.W., Rie del, S.A. Electric Circuits, 11th Ed. Pearson, 2019.
+[3] Hayt, W.H., K emme rly, J.E., Phillips, J.D., Durbin, S.M. Engineering Circuit Analysis, 9th Ed. Mc Graw-Hill, 2019.
+Note:
+Next: AC power and three-phase circuits.",lec6,topic_map
+L07S01,CIRC,7,Ac Power And Three Phase Circuits,1,"ELECTRIC CIRCUITS | OF 7 AC Power and Three-Phase Circuits Lecture Overview and Objectives Compute instantaneous, average, reactive and apparent power Understand power factor and its correction Analyze balanced three-phase systems Apply to motors and industrial supplies Note: AC power drives almost all industrial machines.","ELECTRIC CIRCUITS | LECTURE 7 OF 7
+AC Power and Three-Phase Circuits
+Lecture Overview and Objectives
+Compute instantaneous, average, reactive and apparent power
+Understand power factor and its correction
+Analyze balanced three-phase systems
+Apply to motors and industrial supplies
+Note:
+AC power drives almost all industrial machines.",lec7,topic_map
+L07S02,CIRC,7,Ac Power And Three Phase Circuits,2,Instantaneous and Average Power p(t) = v(t) i(t) Average P = V_rms I_rms cos(theta) theta = phase angle between V and I Resistors absorb only real power Note: Power oscillates at twice the line frequency.,"Instantaneous and Average Power
+p(t) = v(t) i(t)
+Average P = V_rms I_rms cos(theta)
+theta = phase angle between V and I
+Resistors absorb only real power
+Note:
+Power oscillates at twice the line frequency.",lec7,topic_map
+L07S03,CIRC,7,Ac Power And Three Phase Circuits,3,Effective (RMS) Values RMS gives equivalent DC heating Sinus oid: V_rms = V_m / sqrt(2) Square wave: V_rms = V_m True RMS meters for distorted waveforms Note: Rated AC values are always RMS.,"Effective (RMS) Values
+RMS gives equivalent DC heating
+Sinus oid: V_rms = V_m / sqrt(2)
+Square wave: V_rms = V_m
+True RMS meters for distorted waveforms
+Note:
+Rated AC values are always RMS.",lec7,topic_map
+L07S04,CIRC,7,Ac Power And Three Phase Circuits,4,"Complex Power S = V_rms I_rms* = P + jQ Apparent power |S| in VA Reactive power Q in var Power triangle relates P, Q, S Note: Generators and transformers are rated in VA.","Complex Power
+S = V_rms I_rms* = P + jQ
+Apparent power |S| in VA
+Reactive power Q in var
+Power triangle relates P, Q, S
+Note:
+Generators and transformers are rated in VA.",lec7,topic_map
+L07S05,CIRC,7,Ac Power And Three Phase Circuits,5,Power Factor pf = P / |S| = cos(theta) Lagging pf: inductive loads (motors) Leading pf: capacitive loads Low pf increases current and losses Note: Utilities penalize low power factor.,"Power Factor
+pf = P / |S| = cos(theta)
+Lagging pf: inductive loads (motors)
+Leading pf: capacitive loads
+Low pf increases current and losses
+Note:
+Utilities penalize low power factor.",lec7,topic_map
+L07S06,CIRC,7,Ac Power And Three Phase Circuits,6,Power Factor Correction Add capacitors in parallel with inductive loads Required Q_C = P (tan theta_1 − tan theta_2) C = Q_C / (omega V_rms^2) Reduces line current and losses Note: Capacitor banks are common in factories.,"Power Factor Correction
+Add capacitors in parallel with inductive loads
+Required Q_C = P (tan theta_1 − tan theta_2)
+C = Q_C / (omega V_rms^2)
+Reduces line current and losses
+Note:
+Capacitor banks are common in factories.",lec7,topic_map
+L07S07,CIRC,7,Ac Power And Three Phase Circuits,7,Maximum Average Power Transfer Load impedance Z_L = Z_Th* (conjugate match) P_max = |V_Th|^2 / (8 R_Th) (peak p has or) Used in RF and communication circuits Not used in power distribution Note: Conjugate matching cancels react ance.,"Maximum Average Power Transfer
+Load impedance Z_L = Z_Th* (conjugate match)
+P_max = |V_Th|^2 / (8 R_Th) (peak p has or)
+Used in RF and communication circuits
+Not used in power distribution
+Note:
+Conjugate matching cancels react ance.",lec7,topic_map
+L07S08,CIRC,7,Ac Power And Three Phase Circuits,8,Three-Phase Systems Three voltages 120° apart Balanced: equal magnitudes and loads Constant total instantaneous power More efficient transmission than single phase Note: Motors run smoothly on three-phase supplies.,"Three-Phase Systems
+Three voltages 120° apart
+Balanced: equal magnitudes and loads
+Constant total instantaneous power
+More efficient transmission than single phase
+Note:
+Motors run smoothly on three-phase supplies.",lec7,topic_map
+L07S09,CIRC,7,Ac Power And Three Phase Circuits,9,"Wye and Delta Connections Wye: V_L = sqrt(3) V_ph, I_L = I_ph Delta: V_L = V_ph, I_L = sqrt(3) I_ph Neutral available in wye 400 V line = 230 V phase in wye systems Note: Star-delta starting reduces motor in rush current.","Wye and Delta Connections
+Wye: V_L = sqrt(3) V_ph, I_L = I_ph
+Delta: V_L = V_ph, I_L = sqrt(3) I_ph
+Neutral available in wye
+400 V line = 230 V phase in wye systems
+Note:
+Star-delta starting reduces motor in rush current.",lec7,topic_map
+L07S10,CIRC,7,Ac Power And Three Phase Circuits,10,Three-Phase Power P = sqrt(3) V_L I_L cos(theta) Q = sqrt(3) V_L I_L sin(theta) Per-phase analysis for balanced systems Watt meter methods (two-watt meter) Note: Balanced systems reduce to one-phase equivalents.,"Three-Phase Power
+P = sqrt(3) V_L I_L cos(theta)
+Q = sqrt(3) V_L I_L sin(theta)
+Per-phase analysis for balanced systems
+Watt meter methods (two-watt meter)
+Note:
+Balanced systems reduce to one-phase equivalents.",lec7,topic_map
+L07S11,CIRC,7,Ac Power And Three Phase Circuits,11,Per-Phase Analysis Convert delta loads to equivalent wye Analyze one phase with phase voltage Multiply power by three Unbalanced loads need full analysis Note: Per-phase method is standard in power engineering.,"Per-Phase Analysis
+Convert delta loads to equivalent wye
+Analyze one phase with phase voltage
+Multiply power by three
+Unbalanced loads need full analysis
+Note:
+Per-phase method is standard in power engineering.",lec7,topic_map
+L07S12,CIRC,7,Ac Power And Three Phase Circuits,12,Electrical Safety Earthing and protective conductors Residual current devices (RCD) detect leakage Circuit breakers and fuses protect against over current Isolation and lockout before maintenance Note: Safety devices protect people and equipment.,"Electrical Safety
+Earthing and protective conductors
+Residual current devices (RCD) detect leakage
+Circuit breakers and fuses protect against
+over current
+Isolation and lockout before maintenance
+Note:
+Safety devices protect people and equipment.",lec7,topic_map
+L07S13,CIRC,7,Ac Power And Three Phase Circuits,13,"Worked Example: Motor Power Three-phase motor: 400 V line, 10 A, pf = 0.85 P = sqrt(3) × 400 × 10 × 0.85 ≈ 5.89 kW S = sqrt(3) × 400 × 10 ≈ 6.93 kVA Q = sqrt(6.93^2 − 5.89^2) ≈ 3.65 kvar Note: Power factor correction would reduce the line current.","Worked Example: Motor Power
+Three-phase motor: 400 V line, 10 A, pf = 0.85
+P = sqrt(3) × 400 × 10 × 0.85 ≈ 5.89 kW
+S = sqrt(3) × 400 × 10 ≈ 6.93 kVA
+Q = sqrt(6.93^2 − 5.89^2) ≈ 3.65 kvar
+Note:
+Power factor correction would reduce the line current.",lec7,topic_map
+L07S14,CIRC,7,Ac Power And Three Phase Circuits,14,Applications in Mechatronics Sizing supplies for motor drives Power quality and harmonics from rectifiers Three-phase servo and spindle drives Energy monitoring in smart factories Note: Electrical power analysis supports machine integration.,"Applications in Mechatronics
+Sizing supplies for motor drives
+Power quality and harmonics from rectifiers
+Three-phase servo and spindle drives
+Energy monitoring in smart factories
+Note:
+Electrical power analysis supports machine integration.",lec7,topic_map
+L07S15,CIRC,7,Ac Power And Three Phase Circuits,15,"Summary and Review Questions P = V_rms I_rms cos(theta); S = P + jQ pf correction with parallel capacitors Three-phase: P = sqrt(3) V_L I_L cos(theta) Q: Why do utilities penalize low power factor? References: [1] Alexander, C.K., Sadi ku, M.N.O. Fundamentals of Electric Circuits, 7th Ed. Mc Graw-Hill, 2021. [2] Nilsson, J.W., Rie del, S.A. Electric Circuits, 11th Ed. Pearson, 2019. [3] Hayt, W.H., K emme rly, J.E., Phillips, J.D., Durbin, S.M. Engineering Circuit Analysis, 9th Ed. Mc Graw-Hill, 2019. Note: Circuit analysis is the language of mecha tronic electronics.","Summary and Review Questions
+P = V_rms I_rms cos(theta); S = P + jQ
+pf correction with parallel capacitors
+Three-phase: P = sqrt(3) V_L I_L cos(theta)
+Q: Why do utilities penalize low power factor?
+References:
+[1] Alexander, C.K., Sadi ku, M.N.O. Fundamentals of Electric Circuits, 7th Ed. Mc Graw-Hill, 2021.
+[2] Nilsson, J.W., Rie del, S.A. Electric Circuits, 11th Ed. Pearson, 2019.
+[3] Hayt, W.H., K emme rly, J.E., Phillips, J.D., Durbin, S.M. Engineering Circuit Analysis, 9th Ed. Mc Graw-Hill, 2019.
+Note:
+Circuit analysis is the language of mecha tronic electronics.",lec7,topic_map

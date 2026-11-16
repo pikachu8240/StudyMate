@@ -19,7 +19,7 @@ def model_file(course=None, kind=None):
     return m / (f"topic_classifier_{kind}.joblib" if kind else "topic_classifier.joblib")
 
 
-KIND_NAME = {"nb": "Naive Bayes", "logreg": "Logistic Regression"}
+KIND_NAME = {"nb": "Naive Bayes", "logreg": "Logistic Regression", "ens": "Ensemble (NB + LR)"}
 
 
 def preprocess(q: str) -> str:
@@ -27,6 +27,9 @@ def preprocess(q: str) -> str:
 
 
 def make_pipeline(kind: str = "logreg") -> Pipeline:
+    if kind == "ens":                                    # soft vote of the two: averages their probabilities
+        from sklearn.ensemble import VotingClassifier
+        return VotingClassifier([("nb", make_pipeline("nb")), ("lr", make_pipeline("logreg"))], voting="soft")
     # word n-grams catch terms ("uniform cost"), character n-grams survive typos ("serch", "huristic")
     features = FeatureUnion([
         ("word", TfidfVectorizer(preprocessor=preprocess, ngram_range=(1, 2), sublinear_tf=True)),
@@ -55,9 +58,9 @@ class TopicClassifier:
 
     def save(self, best: bool = False, course=None):
         config.course_paths(course).models.mkdir(parents=True, exist_ok=True)
-        joblib.dump(self, model_file(course, self.kind))
+        joblib.dump(self, model_file(course, self.kind), compress=3)
         if best:
-            joblib.dump(self, model_file(course))
+            joblib.dump(self, model_file(course), compress=3)
 
     @staticmethod
     def load(kind: str = None, course=None):

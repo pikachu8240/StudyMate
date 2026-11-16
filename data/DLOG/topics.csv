@@ -1,0 +1,8 @@
+topic,name,name_ar,prerequisites,why
+lec1,L1: Number Systems and Codes,م1: أنظمة العد والأكواد,,the introduction of the course
+lec2,L2: Boolean Algebra and Logic Gates,م2: الجبر البولياني والبوابات المنطقية,lec1,lecture 2 builds on lecture 1
+lec3,L3: Combinational Logic Minimization,م3: تبسيط الدوائر التوافقية,lec2,lecture 3 builds on lecture 2
+lec4,L4: Combinational Building Blocks,م4: وحدات البناء التوافقية,lec3,lecture 4 builds on lecture 3
+lec5,L5: Sequential Logic: Latches and Flip-Flops,م5: المنطق التتابعي: الماسكات والقلابات,lec4,lecture 5 builds on lecture 4
+lec6,"L6: Counters, Registers and Finite State Machines",م6: العدادات والمسجلات وآلات الحالة المحدودة,lec5,lecture 6 builds on lecture 5
+lec7,"L7: Memory, Programmable Logic and HDLs",م7: الذاكرة والمنطق القابل للبرمجة ولغات وصف العتاد,lec6,lecture 7 builds on lecture 6

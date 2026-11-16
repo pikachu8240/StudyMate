@@ -1,0 +1,228 @@
+{
+  "subject": "Engineering Thermodynamics",
+  "lecture_number": 3,
+  "lecture_title": "First Law for Closed Systems",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "State conservation of energy",
+        "Apply the first law to closed systems",
+        "Analyze processes of ideal gases",
+        "Treat solids and liquids"
+      ],
+      "note": "Energy cannot be created or destroyed.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "The First Law of Thermodynamics",
+      "bullets": [
+        "E_in - E_out = ΔE_system",
+        "Closed system: Q - W = ΔU + ΔKE + ΔPE",
+        "Rate form: Q_dot - W_dot = dE/dt",
+        "Cycle: net heat = net work"
+      ],
+      "note": "The first law is an energy accounting equation.",
+      "equations": [
+        "Q-W=\\Delta U+\\Delta KE+\\Delta PE"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Energy Balance Procedure",
+      "bullets": [
+        "Define the system and its boundary",
+        "Identify heat and work interactions with signs",
+        "Find states and properties at start and end",
+        "Apply energy balance and solve"
+      ],
+      "note": "A sketch of the process prevents sign mistakes.",
+      "equations": [],
+      "figure": "vchain | Define system and boundary > Sketch process (P-v) > List Q, W interactions > Find properties at states > Apply Q − W = ΔU"
+    },
+    {
+      "slide_number": 4,
+      "title": "Constant-Volume Process",
+      "bullets": [
+        "No boundary work: W_b = 0",
+        "Q = ΔU = m c_v ΔT for ideal gas",
+        "Rigid tanks",
+        "Pressure rises with temperature"
+      ],
+      "note": "Rigid tank heating is the simplest first-law problem.",
+      "equations": [
+        "Q=m\\,c_v\\,(T_2-T_1)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Constant-Pressure Process",
+      "bullets": [
+        "W_b = P (V2 - V1)",
+        "Q = ΔH = m c_p ΔT",
+        "Piston-cylinder with free piston",
+        "Enthalpy simplifies the analysis"
+      ],
+      "note": "At constant pressure, heat equals enthalpy change.",
+      "equations": [
+        "Q=m\\,c_p\\,(T_2-T_1)=\\Delta H"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Isothermal Process of an Ideal Gas",
+      "bullets": [
+        "ΔU = 0 for ideal gas at constant T",
+        "Q = W",
+        "W = m R T ln(V2 / V1) = m R T ln(P1 / P2)",
+        "Slow compression with cooling"
+      ],
+      "note": "Heat removed equals compression work for isothermal compression.",
+      "equations": [
+        "Q=W=mRT\\ln\\frac{V_2}{V_1}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Adiabatic and Polytropic Processes",
+      "bullets": [
+        "Adiabatic: Q = 0, W = -ΔU",
+        "Reversible adiabatic ideal gas: P V^k = const",
+        "Polytropic: P V^n = C, 1 < n < k typical",
+        "T2 / T1 = (P2 / P1)^((n-1)/n)"
+      ],
+      "note": "Compressors run hot because compression is nearly adiabatic.",
+      "equations": [
+        "\\frac{T_2}{T_1}=\\left(\\frac{P_2}{P_1}\\right)^{(n-1)/n}=\\left(\\frac{V_1}{V_2}\\right)^{n-1}"
+      ],
+      "figure": "plot | Temperature after compression of air from 300 K | pressure ratio P2/P1 | T2 (K) | 1,10 | 300+0*x ; isothermal (n = 1) | 300*x**(0.3/1.3) ; polytropic n = 1.3 | 300*x**(0.4/1.4) ; isentropic n = 1.4"
+    },
+    {
+      "slide_number": 8,
+      "title": "Internal Energy of Ideal Gases",
+      "bullets": [
+        "u depends only on temperature for ideal gases",
+        "Joule's experiment",
+        "Use c_v(T) or tables for large ΔT",
+        "Δu = integral of c_v dT"
+      ],
+      "note": "This makes ideal gas energy balances simple.",
+      "equations": [
+        "u=u(T),\\qquad \\Delta u=\\int c_v\\,dT"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Solids and Liquids",
+      "bullets": [
+        "Incompressible: W_b ≈ 0",
+        "Q = m c ΔT",
+        "Mixing problems: energy lost by hot = gained by cold",
+        "Thermal mass of components"
+      ],
+      "note": "Heat sinks rely on the thermal mass of metals.",
+      "equations": [
+        "Q=mc\\,\\Delta T"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Electrical Heating",
+      "bullets": [
+        "Electrical work input W_e = V I Δt",
+        "Resistance heater in a tank",
+        "Joule heating in motors and electronics",
+        "Must appear as work in the energy balance"
+      ],
+      "note": "Electrical energy enters as work, not heat, when the heater is inside the system.",
+      "equations": [
+        "W_e=VI\\,\\Delta t=I^2R\\,\\Delta t"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Energy Balance for Cycles",
+      "bullets": [
+        "ΔE = 0 over a cycle",
+        "Q_net = W_net",
+        "Basis for heat engine analysis",
+        "Net work equals enclosed area on P-V diagram"
+      ],
+      "note": "Cycles convert heat to work continuously.",
+      "equations": [
+        "\\oint\\delta Q=\\oint\\delta W"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Thermal Energy in Electronics",
+      "bullets": [
+        "Power dissipated equals heat generated",
+        "Temperature rise: ΔT = Q / (m c) for transient heating",
+        "Steady state requires heat removal equal to generation",
+        "Thermal design keeps junctions below limits"
+      ],
+      "note": "Thermal mass delays but does not prevent overheating.",
+      "equations": [],
+      "figure": "plot | Transient heating of a 0.2 kg aluminum block with 20 W input | time (s) | temperature rise ΔT (°C) | 0,600 | 20*x/(0.2*900) ; no cooling | 20/0.5*(1-exp(-0.5*x/(0.2*900))) ; with cooling hA = 0.5 W/K"
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Piston Heating",
+      "bullets": [
+        "0.2 kg air at 100 kPa, 300 K heated at constant pressure to 500 K",
+        "W_b = m R ΔT = 0.2 × 0.287 × 200 = 11.5 kJ",
+        "ΔU = m c_v ΔT = 0.2 × 0.718 × 200 = 28.7 kJ",
+        "Q = 40.2 kJ = m c_p ΔT"
+      ],
+      "note": "Check: m c_p ΔT = 0.2 × 1.005 × 200 = 40.2 kJ.",
+      "equations": [
+        "Q=\\Delta U+W_b=28.7+11.5=40.2\\ \\mathrm{kJ}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Battery and motor thermal management",
+        "Pneumatic actuator energy and air temperature",
+        "Heating elements in 3D printers",
+        "Thermal sizing of enclosures"
+      ],
+      "note": "Every watt consumed ends as heat somewhere.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Q - W = ΔU + ΔKE + ΔPE",
+        "Constant V: Q = m c_v ΔT; constant P: Q = m c_p ΔT",
+        "Isothermal ideal gas: Q = W",
+        "Q: Why does a compressor outlet get hot?"
+      ],
+      "note": "Next: the first law for control volumes.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Cengel, Y.A., Boles, M.A., Kanoglu, M. Thermodynamics: An Engineering Approach, 9th Ed. McGraw-Hill, 2019.",
+    "Moran, M.J., Shapiro, H.N., Boettner, D.D., Bailey, M.B. Fundamentals of Engineering Thermodynamics, 9th Ed. Wiley, 2018.",
+    "Borgnakke, C., Sonntag, R.E. Fundamentals of Thermodynamics, 10th Ed. Wiley, 2019."
+  ]
+}

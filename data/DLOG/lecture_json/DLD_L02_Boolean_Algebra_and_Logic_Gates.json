@@ -1,0 +1,228 @@
+{
+  "subject": "Digital Logic Design",
+  "lecture_number": 2,
+  "lecture_title": "Boolean Algebra and Logic Gates",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Define logic gates and truth tables",
+        "Apply Boolean algebra laws and theorems",
+        "Use De Morgan's theorems",
+        "Express functions in canonical forms"
+      ],
+      "note": "Boolean algebra is the mathematics of digital circuits.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Basic Logic Gates",
+      "bullets": [
+        "AND: output 1 if all inputs are 1",
+        "OR: output 1 if any input is 1",
+        "NOT: inverts the input",
+        "Truth tables list outputs for all input combinations"
+      ],
+      "note": "Every digital system is built from gates.",
+      "equations": [
+        "Y_{AND}=A\\cdot B,\\qquad Y_{OR}=A+B,\\qquad Y_{NOT}=\\overline{A}"
+      ],
+      "figure": "circuit | logic_and_or_not"
+    },
+    {
+      "slide_number": 3,
+      "title": "NAND, NOR, XOR and XNOR",
+      "bullets": [
+        "NAND = NOT AND; NOR = NOT OR",
+        "XOR: output 1 when inputs differ",
+        "XNOR: output 1 when inputs are equal",
+        "XOR used in adders and parity"
+      ],
+      "note": "XOR is the core of binary addition.",
+      "equations": [
+        "A\\oplus B=A\\overline{B}+\\overline{A}B"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Universal Gates",
+      "bullets": [
+        "NAND alone can implement any logic function",
+        "NOR alone can also implement any function",
+        "NOT from NAND: tie inputs together",
+        "CMOS processes favor NAND and NOR"
+      ],
+      "note": "Universal gates simplify manufacturing.",
+      "equations": [],
+      "figure": "chain | NAND with tied inputs = NOT > NAND + NOT = AND > NOT inputs + NAND = OR (De Morgan)"
+    },
+    {
+      "slide_number": 5,
+      "title": "Boolean Algebra Laws",
+      "bullets": [
+        "Identity: A + 0 = A, A · 1 = A",
+        "Null: A + 1 = 1, A · 0 = 0",
+        "Idempotent: A + A = A; complement: A + A' = 1",
+        "Commutative, associative and distributive laws"
+      ],
+      "note": "Laws allow algebraic simplification.",
+      "equations": [
+        "A+\\overline{A}=1,\\quad A\\cdot\\overline{A}=0,\\quad A+AB=A,\\quad A(B+C)=AB+AC"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "De Morgan's Theorems",
+      "bullets": [
+        "(A · B)' = A' + B'",
+        "(A + B)' = A' · B'",
+        "Break the bar, change the operator",
+        "Convert between NAND/NOR implementations"
+      ],
+      "note": "De Morgan is used constantly in logic design.",
+      "equations": [
+        "\\overline{A\\cdot B}=\\overline{A}+\\overline{B},\\qquad \\overline{A+B}=\\overline{A}\\cdot\\overline{B}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Additional Theorems",
+      "bullets": [
+        "Absorption: A + AB = A",
+        "A + A'B = A + B",
+        "Consensus: AB + A'C + BC = AB + A'C",
+        "Duality: swap + and ·, 0 and 1"
+      ],
+      "note": "Consensus terms are redundant but useful against hazards.",
+      "equations": [
+        "A+\\overline{A}B=A+B,\\qquad AB+\\overline{A}C+BC=AB+\\overline{A}C"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Truth Tables and Boolean Functions",
+      "bullets": [
+        "n inputs give 2^n rows",
+        "Each function maps input combinations to outputs",
+        "Same function, many expressions",
+        "Simplest expression gives cheapest circuit"
+      ],
+      "note": "A truth table fully specifies combinational logic.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Minterms and Sum of Products",
+      "bullets": [
+        "Minterm: product term with every variable, true for one row",
+        "SOP: OR of minterms where output is 1",
+        "F = sum m(1, 3, 5)",
+        "Implemented with AND-OR or NAND-NAND"
+      ],
+      "note": "Canonical SOP is easy to write from the truth table.",
+      "equations": [
+        "F(A,B,C)=\\sum m(1,3,5,7)=C"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Maxterms and Product of Sums",
+      "bullets": [
+        "Maxterm: sum term with every variable, false for one row",
+        "POS: AND of maxterms where output is 0",
+        "F = product M(0, 2, 4)",
+        "Implemented with OR-AND or NOR-NOR"
+      ],
+      "note": "Choose SOP or POS depending on the number of 1s and 0s.",
+      "equations": [
+        "F=\\prod M(0,2,4,6)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Logic Families and Levels",
+      "bullets": [
+        "TTL and CMOS families",
+        "Logic levels: V_IH, V_IL, V_OH, V_OL",
+        "Noise margins NM_H = V_OH − V_IH",
+        "3.3 V and 5 V systems need level shifting"
+      ],
+      "note": "Mixing 5 V and 3.3 V logic can damage inputs.",
+      "equations": [
+        "NM_H=V_{OH}-V_{IH},\\qquad NM_L=V_{IL}-V_{OL}"
+      ],
+      "figure": "plot | CMOS inverter transfer characteristic (VDD = 3.3 V) | input voltage (V) | output voltage (V) | 0,3.3 | 3.3/(1+exp((x-1.65)*12)) ; V_out"
+    },
+    {
+      "slide_number": 12,
+      "title": "Propagation Delay and Fan-Out",
+      "bullets": [
+        "Propagation delay t_pd from input change to output change",
+        "Limits maximum operating frequency",
+        "Fan-out: number of inputs one output can drive",
+        "Power consumption rises with switching frequency"
+      ],
+      "note": "Delay accumulates through long logic paths.",
+      "equations": [
+        "P_{dyn}=\\alpha CV_{DD}^2f"
+      ],
+      "figure": "plot | Gate propagation delay (timing) | time (ns) | logic level (offset) | 0,20 | where((x>5)&(x<15),1,0)*0.9+1.3 ; input A | where((x>7)&(x<17),0,1)*0.9 ; output (inverter, t_pd = 2 ns)"
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Simplification",
+      "bullets": [
+        "F = A'B'C + A'BC + AB'C + ABC",
+        "Factor C: F = C (A'B' + A'B + AB' + AB)",
+        "Bracket equals 1",
+        "F = C"
+      ],
+      "note": "Simplification reduces gate count and cost.",
+      "equations": [
+        "F=C(\\overline{A}\\,\\overline{B}+\\overline{A}B+A\\overline{B}+AB)=C"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Interlock logic in machine safety",
+        "Enable signals for motor drivers",
+        "Glue logic between microcontrollers and peripherals",
+        "PLC ladder logic is Boolean algebra"
+      ],
+      "note": "Ladder logic contacts in series are AND; in parallel are OR.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Gates: AND, OR, NOT, NAND, NOR, XOR, XNOR",
+        "NAND and NOR are universal",
+        "De Morgan: break the bar, change the sign",
+        "Q: Why are NAND gates called universal?"
+      ],
+      "note": "Next: systematic minimization with K-maps.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Mano, M.M., Ciletti, M.D. Digital Design: With an Introduction to the Verilog HDL, VHDL, and SystemVerilog, 6th Ed. Pearson, 2018.",
+    "Harris, S.L., Harris, D.M. Digital Design and Computer Architecture: RISC-V Edition. Morgan Kaufmann, 2022.",
+    "Wakerly, J.F. Digital Design: Principles and Practices, 5th Ed. Pearson, 2018."
+  ]
+}

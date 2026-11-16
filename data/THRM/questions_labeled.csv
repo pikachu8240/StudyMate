@@ -1,0 +1,421 @@
+﻿question,topic,type,n,split
+A closed system is one in which:,lec1,mcq,1,train
+A control volume allows:,lec1,mcq,2,train
+An isolated system:,lec1,mcq,3,train
+Which is an intensive property?,lec1,mcq,4,train
+Which is an extensive property?,lec1,mcq,5,train
+The state of a simple compressible system is fixed by:,lec1,mcq,6,train
+A quasi-equilibrium process is:,lec1,mcq,7,train
+A process at constant pressure is:,lec1,mcq,8,test
+A process at constant volume is:,lec1,mcq,9,train
+Specific volume is:,lec1,mcq,10,train
+Absolute pressure equals:,lec1,mcq,11,test
+1 bar equals:,lec1,mcq,12,train
+Pressure difference in a manometer is:,lec1,mcq,13,train
+The zeroth law is the basis of:,lec1,mcq,14,train
+27 °C in kelvin is:,lec1,mcq,15,test
+Total energy of a system includes:,lec1,mcq,16,train
+Heat is energy transfer due to:,lec1,mcq,17,train
+An adiabatic process has:,lec1,mcq,18,train
+Heat and work are:,lec1,mcq,19,test
+Boundary work is:,lec1,mcq,20,train
+"On a P-V diagram, boundary work is represented by:",lec1,mcq,21,test
+Constant-pressure boundary work is:,lec1,mcq,22,train
+Isothermal ideal gas work is:,lec1,mcq,23,test
+Polytropic process is described by:,lec1,mcq,24,train
+Electrical work is:,lec1,mcq,25,train
+Shaft work is:,lec1,mcq,26,train
+Kinetic energy of a system is:,lec1,mcq,27,train
+Overall efficiency of components in series is:,lec1,mcq,28,train
+Thermodynamic tables use:,lec1,mcq,29,test
+A tire gauge reads 220 kPa with atmosphere 101 kPa. Absolute pressure is:,lec1,mcq,30,train
+Internal energy is associated with:,lec1,mcq,31,train
+A cycle is a process in which:,lec1,mcq,32,train
+Sign convention commonly used: heat into the system is:,lec1,mcq,33,train
+"Expanding from 0.1 to 0.4 m^3, which path gives the most work from 400 kPa?",lec1,mcq,34,train
+Thermodynamics is mainly the science of:,lec1,mcq,35,train
+Vacuum pressure is:,lec1,mcq,36,train
+Specific gravity compares a substance's density with:,lec1,mcq,37,train
+A closed system can exchange energy but not mass. ( ) True ✔ ( ) False,lec1,tf,38,train
+Temperature is an extensive property. ( ) True ( ) False ✔,lec1,tf,39,test
+Heat is a property of a system. ( ) True ( ) False ✔,lec1,tf,40,train
+Work and heat are path functions. ( ) True ✔ ( ) False,lec1,tf,41,train
+Absolute temperature must be used in thermodynamic relations. ( ) True ✔ ( ) False,lec1,tf,42,train
+Gauge pressure can be negative (vacuum). ( ) True ✔ ( ) False,lec1,tf,43,test
+An isolated system exchanges heat with surroundings. ( ) True ( ) False ✔,lec1,tf,44,train
+Boundary work equals area under the P-V curve. ( ) True ✔ ( ) False,lec1,tf,45,train
+An adiabatic process has no work transfer. ( ) True ( ) False ✔,lec1,tf,46,train
+Specific volume is the inverse of density. ( ) True ✔ ( ) False,lec1,tf,47,train
+The zeroth law defines thermal equilibrium. ( ) True ✔ ( ) False,lec1,tf,48,train
+1 bar equals 1 kPa. ( ) True ( ) False ✔,lec1,tf,49,train
+A cycle returns the system to its initial state. ( ) True ✔ ( ) False,lec1,tf,50,test
+Internal energy is a macroscopic form of energy. ( ) True ( ) False ✔,lec1,tf,51,train
+Isothermal ideal gas work involves ln(V2/V1). ( ) True ✔ ( ) False,lec1,tf,52,test
+The state postulate needs two independent intensive properties for simple systems. ( ) True ✔ ( ) False,lec1,tf,53,train
+Electrical work equals voltage times current times time. ( ) True ✔ ( ) False,lec1,tf,54,train
+Different paths between the same states give the same work. ( ) True ( ) False ✔,lec1,tf,55,train
+Temperature differences are equal in °C and K. ( ) True ✔ ( ) False,lec1,tf,56,train
+Overall efficiency equals the sum of component efficiencies. ( ) True ( ) False ✔,lec1,tf,57,train
+Quasi-equilibrium processes are idealized slow processes. ( ) True ✔ ( ) False,lec1,tf,58,train
+Density is an intensive property. ( ) True ✔ ( ) False,lec1,tf,59,train
+Manometers measure pressure difference by fluid column height. ( ) True ✔ ( ) False,lec1,tf,60,test
+A pure substance has:,lec2,mcq,61,train
+Water boils at 100 °C at:,lec2,mcq,62,test
+Increasing pressure on water:,lec2,mcq,63,train
+"At high altitude, water boils at:",lec2,mcq,64,test
+"During phase change of a pure substance at constant pressure, temperature:",lec2,mcq,65,train
+The critical point is where:,lec2,mcq,66,train
+Critical temperature of water is about:,lec2,mcq,67,test
+Critical pressure of water is about:,lec2,mcq,68,test
+Quality x is defined as:,lec2,mcq,69,train
+Quality x = 0 means:,lec2,mcq,70,train
+Quality x = 1 means:,lec2,mcq,71,train
+Specific volume of a saturated mixture is:,lec2,mcq,72,train
+Enthalpy is defined as:,lec2,mcq,73,train
+Latent heat of vaporization of water at 1 atm is about:,lec2,mcq,74,test
+Latent heat of fusion of ice is about:,lec2,mcq,75,train
+A compressed liquid is approximated using:,lec2,mcq,76,train
+The ideal gas equation is:,lec2,mcq,77,test
+The gas constant of air is about:,lec2,mcq,78,train
+Universal gas constant is:,lec2,mcq,79,train
+Specific gas constant R equals:,lec2,mcq,80,train
+The ideal gas model is most accurate at:,lec2,mcq,81,train
+Compressibility factor Z equals:,lec2,mcq,82,train
+"For an ideal gas, c_p − c_v equals:",lec2,mcq,83,train
+Specific heat ratio k of air at room temperature is about:,lec2,mcq,84,train
+c_p of air at room temperature is about:,lec2,mcq,85,train
+Specific heat of liquid water is about:,lec2,mcq,86,train
+For an incompressible substance:,lec2,mcq,87,train
+The mass of air in a 0.5 m^3 tank at 600 kPa and 300 K is about:,lec2,mcq,88,train
+At constant volume an ideal gas heated from 300 K to 350 K increases pressure by factor:,lec2,mcq,89,train
+Superheated vapor exists at:,lec2,mcq,90,train
+The triple point is where:,lec2,mcq,91,train
+Quality is meaningful only:,lec2,mcq,92,train
+Water vapor near saturation should be analyzed using:,lec2,mcq,93,train
+Enthalpy is especially useful for:,lec2,mcq,94,train
+Heat pipes transfer heat mainly by:,lec2,mcq,95,test
+Δu for an ideal gas with constant specific heats is:,lec2,mcq,96,test
+Water at 150 kPa and 200 °C is in which state (T_sat ≈ 111 °C)?,lec2,mcq,97,train
+Pure substances have fixed chemical composition. ( ) True ✔ ( ) False,lec2,tf,98,train
+Water always boils at 100 °C. ( ) True ( ) False ✔,lec2,tf,99,train
+Temperature stays constant during boiling at constant pressure. ( ) True ✔ ( ) False,lec2,tf,100,test
+Quality is defined for superheated vapor. ( ) True ( ) False ✔,lec2,tf,101,train
+"Above the critical point, liquid and vapor are indistinguishable. ( ) True ✔ ( ) False",lec2,tf,102,train
+Enthalpy equals u + P v. ( ) True ✔ ( ) False,lec2,tf,103,train
+Latent heat of vaporization of water is about 334 kJ/kg. ( ) True ( ) False ✔,lec2,tf,104,test
+The ideal gas law works well for water vapor near saturation. ( ) True ( ) False ✔,lec2,tf,105,train
+c_p − c_v = R for ideal gases. ( ) True ✔ ( ) False,lec2,tf,106,train
+Air has k ≈ 1.4 at room temperature. ( ) True ✔ ( ) False,lec2,tf,107,test
+Z = 1 for an ideal gas. ( ) True ✔ ( ) False,lec2,tf,108,train
+Compressed liquid properties are close to saturated liquid properties at the same temperature. ( ) True ✔ ( ) False,lec2,tf,109,train
+Universal gas constant is 0.287 kJ/(kmol·K). ( ) True ( ) False ✔,lec2,tf,110,test
+Increasing pressure raises the saturation temperature. ( ) True ✔ ( ) False,lec2,tf,111,train
+Specific heat of water is about 4.18 kJ/(kg·K). ( ) True ✔ ( ) False,lec2,tf,112,train
+The triple point is where three phases coexist. ( ) True ✔ ( ) False,lec2,tf,113,train
+Incompressible substances have very different c_p and c_v. ( ) True ( ) False ✔,lec2,tf,114,train
+Internal energy of an ideal gas depends only on temperature. ( ) True ✔ ( ) False,lec2,tf,115,train
+At high altitude water boils at a higher temperature. ( ) True ( ) False ✔,lec2,tf,116,train
+Quality x = 1 means saturated vapor. ( ) True ✔ ( ) False,lec2,tf,117,train
+"Steam tables list properties like v, u, h and s. ( ) True ✔ ( ) False",lec2,tf,118,train
+Phase change can store energy at constant temperature. ( ) True ✔ ( ) False,lec2,tf,119,train
+Ideal gas model is best at high pressure and low temperature. ( ) True ( ) False ✔,lec2,tf,120,train
+The first law of thermodynamics states that:,lec3,mcq,121,train
+"For a closed system, the first law is:",lec3,mcq,122,train
+Over a complete cycle:,lec3,mcq,123,train
+"In a rigid tank (constant volume), boundary work is:",lec3,mcq,124,train
+Heat added to an ideal gas in a rigid tank is:,lec3,mcq,125,train
+Heat added at constant pressure equals:,lec3,mcq,126,train
+For an isothermal process of an ideal gas:,lec3,mcq,127,test
+In an adiabatic process:,lec3,mcq,128,test
+Reversible adiabatic process of an ideal gas follows:,lec3,mcq,129,test
+Temperature ratio in polytropic compression is:,lec3,mcq,130,train
+Compressing air adiabatically (k = 1.4) by pressure ratio 10 from 300 K gives about:,lec3,mcq,131,train
+Compressor outlets get hot mainly because compression is:,lec3,mcq,132,test
+Internal energy of an ideal gas depends on:,lec3,mcq,133,train
+"For solids and liquids, heat added is:",lec3,mcq,134,train
+Electrical heater inside a system appears in the energy balance as:,lec3,mcq,135,train
+0.2 kg air heated at constant pressure from 300 to 500 K needs heat about:,lec3,mcq,136,train
+Boundary work in that process is:,lec3,mcq,137,train
+Change in internal energy in that process is:,lec3,mcq,138,train
+When mixing hot and cold water in an insulated container:,lec3,mcq,139,train
+The energy balance rate form for a closed system is:,lec3,mcq,140,train
+"In isothermal compression of an ideal gas, heat must be:",lec3,mcq,141,train
+A sketch of the process on a P-v diagram helps to:,lec3,mcq,142,train
+Thermal mass of a component is:,lec3,mcq,143,test
+20 W heating a 0.2 kg aluminum block (c = 900 J/kg·K) without losses raises temperature at:,lec3,mcq,144,test
+"In steady state, an electronic component's heat generation equals:",lec3,mcq,145,train
+A 2 kW heater operating 30 minutes delivers:,lec3,mcq,146,train
+"In a polytropic process with n = 1 for an ideal gas, the process is:",lec3,mcq,147,train
+"With n = 0, the polytropic process is:",lec3,mcq,148,test
+"As n → infinity, the polytropic process approaches:",lec3,mcq,149,train
+Joule's experiment showed:,lec3,mcq,150,train
+Net work of a cycle equals:,lec3,mcq,151,train
+The first law cannot tell us:,lec3,mcq,152,train
+An insulated piston-cylinder with a stirring paddle receives:,lec3,mcq,153,test
+Batteries generate heat mainly due to:,lec3,mcq,154,test
+Energy unit kJ equals:,lec3,mcq,155,train
+"In a cooling process at constant pressure, enthalpy:",lec3,mcq,156,train
+A rigid tank of air receives 50 kJ of heat and 10 kJ of paddle work. Its ΔU is:,lec3,mcq,157,test
+Energy can be created in a closed system. ( ) True ( ) False ✔,lec3,tf,158,train
+"In a rigid tank, boundary work is zero. ( ) True ✔ ( ) False",lec3,tf,159,train
+Isothermal ideal gas processes have ΔU = 0. ( ) True ✔ ( ) False,lec3,tf,160,train
+Heat at constant pressure equals enthalpy change. ( ) True ✔ ( ) False,lec3,tf,161,test
+Adiabatic compression lowers gas temperature. ( ) True ( ) False ✔,lec3,tf,162,train
+Electrical heating inside a system is treated as work input. ( ) True ✔ ( ) False,lec3,tf,163,train
+"Over a cycle, net heat equals net work. ( ) True ✔ ( ) False",lec3,tf,164,train
+Polytropic n = 1 corresponds to isothermal ideal gas. ( ) True ✔ ( ) False,lec3,tf,165,train
+c_p is used for constant-volume heating. ( ) True ( ) False ✔,lec3,tf,166,train
+"In steady state, electronics must remove heat equal to generated power. ( ) True ✔ ( ) False",lec3,tf,167,train
+The first law determines process direction. ( ) True ( ) False ✔,lec3,tf,168,test
+Internal energy of an ideal gas depends on pressure. ( ) True ( ) False ✔,lec3,tf,169,train
+Thermal mass slows temperature rise. ( ) True ✔ ( ) False,lec3,tf,170,train
+Isothermal compression requires heat removal. ( ) True ✔ ( ) False,lec3,tf,171,train
+Liquids are often treated as incompressible. ( ) True ✔ ( ) False,lec3,tf,172,train
+Mixing hot and cold water conserves total energy if insulated. ( ) True ✔ ( ) False,lec3,tf,173,train
+Boundary work at constant pressure is P ΔV. ( ) True ✔ ( ) False,lec3,tf,174,train
+Adiabatic means constant temperature. ( ) True ( ) False ✔,lec3,tf,175,train
+Battery heating comes from internal resistance losses. ( ) True ✔ ( ) False,lec3,tf,176,train
+Net work of a cycle equals enclosed area on the P-V diagram. ( ) True ✔ ( ) False,lec3,tf,177,train
+P V^k = const describes reversible adiabatic ideal gas processes. ( ) True ✔ ( ) False,lec3,tf,178,train
+Q − W = ΔU applies only to open systems. ( ) True ( ) False ✔,lec3,tf,179,train
+Every watt consumed by a device eventually becomes heat. ( ) True ✔ ( ) False,lec3,tf,180,train
+Mass flow rate is:,lec4,mcq,181,test
+For steady flow:,lec4,mcq,182,train
+Flow work per unit mass is:,lec4,mcq,183,train
+Energy of a flowing fluid per unit mass is:,lec4,mcq,184,train
+For an adiabatic nozzle with no work:,lec4,mcq,185,train
+A nozzle:,lec4,mcq,186,train
+A diffuser:,lec4,mcq,187,train
+"Turbine power output (adiabatic, negligible KE, PE) is:",lec4,mcq,188,train
+Compressor power input is:,lec4,mcq,189,train
+Ideal pump work per unit mass is:,lec4,mcq,190,train
+"Compared with compressing gas, pumping liquid for the same pressure rise needs:",lec4,mcq,191,test
+Throttling valves are:,lec4,mcq,192,train
+Throttling a refrigerant usually:,lec4,mcq,193,train
+For an adiabatic mixing chamber:,lec4,mcq,194,train
+In a heat exchanger with no losses:,lec4,mcq,195,train
+A car radiator is an example of a:,lec4,mcq,196,train
+Converting kinetic energy V^2/2 from m^2/s^2 to kJ/kg requires dividing by:,lec4,mcq,197,train
+Air at 0.1 kg/s compressed from 300 to 480 K (c_p = 1.005) needs:,lec4,mcq,198,train
+Hydraulic power of a pump is:,lec4,mcq,199,train
+"Filling an evacuated rigid tank adiabatically with an ideal gas, final temperature is:",lec4,mcq,200,test
+Volume flow rate is:,lec4,mcq,201,train
+Incompressible steady flow through a pipe reducer requires:,lec4,mcq,202,train
+Steady-flow energy equation applies when:,lec4,mcq,203,train
+"In turbines and compressors, which terms are usually negligible?",lec4,mcq,204,train
+Steam turbines are found in:,lec4,mcq,205,test
+Throttling is a(n):,lec4,mcq,206,train
+Energy balance for unsteady filling includes:,lec4,mcq,207,test
+A fan in a cooling loop adds:,lec4,mcq,208,test
+Pneumatic systems often have overall efficiency:,lec4,mcq,209,train
+"In a nozzle, if inlet velocity is small, exit velocity is about:",lec4,mcq,210,test
+A hair dryer is analyzed as:,lec4,mcq,211,train
+The unit kJ/kg × kg/s equals:,lec4,mcq,212,train
+Long pipelines carrying hot fluid need insulation to:,lec4,mcq,213,test
+Mass balance for multiple inlets and one outlet at steady state is:,lec4,mcq,214,train
+Evaporators and condensers are types of:,lec4,mcq,215,train
+Scuba tanks heat up when filled quickly because:,lec4,mcq,216,train
+Flow work is the reason ____ appears in control-volume energy analysis.,lec4,mcq,217,train
+Steady flow implies mass in equals mass out. ( ) True ✔ ( ) False,lec4,tf,218,train
+A nozzle increases fluid pressure. ( ) True ( ) False ✔,lec4,tf,219,test
+Throttling valves are isenthalpic. ( ) True ✔ ( ) False,lec4,tf,220,train
+Turbines consume work. ( ) True ( ) False ✔,lec4,tf,221,train
+Pumping liquids requires much less work than compressing gases. ( ) True ✔ ( ) False,lec4,tf,222,train
+Enthalpy includes flow work. ( ) True ✔ ( ) False,lec4,tf,223,train
+Heat exchangers mix the two fluids. ( ) True ( ) False ✔,lec4,tf,224,test
+Kinetic energy in m^2/s^2 must be divided by 1000 for kJ/kg. ( ) True ✔ ( ) False,lec4,tf,225,train
+A gas tank heats up when filled. ( ) True ✔ ( ) False,lec4,tf,226,train
+Throttling is a reversible process. ( ) True ( ) False ✔,lec4,tf,227,train
+Mass flow rate equals rho V A. ( ) True ✔ ( ) False,lec4,tf,228,train
+Compressor work equals m_dot (h2 − h1). ( ) True ✔ ( ) False,lec4,tf,229,train
+Pneumatic systems are typically very energy efficient. ( ) True ( ) False ✔,lec4,tf,230,train
+Diffusers increase pressure by decreasing velocity. ( ) True ✔ ( ) False,lec4,tf,231,train
+Mixing chamber energy balance uses enthalpies. ( ) True ✔ ( ) False,lec4,tf,232,train
+Car radiators are heat exchangers. ( ) True ✔ ( ) False,lec4,tf,233,train
+"In steady flow, energy inside the CV changes with time. ( ) True ( ) False ✔",lec4,tf,234,train
+Hydraulic power equals volume flow times pressure difference. ( ) True ✔ ( ) False,lec4,tf,235,train
+Expansion valves in refrigerators throttle the refrigerant. ( ) True ✔ ( ) False,lec4,tf,236,train
+Potential energy changes are usually large in turbines. ( ) True ( ) False ✔,lec4,tf,237,train
+Pump work is v ΔP for ideal incompressible flow. ( ) True ✔ ( ) False,lec4,tf,238,train
+Unsteady filling problems can be solved with mass and energy balances. ( ) True ✔ ( ) False,lec4,tf,239,test
+Incompressible steady flow through a reducer speeds up in the smaller section. ( ) True ✔ ( ) False,lec4,tf,240,test
+The second law of thermodynamics determines:,lec5,mcq,241,train
+Heat naturally flows:,lec5,mcq,242,train
+A thermal energy reservoir:,lec5,mcq,243,test
+Thermal efficiency of a heat engine is:,lec5,mcq,244,train
+Thermal efficiency can also be written:,lec5,mcq,245,train
+An engine receives 1000 kJ and rejects 600 kJ. Its efficiency is:,lec5,mcq,246,test
+The Kelvin-Planck statement says:,lec5,mcq,247,train
+The Clausius statement says:,lec5,mcq,248,train
+COP of a refrigerator is:,lec5,mcq,249,test
+COP of a heat pump is:,lec5,mcq,250,train
+The relation between heat pump and refrigerator COP is:,lec5,mcq,251,test
+A refrigerator removes 300 kJ using 100 kJ of work. Its COP is:,lec5,mcq,252,train
+A reversible process is one that:,lec5,mcq,253,train
+Which is a source of irreversibility?,lec5,mcq,254,train
+The Carnot cycle consists of:,lec5,mcq,255,train
+Carnot efficiency is:,lec5,mcq,256,test
+Carnot efficiency between 900 K and 300 K is:,lec5,mcq,257,train
+An engine between 900 K and 300 K claims 70% efficiency. This is:,lec5,mcq,258,train
+Carnot efficiency increases when:,lec5,mcq,259,train
+Reversible refrigerator COP is:,lec5,mcq,260,test
+Reversible heat pump COP is:,lec5,mcq,261,train
+Reversible refrigerator between 270 K and 300 K has COP:,lec5,mcq,262,test
+A perpetual motion machine of the second kind violates:,lec5,mcq,263,train
+A perpetual motion machine of the first kind violates:,lec5,mcq,264,train
+Typical car engine thermal efficiency is about:,lec5,mcq,265,train
+The area enclosed by a cycle on a T-s diagram is:,lec5,mcq,266,train
+Heat transfer across a finite temperature difference is:,lec5,mcq,267,train
+COP of a refrigerator can be:,lec5,mcq,268,train
+Heat pumps are most effective when:,lec5,mcq,269,test
+Real devices compared with Carnot:,lec5,mcq,270,train
+The two statements of the second law are:,lec5,mcq,271,train
+Peltier coolers in electronics:,lec5,mcq,272,train
+Raising condenser temperature of an air conditioner:,lec5,mcq,273,test
+A heat engine must always:,lec5,mcq,274,train
+"For a heat engine, Q_H = W_net + Q_L comes from:",lec5,mcq,275,train
+Unrestrained expansion of a gas is:,lec5,mcq,276,test
+A heat pump delivers 4 kW of heating using 1 kW of work. Its COP_HP is:,lec5,mcq,277,train
+The second law determines process direction. ( ) True ✔ ( ) False,lec5,tf,278,train
+A heat engine can be 100% efficient. ( ) True ( ) False ✔,lec5,tf,279,train
+Refrigerators require work input. ( ) True ✔ ( ) False,lec5,tf,280,train
+COP_HP = COP_R + 1 for the same temperatures. ( ) True ✔ ( ) False,lec5,tf,281,train
+Carnot efficiency uses Celsius temperatures. ( ) True ( ) False ✔,lec5,tf,282,train
+Friction is an irreversibility. ( ) True ✔ ( ) False,lec5,tf,283,train
+The Carnot cycle is the most efficient between two temperatures. ( ) True ✔ ( ) False,lec5,tf,284,train
+COP values above 1 are impossible. ( ) True ( ) False ✔,lec5,tf,285,train
+Raising T_H increases Carnot efficiency. ( ) True ✔ ( ) False,lec5,tf,286,train
+Real engines can exceed Carnot efficiency. ( ) True ( ) False ✔,lec5,tf,287,train
+Kelvin-Planck and Clausius statements are equivalent. ( ) True ✔ ( ) False,lec5,tf,288,test
+Heat transfer across a finite temperature difference is reversible. ( ) True ( ) False ✔,lec5,tf,289,train
+A PMM2 violates the second law. ( ) True ✔ ( ) False,lec5,tf,290,train
+Heat pumps work best with a large temperature lift. ( ) True ( ) False ✔,lec5,tf,291,train
+Thermal reservoirs keep constant temperature. ( ) True ✔ ( ) False,lec5,tf,292,train
+Efficiency = 1 − Q_L/Q_H. ( ) True ✔ ( ) False,lec5,tf,293,train
+Carnot cycles are practical for real power plants. ( ) True ( ) False ✔,lec5,tf,294,train
+Peltier coolers violate the second law. ( ) True ( ) False ✔,lec5,tf,295,train
+Reversible processes set upper limits on performance. ( ) True ✔ ( ) False,lec5,tf,296,train
+Heat flows spontaneously from cold to hot. ( ) True ( ) False ✔,lec5,tf,297,test
+Every heat engine needs a cold sink. ( ) True ✔ ( ) False,lec5,tf,298,train
+Carnot COP of refrigerators depends only on reservoir temperatures. ( ) True ✔ ( ) False,lec5,tf,299,train
+The first law alone determines if a process can occur. ( ) True ( ) False ✔,lec5,tf,300,train
+Entropy is defined by:,lec6,mcq,301,train
+The Clausius inequality states:,lec6,mcq,302,train
+Entropy is a:,lec6,mcq,303,train
+Entropy generation S_gen is:,lec6,mcq,304,train
+For a reversible process S_gen equals:,lec6,mcq,305,train
+The entropy of an isolated system:,lec6,mcq,306,train
+Units of specific entropy are:,lec6,mcq,307,train
+An isentropic process is:,lec6,mcq,308,train
+Entropy change during phase change at constant T is:,lec6,mcq,309,train
+Entropy of a saturated mixture is:,lec6,mcq,310,train
+The Gibbs relation is:,lec6,mcq,311,train
+Ideal gas entropy change (constant c_p) is:,lec6,mcq,312,train
+Isentropic ideal gas relation is:,lec6,mcq,313,train
+Entropy change of an incompressible substance is:,lec6,mcq,314,train
+An isentropic process of an incompressible liquid is also:,lec6,mcq,315,train
+Mixing hot and cold water:,lec6,mcq,316,train
+Turbine isentropic efficiency is:,lec6,mcq,317,train
+Compressor isentropic efficiency is:,lec6,mcq,318,test
+Typical isentropic efficiencies of turbines and compressors are:,lec6,mcq,319,train
+A less efficient compressor produces outlet air that is:,lec6,mcq,320,test
+Reversible steady-flow work is:,lec6,mcq,321,train
+"To reduce compressor work, gas should be compressed:",lec6,mcq,322,train
+Exergy destroyed equals:,lec6,mcq,323,train
+"On a T-s diagram, area under a reversible process curve equals:",lec6,mcq,324,train
+Isentropic processes appear on T-s diagrams as:,lec6,mcq,325,test
+Air expands isentropically from 1000 K with pressure ratio 8 (k = 1.4). T2s is about:,lec6,mcq,326,train
+"With turbine efficiency 0.85, the actual exit temperature is about:",lec6,mcq,327,train
+Real expansion processes move on the T-s diagram:,lec6,mcq,328,train
+The Mollier diagram is a plot of:,lec6,mcq,329,test
+Entropy increases when heat is:,lec6,mcq,330,train
+Second-law efficiency compares:,lec6,mcq,331,train
+Increasing pressure at constant temperature for an ideal gas:,lec6,mcq,332,train
+Entropy generation is a measure of:,lec6,mcq,333,train
+"For a nozzle, isentropic efficiency is a ratio of:",lec6,mcq,334,train
+The entropy of the universe:,lec6,mcq,335,test
+Entropy change of 1 kg water heated from 300 K to 360 K (c = 4.18) is about:,lec6,mcq,336,test
+"In an adiabatic irreversible process, the system's entropy:",lec6,mcq,337,train
+Entropy is a path function. ( ) True ( ) False ✔,lec6,tf,338,test
+Entropy generation can be negative. ( ) True ( ) False ✔,lec6,tf,339,train
+Isentropic means reversible and adiabatic. ( ) True ✔ ( ) False,lec6,tf,340,test
+The entropy of an isolated system never decreases. ( ) True ✔ ( ) False,lec6,tf,341,train
+Δs = c_p ln(T2/T1) − R ln(P2/P1) for ideal gases. ( ) True ✔ ( ) False,lec6,tf,342,train
+Mixing hot and cold water is reversible. ( ) True ( ) False ✔,lec6,tf,343,train
+Turbine isentropic efficiency = actual work / isentropic work. ( ) True ✔ ( ) False,lec6,tf,344,train
+Compressor isentropic efficiency = actual work / isentropic work. ( ) True ( ) False ✔,lec6,tf,345,train
+Lower compressor efficiency gives a hotter outlet. ( ) True ✔ ( ) False,lec6,tf,346,test
+Pumps need less work than compressors for the same pressure rise. ( ) True ✔ ( ) False,lec6,tf,347,train
+Isentropic processes are horizontal lines on T-s diagrams. ( ) True ( ) False ✔,lec6,tf,348,test
+Area under a reversible T-s curve equals heat transfer. ( ) True ✔ ( ) False,lec6,tf,349,train
+Exergy destroyed equals T0 S_gen. ( ) True ✔ ( ) False,lec6,tf,350,train
+Heat removal always increases a system's entropy. ( ) True ( ) False ✔,lec6,tf,351,train
+Real expansion ends at higher entropy than isentropic expansion. ( ) True ✔ ( ) False,lec6,tf,352,train
+Intercooling reduces compressor work. ( ) True ✔ ( ) False,lec6,tf,353,train
+Entropy units are kJ/K. ( ) True ✔ ( ) False,lec6,tf,354,test
+Gibbs equations apply only to reversible processes. ( ) True ( ) False ✔,lec6,tf,355,train
+Isentropic liquid processes are isothermal. ( ) True ✔ ( ) False,lec6,tf,356,test
+Entropy change at constant T phase change is h_fg / T. ( ) True ✔ ( ) False,lec6,tf,357,train
+Second-law efficiency compares actual and reversible performance. ( ) True ✔ ( ) False,lec6,tf,358,train
+The Mollier diagram plots h versus s. ( ) True ✔ ( ) False,lec6,tf,359,train
+Entropy generation measures lost work potential. ( ) True ✔ ( ) False,lec6,tf,360,train
+Air-standard assumptions model combustion as:,lec7,mcq,361,train
+The Otto cycle is the ideal cycle for:,lec7,mcq,362,train
+"In the Otto cycle, heat is added at:",lec7,mcq,363,train
+Otto cycle efficiency is:,lec7,mcq,364,train
+Otto efficiency with r = 9 and k = 1.4 is about:,lec7,mcq,365,train
+Increasing compression ratio in an Otto cycle:,lec7,mcq,366,test
+Gasoline engine compression ratio is limited mainly by:,lec7,mcq,367,train
+"In the Diesel cycle, heat is added at:",lec7,mcq,368,train
+"For the same compression ratio, compared with Otto, the Diesel cycle is:",lec7,mcq,369,train
+Diesel engines are more efficient in practice because:,lec7,mcq,370,train
+Cutoff ratio in the Diesel cycle is:,lec7,mcq,371,train
+The Brayton cycle is the ideal cycle for:,lec7,mcq,372,train
+Brayton efficiency depends on:,lec7,mcq,373,train
+Back-work ratio in gas turbines is:,lec7,mcq,374,train
+Regeneration in gas turbines:,lec7,mcq,375,train
+Combined-cycle power plants reach efficiencies near:,lec7,mcq,376,train
+The Rankine cycle components are:,lec7,mcq,377,train
+"In the Rankine cycle, pump work is:",lec7,mcq,378,train
+Rankine efficiency increases by:,lec7,mcq,379,train
+Superheating steam:,lec7,mcq,380,train
+Reheat in Rankine cycles mainly:,lec7,mcq,381,train
+Feedwater heaters (regeneration) raise efficiency by:,lec7,mcq,382,train
+Vapor-compression refrigeration components are:,lec7,mcq,383,train
+"In the evaporator, refrigerant:",lec7,mcq,384,test
+"In the condenser, refrigerant:",lec7,mcq,385,train
+The expansion valve process is:,lec7,mcq,386,train
+COP of the vapor-compression cycle is:,lec7,mcq,387,train
+A heat pump uses the vapor-compression cycle to:,lec7,mcq,388,train
+A reversing valve in a heat pump:,lec7,mcq,389,test
+Low global-warming-potential refrigerants include:,lec7,mcq,390,train
+Stirling and Ericsson cycles use:,lec7,mcq,391,test
+Real engine efficiency is lower than air-standard because of:,lec7,mcq,392,train
+Net work of an Otto cycle with 800 kJ/kg heat input and 58.5% efficiency is about:,lec7,mcq,393,train
+The Brayton cycle heat addition is at:,lec7,mcq,394,train
+Most electricity worldwide comes from:,lec7,mcq,395,test
+Brayton efficiency with pressure ratio 10 (k = 1.4) is about:,lec7,mcq,396,train
+Turbochargers use exhaust gas energy to:,lec7,mcq,397,test
+The Otto cycle adds heat at constant volume. ( ) True ✔ ( ) False,lec7,tf,398,train
+Higher compression ratio increases Otto efficiency. ( ) True ✔ ( ) False,lec7,tf,399,train
+Diesel cycles add heat at constant volume. ( ) True ( ) False ✔,lec7,tf,400,train
+"For the same r, Otto is more efficient than Diesel. ( ) True ✔ ( ) False",lec7,tf,401,test
+Brayton efficiency depends on pressure ratio. ( ) True ✔ ( ) False,lec7,tf,402,train
+Gas turbines have small back-work ratios. ( ) True ( ) False ✔,lec7,tf,403,train
+The Rankine cycle uses a condenser. ( ) True ✔ ( ) False,lec7,tf,404,train
+Pump work in Rankine cycles is large. ( ) True ( ) False ✔,lec7,tf,405,train
+Lowering condenser pressure increases Rankine efficiency. ( ) True ✔ ( ) False,lec7,tf,406,test
+The expansion valve in refrigeration is isentropic. ( ) True ( ) False ✔,lec7,tf,407,train
+The evaporator absorbs heat from the cooled space. ( ) True ✔ ( ) False,lec7,tf,408,train
+Heat pumps use the vapor-compression cycle. ( ) True ✔ ( ) False,lec7,tf,409,test
+Combined cycles reach about 60% efficiency. ( ) True ✔ ( ) False,lec7,tf,410,train
+Knock limits compression ratio of gasoline engines. ( ) True ✔ ( ) False,lec7,tf,411,train
+Air-standard efficiencies equal real engine efficiencies. ( ) True ( ) False ✔,lec7,tf,412,train
+Superheating reduces turbine exit moisture. ( ) True ✔ ( ) False,lec7,tf,413,test
+Regeneration in gas turbines uses exhaust heat. ( ) True ✔ ( ) False,lec7,tf,414,train
+Refrigerant condenses at low pressure in the condenser. ( ) True ( ) False ✔,lec7,tf,415,train
+Diesel engines usually operate at higher compression ratios than gasoline engines. ( ) True ✔ ( ) False,lec7,tf,416,train
+Stirling cycles use regenerators. ( ) True ✔ ( ) False,lec7,tf,417,test
+COP of vapor-compression cycle = (h1 − h4)/(h2 − h1). ( ) True ✔ ( ) False,lec7,tf,418,train
+Low-GWP refrigerants are being phased out. ( ) True ( ) False ✔,lec7,tf,419,train
+Reheat in Rankine cycles reduces turbine moisture. ( ) True ✔ ( ) False,lec7,tf,420,test

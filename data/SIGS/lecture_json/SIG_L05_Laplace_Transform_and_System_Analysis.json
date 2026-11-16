@@ -1,0 +1,227 @@
+{
+  "subject": "Signals and Systems",
+  "lecture_number": 5,
+  "lecture_title": "Laplace Transform and System Analysis",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Define the Laplace transform and ROC",
+        "Use transform pairs and properties",
+        "Solve differential equations",
+        "Analyze transfer functions, poles and zeros"
+      ],
+      "note": "The Laplace transform extends Fourier to growing signals and transients.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Definition and Region of Convergence",
+      "bullets": [
+        "X(s) = integral from 0 to infinity of x(t) e^(−st) dt (unilateral)",
+        "s = sigma + j omega",
+        "ROC: values of s where integral converges",
+        "Fourier transform = Laplace on j omega axis (if in ROC)"
+      ],
+      "note": "Unilateral Laplace handles initial conditions naturally.",
+      "equations": [
+        "X(s)=\\int_0^{\\infty}x(t)e^{-st}dt,\\qquad s=\\sigma+j\\omega"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Common Laplace Pairs",
+      "bullets": [
+        "delta(t) ↔ 1; u(t) ↔ 1/s",
+        "e^(−at) u(t) ↔ 1/(s + a)",
+        "sin(omega t) ↔ omega / (s^2 + omega^2)",
+        "t u(t) ↔ 1/s^2"
+      ],
+      "note": "Most problems use a small set of pairs.",
+      "equations": [
+        "u(t)\\leftrightarrow\\frac{1}{s},\\quad e^{-at}\\leftrightarrow\\frac{1}{s+a},\\quad \\sin\\omega t\\leftrightarrow\\frac{\\omega}{s^2+\\omega^2},\\quad \\cos\\omega t\\leftrightarrow\\frac{s}{s^2+\\omega^2}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Key Properties",
+      "bullets": [
+        "Differentiation: dx/dt ↔ s X(s) − x(0)",
+        "Integration: ↔ X(s)/s",
+        "Time delay: x(t − T) ↔ e^(−sT) X(s)",
+        "Convolution ↔ product"
+      ],
+      "note": "Derivatives become algebra.",
+      "equations": [
+        "\\mathcal{L}\\left\\{\\frac{dx}{dt}\\right\\}=sX(s)-x(0^-)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Initial and Final Value Theorems",
+      "bullets": [
+        "x(0+) = lim s→infinity s X(s)",
+        "x(infinity) = lim s→0 s X(s) (if stable)",
+        "Quick checks without inverse transform",
+        "Steady-state error analysis in control"
+      ],
+      "note": "Final value theorem requires stable poles.",
+      "equations": [
+        "x(0^+)=\\lim_{s\\to\\infty}sX(s),\\qquad x(\\infty)=\\lim_{s\\to0}sX(s)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Partial Fraction Expansion",
+      "bullets": [
+        "Express X(s) as sum of simple fractions",
+        "Distinct real poles, repeated poles, complex poles",
+        "Residues by cover-up method",
+        "Inverse transform term by term"
+      ],
+      "note": "Partial fractions turn tables into solutions.",
+      "equations": [
+        "\\frac{s+3}{(s+1)(s+2)}=\\frac{2}{s+1}-\\frac{1}{s+2}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Solving Differential Equations",
+      "bullets": [
+        "Transform both sides including initial conditions",
+        "Solve algebraically for Y(s)",
+        "Inverse transform to get y(t)",
+        "Total response = zero-input + zero-state"
+      ],
+      "note": "Laplace methods are systematic and reliable.",
+      "equations": [],
+      "figure": "vchain | Differential equation + initial conditions > Laplace transform > Algebraic equation in s > Solve for Y(s) > Partial fractions > Inverse transform y(t)"
+    },
+    {
+      "slide_number": 8,
+      "title": "Transfer Functions",
+      "bullets": [
+        "H(s) = Y(s) / X(s) with zero initial conditions",
+        "Laplace transform of the impulse response",
+        "Ratio of polynomials N(s)/D(s)",
+        "Order = degree of denominator"
+      ],
+      "note": "Transfer functions are the language of control engineering.",
+      "equations": [
+        "H(s)=\\frac{Y(s)}{X(s)}=\\frac{b_ms^m+\\cdots+b_0}{a_ns^n+\\cdots+a_0}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Poles and Zeros",
+      "bullets": [
+        "Poles: roots of D(s); zeros: roots of N(s)",
+        "Poles determine natural modes",
+        "Left-half-plane poles: stable decaying modes",
+        "Pole-zero plots summarize system behavior"
+      ],
+      "note": "Pole location predicts transient response.",
+      "equations": [],
+      "figure": "pz | -1+2j, -1-2j, -4 | -2"
+    },
+    {
+      "slide_number": 10,
+      "title": "Stability in the s-Plane",
+      "bullets": [
+        "Stable: all poles in open left-half plane",
+        "Marginal: simple poles on the j omega axis",
+        "Unstable: any pole in right-half plane",
+        "Faster decay for poles farther left"
+      ],
+      "note": "Right-half-plane poles cause exponential growth.",
+      "equations": [],
+      "figure": "plot | Impulse responses for different pole locations | time (s) | response | 0,6 | exp(-1*x) ; pole at −1 (stable) | exp(-0.3*x)*cos(3*x) ; poles −0.3 ± 3j | exp(0.25*x)*0.3 ; pole at +0.25 (unstable)"
+    },
+    {
+      "slide_number": 11,
+      "title": "Block Diagrams with Transfer Functions",
+      "bullets": [
+        "Series: H1 H2",
+        "Parallel: H1 + H2",
+        "Feedback: G / (1 + G H)",
+        "Simplify systems algebraically"
+      ],
+      "note": "Same rules as in control engineering.",
+      "equations": [
+        "T(s)=\\frac{G(s)}{1+G(s)H(s)}"
+      ],
+      "figure": "block | X(s) | Y(s) | G(s) | H(s)"
+    },
+    {
+      "slide_number": 12,
+      "title": "Worked Example: RC Step Response",
+      "bullets": [
+        "RC dy/dt + y = x, RC = 0.5 s, x = u(t), y(0) = 0",
+        "Y(s) = 1 / (s (0.5 s + 1)) = 1/s − 1/(s + 2)",
+        "y(t) = 1 − e^(−2t)",
+        "Final value 1, time constant 0.5 s"
+      ],
+      "note": "Final value theorem confirms y(∞) = 1.",
+      "equations": [
+        "Y(s)=\\frac{1}{s}-\\frac{1}{s+2}\\ \\Rightarrow\\ y(t)=1-e^{-2t}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Motor and actuator transfer functions",
+        "Controller design (PID, lead-lag)",
+        "Stability analysis of feedback loops",
+        "System identification from step tests"
+      ],
+      "note": "Laplace analysis underpins all classical control.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Frequency Response from H(s)",
+      "bullets": [
+        "Substitute s = j omega in H(s)",
+        "Bode magnitude in dB and phase in degrees",
+        "Poles cause −20 dB/decade slopes; zeros +20 dB/decade",
+        "Links time-domain and frequency-domain design"
+      ],
+      "note": "Bode plots are drawn quickly from pole-zero locations.",
+      "equations": [
+        "H(j\\omega)=H(s)\\big|_{s=j\\omega}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "L{dx/dt} = s X − x(0)",
+        "Transfer function H(s) = Y/X; poles determine stability",
+        "Partial fractions for inverse transforms",
+        "Q: Why must poles be in the left-half plane for stability?"
+      ],
+      "note": "Next: sampling and discrete-time systems.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Oppenheim, A.V., Willsky, A.S., Nawab, S.H. Signals and Systems, 2nd Ed. Prentice Hall, 1997.",
+    "Lathi, B.P., Green, R.A. Linear Systems and Signals, 3rd Ed. Oxford University Press, 2018.",
+    "Haykin, S., Van Veen, B. Signals and Systems, 2nd Ed. Wiley, 2003.",
+    "Oppenheim, A.V., Schafer, R.W. Discrete-Time Signal Processing, 3rd Ed. Pearson, 2010."
+  ]
+}

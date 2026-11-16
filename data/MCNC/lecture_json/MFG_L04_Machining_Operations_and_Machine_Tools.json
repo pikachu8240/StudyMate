@@ -1,0 +1,221 @@
+{
+  "subject": "Manufacturing Processes and CNC",
+  "lecture_number": 4,
+  "lecture_title": "Machining Operations and Machine Tools",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Describe turning, milling, drilling and grinding",
+        "Compute machining times",
+        "Identify machine tool structures and components",
+        "Discuss workholding and accuracy"
+      ],
+      "note": "Machine tools are precision mechatronic systems.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Turning and Lathes",
+      "bullets": [
+        "Rotating workpiece, translating tool",
+        "Operations: facing, turning, boring, threading, parting",
+        "Lathe components: headstock, carriage, tailstock, turret",
+        "Turning time t = L / (f N)"
+      ],
+      "note": "CNC lathes perform complex profiles automatically.",
+      "equations": [
+        "t_m=\\frac{L}{f\\,N}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Milling",
+      "bullets": [
+        "Rotating multi-tooth cutter, moving workpiece",
+        "Face milling and end (peripheral) milling",
+        "Feed rate v_f = f_z z N",
+        "Up milling vs down (climb) milling"
+      ],
+      "note": "Climb milling gives better finish on rigid CNC machines.",
+      "equations": [
+        "v_f=f_z\\,z\\,N"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Milling Cutters",
+      "bullets": [
+        "End mills: flat, ball-nose, bull-nose",
+        "Face mills with indexable inserts",
+        "Number of flutes affects chip evacuation",
+        "Ball-nose cutters for 3D surfaces (dies, dental)"
+      ],
+      "note": "Ball-nose tools leave scallops between passes.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Scallop Height in 3D Milling",
+      "bullets": [
+        "Stepover between parallel passes leaves cusps",
+        "h ≈ s^2 / (8 R) for ball-nose cutter",
+        "Smaller stepover: better finish, longer time",
+        "Trade-off between quality and machining time"
+      ],
+      "note": "Dental milling uses tiny ball-nose tools and small stepovers.",
+      "equations": [
+        "h\\approx\\frac{s^2}{8R}"
+      ],
+      "figure": "plot | Scallop height vs stepover (ball-nose cutters) | stepover s (mm) | scallop height (µm) | 0.05,1 | 1000*x**2/(8*0.5) ; R = 0.5 mm (Ø1 mm) | 1000*x**2/(8*1.5) ; R = 1.5 mm (Ø3 mm)"
+    },
+    {
+      "slide_number": 6,
+      "title": "Drilling and Hole Making",
+      "bullets": [
+        "Twist drills, center drills, reamers",
+        "Thrust force and torque increase with diameter",
+        "Reaming improves size and finish",
+        "Tapping and thread milling for threads"
+      ],
+      "note": "Drill peck cycles break chips in deep holes.",
+      "equations": [
+        "t_m=\\frac{t+A}{f\\,N}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Grinding and Finishing",
+      "bullets": [
+        "Abrasive grains remove small chips",
+        "High specific energy, excellent finish and accuracy",
+        "Surface, cylindrical and centerless grinding",
+        "Lapping, honing and polishing"
+      ],
+      "note": "Grinding achieves micrometer tolerances.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Nontraditional Machining",
+      "bullets": [
+        "EDM: electrical discharges erode conductive material",
+        "Laser and waterjet cutting",
+        "Electrochemical machining (ECM)",
+        "Ultrasonic machining for brittle materials"
+      ],
+      "note": "Wire EDM cuts hardened steel dies precisely.",
+      "equations": [],
+      "figure": "chain | EDM (spark erosion) > Laser cutting > Waterjet > ECM > Ultrasonic"
+    },
+    {
+      "slide_number": 9,
+      "title": "Machine Tool Structure",
+      "bullets": [
+        "Frame (cast iron, mineral casting) for stiffness and damping",
+        "Spindle with precision bearings",
+        "Linear guides and ball screws for axes",
+        "Drives, encoders and controller"
+      ],
+      "note": "Structural stiffness determines achievable accuracy.",
+      "equations": [],
+      "figure": "chain | Frame + base > Linear guides > Ball screws + servo motors > Spindle > CNC controller"
+    },
+    {
+      "slide_number": 10,
+      "title": "Machine Tool Accuracy",
+      "bullets": [
+        "Geometric errors: straightness, squareness",
+        "Thermal errors from spindle and motors",
+        "Dynamic errors: vibration, servo lag",
+        "Calibration with laser interferometers and ballbars"
+      ],
+      "note": "Thermal errors often dominate in precision machining.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Chatter and Stability",
+      "bullets": [
+        "Self-excited vibration between tool and workpiece",
+        "Stability lobe diagrams relate speed and depth of cut",
+        "Choose spindle speeds in stable lobes",
+        "Increase stiffness and damping"
+      ],
+      "note": "Stable pockets allow deeper cuts at certain speeds.",
+      "equations": [],
+      "figure": "plot | Stability lobe diagram (schematic) | spindle speed (rpm) | limiting depth of cut (mm) | 4000,20000 | 1+1.5/(abs(sin(pi*x/4000))+0.25) ; stability limit (stable below)"
+    },
+    {
+      "slide_number": 12,
+      "title": "Workholding and Fixtures",
+      "bullets": [
+        "Vises, chucks, collets, clamps",
+        "3-2-1 locating principle",
+        "Vacuum and magnetic chucks",
+        "Fixture stiffness affects accuracy"
+      ],
+      "note": "Good fixtures make repeatable parts.",
+      "equations": [
+        "\\mathrm{DOF\\ constrained}=3+2+1=6"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Coolants and Lubrication",
+      "bullets": [
+        "Reduce temperature and friction",
+        "Flush chips",
+        "Flood, mist and minimum quantity lubrication (MQL)",
+        "Dry machining for some materials"
+      ],
+      "note": "Coolant choice affects tool life and environment.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Worked Example: Milling Time",
+      "bullets": [
+        "End mill Ø10 mm, 3 flutes, v = 120 m/min, f_z = 0.05 mm",
+        "N = 1000 × 120 / (pi × 10) ≈ 3820 rpm",
+        "v_f = 0.05 × 3 × 3820 ≈ 573 mm/min",
+        "200 mm slot takes about 0.35 min (21 s) per pass"
+      ],
+      "note": "Add approach and retract distances to the length.",
+      "equations": [
+        "N\\approx3820\\ \\mathrm{rpm},\\qquad v_f\\approx573\\ \\mathrm{mm/min},\\qquad t\\approx21\\ \\mathrm{s}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Turning time L/(f N); milling feed v_f = f_z z N",
+        "Scallop height h ≈ s^2/(8R)",
+        "Machine accuracy: geometry, thermal, dynamic errors",
+        "Q: How does chatter limit material removal rate?"
+      ],
+      "note": "Next: CNC fundamentals.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Kalpakjian, S., Schmid, S.R. Manufacturing Engineering and Technology, 8th Ed. Pearson, 2020.",
+    "Groover, M.P. Fundamentals of Modern Manufacturing, 7th Ed. Wiley, 2019.",
+    "Smid, P. CNC Programming Handbook, 3rd Ed. Industrial Press, 2008.",
+    "ISO 6983-1:2009 Numerical control of machines — Program format and definitions of address words."
+  ]
+}

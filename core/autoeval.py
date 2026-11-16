@@ -26,10 +26,32 @@ def _sentences(text):
     return [s.strip() for s in _SENT.split(str(text).replace("\n", " ")) if s.strip()]
 
 
-def _holdout(passages, n_queries, seed):
+def _bullets(code):
+    """{(lecture, slide): [bullet texts]} from the structured slide files, when the course has them."""
+    out = {}
+    if not code:
+        return out
+    for f in sorted((config.course_paths(code).data / "lecture_json").glob("*.json")):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+            for sl in d.get("slides", []):
+                out[(int(d["lecture_number"]), int(sl["slide_number"]))] = [b for b in sl.get("bullets", []) if len(b.split()) >= 4]
+        except (ValueError, KeyError, OSError):
+            continue
+    return out
+
+
+def _holdout(passages, n_queries, seed, code=None):
     rng = random.Random(seed)
     rows, queries = [], []
+    bul = _bullets(code)
     for _, r in passages.iterrows():
+        bb = [b for b in bul.get((int(r.get("lecture", 0) or 0), int(r.get("slide", 0) or 0)), []) if b in str(r["text"])]
+        if len(bb) >= 2:                       # slides without sentence marks: one bullet becomes the question
+            q = rng.choice(bb)
+            queries.append((q, r["passage_id"]))
+            rows.append({**r.to_dict(), "text": str(r["text"]).replace(q, " ")})
+            continue
         sents = _sentences(r["text"])
         good = [s for s in sents if 7 <= len(s.split()) <= 30]
         if len(sents) >= 3 and good:
@@ -92,7 +114,7 @@ def run(code, n_queries=150, seed=0):
     passages = pd.read_csv(P.passages).fillna("")
     if "topic_name" not in passages:
         passages["topic_name"] = ""
-    train, queries = _holdout(passages, n_queries, seed)
+    train, queries = _holdout(passages, n_queries, seed, code)
     if len(queries) < 5:
         return None
     eng = SearchEngine(train)

@@ -1,0 +1,8 @@
+topic,name,name_ar,prerequisites,why
+lec1,L1: Circuit Variables and Basic Laws,م1: متغيرات الدائرة والقوانين الأساسية,,the introduction of the course
+lec2,L2: Circuit Analysis Techniques and Theorems,م2: طرق تحليل الدوائر والنظريات,lec1,lecture 2 builds on lecture 1
+lec3,L3: Operational Amplifiers,م3: مكبرات العمليات,lec2,lecture 3 builds on lecture 2
+lec4,"L4: Capacitors, Inductors and First-Order Circuits",م4: المكثفات والملفات ودوائر الرتبة الأولى,lec3,lecture 4 builds on lecture 3
+lec5,L5: Second-Order Circuits,م5: دوائر الرتبة الثانية,lec4,lecture 5 builds on lecture 4
+lec6,L6: Sinusoidal Steady-State Analysis,م6: تحليل الحالة المستقرة الجيبية,lec5,lecture 6 builds on lecture 5
+lec7,L7: AC Power and Three-Phase Circuits,م7: القدرة المترددة والدوائر ثلاثية الأوجه,lec6,lecture 7 builds on lecture 6

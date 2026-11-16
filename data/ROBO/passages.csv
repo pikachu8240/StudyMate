@@ -2,675 +2,788 @@
 L01S01,ROBO,1,Introduction To Robotics And Robot Anatomy,1,"ROBOTICS ENGINEERING | OF 7 Introduction to Robotics and Robot Anatomy Lecture Overview and Objectives Define robots and survey their history Describe manipulator anatomy: links, joints, end-effect or s Classify robots by kinematic structure and application Introduce key performance specifications Note: Robotics integrates mechanics, electronics, control and computing.","ROBOTICS ENGINEERING | LECTURE 1 OF 7
 Introduction to Robotics and Robot Anatomy
 Lecture Overview and Objectives
-• Define robots and survey their history
-• Describe manipulator anatomy: links, joints, end-effect or s
-• Classify robots by kinematic structure and application
-• Introduce key performance specifications
-Note: Robotics integrates mechanics, electronics, control and computing.",lec1,topic_map
+Define robots and survey their history
+Describe manipulator anatomy: links, joints, end-effect or s
+Classify robots by kinematic structure and application
+Introduce key performance specifications
+Note:
+Robotics integrates mechanics, electronics, control and computing.",lec1,topic_map
 L01S02,ROBO,1,Introduction To Robotics And Robot Anatomy,2,"What Is a Robot? ISO 8373 describes an industrial robot as an automatically controlled, re programmable, multipurpose manipulator programmable in three or more axes Key features: sensing, programm ability, physical action Ranges from fixed industrial arms to mobile and humanoid robots The word ""robot"" comes from Karel Capek's 1920 play R.U.R. Note: Definitions vary, but programm ability and physical interaction are common elements.","What Is a Robot?
-• ISO 8373 describes an industrial robot as an automatically controlled, re programmable,
+ISO 8373 describes an industrial robot as an automatically controlled, re programmable,
 multipurpose manipulator programmable in three or more axes
-• Key features: sensing, programm ability, physical action
-• Ranges from fixed industrial arms to mobile and humanoid robots
-• The word ""robot"" comes from Karel Capek's 1920 play R.U.R.
-Note: Definitions vary, but programm ability and physical interaction are common elements.",lec1,topic_map
+Key features: sensing, programm ability, physical action
+Ranges from fixed industrial arms to mobile and humanoid robots
+The word ""robot"" comes from Karel Capek's 1920 play R.U.R.
+Note:
+Definitions vary, but programm ability and physical interaction are common elements.",lec1,topic_map
 L01S03,ROBO,1,Introduction To Robotics And Robot Anatomy,3,"Historical Milestones 1961: Uni mate, the first industrial robot, installed at General Motors 1970s: Stanford Arm and PUMA established electrically driven arms 1990s-2000s: mobile robots, surgical robots (da Vinci system) 2010s onward: collaborative robots, legged robots, AI-enabled manipulation Note: Uni mate was developed by George Devol and Joseph Engel berger.","Historical Milestones
-• 1961: Uni mate, the first industrial robot, installed at General Motors
-• 1970s: Stanford Arm and PUMA established electrically driven arms
-• 1990s-2000s: mobile robots, surgical robots (da Vinci system)
-• 2010s onward: collaborative robots, legged robots, AI-enabled manipulation
-Note: Uni mate was developed by George Devol and Joseph Engel berger.",lec1,topic_map
+1961: Uni mate, the first industrial robot, installed at General Motors
+1970s: Stanford Arm and PUMA established electrically driven arms
+1990s-2000s: mobile robots, surgical robots (da Vinci system)
+2010s onward: collaborative robots, legged robots, AI-enabled manipulation
+Note:
+Uni mate was developed by George Devol and Joseph Engel berger.",lec1,topic_map
 L01S04,ROBO,1,Introduction To Robotics And Robot Anatomy,4,"Robot Anatomy Links: rigid bodies forming the arm Joints: rev o lute (R) or prismatic (P) connect links Base, wrist and end-effect or (gripper or tool) Actuators, transmissions, sensors and controller Note: The end-effect or is the part of the robot that interacts with the task.","Robot Anatomy
-• Links: rigid bodies forming the arm
-• Joints: rev o lute (R) or prismatic (P) connect links
-• Base, wrist and end-effect or (gripper or tool)
-• Actuators, transmissions, sensors and controller
-Note: The end-effect or is the part of the robot that interacts with the task.",lec1,topic_map
+Links: rigid bodies forming the arm
+Joints: rev o lute (R) or prismatic (P) connect links
+Base, wrist and end-effect or (gripper or tool)
+Actuators, transmissions, sensors and controller
+Note:
+The end-effect or is the part of the robot that interacts with the task.",lec1,topic_map
 L01S05,ROBO,1,Introduction To Robotics And Robot Anatomy,5,"Degrees of Freedom (DOF) Number of independent parameters to specify configuration Six DOF needed to position and orient a rigid body arbitrarily in 3D Redundant robots have more DOF than the task requires (e.g., 7-DOF arms) Grub ler's formula computes mobility of mechanisms Note: Redundancy allows avoiding obstacles and singularities while performing the task.","Degrees of Freedom (DOF)
-• Number of independent parameters to specify configuration
-• Six DOF needed to position and orient a rigid body arbitrarily in 3D
-• Redundant robots have more DOF than the task requires (e.g., 7-DOF arms)
-• Grub ler's formula computes mobility of mechanisms
-Note: Redundancy allows avoiding obstacles and singularities while performing the task.",lec1,topic_map
+Number of independent parameters to specify configuration
+Six DOF needed to position and orient a rigid body arbitrarily in 3D
+Redundant robots have more DOF than the task requires (e.g., 7-DOF arms)
+Grub ler's formula computes mobility of mechanisms
+Note:
+Redundancy allows avoiding obstacles and singularities while performing the task.",lec1,topic_map
 L01S06,ROBO,1,Introduction To Robotics And Robot Anatomy,6,"Common Manipulator Configurations Cartesian (PPP): gantry robots with linear axes Cylindrical (RPP) and spherical (RRP) SCARA (RRP with parallel vertical axes): fast planar assembly Articulated (RRR): anthropomorphic arm, most common industrial type Note: Each configuration produces a different work space shape.","Common Manipulator Configurations
-• Cartesian (PPP): gantry robots with linear axes
-• Cylindrical (RPP) and spherical (RRP)
-• SCARA (RRP with parallel vertical axes): fast planar assembly
-• Articulated (RRR): anthropomorphic arm, most common industrial type
-Note: Each configuration produces a different work space shape.",lec1,topic_map
+Cartesian (PPP): gantry robots with linear axes
+Cylindrical (RPP) and spherical (RRP)
+SCARA (RRP with parallel vertical axes): fast planar assembly
+Articulated (RRR): anthropomorphic arm, most common industrial type
+Note:
+Each configuration produces a different work space shape.",lec1,topic_map
 L01S07,ROBO,1,Introduction To Robotics And Robot Anatomy,7,"Parallel Robots Multiple kinematic chains connect base to end-effect or Examples: Delta robot, Stewart-Gough platform High stiffness, speed and accuracy; smaller work space Inverse kinematics usually easier than forward kinematics Note: Delta robots are widely used for high-speed pick-and-place in packaging.","Parallel Robots
-• Multiple kinematic chains connect base to end-effect or
-• Examples: Delta robot, Stewart-Gough platform
-• High stiffness, speed and accuracy; smaller work space
-• Inverse kinematics usually easier than forward kinematics
-Note: Delta robots are widely used for high-speed pick-and-place in packaging.",lec1,topic_map
+Multiple kinematic chains connect base to end-effect or
+Examples: Delta robot, Stewart-Gough platform
+High stiffness, speed and accuracy; smaller work space
+Inverse kinematics usually easier than forward kinematics
+Note:
+Delta robots are widely used for high-speed pick-and-place in packaging.",lec1,topic_map
 L01S08,ROBO,1,Introduction To Robotics And Robot Anatomy,8,Work space Reachable work space: points the end-effect or can reach Dexterous work space: points reachable with any orientation Determined by link lengths and joint limits Work space analysis guides robot selection and cell layout Note: The dexterous work space is always a subset of the reachable work space.,"Work space
-• Reachable work space: points the end-effect or can reach
-• Dexterous work space: points reachable with any orientation
-• Determined by link lengths and joint limits
-• Work space analysis guides robot selection and cell layout
-Note: The dexterous work space is always a subset of the reachable work space.",lec1,topic_map
+Reachable work space: points the end-effect or can
+reach
+Dexterous work space: points reachable with any
+orientation
+Determined by link lengths and joint limits
+Work space analysis guides robot selection and cell
+layout
+Note:
+The dexterous work space is always a subset of the reachable work space.",lec1,topic_map
 L01S09,ROBO,1,Introduction To Robotics And Robot Anatomy,9,"Performance Specifications Payload capacity and reach Repeatability: ability to return to the same point (often +/- 0.02 to 0.1 mm for industrial arms) Accuracy: ability to reach a commanded point in space Speed, cycle time and stiffness Note: Repeatability is usually much better than absolute accuracy unless the robot is calibrated.","Performance Specifications
-• Payload capacity and reach
-• Repeatability: ability to return to the same point (often +/- 0.02 to 0.1 mm for industrial
-arms)
-• Accuracy: ability to reach a commanded point in space
-• Speed, cycle time and stiffness
-Note: Repeatability is usually much better than absolute accuracy unless the robot is calibrated.",lec1,topic_map
+Payload capacity and reach
+Repeatability: ability to return to the same point (often +/- 0.02 to 0.1 mm for industrial arms)
+Accuracy: ability to reach a commanded point in space
+Speed, cycle time and stiffness
+Note:
+Repeatability is usually much better than absolute accuracy unless the robot is calibrated.",lec1,topic_map
 L01S10,ROBO,1,Introduction To Robotics And Robot Anatomy,10,"Robot Actuators and Drives Electric servo motors (brush less) with encoders dominate Gear reduce rs: harmonic drives, cy clo i dal (RV) reduce rs, planetary gears Hydraulic actuators for very high force applications Pneumatic actuators for simple gripper s Note: Harmonic drives provide high reduction ratios with near-zero backlash.","Robot Actuators and Drives
-• Electric servo motors (brush less) with encoders dominate
-• Gear reduce rs: harmonic drives, cy clo i dal (RV) reduce rs, planetary gears
-• Hydraulic actuators for very high force applications
-• Pneumatic actuators for simple gripper s
-Note: Harmonic drives provide high reduction ratios with near-zero backlash.",lec1,topic_map
+Electric servo motors (brush less) with encoders dominate
+Gear reduce rs: harmonic drives, cy clo i dal (RV) reduce rs, planetary gears
+Hydraulic actuators for very high force applications
+Pneumatic actuators for simple gripper s
+Note:
+Harmonic drives provide high reduction ratios with near-zero backlash.",lec1,topic_map
 L01S11,ROBO,1,Introduction To Robotics And Robot Anatomy,11,"End-Effect or s Mechanical gripper s: parallel-jaw, angular, multi-finger Vacuum gripper s for flat surfaces Magnetic gripper s for ferrous parts Tools: welding torches, spray guns, screwdrivers, tool changers Note: End-effect or design is often the most application-specific part of a robot cell.","End-Effect or s
-• Mechanical gripper s: parallel-jaw, angular, multi-finger
-• Vacuum gripper s for flat surfaces
-• Magnetic gripper s for ferrous parts
-• Tools: welding torches, spray guns, screwdrivers, tool changers
-Note: End-effect or design is often the most application-specific part of a robot cell.",lec1,topic_map
+Mechanical gripper s: parallel-jaw, angular, multi-finger
+Vacuum gripper s for flat surfaces
+Magnetic gripper s for ferrous parts
+Tools: welding torches, spray guns, screwdrivers, tool changers
+Note:
+End-effect or design is often the most application-specific part of a robot cell.",lec1,topic_map
 L01S12,ROBO,1,Introduction To Robotics And Robot Anatomy,12,"Robot Sensors Internal: joint encoders, motor current, temperature External: force/torque sensors, vision cameras, proximity sensors Tactile sensors for grasping Safety sensors: light curtains, laser scanners Note: Vision-guided robotics enables picking parts that are not precisely positioned.","Robot Sensors
-• Internal: joint encoders, motor current, temperature
-• External: force/torque sensors, vision cameras, proximity sensors
-• Tactile sensors for grasping
-• Safety sensors: light curtains, laser scanners
-Note: Vision-guided robotics enables picking parts that are not precisely positioned.",lec1,topic_map
+Internal: joint encoders, motor current, temperature
+External: force/torque sensors, vision cameras, proximity sensors
+Tactile sensors for grasping
+Safety sensors: light curtains, laser scanners
+Note:
+Vision-guided robotics enables picking parts that are not precisely positioned.",lec1,topic_map
 L01S13,ROBO,1,Introduction To Robotics And Robot Anatomy,13,"Applications Manufacturing: welding, painting, assembly, material handling Logistics: pallet i zing, picking, autonomous mobile robots Medicine: surgery, rehabilitation, pharmacy automation Field robotics: agriculture, inspection, space and underwater Note: Automotive manufacturing historically has been the largest user of industrial robots.","Applications
-• Manufacturing: welding, painting, assembly, material handling
-• Logistics: pallet i zing, picking, autonomous mobile robots
-• Medicine: surgery, rehabilitation, pharmacy automation
-• Field robotics: agriculture, inspection, space and underwater
-Note: Automotive manufacturing historically has been the largest user of industrial robots.",lec1,topic_map
+Manufacturing: welding, painting, assembly, material handling
+Logistics: pallet i zing, picking, autonomous mobile robots
+Medicine: surgery, rehabilitation, pharmacy automation
+Field robotics: agriculture, inspection, space and underwater
+Note:
+Automotive manufacturing historically has been the largest user of industrial robots.",lec1,topic_map
 L01S14,ROBO,1,Introduction To Robotics And Robot Anatomy,14,"Course Road map Spatial descriptions and transformations Forward and inverse kinematics Velocity kinematics, Jacobi an and statics Dynamics, control, trajectory planning and safety Note: The mathematical tools build on each other throughout the course.","Course Road map
-• Spatial descriptions and transformations
-• Forward and inverse kinematics
-• Velocity kinematics, Jacobi an and statics
-• Dynamics, control, trajectory planning and safety
-Note: The mathematical tools build on each other throughout the course.",lec1,topic_map
-L01S15,ROBO,1,Introduction To Robotics And Robot Anatomy,15,"Summary and Review Questions Robots consist of links, joints, actuators, sensors and controllers Configuration determines work space and suitable applications Q1: Classify SCARA and articulated robots by joint types Q2: Distinguish repeatability from accuracy Note: Next lecture introduces spatial descriptions and transformations. References: [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017. [5] MIT Open Course Ware 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/","Summary and Review Questions
-• Robots consist of links, joints, actuators, sensors and controllers
-• Configuration determines work space and suitable applications
-• Q1: Classify SCARA and articulated robots by joint types
-• Q2: Distinguish repeatability from accuracy
-Note: Next lecture introduces spatial descriptions and transformations.
+Spatial descriptions and transformations
+Forward and inverse kinematics
+Velocity kinematics, Jacobi an and statics
+Dynamics, control, trajectory planning and safety
+Note:
+The mathematical tools build on each other throughout the course.",lec1,topic_map
+L01S15,ROBO,1,Introduction To Robotics And Robot Anatomy,15,"Summary and Review Questions Robots consist of links, joints, actuators, sensors and controllers Configuration determines work space and suitable applications Q1: Classify SCARA and articulated robots by joint types Q2: Distinguish repeatability from accuracy References: [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017. [2] MIT Open Course Ware 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/ Note: Next lecture introduces spatial descriptions and transformations.","Summary and Review Questions
+Robots consist of links, joints, actuators, sensors and controllers
+Configuration determines work space and suitable applications
+Q1: Classify SCARA and articulated robots by joint types
+Q2: Distinguish repeatability from accuracy
 References:
 [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017.
-[5] MIT Open Course Ware 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/",lec1,topic_map
+[2] MIT Open Course Ware 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/
+Note:
+Next lecture introduces spatial descriptions and transformations.",lec1,topic_map
 L02S01,ROBO,2,Spatial Descriptions And Transformations,1,"ROBOTICS ENGINEERING | OF 7 Spatial Descriptions and Transformations Lecture Overview and Objectives Represent position and orientation of rigid bodies Use rotation matrices and their properties Apply homogeneous transformations Compare Euler angles, axis-angle and qua tern ions Note: These tools describe where every link and object is in space.","ROBOTICS ENGINEERING | LECTURE 2 OF 7
 Spatial Descriptions and Transformations
 Lecture Overview and Objectives
-• Represent position and orientation of rigid bodies
-• Use rotation matrices and their properties
-• Apply homogeneous transformations
-• Compare Euler angles, axis-angle and qua tern ions
-Note: These tools describe where every link and object is in space.",lec2,topic_map
+Represent position and orientation of rigid bodies
+Use rotation matrices and their properties
+Apply homogeneous transformations
+Compare Euler angles, axis-angle and qua tern ions
+Note:
+These tools describe where every link and object is in space.",lec2,topic_map
 L02S02,ROBO,2,Spatial Descriptions And Transformations,2,"Frames and Position Vectors A coordinate frame has an origin and three ortho normal axes Position vector A_P describes point P in frame {A} World/base, link, tool and object frames are used Notation specifies the reference frame explicitly Note: Craig's leading-superscript notation makes the frame of each vector explicit.","Frames and Position Vectors
-• A coordinate frame has an origin and three ortho normal axes
-• Position vector A_P describes point P in frame {A}
-• World/base, link, tool and object frames are used
-• Notation specifies the reference frame explicitly
-Note: Craig's leading-superscript notation makes the frame of each vector explicit.",lec2,topic_map
+A coordinate frame has an origin and three ortho normal axes
+Position vector A_P describes point P in frame {A}
+World/base, link, tool and object frames are used
+Notation specifies the reference frame explicitly
+Note:
+Craig's leading-superscript notation makes the frame of each vector explicit.",lec2,topic_map
 L02S03,ROBO,2,Spatial Descriptions And Transformations,3,"Rotation Matrices Columns are unit vectors of frame {B} expressed in {A} R is orthogonal: R^T R = I, so R^-1 = R^T det(R) = +1 for proper rotations Set of all rotation matrices forms SO(3) Note: Orthogonality means inverting a rotation costs only a transpose.","Rotation Matrices
-• Columns are unit vectors of frame {B} expressed in {A}
-• R is orthogonal: R^T R = I, so R^-1 = R^T
-• det(R) = +1 for proper rotations
-• Set of all rotation matrices forms SO(3)
-Note: Orthogonality means inverting a rotation costs only a transpose.",lec2,topic_map
+Columns are unit vectors of frame {B} expressed in {A}
+R is orthogonal: R^T R = I, so R^-1 = R^T
+det(R) = +1 for proper rotations
+Set of all rotation matrices forms SO(3)
+Note:
+Orthogonality means inverting a rotation costs only a transpose.",lec2,topic_map
 L02S04,ROBO,2,Spatial Descriptions And Transformations,4,"Elementary Rotations Rotation about x by theta: Rx = [1 0 0; 0 c -s; 0 s c] Rotation about y: Ry = [c 0 s; 0 1 0; -s 0 c] Rotation about z: Rz = [c -s 0; s c 0; 0 0 1] c = cos(theta), s = sin(theta) Note: Any rotation can be composed from elementary rotations.","Elementary Rotations
-• Rotation about x by theta: Rx = [1 0 0; 0 c -s; 0 s c]
-• Rotation about y: Ry = [c 0 s; 0 1 0; -s 0 c]
-• Rotation about z: Rz = [c -s 0; s c 0; 0 0 1]
-• c = cos(theta), s = sin(theta)
-Note: Any rotation can be composed from elementary rotations.",lec2,topic_map
+Rotation about x by theta: Rx = [1 0 0; 0 c -s; 0 s c]
+Rotation about y: Ry = [c 0 s; 0 1 0; -s 0 c]
+Rotation about z: Rz = [c -s 0; s c 0; 0 0 1]
+c = cos(theta), s = sin(theta)
+Note:
+Any rotation can be composed from elementary rotations.",lec2,topic_map
 L02S05,ROBO,2,Spatial Descriptions And Transformations,5,Composition of Rotations A_R_C = A_R_B * B_R_C Rotations about current (moving) axes: post-multiply Rotations about fixed axes: pre-multiply Matrix multiplication is not commutative Note: Order of rotations matters: rotating about x then z differs from z then x.,"Composition of Rotations
-• A_R_C = A_R_B * B_R_C
-• Rotations about current (moving) axes: post-multiply
-• Rotations about fixed axes: pre-multiply
-• Matrix multiplication is not commutative
-Note: Order of rotations matters: rotating about x then z differs from z then x.",lec2,topic_map
+A_R_C = A_R_B * B_R_C
+Rotations about current (moving) axes: post-multiply
+Rotations about fixed axes: pre-multiply
+Matrix multiplication is not commutative
+Note:
+Order of rotations matters: rotating about x then z differs from z then x.",lec2,topic_map
 L02S06,ROBO,2,Spatial Descriptions And Transformations,6,"Euler Angles and Roll-Pitch-Yaw Three sequential rotations describe orientation Z-Y-X (yaw-pitch-roll) common in vehicles and aircraft Z-Y-Z Euler angles common in robot wrists Suffer from singularities (gimbal lock) Note: Gimbal lock occurs when two rotation axes align, losing one degree of freedom.","Euler Angles and Roll-Pitch-Yaw
-• Three sequential rotations describe orientation
-• Z-Y-X (yaw-pitch-roll) common in vehicles and aircraft
-• Z-Y-Z Euler angles common in robot wrists
-• Suffer from singularities (gimbal lock)
-Note: Gimbal lock occurs when two rotation axes align, losing one degree of freedom.",lec2,topic_map
+Three sequential rotations describe orientation
+Z-Y-X (yaw-pitch-roll) common in vehicles and aircraft
+Z-Y-Z Euler angles common in robot wrists
+Suffer from singularities (gimbal lock)
+Note:
+Gimbal lock occurs when two rotation axes align, losing one degree of freedom.",lec2,topic_map
 L02S07,ROBO,2,Spatial Descriptions And Transformations,7,Axis-Angle Representation Rotation by angle theta about unit axis k Rodrigues' formula: R = I + sin(theta) K + (1 - cos(theta)) K^2 K is the skew-symmetric matrix of k Exponential coordinates: R = exp([omega] theta) Note: Lynch and Park build their whole treatment on exponential coordinates.,"Axis-Angle Representation
-• Rotation by angle theta about unit axis k
-• Rodrigues' formula: R = I + sin(theta) K + (1 - cos(theta)) K^2
-• K is the skew-symmetric matrix of k
-• Exponential coordinates: R = exp([omega] theta)
-Note: Lynch and Park build their whole treatment on exponential coordinates.",lec2,topic_map
+Rotation by angle theta about unit axis k
+Rodrigues' formula: R = I + sin(theta) K + (1 - cos(theta)) K^2
+K is the skew-symmetric matrix of k
+Exponential coordinates: R = exp([omega] theta)
+Note:
+Lynch and Park build their whole treatment on exponential coordinates.",lec2,topic_map
 L02S08,ROBO,2,Spatial Descriptions And Transformations,8,"Qua tern ions q = (w, x, y, z) with unit norm for rotations q = (cos(theta/2), k sin(theta/2)) No singularities, compact (4 numbers), efficient composition Used widely in IMUs, graphics and robotics software Note: q and -q represent the same rotation, a double-cover property.","Qua tern ions
-• q = (w, x, y, z) with unit norm for rotations
-• q = (cos(theta/2), k sin(theta/2))
-• No singularities, compact (4 numbers), efficient composition
-• Used widely in IMUs, graphics and robotics software
-Note: q and -q represent the same rotation, a double-cover property.",lec2,topic_map
+q = (w, x, y, z) with unit norm for rotations
+q = (cos(theta/2), k sin(theta/2))
+No singularities, compact (4 numbers), efficient composition
+Used widely in IMUs, graphics and robotics software
+Note:
+q and -q represent the same rotation, a double-cover property.",lec2,topic_map
 L02S09,ROBO,2,Spatial Descriptions And Transformations,9,Homogeneous Transformations T = [R p; 0 0 0 1] (4 x 4 matrix) Transforms points: [A_P; 1] = A_T_B [B_P; 1] Combines rotation and translation in one matrix Set of all such transforms forms SE(3) Note: Homogeneous coordinates let rigid motions be chained by matrix multiplication.,"Homogeneous Transformations
-• T = [R p; 0 0 0 1] (4 x 4 matrix)
-• Transforms points: [A_P; 1] = A_T_B [B_P; 1]
-• Combines rotation and translation in one matrix
-• Set of all such transforms forms SE(3)
-Note: Homogeneous coordinates let rigid motions be chained by matrix multiplication.",lec2,topic_map
+T = [R p; 0 0 0 1] (4 x 4 matrix)
+Transforms points: [A_P; 1] = A_T_B [B_P; 1]
+Combines rotation and translation in one matrix
+Set of all such transforms forms SE(3)
+Note:
+Homogeneous coordinates let rigid motions be chained by matrix multiplication.",lec2,topic_map
 L02S10,ROBO,2,Spatial Descriptions And Transformations,10,"Composition and Inversion of Transforms Chaining: A_T_C = A_T_B * B_T_C Inverse: T^-1 = [R^T, -R^T p; 0 1] Transform equations solve for unknown frames in a robot cell Example: locating an object seen by a camera in the robot base frame Note: Transform graphs help visualize chains of frames in a work cell.","Composition and Inversion of Transforms
-• Chaining: A_T_C = A_T_B * B_T_C
-• Inverse: T^-1 = [R^T, -R^T p; 0 1]
-• Transform equations solve for unknown frames in a robot cell
-• Example: locating an object seen by a camera in the robot base frame
-Note: Transform graphs help visualize chains of frames in a work cell.",lec2,topic_map
+Chaining: A_T_C = A_T_B * B_T_C
+Inverse: T^-1 = [R^T, -R^T p; 0 1]
+Transform equations solve for unknown frames in a robot cell
+Example: locating an object seen by a camera in the robot base frame
+Note:
+Transform graphs help visualize chains of frames in a work cell.",lec2,topic_map
 L02S11,ROBO,2,Spatial Descriptions And Transformations,11,Example: Camera to Robot Base Camera sees object: C_T_O Camera mounted on base: B_T_C (from calibration) Object in base frame: B_T_O = B_T_C * C_T_O Robot plans grasp using B_T_O Note: Hand-eye calibration estimates the camera-to-robot transform.,"Example: Camera to Robot Base
-• Camera sees object: C_T_O
-• Camera mounted on base: B_T_C (from calibration)
-• Object in base frame: B_T_O = B_T_C * C_T_O
-• Robot plans grasp using B_T_O
-Note: Hand-eye calibration estimates the camera-to-robot transform.",lec2,topic_map
+Camera sees object: C_T_O
+Camera mounted on base: B_T_C (from calibration)
+Object in base frame: B_T_O = B_T_C * C_T_O
+Robot plans grasp using B_T_O
+Note:
+Hand-eye calibration estimates the camera-to-robot transform.",lec2,topic_map
 L02S12,ROBO,2,Spatial Descriptions And Transformations,12,"Free Vectors vs Points Points are affected by translation Free vectors (velocities, forces, directions) are affected only by rotation Homogeneous coordinate 1 for points, 0 for vectors Mixing them is a common source of errors Note: Using w = 0 automatically ignores the translation part for directions.","Free Vectors vs Points
-• Points are affected by translation
-• Free vectors (velocities, forces, directions) are affected only by rotation
-• Homogeneous coordinate 1 for points, 0 for vectors
-• Mixing them is a common source of errors
-Note: Using w = 0 automatically ignores the translation part for directions.",lec2,topic_map
+Points are affected by translation
+Free vectors (velocities, forces, directions) are affected only by rotation
+Homogeneous coordinate 1 for points, 0 for vectors
+Mixing them is a common source of errors
+Note:
+Using w = 0 automatically ignores the translation part for directions.",lec2,topic_map
 L02S13,ROBO,2,Spatial Descriptions And Transformations,13,Twists and Screws (Preview) Any rigid motion can be described as rotation about and translation along a screw axis (Chas les' theorem) Twist combines angular and linear velocity Basis for product of exponentials kinematics Compact and coordinate-free Note: The product of exponentials formula is an alternative to De nav it-Harte nberg parameters.,"Twists and Screws (Preview)
-• Any rigid motion can be described as rotation about and translation along a screw axis
+Any rigid motion can be described as rotation about and translation along a screw axis
 (Chas les' theorem)
-• Twist combines angular and linear velocity
-• Basis for product of exponentials kinematics
-• Compact and coordinate-free
-Note: The product of exponentials formula is an alternative to De nav it-Harte nberg parameters.",lec2,topic_map
+Twist combines angular and linear velocity
+Basis for product of exponentials kinematics
+Compact and coordinate-free
+Note:
+The product of exponentials formula is an alternative to De nav it-Harte nberg parameters.",lec2,topic_map
 L02S14,ROBO,2,Spatial Descriptions And Transformations,14,"Software Tools ROS tf2 for frame management Eigen (C++), Num Py/Sci Py (Python) spatial math Peter Corke's Robotics Toolbox for MAT LAB and Python Modern Robotics library accompanying Lynch and Park Note: Using well-tested libraries reduces errors in rotation conventions.","Software Tools
-• ROS tf2 for frame management
-• Eigen (C++), Num Py/Sci Py (Python) spatial math
-• Peter Corke's Robotics Toolbox for MAT LAB and Python
-• Modern Robotics library accompanying Lynch and Park
-Note: Using well-tested libraries reduces errors in rotation conventions.",lec2,topic_map
-L02S15,ROBO,2,Spatial Descriptions And Transformations,15,"Summary and Review Questions Rotation matrices and homogeneous transforms describe rigid body poses Euler angles are intuitive but singular; qua tern ions avoid singularities Q1: Compute the inverse of a given homogeneous transform Q2: Compose rotations about fixed vs moving axes Note: Next lecture applies transforms to forward kinematics. References: [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017. [3] Lynch, K.M., Park, F.C. Modern Robotics: Mechanics, Planning, and Control. Cambridge University Press, 2017. http://modern robotics.org","Summary and Review Questions
-• Rotation matrices and homogeneous transforms describe rigid body poses
-• Euler angles are intuitive but singular; qua tern ions avoid singularities
-• Q1: Compute the inverse of a given homogeneous transform
-• Q2: Compose rotations about fixed vs moving axes
-Note: Next lecture applies transforms to forward kinematics.
+ROS tf2 for frame management
+Eigen (C++), Num Py/Sci Py (Python) spatial math
+Peter Corke's Robotics Toolbox for MAT LAB and Python
+Modern Robotics library accompanying Lynch and Park
+Note:
+Using well-tested libraries reduces errors in rotation conventions.",lec2,topic_map
+L02S15,ROBO,2,Spatial Descriptions And Transformations,15,"Summary and Review Questions Rotation matrices and homogeneous transforms describe rigid body poses Euler angles are intuitive but singular; qua tern ions avoid singularities Q1: Compute the inverse of a given homogeneous transform Q2: Compose rotations about fixed vs moving axes References: [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017. [2] MIT Open Course Ware 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/ Note: Next lecture applies transforms to forward kinematics.","Summary and Review Questions
+Rotation matrices and homogeneous transforms describe rigid body poses
+Euler angles are intuitive but singular; qua tern ions avoid singularities
+Q1: Compute the inverse of a given homogeneous transform
+Q2: Compose rotations about fixed vs moving axes
 References:
 [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017.
-[3] Lynch, K.M., Park, F.C. Modern Robotics: Mechanics, Planning, and Control. Cambridge University Press, 2017. http://modern robotics.org",lec2,topic_map
+[2] MIT Open Course Ware 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/
+Note:
+Next lecture applies transforms to forward kinematics.",lec2,topic_map
 L03S01,ROBO,3,Forward Kinematics And Denavit Hartenberg Convention,1,ROBOTICS ENGINEERING | OF 7 Forward Kinematics and De nav it-Harte nberg Convention Lecture Overview and Objectives Define the forward kinematics problem Assign frames using the De nav it-Harte nberg (DH) convention Build link transforms and chain them Solve examples for planar and spatial manipulators Note: Forward kinematics maps joint variables to end-effect or pose.,"ROBOTICS ENGINEERING | LECTURE 3 OF 7
 Forward Kinematics and De nav it-Harte nberg
 Convention
 Lecture Overview and Objectives
-• Define the forward kinematics problem
-• Assign frames using the De nav it-Harte nberg (DH) convention
-• Build link transforms and chain them
-• Solve examples for planar and spatial manipulators
-Note: Forward kinematics maps joint variables to end-effect or pose.",lec3,topic_map
+Define the forward kinematics problem
+Assign frames using the De nav it-Harte nberg (DH) convention
+Build link transforms and chain them
+Solve examples for planar and spatial manipulators
+Note:
+Forward kinematics maps joint variables to end-effect or pose.",lec3,topic_map
 L03S02,ROBO,3,Forward Kinematics And Denavit Hartenberg Convention,2,The Forward Kinematics Problem Input: joint variables q (angles or displacements) Output: end-effect or position and orientation Always has a unique solution for serial manipulators Computed by chaining link transforms: T = T1 T2 ... Tn Note: Forward kinematics is straightforward; inverse kinematics is harder.,"The Forward Kinematics Problem
-• Input: joint variables q (angles or displacements)
-• Output: end-effect or position and orientation
-• Always has a unique solution for serial manipulators
-• Computed by chaining link transforms: T = T1 T2 ... Tn
-Note: Forward kinematics is straightforward; inverse kinematics is harder.",lec3,topic_map
+Input: joint variables q (angles or displacements)
+Output: end-effect or position and orientation
+Always has a unique solution for serial manipulators
+Computed by chaining link transforms: T = T1 T2 ... Tn
+Note:
+Forward kinematics is straightforward; inverse kinematics is harder.",lec3,topic_map
 L03S03,ROBO,3,Forward Kinematics And Denavit Hartenberg Convention,3,"Planar Two-Link Arm Link lengths l1, l2; joint angles theta1, theta2 x = l1 cos(theta1) + l2 cos(theta1 + theta2) y = l1 sin(theta1) + l2 sin(theta1 + theta2) Orientation phi = theta1 + theta2 Note: This example will also be used for inverse kinematics and the Jacobi an.","Planar Two-Link Arm
-• Link lengths l1, l2; joint angles theta1, theta2
-• x = l1 cos(theta1) + l2 cos(theta1 + theta2)
-• y = l1 sin(theta1) + l2 sin(theta1 + theta2)
-• Orientation phi = theta1 + theta2
-Note: This example will also be used for inverse kinematics and the Jacobi an.",lec3,topic_map
+Link lengths l1, l2; joint angles theta1, theta2
+x = l1 cos(theta1) + l2 cos(theta1 + theta2)
+y = l1 sin(theta1) + l2 sin(theta1 + theta2)
+Orientation phi = theta1 + theta2
+Note:
+This example will also be used for inverse kinematics and the Jacobi an.",lec3,topic_map
 L03S04,ROBO,3,Forward Kinematics And Denavit Hartenberg Convention,4,"De nav it-Harte nberg Parameters a_i: link length (distance along common normal) alpha_i: link twist (angle between joint axes) d_i: link offset (distance along joint axis) theta_i: joint angle; d_i is variable for prismatic joints, theta_i for rev o lute Note: Four parameters per link are sufficient instead of six, by clever frame placement.","De nav it-Harte nberg Parameters
-• a_i: link length (distance along common normal)
-• alpha_i: link twist (angle between joint axes)
-• d_i: link offset (distance along joint axis)
-• theta_i: joint angle; d_i is variable for prismatic joints, theta_i for rev o lute
-Note: Four parameters per link are sufficient instead of six, by clever frame placement.",lec3,topic_map
+a_i: link length (distance along common normal)
+alpha_i: link twist (angle between joint axes)
+d_i: link offset (distance along joint axis)
+theta_i: joint angle; d_i is variable for prismatic joints, theta_i for rev o lute
+Note:
+Four parameters per link are sufficient instead of six, by clever frame placement.",lec3,topic_map
 L03S05,ROBO,3,Forward Kinematics And Denavit Hartenberg Convention,5,Standard vs Modified DH Standard (distal) DH: Spong and Sicilian o conventions Modified (proxima l) DH: Craig's convention Frame placement and transform order differ Results are equivalent if applied consistently Note: Always state which convention is used when sharing DH tables.,"Standard vs Modified DH
-• Standard (distal) DH: Spong and Sicilian o conventions
-• Modified (proxima l) DH: Craig's convention
-• Frame placement and transform order differ
-• Results are equivalent if applied consistently
-Note: Always state which convention is used when sharing DH tables.",lec3,topic_map
+Standard (distal) DH: Spong and Sicilian o conventions
+Modified (proxima l) DH: Craig's convention
+Frame placement and transform order differ
+Results are equivalent if applied consistently
+Note:
+Always state which convention is used when sharing DH tables.",lec3,topic_map
 L03S06,ROBO,3,Forward Kinematics And Denavit Hartenberg Convention,6,Frame Assignment Rules (Standard DH) z_i axis along the axis of joint i+1 x_i along the common normal between z_(i-1) and z_i y_i completes a right-handed frame Special cases: parallel or intersecting axes Note: Ambiguous cases leave freedom of choice; pick choices that make parameters zero.,"Frame Assignment Rules (Standard DH)
-• z_i axis along the axis of joint i+1
-• x_i along the common normal between z_(i-1) and z_i
-• y_i completes a right-handed frame
-• Special cases: parallel or intersecting axes
-Note: Ambiguous cases leave freedom of choice; pick choices that make parameters zero.",lec3,topic_map
+z_i axis along the axis of joint i+1
+x_i along the common normal between z_(i-1) and z_i
+y_i completes a right-handed frame
+Special cases: parallel or intersecting axes
+Note:
+Ambiguous cases leave freedom of choice; pick choices that make parameters zero.",lec3,topic_map
 L03S07,ROBO,3,Forward Kinematics And Denavit Hartenberg Convention,7,Link Transformation (Standard DH) A_i = Rot_z(theta_i) Trans_z(d_i) Trans_x(a_i) Rot_x(alpha_i) Resulting matrix entries depend on cos and sin of theta_i and alpha_i One matrix per joint Base-to-tool transform = A_1 A_2 ... A_n Note: Each A_i depends on only one joint variable.,"Link Transformation (Standard DH)
-• A_i = Rot_z(theta_i) Trans_z(d_i) Trans_x(a_i) Rot_x(alpha_i)
-• Resulting matrix entries depend on cos and sin of theta_i and alpha_i
-• One matrix per joint
-• Base-to-tool transform = A_1 A_2 ... A_n
-Note: Each A_i depends on only one joint variable.",lec3,topic_map
+A_i = Rot_z(theta_i) Trans_z(d_i) Trans_x(a_i) Rot_x(alpha_i)
+Resulting matrix entries depend on cos and sin of theta_i and alpha_i
+One matrix per joint
+Base-to-tool transform = A_1 A_2 ... A_n
+Note:
+Each A_i depends on only one joint variable.",lec3,topic_map
 L03S08,ROBO,3,Forward Kinematics And Denavit Hartenberg Convention,8,"Example: SCARA Robot Joints: R, R, P, R Parallel vertical axes simplify alpha values to 0 or 180 degrees Position depends on first two joints and prismatic joint Last rev o lute joint sets tool orientation about vertical axis Note: SCARA kinematics are close to the planar two-link arm plus vertical motion.","Example: SCARA Robot
-• Joints: R, R, P, R
-• Parallel vertical axes simplify alpha values to 0 or 180 degrees
-• Position depends on first two joints and prismatic joint
-• Last rev o lute joint sets tool orientation about vertical axis
-Note: SCARA kinematics are close to the planar two-link arm plus vertical motion.",lec3,topic_map
+Joints: R, R, P, R
+Parallel vertical axes simplify alpha values to 0 or 180 degrees
+Position depends on first two joints and prismatic joint
+Last rev o lute joint sets tool orientation about vertical axis
+Note:
+SCARA kinematics are close to the planar two-link arm plus vertical motion.",lec3,topic_map
 L03S09,ROBO,3,Forward Kinematics And Denavit Hartenberg Convention,9,Example: Spherical Wrist Three rev o lute joints with axes intersecting at one point (wrist center) De couples orientation from position Equivalent to a set of Euler angles Common in six-axis industrial robots Note: The wrist center enables closed-form inverse kinematics (Pie per's solution).,"Example: Spherical Wrist
-• Three rev o lute joints with axes intersecting at one point (wrist center)
-• De couples orientation from position
-• Equivalent to a set of Euler angles
-• Common in six-axis industrial robots
-Note: The wrist center enables closed-form inverse kinematics (Pie per's solution).",lec3,topic_map
+Three rev o lute joints with axes intersecting at one point (wrist center)
+De couples orientation from position
+Equivalent to a set of Euler angles
+Common in six-axis industrial robots
+Note:
+The wrist center enables closed-form inverse kinematics (Pie per's solution).",lec3,topic_map
 L03S10,ROBO,3,Forward Kinematics And Denavit Hartenberg Convention,10,Example: Six-Axis Articulated Robot First three joints position the wrist center Last three joints orient the end-effect or DH table with six rows (PUMA 560 is a classic example) Tool frame added with fixed transform Note: Most industrial six-axis arms follow this anthropomorphic plus spherical wrist design.,"Example: Six-Axis Articulated Robot
-• First three joints position the wrist center
-• Last three joints orient the end-effect or
-• DH table with six rows (PUMA 560 is a classic example)
-• Tool frame added with fixed transform
-Note: Most industrial six-axis arms follow this anthropomorphic plus spherical wrist design.",lec3,topic_map
+First three joints position the wrist center
+Last three joints orient the end-effect or
+DH table with six rows (PUMA 560 is a classic example)
+Tool frame added with fixed transform
+Note:
+Most industrial six-axis arms follow this anthropomorphic plus spherical wrist design.",lec3,topic_map
 L03S11,ROBO,3,Forward Kinematics And Denavit Hartenberg Convention,11,Product of Exponentials (PoE) T(q) = e^([S1] q1) e^([S2] q2) ... e^([Sn] qn) M M: home configuration of end-effect or S_i: screw axes of joints in base frame at home No need for link frames at each joint Note: PoE avoids DH singular cases and is easy to derive from robot geometry.,"Product of Exponentials (PoE)
-• T(q) = e^([S1] q1) e^([S2] q2) ... e^([Sn] qn) M
-• M: home configuration of end-effect or
-• S_i: screw axes of joints in base frame at home
-• No need for link frames at each joint
-Note: PoE avoids DH singular cases and is easy to derive from robot geometry.",lec3,topic_map
+T(q) = e^([S1] q1) e^([S2] q2) ... e^([Sn] qn) M
+M: home configuration of end-effect or
+S_i: screw axes of joints in base frame at home
+No need for link frames at each joint
+Note:
+PoE avoids DH singular cases and is easy to derive from robot geometry.",lec3,topic_map
 L03S12,ROBO,3,Forward Kinematics And Denavit Hartenberg Convention,12,Tool and Base Transforms Base transform locates robot in the world frame Tool transform locates TCP (tool center point) relative to flange TCP calibration improves accuracy World_T_tool = World_T_base * base_T_flange(q) * flange_T_tool Note: Changing tools only changes the last fixed transform.,"Tool and Base Transforms
-• Base transform locates robot in the world frame
-• Tool transform locates TCP (tool center point) relative to flange
-• TCP calibration improves accuracy
-• World_T_tool = World_T_base * base_T_flange(q) * flange_T_tool
-Note: Changing tools only changes the last fixed transform.",lec3,topic_map
+Base transform locates robot in the world frame
+Tool transform locates TCP (tool center point) relative to flange
+TCP calibration improves accuracy
+World_T_tool = World_T_base * base_T_flange(q) * flange_T_tool
+Note:
+Changing tools only changes the last fixed transform.",lec3,topic_map
 L03S13,ROBO,3,Forward Kinematics And Denavit Hartenberg Convention,13,"Verification Check FK at known configurations (e.g., all zeros) Visualize with robot models (URDF) in RViz Compare with manufacturer data or measurements Unit tests in software for kinematic functions Note: URDF files describe robot kinematics for ROS-based software.","Verification
-• Check FK at known configurations (e.g., all zeros)
-• Visualize with robot models (URDF) in RViz
-• Compare with manufacturer data or measurements
-• Unit tests in software for kinematic functions
-Note: URDF files describe robot kinematics for ROS-based software.",lec3,topic_map
+Check FK at known configurations (e.g., all zeros)
+Visualize with robot models (URDF) in RViz
+Compare with manufacturer data or measurements
+Unit tests in software for kinematic functions
+Note:
+URDF files describe robot kinematics for ROS-based software.",lec3,topic_map
 L03S14,ROBO,3,Forward Kinematics And Denavit Hartenberg Convention,14,Kinematic Calibration Real robots deviate from nominal parameters due to manufacturing tolerances Measure end-effect or positions with laser trackers Identify corrected DH parameters by least squares Improves absolute accuracy significantly Note: Calibration is essential for offline programming from CAD models.,"Kinematic Calibration
-• Real robots deviate from nominal parameters due to manufacturing tolerances
-• Measure end-effect or positions with laser trackers
-• Identify corrected DH parameters by least squares
-• Improves absolute accuracy significantly
-Note: Calibration is essential for offline programming from CAD models.",lec3,topic_map
-L03S15,ROBO,3,Forward Kinematics And Denavit Hartenberg Convention,15,"Summary and Review Questions Forward kinematics chains link transforms from base to tool DH convention uses four parameters per link; PoE uses screw axes Q1: Build the DH table for a 3-DOF articulated arm Q2: Compute end-effect or position of a planar arm for given angles Note: Next lecture tackles inverse kinematics. References: [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017. [2] Spong, M.W., Hutchinson, S., Vidya sagar, M. Robot Modeling and Control, 2nd Ed. Wiley, 2020. [3] Lynch, K.M., Park, F.C. Modern Robotics: Mechanics, Planning, and Control. Cambridge University Press, 2017. http://modern robotics.org","Summary and Review Questions
-• Forward kinematics chains link transforms from base to tool
-• DH convention uses four parameters per link; PoE uses screw axes
-• Q1: Build the DH table for a 3-DOF articulated arm
-• Q2: Compute end-effect or position of a planar arm for given angles
-Note: Next lecture tackles inverse kinematics.
+Real robots deviate from nominal parameters due to manufacturing tolerances
+Measure end-effect or positions with laser trackers
+Identify corrected DH parameters by least squares
+Improves absolute accuracy significantly
+Note:
+Calibration is essential for offline programming from CAD models.",lec3,topic_map
+L03S15,ROBO,3,Forward Kinematics And Denavit Hartenberg Convention,15,"Summary and Review Questions Forward kinematics chains link transforms from base to tool DH convention uses four parameters per link; PoE uses screw axes Q1: Build the DH table for a 3-DOF articulated arm Q2: Compute end-effect or position of a planar arm for given angles References: [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017. [2] MIT Open Course Ware 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/ Note: Next lecture tackles inverse kinematics.","Summary and Review Questions
+Forward kinematics chains link transforms from base to tool
+DH convention uses four parameters per link; PoE uses screw axes
+Q1: Build the DH table for a 3-DOF articulated arm
+Q2: Compute end-effect or position of a planar arm for given angles
 References:
 [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017.
-[2] Spong, M.W., Hutchinson, S., Vidya sagar, M. Robot Modeling and Control, 2nd Ed. Wiley, 2020.
-[3] Lynch, K.M., Park, F.C. Modern Robotics: Mechanics, Planning, and Control. Cambridge University Press, 2017. http://modern robotics.org",lec3,topic_map
+[2] MIT Open Course Ware 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/
+Note:
+Next lecture tackles inverse kinematics.",lec3,topic_map
 L04S01,ROBO,4,Inverse Kinematics,1,ROBOTICS ENGINEERING | OF 7 Inverse Kinematics Lecture Overview and Objectives Define the inverse kinematics (IK) problem Discuss existence and multiplicity of solutions Derive analytical (closed-form) solutions Apply numerical methods: Newton-Raphson and Jacobi an-based IK Note: IK computes the joint values that achieve a desired end-effect or pose.,"ROBOTICS ENGINEERING | LECTURE 4 OF 7
 Inverse Kinematics
 Lecture Overview and Objectives
-• Define the inverse kinematics (IK) problem
-• Discuss existence and multiplicity of solutions
-• Derive analytical (closed-form) solutions
-• Apply numerical methods: Newton-Raphson and Jacobi an-based IK
-Note: IK computes the joint values that achieve a desired end-effect or pose.",lec4,topic_map
+Define the inverse kinematics (IK) problem
+Discuss existence and multiplicity of solutions
+Derive analytical (closed-form) solutions
+Apply numerical methods: Newton-Raphson and Jacobi an-based IK
+Note:
+IK computes the joint values that achieve a desired end-effect or pose.",lec4,topic_map
 L04S02,ROBO,4,Inverse Kinematics,2,"The Inverse Kinematics Problem Given desired pose T_d, find q such that FK(q) = T_d Nonlinear equations in sines and cosines May have zero, one, multiple or infinitely many solutions Needed for Cartesian motion commands Note: Robot controllers solve IK continuously during straight-line motion.","The Inverse Kinematics Problem
-• Given desired pose T_d, find q such that FK(q) = T_d
-• Nonlinear equations in sines and cosines
-• May have zero, one, multiple or infinitely many solutions
-• Needed for Cartesian motion commands
-Note: Robot controllers solve IK continuously during straight-line motion.",lec4,topic_map
+Given desired pose T_d, find q such that FK(q) = T_d
+Nonlinear equations in sines and cosines
+May have zero, one, multiple or infinitely many solutions
+Needed for Cartesian motion commands
+Note:
+Robot controllers solve IK continuously during straight-line motion.",lec4,topic_map
 L04S03,ROBO,4,Inverse Kinematics,3,Existence of Solutions Target must lie within the work space Desired orientation must be achievable at that position Joint limits further restrict solutions Fewer than six DOF cannot achieve arbitrary poses Note: A 5-DOF arm can only achieve a subset of all orientations.,"Existence of Solutions
-• Target must lie within the work space
-• Desired orientation must be achievable at that position
-• Joint limits further restrict solutions
-• Fewer than six DOF cannot achieve arbitrary poses
-Note: A 5-DOF arm can only achieve a subset of all orientations.",lec4,topic_map
+Target must lie within the work space
+Desired orientation must be achievable at that position
+Joint limits further restrict solutions
+Fewer than six DOF cannot achieve arbitrary poses
+Note:
+A 5-DOF arm can only achieve a subset of all orientations.",lec4,topic_map
 L04S04,ROBO,4,Inverse Kinematics,4,"Multiple Solutions Six-axis arms can have up to 8 solutions for a pose (e.g., PUMA) General 6R manipulators can have up to 16 solutions Configurations: shoulder left/right, elbow up/down, wrist flip Choose solution closest to current configuration or avoiding obstacles Note: Consistent solution selection prevents sudden jumps in joint space.","Multiple Solutions
-• Six-axis arms can have up to 8 solutions for a pose (e.g., PUMA)
-• General 6R manipulators can have up to 16 solutions
-• Configurations: shoulder left/right, elbow up/down, wrist flip
-• Choose solution closest to current configuration or avoiding obstacles
-Note: Consistent solution selection prevents sudden jumps in joint space.",lec4,topic_map
+Six-axis arms can have up to 8 solutions for a pose
+(e.g., PUMA)
+General 6R manipulators can have up to 16 solutions
+Configurations: shoulder left/right, elbow up/down,
+wrist flip
+Choose solution closest to current configuration or
+avoiding obstacles
+Note:
+Consistent solution selection prevents sudden jumps in joint space.",lec4,topic_map
 L04S05,ROBO,4,Inverse Kinematics,5,"Two-Link Planar Arm: Analytical IK cos(theta2) = (x^2 + y^2 - l1^2 - l2^2) / (2 l1 l2) theta2 = atan2(+/- sqrt(1 - c2^2), c2) giving elbow up/down theta1 = atan2(y, x) - atan2(l2 sin(theta2), l1 + l2 cos(theta2)) No solution if |c2| > 1 (point out of reach) Note: The +/- sign corresponds to the two elbow configurations.","Two-Link Planar Arm: Analytical IK
-• cos(theta2) = (x^2 + y^2 - l1^2 - l2^2) / (2 l1 l2)
-• theta2 = atan2(+/- sqrt(1 - c2^2), c2) giving elbow up/down
-• theta1 = atan2(y, x) - atan2(l2 sin(theta2), l1 + l2 cos(theta2))
-• No solution if |c2| > 1 (point out of reach)
-Note: The +/- sign corresponds to the two elbow configurations.",lec4,topic_map
+cos(theta2) = (x^2 + y^2 - l1^2 - l2^2) / (2 l1 l2)
+theta2 = atan2(+/- sqrt(1 - c2^2), c2) giving elbow up/down
+theta1 = atan2(y, x) - atan2(l2 sin(theta2), l1 + l2 cos(theta2))
+No solution if |c2| > 1 (point out of reach)
+Note:
+The +/- sign corresponds to the two elbow configurations.",lec4,topic_map
 L04S06,ROBO,4,Inverse Kinematics,6,"Using atan2 atan2(y, x) returns angle in correct quadrant (-pi to pi) Avoids loss of sign information of atan(y/x) Robust when x = 0 Essential in all analytical IK derivations Note: Always use atan2 rather than acos or atan alone when possible.","Using atan2
-• atan2(y, x) returns angle in correct quadrant (-pi to pi)
-• Avoids loss of sign information of atan(y/x)
-• Robust when x = 0
-• Essential in all analytical IK derivations
-Note: Always use atan2 rather than acos or atan alone when possible.",lec4,topic_map
+atan2(y, x) returns angle in correct quadrant (-pi to pi)
+Avoids loss of sign information of atan(y/x)
+Robust when x = 0
+Essential in all analytical IK derivations
+Note:
+Always use atan2 rather than acos or atan alone when possible.",lec4,topic_map
 L04S07,ROBO,4,Inverse Kinematics,7,Kinematic Decoupling (Pie per's Method) Applicable when three consecutive axes intersect (spherical wrist) Step 1: compute wrist center position: p_w = p_d - d6 R_d z Step 2: solve first three joints for wrist center position Step 3: solve wrist joints from R_3^6 = (R_0^3)^T R_d Note: Pie per showed in 1968 that this structure guarantees a closed-form solution.,"Kinematic Decoupling (Pie per's Method)
-• Applicable when three consecutive axes intersect (spherical wrist)
-• Step 1: compute wrist center position: p_w = p_d - d6 R_d z
-• Step 2: solve first three joints for wrist center position
-• Step 3: solve wrist joints from R_3^6 = (R_0^3)^T R_d
-Note: Pie per showed in 1968 that this structure guarantees a closed-form solution.",lec4,topic_map
+Applicable when three consecutive axes intersect (spherical wrist)
+Step 1: compute wrist center position: p_w = p_d - d6 R_d z
+Step 2: solve first three joints for wrist center position
+Step 3: solve wrist joints from R_3^6 = (R_0^3)^T R_d
+Note:
+Pie per showed in 1968 that this structure guarantees a closed-form solution.",lec4,topic_map
 L04S08,ROBO,4,Inverse Kinematics,8,Algebraic and Geometric Approaches Geometric: use trigonometry in projected planes Algebraic: manipulate FK equations to isolate variables Tangent half-angle substitution converts to polynomials Closed-form solutions are fast and give all solutions Note: IK Fast in Open RAVE generates analytical IK code automatically.,"Algebraic and Geometric Approaches
-• Geometric: use trigonometry in projected planes
-• Algebraic: manipulate FK equations to isolate variables
-• Tangent half-angle substitution converts to polynomials
-• Closed-form solutions are fast and give all solutions
-Note: IK Fast in Open RAVE generates analytical IK code automatically.",lec4,topic_map
+Geometric: use trigonometry in projected planes
+Algebraic: manipulate FK equations to isolate variables
+Tangent half-angle substitution converts to polynomials
+Closed-form solutions are fast and give all solutions
+Note:
+IK Fast in Open RAVE generates analytical IK code automatically.",lec4,topic_map
 L04S09,ROBO,4,Inverse Kinematics,9,"Numerical IK: Newton-Raphson Iterate: q_(k+1) = q_k + J^-1(q_k) (x_d - FK(q_k)) Converges quickly near a solution Requires good initial guess Fails near singularities where J is not invertible Note: Newton-Raphson finds one solution, typically the one nearest the initial guess.","Numerical IK: Newton-Raphson
-• Iterate: q_(k+1) = q_k + J^-1(q_k) (x_d - FK(q_k))
-• Converges quickly near a solution
-• Requires good initial guess
-• Fails near singularities where J is not invertible
-Note: Newton-Raphson finds one solution, typically the one nearest the initial guess.",lec4,topic_map
+Iterate: q_(k+1) = q_k + J^-1(q_k) (x_d - FK(q_k))
+Converges quickly near a solution
+Requires good initial guess
+Fails near singularities where J is not invertible
+Note:
+Newton-Raphson finds one solution, typically the one nearest the initial guess.",lec4,topic_map
 L04S10,ROBO,4,Inverse Kinematics,10,"Jacobi an Transpose and Pseudo inverse Jacobi an transpose: delta q = alpha J^T e (gradient descent) Pseudo inverse: delta q = J^+ e, with J^+ = J^T (J J^T)^-1 Pseudo inverse gives minimum-norm joint change for redundant robots Both iterate until error is below tolerance Note: These methods are general and work for any serial chain.","Jacobi an Transpose and Pseudo inverse
-• Jacobi an transpose: delta q = alpha J^T e (gradient descent)
-• Pseudo inverse: delta q = J^+ e, with J^+ = J^T (J J^T)^-1
-• Pseudo inverse gives minimum-norm joint change for redundant robots
-• Both iterate until error is below tolerance
-Note: These methods are general and work for any serial chain.",lec4,topic_map
+Jacobi an transpose: delta q = alpha J^T e (gradient descent)
+Pseudo inverse: delta q = J^+ e, with J^+ = J^T (J J^T)^-1
+Pseudo inverse gives minimum-norm joint change for redundant robots
+Both iterate until error is below tolerance
+Note:
+These methods are general and work for any serial chain.",lec4,topic_map
 L04S11,ROBO,4,Inverse Kinematics,11,Damped Least Squares delta q = J^T (J J^T + lambda^2 I)^-1 e Also called Leven berg-Marquardt method Damping lambda limits joint velocities near singularities Trade-off between accuracy and robustness Note: Damped least squares is widely used in practical IK solvers.,"Damped Least Squares
-• delta q = J^T (J J^T + lambda^2 I)^-1 e
-• Also called Leven berg-Marquardt method
-• Damping lambda limits joint velocities near singularities
-• Trade-off between accuracy and robustness
-Note: Damped least squares is widely used in practical IK solvers.",lec4,topic_map
+delta q = J^T (J J^T + lambda^2 I)^-1 e
+Also called Leven berg-Marquardt method
+Damping lambda limits joint velocities near singularities
+Trade-off between accuracy and robustness
+Note:
+Damped least squares is widely used in practical IK solvers.",lec4,topic_map
 L04S12,ROBO,4,Inverse Kinematics,12,"Redundancy Resolution Extra DOF give infinite solutions Null-space projection: delta q = J^+ e + (I - J^+ J) z Secondary objectives: avoid joint limits, obstacles, singularities Common in 7-DOF collaborative arms Note: Null-space motion changes the arm posture without moving the end-effect or.","Redundancy Resolution
-• Extra DOF give infinite solutions
-• Null-space projection: delta q = J^+ e + (I - J^+ J) z
-• Secondary objectives: avoid joint limits, obstacles, singularities
-• Common in 7-DOF collaborative arms
-Note: Null-space motion changes the arm posture without moving the end-effect or.",lec4,topic_map
+Extra DOF give infinite solutions
+Null-space projection: delta q = J^+ e + (I - J^+ J) z
+Secondary objectives: avoid joint limits, obstacles, singularities
+Common in 7-DOF collaborative arms
+Note:
+Null-space motion changes the arm posture without moving the end-effect or.",lec4,topic_map
 L04S13,ROBO,4,Inverse Kinematics,13,Optimization-Based IK Formulate IK as nonlinear optimization with constraints Include joint limits and collision avoidance Solvers such as TRAC-IK combine methods for reliability Used in motion planning frameworks like Move It Note: TRAC-IK was developed to improve success rates over KDL's Newton-based solver.,"Optimization-Based IK
-• Formulate IK as nonlinear optimization with constraints
-• Include joint limits and collision avoidance
-• Solvers such as TRAC-IK combine methods for reliability
-• Used in motion planning frameworks like Move It
-Note: TRAC-IK was developed to improve success rates over KDL's Newton-based solver.",lec4,topic_map
+Formulate IK as nonlinear optimization with constraints
+Include joint limits and collision avoidance
+Solvers such as TRAC-IK combine methods for reliability
+Used in motion planning frameworks like Move It
+Note:
+TRAC-IK was developed to improve success rates over KDL's Newton-based solver.",lec4,topic_map
 L04S14,ROBO,4,Inverse Kinematics,14,Practical Issues Joint limits and wrap-around of angles Numerical tolerance and convergence checks Real-time constraints in control loops Validation by checking FK of the IK solution Note: Verifying FK(q_IK) equals the target catches many implementation bugs.,"Practical Issues
-• Joint limits and wrap-around of angles
-• Numerical tolerance and convergence checks
-• Real-time constraints in control loops
-• Validation by checking FK of the IK solution
-Note: Verifying FK(q_IK) equals the target catches many implementation bugs.",lec4,topic_map
-L04S15,ROBO,4,Inverse Kinematics,15,"Summary and Review Questions IK may have multiple or no solutions Analytical methods are fast; numerical methods are general Q1: Solve IK for a two-link arm at a given point Q2: Explain how damped least squares handles singularities Note: Next lecture introduces velocity kinematics and the Jacobi an. References: [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017. [2] Spong, M.W., Hutchinson, S., Vidya sagar, M. Robot Modeling and Control, 2nd Ed. Wiley, 2020. [3] Lynch, K.M., Park, F.C. Modern Robotics: Mechanics, Planning, and Control. Cambridge University Press, 2017. http://modern robotics.org","Summary and Review Questions
-• IK may have multiple or no solutions
-• Analytical methods are fast; numerical methods are general
-• Q1: Solve IK for a two-link arm at a given point
-• Q2: Explain how damped least squares handles singularities
-Note: Next lecture introduces velocity kinematics and the Jacobi an.
+Joint limits and wrap-around of angles
+Numerical tolerance and convergence checks
+Real-time constraints in control loops
+Validation by checking FK of the IK solution
+Note:
+Verifying FK(q_IK) equals the target catches many implementation bugs.",lec4,topic_map
+L04S15,ROBO,4,Inverse Kinematics,15,"Summary and Review Questions IK may have multiple or no solutions Analytical methods are fast; numerical methods are general Q1: Solve IK for a two-link arm at a given point Q2: Explain how damped least squares handles singularities References: [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017. [2] MIT Open Course Ware 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/ Note: Next lecture introduces velocity kinematics and the Jacobi an.","Summary and Review Questions
+IK may have multiple or no solutions
+Analytical methods are fast; numerical methods are general
+Q1: Solve IK for a two-link arm at a given point
+Q2: Explain how damped least squares handles singularities
 References:
 [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017.
-[2] Spong, M.W., Hutchinson, S., Vidya sagar, M. Robot Modeling and Control, 2nd Ed. Wiley, 2020.
-[3] Lynch, K.M., Park, F.C. Modern Robotics: Mechanics, Planning, and Control. Cambridge University Press, 2017. http://modern robotics.org",lec4,topic_map
+[2] MIT Open Course Ware 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/
+Note:
+Next lecture introduces velocity kinematics and the Jacobi an.",lec4,topic_map
 L05S01,ROBO,5,Velocity Kinematics Jacobian And Statics,1,"ROBOTICS ENGINEERING | OF 7 Velocity Kinematics, Jacobi an and Statics Lecture Overview and Objectives Relate joint velocities to end-effect or velocities Derive the manipulator Jacobi an Identify and classify singularities Relate joint torques to end-effect or forces (statics) Note: The Jacobi an is central to motion control, force control and IK.","ROBOTICS ENGINEERING | LECTURE 5 OF 7
 Velocity Kinematics, Jacobi an and Statics
 Lecture Overview and Objectives
-• Relate joint velocities to end-effect or velocities
-• Derive the manipulator Jacobi an
-• Identify and classify singularities
-• Relate joint torques to end-effect or forces (statics)
-Note: The Jacobi an is central to motion control, force control and IK.",lec5,topic_map
+Relate joint velocities to end-effect or velocities
+Derive the manipulator Jacobi an
+Identify and classify singularities
+Relate joint torques to end-effect or forces (statics)
+Note:
+The Jacobi an is central to motion control, force control and IK.",lec5,topic_map
 L05S02,ROBO,5,Velocity Kinematics Jacobian And Statics,2,Linear and Angular Velocity Linear velocity v of a point and angular velocity omega of a body Twist (spatial velocity) combines v and omega in a 6-vector Velocities transform between frames by rotation Angular velocity relates to rotation matrix derivative: R' = [omega] R Note: [omega] denotes the skew-symmetric matrix of omega.,"Linear and Angular Velocity
-• Linear velocity v of a point and angular velocity omega of a body
-• Twist (spatial velocity) combines v and omega in a 6-vector
-• Velocities transform between frames by rotation
-• Angular velocity relates to rotation matrix derivative: R' = [omega] R
-Note: [omega] denotes the skew-symmetric matrix of omega.",lec5,topic_map
+Linear velocity v of a point and angular velocity omega of a body
+Twist (spatial velocity) combines v and omega in a 6-vector
+Velocities transform between frames by rotation
+Angular velocity relates to rotation matrix derivative: R' = [omega] R
+Note:
+[omega] denotes the skew-symmetric matrix of omega.",lec5,topic_map
 L05S03,ROBO,5,Velocity Kinematics Jacobian And Statics,3,The Manipulator Jacobi an x' = J(q) q' J is 6 x n for spatial manipulators Depends on configuration q Each column describes motion due to one joint Note: The Jacobi an is the derivative of forward kinematics with respect to joint variables.,"The Manipulator Jacobi an
-• x' = J(q) q'
-• J is 6 x n for spatial manipulators
-• Depends on configuration q
-• Each column describes motion due to one joint
-Note: The Jacobi an is the derivative of forward kinematics with respect to joint variables.",lec5,topic_map
+x' = J(q) q'
+J is 6 x n for spatial manipulators
+Depends on configuration q
+Each column describes motion due to one joint
+Note:
+The Jacobi an is the derivative of forward kinematics with respect to joint variables.",lec5,topic_map
 L05S04,ROBO,5,Velocity Kinematics Jacobian And Statics,4,"Computing Jacobi an Columns Rev o lute joint i: J_vi = z_(i-1) x (o_n - o_(i-1)), J_wi = z_(i-1) Prismatic joint i: J_vi = z_(i-1), J_wi = 0 z and o from forward kinematics frames Expressed in the base frame Note: This geometric method follows Spong's derivation.","Computing Jacobi an Columns
-• Rev o lute joint i: J_vi = z_(i-1) x (o_n - o_(i-1)), J_wi = z_(i-1)
-• Prismatic joint i: J_vi = z_(i-1), J_wi = 0
-• z and o from forward kinematics frames
-• Expressed in the base frame
-Note: This geometric method follows Spong's derivation.",lec5,topic_map
+Rev o lute joint i: J_vi = z_(i-1) x (o_n - o_(i-1)), J_wi = z_(i-1)
+Prismatic joint i: J_vi = z_(i-1), J_wi = 0
+z and o from forward kinematics frames
+Expressed in the base frame
+Note:
+This geometric method follows Spong's derivation.",lec5,topic_map
 L05S05,ROBO,5,Velocity Kinematics Jacobian And Statics,5,"Two-Link Planar Arm Jacobi an J = [-l1 s1 - l2 s12, -l2 s12; l1 c1 + l2 c12, l2 c12] det(J) = l1 l2 sin(theta2) Singular when theta2 = 0 or pi (arm fully stretched or folded) Near singularity, small Cartesian motions require large joint motions Note: s12 means sin(theta1 + theta2) and c12 cos(theta1 + theta2).","Two-Link Planar Arm Jacobi an
-• J = [-l1 s1 - l2 s12, -l2 s12; l1 c1 + l2 c12, l2 c12]
-• det(J) = l1 l2 sin(theta2)
-• Singular when theta2 = 0 or pi (arm fully stretched or folded)
-• Near singularity, small Cartesian motions require large joint motions
-Note: s12 means sin(theta1 + theta2) and c12 cos(theta1 + theta2).",lec5,topic_map
+J = [-l1 s1 - l2 s12, -l2 s12; l1 c1 + l2 c12, l2 c12]
+det(J) = l1 l2 sin(theta2)
+Singular when theta2 = 0 or pi (arm fully stretched or folded)
+Near singularity, small Cartesian motions require large joint motions
+Note:
+s12 means sin(theta1 + theta2) and c12 cos(theta1 + theta2).",lec5,topic_map
 L05S06,ROBO,5,Velocity Kinematics Jacobian And Statics,6,"Singularities Configurations where J loses rank Boundary singularities at work space edges Interior singularities, e.g., wrist singularity when axes 4 and 6 align Robot loses ability to move in some directions Note: Industrial controllers warn or slow down when approaching singularities.","Singularities
-• Configurations where J loses rank
-• Boundary singularities at work space edges
-• Interior singularities, e.g., wrist singularity when axes 4 and 6 align
-• Robot loses ability to move in some directions
-Note: Industrial controllers warn or slow down when approaching singularities.",lec5,topic_map
+Configurations where J loses rank
+Boundary singularities at work space edges
+Interior singularities, e.g., wrist singularity when axes
+4 and 6 align
+Robot loses ability to move in some directions
+Note:
+Industrial controllers warn or slow down when approaching singularities.",lec5,topic_map
 L05S07,ROBO,5,Velocity Kinematics Jacobian And Statics,7,Mani pul ability Yoshikawa's measure: w = sqrt(det(J J^T)) Mani pul ability ellipsoid shows ease of motion in each direction w = 0 at singularities Used to choose good configurations and in redundancy resolution Note: Maximizing mani pul ability keeps the robot far from singular poses.,"Mani pul ability
-• Yoshikawa's measure: w = sqrt(det(J J^T))
-• Mani pul ability ellipsoid shows ease of motion in each direction
-• w = 0 at singularities
-• Used to choose good configurations and in redundancy resolution
-Note: Maximizing mani pul ability keeps the robot far from singular poses.",lec5,topic_map
+Yoshikawa's measure: w = sqrt(det(J J^T))
+Mani pul ability ellipsoid shows ease of motion in each direction
+w = 0 at singularities
+Used to choose good configurations and in redundancy resolution
+Note:
+Maximizing mani pul ability keeps the robot far from singular poses.",lec5,topic_map
 L05S08,ROBO,5,Velocity Kinematics Jacobian And Statics,8,"Inverse Velocity Kinematics q' = J^-1 x' for square, non-singular J q' = J^+ x' for redundant robots Resolved-rate control integrates q' to follow Cartesian paths Damping needed near singularities Note: Resolved-rate motion control was introduced by Whitney in 1969.","Inverse Velocity Kinematics
-• q' = J^-1 x' for square, non-singular J
-• q' = J^+ x' for redundant robots
-• Resolved-rate control integrates q' to follow Cartesian paths
-• Damping needed near singularities
-Note: Resolved-rate motion control was introduced by Whitney in 1969.",lec5,topic_map
+q' = J^-1 x' for square, non-singular J
+q' = J^+ x' for redundant robots
+Resolved-rate control integrates q' to follow Cartesian paths
+Damping needed near singularities
+Note:
+Resolved-rate motion control was introduced by Whitney in 1969.",lec5,topic_map
 L05S09,ROBO,5,Velocity Kinematics Jacobian And Statics,9,"Analytical vs Geometric Jacobi an Geometric Jacobi an uses angular velocity omega Analytical Jacobi an uses derivatives of orientation parameters (e.g., Euler angles) Related by a transformation matrix depending on the representation Analytical Jacobi an has additional representation singularities Note: Most control applications use the geometric Jacobi an.","Analytical vs Geometric Jacobi an
-• Geometric Jacobi an uses angular velocity omega
-• Analytical Jacobi an uses derivatives of orientation parameters (e.g., Euler angles)
-• Related by a transformation matrix depending on the representation
-• Analytical Jacobi an has additional representation singularities
-Note: Most control applications use the geometric Jacobi an.",lec5,topic_map
+Geometric Jacobi an uses angular velocity omega
+Analytical Jacobi an uses derivatives of orientation parameters (e.g., Euler angles)
+Related by a transformation matrix depending on the representation
+Analytical Jacobi an has additional representation singularities
+Note:
+Most control applications use the geometric Jacobi an.",lec5,topic_map
 L05S10,ROBO,5,Velocity Kinematics Jacobian And Statics,10,Statics: Force-Torque Relationship Joint torques: tau = J^T(q) F F is the wrench (force and moment) at the end-effect or Derived from principle of virtual work Duality between velocity and force mappings Note: At singularities the robot can resist some forces with zero joint torque.,"Statics: Force-Torque Relationship
-• Joint torques: tau = J^T(q) F
-• F is the wrench (force and moment) at the end-effect or
-• Derived from principle of virtual work
-• Duality between velocity and force mappings
-Note: At singularities the robot can resist some forces with zero joint torque.",lec5,topic_map
+Joint torques: tau = J^T(q) F
+F is the wrench (force and moment) at the end-effect or
+Derived from principle of virtual work
+Duality between velocity and force mappings
+Note:
+At singularities the robot can resist some forces with zero joint torque.",lec5,topic_map
 L05S11,ROBO,5,Velocity Kinematics Jacobian And Statics,11,Example: Static Torques Two-link arm holding a force F at the tip tau1 and tau2 computed from J^T F Include gravity torques of links in total Size motors with peak static and dynamic torques Note: Static analysis is a first step in actuator sizing.,"Example: Static Torques
-• Two-link arm holding a force F at the tip
-• tau1 and tau2 computed from J^T F
-• Include gravity torques of links in total
-• Size motors with peak static and dynamic torques
-Note: Static analysis is a first step in actuator sizing.",lec5,topic_map
+Two-link arm holding a force F at the tip
+tau1 and tau2 computed from J^T F
+Include gravity torques of links in total
+Size motors with peak static and dynamic torques
+Note:
+Static analysis is a first step in actuator sizing.",lec5,topic_map
 L05S12,ROBO,5,Velocity Kinematics Jacobian And Statics,12,Force Ellipsoid Dual to the mani pul ability ellipsoid Directions of easy motion are directions of low force capability Useful for task planning involving force exertion Configuration choice depends on whether speed or force is needed Note: Pushing in the direction of the stretched arm uses this force advantage.,"Force Ellipsoid
-• Dual to the mani pul ability ellipsoid
-• Directions of easy motion are directions of low force capability
-• Useful for task planning involving force exertion
-• Configuration choice depends on whether speed or force is needed
-Note: Pushing in the direction of the stretched arm uses this force advantage.",lec5,topic_map
+Dual to the mani pul ability ellipsoid
+Directions of easy motion are directions of low force capability
+Useful for task planning involving force exertion
+Configuration choice depends on whether speed or force is needed
+Note:
+Pushing in the direction of the stretched arm uses this force advantage.",lec5,topic_map
 L05S13,ROBO,5,Velocity Kinematics Jacobian And Statics,13,Jacobi an in Control Applications Cartesian impedance control: tau = J^T (K e + D e') Operational space control (Khatib) Visual servo ing uses image Jacobi an s Tele operation maps operator motions to robot velocities Note: Khatib's operational space formulation controls end-effect or dynamics directly.,"Jacobi an in Control Applications
-• Cartesian impedance control: tau = J^T (K e + D e')
-• Operational space control (Khatib)
-• Visual servo ing uses image Jacobi an s
-• Tele operation maps operator motions to robot velocities
-Note: Khatib's operational space formulation controls end-effect or dynamics directly.",lec5,topic_map
+Cartesian impedance control: tau = J^T (K e + D e')
+Operational space control (Khatib)
+Visual servo ing uses image Jacobi an s
+Tele operation maps operator motions to robot velocities
+Note:
+Khatib's operational space formulation controls end-effect or dynamics directly.",lec5,topic_map
 L05S14,ROBO,5,Velocity Kinematics Jacobian And Statics,14,Numerical Considerations Condition number of J indicates closeness to singularity Compute J analytically or by finite differences for verification Update J at each control cycle Use SVD for robust pseudo inverse computation Note: SVD reveals singular directions as small singular values.,"Numerical Considerations
-• Condition number of J indicates closeness to singularity
-• Compute J analytically or by finite differences for verification
-• Update J at each control cycle
-• Use SVD for robust pseudo inverse computation
-Note: SVD reveals singular directions as small singular values.",lec5,topic_map
-L05S15,ROBO,5,Velocity Kinematics Jacobian And Statics,15,"Summary and Review Questions The Jacobi an maps joint velocities to end-effect or twists J^T maps end-effect or wrenches to joint torques Q1: Find the singular configurations of a two-link arm Q2: Compute joint torques for a given tip force Note: Next lecture covers manipulator dynamics and control. References: [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017. [2] Spong, M.W., Hutchinson, S., Vidya sagar, M. Robot Modeling and Control, 2nd Ed. Wiley, 2020. [3] Lynch, K.M., Park, F.C. Modern Robotics: Mechanics, Planning, and Control. Cambridge University Press, 2017. http://modern robotics.org","Summary and Review Questions
-• The Jacobi an maps joint velocities to end-effect or twists
-• J^T maps end-effect or wrenches to joint torques
-• Q1: Find the singular configurations of a two-link arm
-• Q2: Compute joint torques for a given tip force
-Note: Next lecture covers manipulator dynamics and control.
+Condition number of J indicates closeness to singularity
+Compute J analytically or by finite differences for verification
+Update J at each control cycle
+Use SVD for robust pseudo inverse computation
+Note:
+SVD reveals singular directions as small singular values.",lec5,topic_map
+L05S15,ROBO,5,Velocity Kinematics Jacobian And Statics,15,"Summary and Review Questions The Jacobi an maps joint velocities to end-effect or twists J^T maps end-effect or wrenches to joint torques Q1: Find the singular configurations of a two-link arm Q2: Compute joint torques for a given tip force References: [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017. [2] MIT Open Course Ware 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/ Note: Next lecture covers manipulator dynamics and control.","Summary and Review Questions
+The Jacobi an maps joint velocities to end-effect or twists
+J^T maps end-effect or wrenches to joint torques
+Q1: Find the singular configurations of a two-link arm
+Q2: Compute joint torques for a given tip force
 References:
 [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017.
-[2] Spong, M.W., Hutchinson, S., Vidya sagar, M. Robot Modeling and Control, 2nd Ed. Wiley, 2020.
-[3] Lynch, K.M., Park, F.C. Modern Robotics: Mechanics, Planning, and Control. Cambridge University Press, 2017. http://modern robotics.org",lec5,topic_map
+[2] MIT Open Course Ware 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/
+Note:
+Next lecture covers manipulator dynamics and control.",lec5,topic_map
 L06S01,ROBO,6,Manipulator Dynamics And Control,1,ROBOTICS ENGINEERING | OF 7 Manipulator Dynamics and Control Lecture Overview and Objectives Derive equations of motion with Lagrange and Newton-Euler methods Understand the structure of manipulator dynamics Design independent joint and model-based controllers Introduce force and impedance control Note: Dynamics relate joint torques to motion and are needed for high-performance control.,"ROBOTICS ENGINEERING | LECTURE 6 OF 7
 Manipulator Dynamics and Control
 Lecture Overview and Objectives
-• Derive equations of motion with Lagrange and Newton-Euler methods
-• Understand the structure of manipulator dynamics
-• Design independent joint and model-based controllers
-• Introduce force and impedance control
-Note: Dynamics relate joint torques to motion and are needed for high-performance control.",lec6,topic_map
+Derive equations of motion with Lagrange and Newton-Euler methods
+Understand the structure of manipulator dynamics
+Design independent joint and model-based controllers
+Introduce force and impedance control
+Note:
+Dynamics relate joint torques to motion and are needed for high-performance control.",lec6,topic_map
 L06S02,ROBO,6,Manipulator Dynamics And Control,2,"Dynamic Model Structure M(q) q'' + C(q, q') q' + g(q) = tau M(q): symmetric positive definite inertia matrix C(q, q') q': Coriolis and centrifugal terms g(q): gravity torques; friction added separately Note: This standard form appears in all major robotics textbooks.","Dynamic Model Structure
-• M(q) q'' + C(q, q') q' + g(q) = tau
-• M(q): symmetric positive definite inertia matrix
-• C(q, q') q': Coriolis and centrifugal terms
-• g(q): gravity torques; friction added separately
-Note: This standard form appears in all major robotics textbooks.",lec6,topic_map
+M(q) q'' + C(q, q') q' + g(q) = tau
+M(q): symmetric positive definite inertia matrix
+C(q, q') q': Coriolis and centrifugal terms
+g(q): gravity torques; friction added separately
+Note:
+This standard form appears in all major robotics textbooks.",lec6,topic_map
 L06S03,ROBO,6,Manipulator Dynamics And Control,3,"Lagrangian Formulation Lagrangian L = K - P (kinetic minus potential energy) Equations: d/dt (dL/dq'_i) - dL/dq_i = tau_i Systematic, energy-based derivation Gives closed-form symbolic equations Note: Lagrange's method avoids computing internal constraint forces.","Lagrangian Formulation
-• Lagrangian L = K - P (kinetic minus potential energy)
-• Equations: d/dt (dL/dq'_i) - dL/dq_i = tau_i
-• Systematic, energy-based derivation
-• Gives closed-form symbolic equations
-Note: Lagrange's method avoids computing internal constraint forces.",lec6,topic_map
+Lagrangian L = K - P (kinetic minus potential energy)
+Equations: d/dt (dL/dq'_i) - dL/dq_i = tau_i
+Systematic, energy-based derivation
+Gives closed-form symbolic equations
+Note:
+Lagrange's method avoids computing internal constraint forces.",lec6,topic_map
 L06S04,ROBO,6,Manipulator Dynamics And Control,4,Example: Single-Link Pendulum Arm Kinetic energy K = 0.5 I theta'^2 (I about the joint) Potential energy P = m g l_c (1 - cos(theta)) or equivalent Equation: I theta'' + m g l_c sin(theta) = tau Basis for joint controller design examples Note: l_c is the distance from joint to the link center of mass.,"Example: Single-Link Pendulum Arm
-• Kinetic energy K = 0.5 I theta'^2 (I about the joint)
-• Potential energy P = m g l_c (1 - cos(theta)) or equivalent
-• Equation: I theta'' + m g l_c sin(theta) = tau
-• Basis for joint controller design examples
-Note: l_c is the distance from joint to the link center of mass.",lec6,topic_map
+Kinetic energy K = 0.5 I theta'^2 (I about the joint)
+Potential energy P = m g l_c (1 - cos(theta)) or
+equivalent
+Equation: I theta'' + m g l_c sin(theta) = tau
+Basis for joint controller design examples
+Note:
+l_c is the distance from joint to the link center of mass.",lec6,topic_map
 L06S05,ROBO,6,Manipulator Dynamics And Control,5,"Newton-Euler Formulation Forward recursion: compute link velocities and accelerations from base to tip Backward recursion: compute forces and torques from tip to base Computational complexity O(n), efficient for real-time computation Used for inverse dynamics in controllers Note: The recursive Newton-Euler algorithm is the standard efficient inverse dynamics method.","Newton-Euler Formulation
-• Forward recursion: compute link velocities and accelerations from base to tip
-• Backward recursion: compute forces and torques from tip to base
-• Computational complexity O(n), efficient for real-time computation
-• Used for inverse dynamics in controllers
-Note: The recursive Newton-Euler algorithm is the standard efficient inverse dynamics method.",lec6,topic_map
+Forward recursion: compute link velocities and accelerations from base to tip
+Backward recursion: compute forces and torques from tip to base
+Computational complexity O(n), efficient for real-time computation
+Used for inverse dynamics in controllers
+Note:
+The recursive Newton-Euler algorithm is the standard efficient inverse dynamics method.",lec6,topic_map
 L06S06,ROBO,6,Manipulator Dynamics And Control,6,"Properties of Robot Dynamics M(q) is bounded and positive definite M' - 2C is skew-symmetric with proper choice of C Linear in dynamic parameters: tau = Y(q, q', q'') pi Properties used in stability proofs and adaptive control Note: Linearity in parameters enables parameter identification and adaptive control.","Properties of Robot Dynamics
-• M(q) is bounded and positive definite
-• M' - 2C is skew-symmetric with proper choice of C
-• Linear in dynamic parameters: tau = Y(q, q', q'') pi
-• Properties used in stability proofs and adaptive control
-Note: Linearity in parameters enables parameter identification and adaptive control.",lec6,topic_map
+M(q) is bounded and positive definite
+M' - 2C is skew-symmetric with proper choice of C
+Linear in dynamic parameters: tau = Y(q, q', q'') pi
+Properties used in stability proofs and adaptive control
+Note:
+Linearity in parameters enables parameter identification and adaptive control.",lec6,topic_map
 L06S07,ROBO,6,Manipulator Dynamics And Control,7,"Friction and Actuator Dynamics Viscous friction proportional to velocity Coulomb friction with constant magnitude opposing motion Gear transmissions reflect motor inertia: J_reflected = N^2 J_motor High gear ratios make joints more decoupled and linear Note: With high gear ratios, motor inertia often dominates link inertia.","Friction and Actuator Dynamics
-• Viscous friction proportional to velocity
-• Coulomb friction with constant magnitude opposing motion
-• Gear transmissions reflect motor inertia: J_reflected = N^2 J_motor
-• High gear ratios make joints more decoupled and linear
-Note: With high gear ratios, motor inertia often dominates link inertia.",lec6,topic_map
+Viscous friction proportional to velocity
+Coulomb friction with constant magnitude opposing motion
+Gear transmissions reflect motor inertia: J_reflected = N^2 J_motor
+High gear ratios make joints more decoupled and linear
+Note:
+With high gear ratios, motor inertia often dominates link inertia.",lec6,topic_map
 L06S08,ROBO,6,Manipulator Dynamics And Control,8,Independent Joint Control Each joint controlled separately by PID Coupling and gravity treated as disturbances Effective with high gear ratios and moderate speeds Common in industrial robots with feed forward additions Note: This simple approach is surprisingly effective for many industrial applications.,"Independent Joint Control
-• Each joint controlled separately by PID
-• Coupling and gravity treated as disturbances
-• Effective with high gear ratios and moderate speeds
-• Common in industrial robots with feed forward additions
-Note: This simple approach is surprisingly effective for many industrial applications.",lec6,topic_map
+Each joint controlled separately by PID
+Coupling and gravity treated as disturbances
+Effective with high gear ratios and moderate speeds
+Common in industrial robots with feed forward additions
+Note:
+This simple approach is surprisingly effective for many industrial applications.",lec6,topic_map
 L06S09,ROBO,6,Manipulator Dynamics And Control,9,PD Control with Gravity Compensation tau = Kp (q_d - q) - Kd q' + g(q) Globally asymptotically stable for set point regulation (proof via Lyapunov) Requires accurate gravity model Simple yet theoretically grounded Note: Take gaki and A rimo to proved stability of this controller in 1981.,"PD Control with Gravity Compensation
-• tau = Kp (q_d - q) - Kd q' + g(q)
-• Globally asymptotically stable for set point regulation (proof via Lyapunov)
-• Requires accurate gravity model
-• Simple yet theoretically grounded
-Note: Take gaki and A rimo to proved stability of this controller in 1981.",lec6,topic_map
+tau = Kp (q_d - q) - Kd q' + g(q)
+Globally asymptotically stable for set point regulation (proof via Lyapunov)
+Requires accurate gravity model
+Simple yet theoretically grounded
+Note:
+Take gaki and A rimo to proved stability of this controller in 1981.",lec6,topic_map
 L06S10,ROBO,6,Manipulator Dynamics And Control,10,"Computed Torque (Inverse Dynamics) Control tau = M(q) (q''_d + Kd e' + Kp e) + C(q, q') q' + g(q) Linear ize s and de couples the closed-loop dynamics: e'' + Kd e' + Kp e = 0 Excellent tracking with accurate model Sensitive to model errors; robust and adaptive variants exist Note: Computed torque is the robotics counterpart of feedback linear iz ation.","Computed Torque (Inverse Dynamics) Control
-• tau = M(q) (q''_d + Kd e' + Kp e) + C(q, q') q' + g(q)
-• Linear ize s and de couples the closed-loop dynamics: e'' + Kd e' + Kp e = 0
-• Excellent tracking with accurate model
-• Sensitive to model errors; robust and adaptive variants exist
-Note: Computed torque is the robotics counterpart of feedback linear iz ation.",lec6,topic_map
+tau = M(q) (q''_d + Kd e' + Kp e) + C(q, q') q' + g(q)
+Linear ize s and de couples the closed-loop dynamics:
+e'' + Kd e' + Kp e = 0
+Excellent tracking with accurate model
+Sensitive to model errors; robust and adaptive
+variants exist
+Note:
+Computed torque is the robotics counterpart of feedback linear iz ation.",lec6,topic_map
 L06S11,ROBO,6,Manipulator Dynamics And Control,11,"Force Control Needed for contact tasks: grinding, assembly, polishing Direct force control using force/torque sensor feedback Hybrid position/force control splits task directions Stability challenges with stiff environments Note: Rai bert and Craig introduced hybrid position/force control in 1981.","Force Control
-• Needed for contact tasks: grinding, assembly, polishing
-• Direct force control using force/torque sensor feedback
-• Hybrid position/force control splits task directions
-• Stability challenges with stiff environments
-Note: Rai bert and Craig introduced hybrid position/force control in 1981.",lec6,topic_map
+Needed for contact tasks: grinding, assembly, polishing
+Direct force control using force/torque sensor feedback
+Hybrid position/force control splits task directions
+Stability challenges with stiff environments
+Note:
+Rai bert and Craig introduced hybrid position/force control in 1981.",lec6,topic_map
 L06S12,ROBO,6,Manipulator Dynamics And Control,12,Impedance Control for Manipulators Regulate dynamic relation between motion and contact force Desired: M_d e'' + D_d e' + K_d e = F_ext Does not track force directly but makes interaction compliant Widely used in collaborative and torque-controlled robots Note: Torque-controlled arms like KUKA LBR iiwa support Cartesian impedance control.,"Impedance Control for Manipulators
-• Regulate dynamic relation between motion and contact force
-• Desired: M_d e'' + D_d e' + K_d e = F_ext
-• Does not track force directly but makes interaction compliant
-• Widely used in collaborative and torque-controlled robots
-Note: Torque-controlled arms like KUKA LBR iiwa support Cartesian impedance control.",lec6,topic_map
+Regulate dynamic relation between motion and contact force
+Desired: M_d e'' + D_d e' + K_d e = F_ext
+Does not track force directly but makes interaction compliant
+Widely used in collaborative and torque-controlled robots
+Note:
+Torque-controlled arms like KUKA LBR iiwa support Cartesian impedance control.",lec6,topic_map
 L06S13,ROBO,6,Manipulator Dynamics And Control,13,Dynamic Parameter Identification Excite robot with optimized trajectories Measure joint torques (or motor currents) and motion Least squares estimation using linear-in-parameters form Base parameters: identifiable combinations of inertial parameters Note: Accurate parameters improve feed forward and collision detection.,"Dynamic Parameter Identification
-• Excite robot with optimized trajectories
-• Measure joint torques (or motor currents) and motion
-• Least squares estimation using linear-in-parameters form
-• Base parameters: identifiable combinations of inertial parameters
-Note: Accurate parameters improve feed forward and collision detection.",lec6,topic_map
+Excite robot with optimized trajectories
+Measure joint torques (or motor currents) and motion
+Least squares estimation using linear-in-parameters form
+Base parameters: identifiable combinations of inertial parameters
+Note:
+Accurate parameters improve feed forward and collision detection.",lec6,topic_map
 L06S14,ROBO,6,Manipulator Dynamics And Control,14,"Simulation of Robot Dynamics Forward dynamics: q'' = M^-1 (tau - C q' - g) Integrate numerically with ODE solvers Physics engines: Mu Jo Co, Bullet, Gazebo (ODE/DART), Isaac Sim Validate controllers before hardware tests Note: Mu Jo Co is now open-source and widely used in robotics and reinforcement learning.","Simulation of Robot Dynamics
-• Forward dynamics: q'' = M^-1 (tau - C q' - g)
-• Integrate numerically with ODE solvers
-• Physics engines: Mu Jo Co, Bullet, Gazebo (ODE/DART), Isaac Sim
-• Validate controllers before hardware tests
-Note: Mu Jo Co is now open-source and widely used in robotics and reinforcement learning.",lec6,topic_map
-L06S15,ROBO,6,Manipulator Dynamics And Control,15,"Summary and Review Questions Robot dynamics: M(q) q'' + C(q, q') q' + g(q) = tau Controllers range from independent PID to computed torque and impedance control Q1: Derive the dynamics of a single-link arm using Lagrange's method Q2: Explain why computed torque control is sensitive to model errors Note: Final lecture covers trajectory generation, mobile robots and safety. References: [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017. [2] Spong, M.W., Hutchinson, S., Vidya sagar, M. Robot Modeling and Control, 2nd Ed. Wiley, 2020. [4] Sicilian o, B., Sci a vic co, L., Villani, L., Or io lo, G. Robotics: Modelling, Planning and Control. Springer, 2009.","Summary and Review Questions
-• Robot dynamics: M(q) q'' + C(q, q') q' + g(q) = tau
-• Controllers range from independent PID to computed torque and impedance control
-• Q1: Derive the dynamics of a single-link arm using Lagrange's method
-• Q2: Explain why computed torque control is sensitive to model errors
-Note: Final lecture covers trajectory generation, mobile robots and safety.
+Forward dynamics: q'' = M^-1 (tau - C q' - g)
+Integrate numerically with ODE solvers
+Physics engines: Mu Jo Co, Bullet, Gazebo (ODE/DART), Isaac Sim
+Validate controllers before hardware tests
+Note:
+Mu Jo Co is now open-source and widely used in robotics and reinforcement learning.",lec6,topic_map
+L06S15,ROBO,6,Manipulator Dynamics And Control,15,"Summary and Review Questions Robot dynamics: M(q) q'' + C(q, q') q' + g(q) = tau Controllers range from independent PID to computed torque and impedance control Q1: Derive the dynamics of a single-link arm using Lagrange's method Q2: Explain why computed torque control is sensitive to model errors References: [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017. [2] MIT Open Course Ware 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/ Note: Final lecture covers trajectory generation, mobile robots and safety.","Summary and Review Questions
+Robot dynamics: M(q) q'' + C(q, q') q' + g(q) = tau
+Controllers range from independent PID to computed torque and impedance control
+Q1: Derive the dynamics of a single-link arm using Lagrange's method
+Q2: Explain why computed torque control is sensitive to model errors
 References:
 [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017.
-[2] Spong, M.W., Hutchinson, S., Vidya sagar, M. Robot Modeling and Control, 2nd Ed. Wiley, 2020.
-[4] Sicilian o, B., Sci a vic co, L., Villani, L., Or io lo, G. Robotics: Modelling, Planning and Control. Springer, 2009.",lec6,topic_map
+[2] MIT Open Course Ware 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/
+Note:
+Final lecture covers trajectory generation, mobile robots and safety.",lec6,topic_map
 L07S01,ROBO,7,Trajectory Generation Mobile Robots And Robot Safety,1,"ROBOTICS ENGINEERING | OF 7 Trajectory Generation, Mobile Robots and Robot Safety Lecture Overview and Objectives Generate smooth joint and Cartesian trajectories Describe wheeled mobile robot kinematics Introduce robot programming and motion planning tools Review industrial and collaborative robot safety standards Note: Trajectory generation turns way points into time-parameterized smooth motion.","ROBOTICS ENGINEERING | LECTURE 7 OF 7
-Trajectory Generation, Mobile Robots and Robot Safety
+Trajectory Generation, Mobile Robots and Robot
+Safety
 Lecture Overview and Objectives
-• Generate smooth joint and Cartesian trajectories
-• Describe wheeled mobile robot kinematics
-• Introduce robot programming and motion planning tools
-• Review industrial and collaborative robot safety standards
-Note: Trajectory generation turns way points into time-parameterized smooth motion.",lec7,topic_map
+Generate smooth joint and Cartesian trajectories
+Describe wheeled mobile robot kinematics
+Introduce robot programming and motion planning tools
+Review industrial and collaborative robot safety standards
+Note:
+Trajectory generation turns way points into time-parameterized smooth motion.",lec7,topic_map
 L07S02,ROBO,7,Trajectory Generation Mobile Robots And Robot Safety,2,"Path vs Trajectory Path: geometric sequence of configurations Trajectory: path plus timing (velocity, acceleration) Constraints: joint limits, velocity, acceleration, jerk Goals: smoothness, minimal time, energy efficiency Note: Separating path and timing simplifies planning.","Path vs Trajectory
-• Path: geometric sequence of configurations
-• Trajectory: path plus timing (velocity, acceleration)
-• Constraints: joint limits, velocity, acceleration, jerk
-• Goals: smoothness, minimal time, energy efficiency
-Note: Separating path and timing simplifies planning.",lec7,topic_map
+Path: geometric sequence of configurations
+Trajectory: path plus timing (velocity, acceleration)
+Constraints: joint limits, velocity, acceleration, jerk
+Goals: smoothness, minimal time, energy efficiency
+Note:
+Separating path and timing simplifies planning.",lec7,topic_map
 L07S03,ROBO,7,Trajectory Generation Mobile Robots And Robot Safety,3,"Cubic Polynomial Trajectories q(t) = a0 + a1 t + a2 t^2 + a3 t^3 Four boundary conditions: start/end position and velocity Smooth velocity, but acceleration jumps at segment boundaries Suitable for simple point-to-point motions Note: With zero start and end velocities, coefficients have simple closed forms.","Cubic Polynomial Trajectories
-• q(t) = a0 + a1 t + a2 t^2 + a3 t^3
-• Four boundary conditions: start/end position and velocity
-• Smooth velocity, but acceleration jumps at segment boundaries
-• Suitable for simple point-to-point motions
-Note: With zero start and end velocities, coefficients have simple closed forms.",lec7,topic_map
+q(t) = a0 + a1 t + a2 t^2 + a3 t^3
+Four boundary conditions: start/end position and
+velocity
+Smooth velocity, but acceleration jumps at segment
+boundaries
+Suitable for simple point-to-point motions
+Note:
+With zero start and end velocities, coefficients have simple closed forms.",lec7,topic_map
 L07S04,ROBO,7,Trajectory Generation Mobile Robots And Robot Safety,4,"Quint ic Polynomials Six coefficients satisfy position, velocity and acceleration at both ends Continuous acceleration reduces vibration Common for smooth point-to-point motion Higher-order polynomials risk oscillation between points Note: Smooth acceleration reduces excitation of structural resonances.","Quint ic Polynomials
-• Six coefficients satisfy position, velocity and acceleration at both ends
-• Continuous acceleration reduces vibration
-• Common for smooth point-to-point motion
-• Higher-order polynomials risk oscillation between points
-Note: Smooth acceleration reduces excitation of structural resonances.",lec7,topic_map
+Six coefficients satisfy position, velocity and acceleration at both ends
+Continuous acceleration reduces vibration
+Common for smooth point-to-point motion
+Higher-order polynomials risk oscillation between points
+Note:
+Smooth acceleration reduces excitation of structural resonances.",lec7,topic_map
 L07S05,ROBO,7,Trajectory Generation Mobile Robots And Robot Safety,5,"Trapezoidal Velocity Profile (LSPB) Linear segments with parabolic blends Phases: constant acceleration, constant velocity, constant deceleration Time-optimal under velocity and acceleration limits S-curve profiles add jerk limits for smoother motion Note: Most industrial controllers use trapezoidal or S-curve profiles.","Trapezoidal Velocity Profile (LSPB)
-• Linear segments with parabolic blends
-• Phases: constant acceleration, constant velocity, constant deceleration
-• Time-optimal under velocity and acceleration limits
-• S-curve profiles add jerk limits for smoother motion
-Note: Most industrial controllers use trapezoidal or S-curve profiles.",lec7,topic_map
+Linear segments with parabolic blends
+Phases: constant acceleration, constant velocity,
+constant deceleration
+Time-optimal under velocity and acceleration limits
+S-curve profiles add jerk limits for smoother motion
+Note:
+Most industrial controllers use trapezoidal or S-curve profiles.",lec7,topic_map
 L07S06,ROBO,7,Trajectory Generation Mobile Robots And Robot Safety,6,"Multi-Point and Cartesian Trajectories Via points with blending for continuous motion Splines (cubic, B-splines) through multiple points Cartesian straight lines need IK along the path Orientation interpolation with qua terni on SLERP Note: SLERP gives constant angular velocity between two orientations.","Multi-Point and Cartesian Trajectories
-• Via points with blending for continuous motion
-• Splines (cubic, B-splines) through multiple points
-• Cartesian straight lines need IK along the path
-• Orientation interpolation with qua terni on SLERP
-Note: SLERP gives constant angular velocity between two orientations.",lec7,topic_map
+Via points with blending for continuous motion
+Splines (cubic, B-splines) through multiple points
+Cartesian straight lines need IK along the path
+Orientation interpolation with qua terni on SLERP
+Note:
+SLERP gives constant angular velocity between two orientations.",lec7,topic_map
 L07S07,ROBO,7,Trajectory Generation Mobile Robots And Robot Safety,7,"Robot Programming Methods Teach pendant programming with recorded points Lead-through (hand guiding) programming for co bots Offline programming in simulation from CAD Vendor languages (RAPID, KRL, UR Script) and ROS-based software Note: Offline programming reduces production downtime during setup.","Robot Programming Methods
-• Teach pendant programming with recorded points
-• Lead-through (hand guiding) programming for co bots
-• Offline programming in simulation from CAD
-• Vendor languages (RAPID, KRL, UR Script) and ROS-based software
-Note: Offline programming reduces production downtime during setup.",lec7,topic_map
+Teach pendant programming with recorded points
+Lead-through (hand guiding) programming for co bots
+Offline programming in simulation from CAD
+Vendor languages (RAPID, KRL, UR Script) and ROS-based software
+Note:
+Offline programming reduces production downtime during setup.",lec7,topic_map
 L07S08,ROBO,7,Trajectory Generation Mobile Robots And Robot Safety,8,"Motion Planning for Manipulators Collision-free planning in joint space Sampling-based planners (RRT-Connect, PRM) via OMPL Move It integrates planning, IK, collision checking and execution Trajectory optimization (CHOMP, Traj Opt) smooths paths Note: Move It is the most widely used open-source manipulation planning framework.","Motion Planning for Manipulators
-• Collision-free planning in joint space
-• Sampling-based planners (RRT-Connect, PRM) via OMPL
-• Move It integrates planning, IK, collision checking and execution
-• Trajectory optimization (CHOMP, Traj Opt) smooths paths
-Note: Move It is the most widely used open-source manipulation planning framework.",lec7,topic_map
+Collision-free planning in joint space
+Sampling-based planners (RRT-Connect, PRM) via OMPL
+Move It integrates planning, IK, collision checking and execution
+Trajectory optimization (CHOMP, Traj Opt) smooths paths
+Note:
+Move It is the most widely used open-source manipulation planning framework.",lec7,topic_map
 L07S09,ROBO,7,Trajectory Generation Mobile Robots And Robot Safety,9,"Wheeled Mobile Robots Differential drive: two independently driven wheels Kinematics: v = r (wR + wL) / 2, omega = r (wR - wL) / b Non hol ono mic constraint: cannot move sideways Other types: car-like (Ackermann), omni directional (me can um) Note: b is the distance between wheels and r the wheel radius.","Wheeled Mobile Robots
-• Differential drive: two independently driven wheels
-• Kinematics: v = r (wR + wL) / 2, omega = r (wR - wL) / b
-• Non hol ono mic constraint: cannot move sideways
-• Other types: car-like (Ackermann), omni directional (me can um)
-Note: b is the distance between wheels and r the wheel radius.",lec7,topic_map
+Differential drive: two independently driven wheels
+Kinematics: v = r (wR + wL) / 2, omega = r (wR - wL) / b
+Non hol ono mic constraint: cannot move sideways
+Other types: car-like (Ackermann), omni directional (me can um)
+Note:
+b is the distance between wheels and r the wheel radius.",lec7,topic_map
 L07S10,ROBO,7,Trajectory Generation Mobile Robots And Robot Safety,10,"Mobile Robot Navigation Localization using o dome try, lidar and particle filters Mapping with SLAM Global path planning (A*) and local planning (DWA) ROS 2 Nav2 stack provides an integrated implementation Note: Dynamic Window Approach selects velocities that are reachable and collision-free.","Mobile Robot Navigation
-• Localization using o dome try, lidar and particle filters
-• Mapping with SLAM
-• Global path planning (A*) and local planning (DWA)
-• ROS 2 Nav2 stack provides an integrated implementation
-Note: Dynamic Window Approach selects velocities that are reachable and collision-free.",lec7,topic_map
+Localization using o dome try, lidar and particle filters
+Mapping with SLAM
+Global path planning (A*) and local planning (DWA)
+ROS 2 Nav2 stack provides an integrated implementation
+Note:
+Dynamic Window Approach selects velocities that are reachable and collision-free.",lec7,topic_map
 L07S11,ROBO,7,Trajectory Generation Mobile Robots And Robot Safety,11,"Industrial Robot Safety Hazards: impact, crushing, unexpected motion ISO 10218-1 (robot) and ISO 10218-2 (integration) safety requirements Safeguarding: fences, interlocked doors, light curtains, laser scanners Risk assessment per ISO 12100 Note: Traditional industrial robots work behind guards to separate them from people.","Industrial Robot Safety
-• Hazards: impact, crushing, unexpected motion
-• ISO 10218-1 (robot) and ISO 10218-2 (integration) safety requirements
-• Safeguarding: fences, interlocked doors, light curtains, laser scanners
-• Risk assessment per ISO 12100
-Note: Traditional industrial robots work behind guards to separate them from people.",lec7,topic_map
+Hazards: impact, crushing, unexpected motion
+ISO 10218-1 (robot) and ISO 10218-2 (integration) safety requirements
+Safeguarding: fences, interlocked doors, light curtains, laser scanners
+Risk assessment per ISO 12100
+Note:
+Traditional industrial robots work behind guards to separate them from people.",lec7,topic_map
 L07S12,ROBO,7,Trajectory Generation Mobile Robots And Robot Safety,12,"Collaborative Robots Designed to work near or with humans ISO/TS 15066 collaborative modes: safety-rated monitored stop, hand guiding, speed and separation monitoring, power and force limiting Force/torque and current sensing for collision detection Bio mechanical limits on contact pressure and force by body region Note: ISO/TS 15066 includes body-region thresholds for allowable contact forces.","Collaborative Robots
-• Designed to work near or with humans
-• ISO/TS 15066 collaborative modes: safety-rated monitored stop, hand guiding, speed and
+Designed to work near or with humans
+ISO/TS 15066 collaborative modes: safety-rated monitored stop, hand guiding, speed and
 separation monitoring, power and force limiting
-• Force/torque and current sensing for collision detection
-• Bio mechanical limits on contact pressure and force by body region
-Note: ISO/TS 15066 includes body-region thresholds for allowable contact forces.",lec7,topic_map
+Force/torque and current sensing for collision detection
+Bio mechanical limits on contact pressure and force by body region
+Note:
+ISO/TS 15066 includes body-region thresholds for allowable contact forces.",lec7,topic_map
 L07S13,ROBO,7,Trajectory Generation Mobile Robots And Robot Safety,13,Speed and Separation Monitoring Sensors measure human position around the robot Robot slows or stops as human approaches Protective separation distance depends on speeds and reaction times Enables fence less cells with productive operation Note: Safety-rated laser scanners are commonly used for zone monitoring.,"Speed and Separation Monitoring
-• Sensors measure human position around the robot
-• Robot slows or stops as human approaches
-• Protective separation distance depends on speeds and reaction times
-• Enables fence less cells with productive operation
-Note: Safety-rated laser scanners are commonly used for zone monitoring.",lec7,topic_map
+Sensors measure human position around the robot
+Robot slows or stops as human approaches
+Protective separation distance depends on speeds and reaction times
+Enables fence less cells with productive operation
+Note:
+Safety-rated laser scanners are commonly used for zone monitoring.",lec7,topic_map
 L07S14,ROBO,7,Trajectory Generation Mobile Robots And Robot Safety,14,Emerging Trends AI and learning-based manipulation (imitation and reinforcement learning) Humanoid and legged robots entering industry Mobile manipulators combining AMRs and arms Cloud and fleet management for robots Note: Foundation models for robotics aim to generalize skills across tasks.,"Emerging Trends
-• AI and learning-based manipulation (imitation and reinforcement learning)
-• Humanoid and legged robots entering industry
-• Mobile manipulators combining AMRs and arms
-• Cloud and fleet management for robots
-Note: Foundation models for robotics aim to generalize skills across tasks.",lec7,topic_map
-L07S15,ROBO,7,Trajectory Generation Mobile Robots And Robot Safety,15,"Summary and Review Questions Polynomial and trapezoidal profiles generate smooth trajectories Mobile robots require non hol ono mic kinematics and navigation stacks Q1: Compute cubic trajectory coefficients for a joint move in 2 s Q2: List the four collaborative operation modes of ISO/TS 15066 Note: This completes the robotics engineering course. References: [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017. [6] ISO 10218-1/-2 Robots and robotic devices - Safety requirements for industrial robots; ISO/TS 15066:2016 Collaborative robots. [7] Sieg wart, R., N our bakhsh, I.R., Scar amu zz a, D. Introduction to Autonomous Mobile Robots, 2nd Ed. MIT Press, 2011.","Summary and Review Questions
-• Polynomial and trapezoidal profiles generate smooth trajectories
-• Mobile robots require non hol ono mic kinematics and navigation stacks
-• Q1: Compute cubic trajectory coefficients for a joint move in 2 s
-• Q2: List the four collaborative operation modes of ISO/TS 15066
-Note: This completes the robotics engineering course.
+AI and learning-based manipulation (imitation and reinforcement learning)
+Humanoid and legged robots entering industry
+Mobile manipulators combining AMRs and arms
+Cloud and fleet management for robots
+Note:
+Foundation models for robotics aim to generalize skills across tasks.",lec7,topic_map
+L07S15,ROBO,7,Trajectory Generation Mobile Robots And Robot Safety,15,"Summary and Review Questions Polynomial and trapezoidal profiles generate smooth trajectories Mobile robots require non hol ono mic kinematics and navigation stacks Q1: Compute cubic trajectory coefficients for a joint move in 2 s Q2: List the four collaborative operation modes of ISO/TS 15066 References: [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017. [2] MIT Open Course Ware 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/ Note: This completes the robotics engineering course.","Summary and Review Questions
+Polynomial and trapezoidal profiles generate smooth trajectories
+Mobile robots require non hol ono mic kinematics and navigation stacks
+Q1: Compute cubic trajectory coefficients for a joint move in 2 s
+Q2: List the four collaborative operation modes of ISO/TS 15066
 References:
 [1] Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017.
-[6] ISO 10218-1/-2 Robots and robotic devices - Safety requirements for industrial robots; ISO/TS 15066:2016 Collaborative robots.
-[7] Sieg wart, R., N our bakhsh, I.R., Scar amu zz a, D. Introduction to Autonomous Mobile Robots, 2nd Ed. MIT Press, 2011.",lec7,topic_map
+[2] MIT Open Course Ware 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/
+Note:
+This completes the robotics engineering course.",lec7,topic_map

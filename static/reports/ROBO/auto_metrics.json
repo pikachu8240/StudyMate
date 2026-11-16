@@ -1,33 +1,33 @@
 {
  "course": "ROBO",
- "when": "2026-11-15 19:58",
+ "when": "2026-11-16 14:58",
  "slides": 105,
  "lectures": 7,
- "n_queries": 8,
+ "n_queries": 99,
  "methods": {
   "tfidf": {
    "name": "TF-IDF",
-   "top1": 0.25,
-   "top3": 0.25,
-   "mrr": 0.289
+   "top1": 0.232,
+   "top3": 0.354,
+   "mrr": 0.337
   },
   "bm25": {
    "name": "BM25",
-   "top1": 0.25,
-   "top3": 0.375,
-   "mrr": 0.31
+   "top1": 0.212,
+   "top3": 0.394,
+   "mrr": 0.331
   },
   "hybrid": {
    "name": "Hybrid (TF-IDF + semantic)",
-   "top1": 0.25,
-   "top3": 0.375,
-   "mrr": 0.346
+   "top1": 0.232,
+   "top3": 0.354,
+   "mrr": 0.342
   },
   "lsa": {
    "name": "Semantic (LSA)",
-   "top1": 0.25,
-   "top3": 0.375,
-   "mrr": 0.348
+   "top1": 0.232,
+   "top3": 0.354,
+   "mrr": 0.342
   }
  },
  "offtopic": {
@@ -64,11 +64,11 @@
     0
    ],
    [
-    1,
+    2,
     1,
     11,
     0,
-    2,
+    1,
     0,
     0
    ],
@@ -84,10 +84,10 @@
    [
     1,
     1,
-    4,
+    3,
     1,
     7,
-    1,
+    2,
     0
    ],
    [
@@ -100,23 +100,23 @@
     0
    ],
    [
-    2,
+    3,
     1,
     0,
     1,
     0,
     1,
-    10
+    9
    ]
   ],
-  "accuracy": 0.676,
+  "accuracy": 0.667,
   "n": 105,
   "per_class": [
    {
     "topic": "lec1",
-    "precision": 0.64,
+    "precision": 0.56,
     "recall": 0.6,
-    "f1": 0.62,
+    "f1": 0.58,
     "n": 15
    },
    {
@@ -128,9 +128,9 @@
    },
    {
     "topic": "lec3",
-    "precision": 0.5,
+    "precision": 0.52,
     "recall": 0.73,
-    "f1": 0.59,
+    "f1": 0.61,
     "n": 15
    },
    {
@@ -142,35 +142,43 @@
    },
    {
     "topic": "lec5",
-    "precision": 0.54,
+    "precision": 0.58,
     "recall": 0.47,
-    "f1": 0.5,
+    "f1": 0.52,
     "n": 15
    },
    {
     "topic": "lec6",
-    "precision": 0.87,
+    "precision": 0.81,
     "recall": 0.87,
-    "f1": 0.87,
+    "f1": 0.84,
     "n": 15
    },
    {
     "topic": "lec7",
-    "precision": 0.83,
-    "recall": 0.67,
-    "f1": 0.74,
+    "precision": 0.82,
+    "recall": 0.6,
+    "f1": 0.69,
     "n": 15
    }
   ]
  },
  "history": [
   {
-   "when": "2026-11-15 19:58",
+   "when": "2026-11-16 14:24",
    "slides": 105,
-   "tfidf": 0.25,
-   "bm25": 0.25,
-   "hybrid": 0.25,
-   "lsa": 0.25
+   "tfidf": 0.125,
+   "bm25": 0.125,
+   "hybrid": 0.125,
+   "lsa": 0.125
+  },
+  {
+   "when": "2026-11-16 14:58",
+   "slides": 105,
+   "tfidf": 0.232,
+   "bm25": 0.212,
+   "hybrid": 0.232,
+   "lsa": 0.232
   }
  ]
 }

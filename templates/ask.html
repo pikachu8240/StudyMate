@@ -103,7 +103,8 @@
     fetch({{ url_for('ask_photo')|tojson }}, {method: 'POST', body: fd, credentials: 'same-origin'})
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (j.ok) { q.value = j.text; q.focus(); say({{ t('ph_done')|tojson }}, 'ok'); }
+        if (j.ok) { q.value = j.text; q.focus(); say({{ t('ph_done')|tojson }} + (j.hint ? ' ' + j.hint.text : ''), 'ok');
+          if (j.hint && j.hint.switch) { var a = document.createElement('a'); a.href = j.hint.switch + '?next=' + encodeURIComponent('/ask'); a.className = 'btn small ghost'; a.textContent = j.hint.switch_label; a.style.marginInlineStart = '8px'; m.appendChild(a); } }
         else say(j.error || {{ t('ph_fail')|tojson }}, 'bad');
       })
       .catch(function () { say({{ t('ph_fail')|tojson }}, 'bad'); })

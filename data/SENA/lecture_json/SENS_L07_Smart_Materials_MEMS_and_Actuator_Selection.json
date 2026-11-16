@@ -1,0 +1,214 @@
+{
+  "subject": "Sensors and Actuators",
+  "lecture_number": 7,
+  "lecture_title": "Smart Materials, MEMS and Actuator Selection",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Describe piezoelectric, shape memory and magnetostrictive actuators",
+        "Introduce MEMS sensors and actuators",
+        "Present electroactive polymers and microfluidic actuation",
+        "Develop a systematic actuator selection method"
+      ],
+      "note": "Smart materials enable compact, precise and novel actuation.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Piezoelectric Actuators",
+      "bullets": [
+        "Inverse piezoelectric effect: voltage produces strain",
+        "Very small strain (about 0.1%) but high force and fast response",
+        "Stack actuators multiply displacement",
+        "Used in nanopositioning, fuel injectors and ultrasonic motors"
+      ],
+      "note": "Piezo stacks can reach displacements of tens of micrometers with high stiffness.",
+      "equations": [
+        "\\Delta L=d_{33}\\,n\\,V"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Piezoelectric Motors and Amplification",
+      "bullets": [
+        "Ultrasonic motors use traveling waves to drive rotors",
+        "Flexure amplifiers increase displacement at reduced force",
+        "Inchworm and stick-slip motors for long travel with nm resolution",
+        "Hysteresis and creep require closed-loop control"
+      ],
+      "note": "Camera autofocus mechanisms commonly use piezo or voice coil actuators.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Shape Memory Alloys (SMA)",
+      "bullets": [
+        "Nickel-titanium (Nitinol) alloys recover shape when heated",
+        "Phase transformation between martensite and austenite",
+        "Strain up to several percent, high energy density",
+        "Slow cycle times and low energy efficiency"
+      ],
+      "note": "SMA wires are heated electrically by passing current through them.",
+      "equations": [],
+      "figure": "plot | SMA strain recovery on heating | temperature (°C) | martensite fraction | 20,100 | 1/(1+exp((x-65)/4)) ; heating (As → Af) | 1/(1+exp((x-45)/4)) ; cooling (Ms → Mf)"
+    },
+    {
+      "slide_number": 5,
+      "title": "Magnetostrictive and Magnetorheological Materials",
+      "bullets": [
+        "Magnetostrictive (e.g., Terfenol-D) change shape in magnetic fields",
+        "MR fluids change viscosity with magnetic field in milliseconds",
+        "MR dampers enable semi-active suspensions",
+        "ER (electrorheological) fluids respond to electric fields"
+      ],
+      "note": "MR dampers are used in some car suspensions and seismic protection.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Electroactive Polymers",
+      "bullets": [
+        "Dielectric elastomers: large strain under high electric field",
+        "Ionic polymer-metal composites: low voltage, bending actuation",
+        "Lightweight and soft, suitable for soft robotics",
+        "Challenges: durability and high voltages"
+      ],
+      "note": "Electroactive polymers are often called artificial muscles.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "MEMS Overview",
+      "bullets": [
+        "Micro-electro-mechanical systems built with semiconductor fabrication",
+        "Processes: bulk micromachining, surface micromachining, LIGA",
+        "Batch fabrication gives low cost and high volume",
+        "Integration of mechanics and electronics on a chip"
+      ],
+      "note": "MEMS accelerometers became mass-market products in automotive airbags.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "MEMS Sensors",
+      "bullets": [
+        "Accelerometers and gyroscopes (capacitive sensing of proof mass)",
+        "Pressure sensors (piezoresistive diaphragms)",
+        "Microphones and environmental sensors",
+        "Present in smartphones, cars, wearables"
+      ],
+      "note": "A modern smartphone contains many MEMS sensors.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "MEMS Actuators",
+      "bullets": [
+        "Electrostatic comb drives",
+        "Thermal actuators using differential expansion",
+        "Digital micromirror devices (DMD) for projectors",
+        "Inkjet print heads and microvalves"
+      ],
+      "note": "Texas Instruments DLP technology uses millions of tiny tilting mirrors.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Scaling Laws",
+      "bullets": [
+        "Surface forces (electrostatic, friction) dominate at small scales",
+        "Volume forces (gravity, inertia) become less significant",
+        "Electrostatic actuation favored in MEMS; electromagnetic favored at macro scale",
+        "Stiction is a common failure mode in MEMS"
+      ],
+      "note": "Scaling analysis explains why micro and macro actuators use different principles.",
+      "equations": [
+        "F_{grav}\\propto L^3,\\quad F_{elec}\\propto L^2,\\quad F_{surf}\\propto L"
+      ],
+      "figure": "plot | Scaling: forces vs characteristic length | length L (normalized) | force (normalized) | 0.01,1,logx,logy | x**3 ; inertial / gravity ∝ L³ | x**2 ; electrostatic ∝ L² | x ; surface tension ∝ L"
+    },
+    {
+      "slide_number": 11,
+      "title": "Actuator Performance Metrics",
+      "bullets": [
+        "Force or torque, stroke or rotation range",
+        "Speed and bandwidth",
+        "Power density, energy density and efficiency",
+        "Precision, stiffness, cost, size and lifetime"
+      ],
+      "note": "Comparing actuators on these metrics reveals which technologies suit each task.",
+      "equations": [
+        "\\frac{P}{m},\\qquad \\frac{F}{A},\\qquad \\eta=\\frac{W_{out}}{W_{in}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Actuator Selection Process",
+      "bullets": [
+        "Define requirements from the task: force-stroke-speed profile",
+        "Screen technologies using performance charts (e.g., stress vs strain)",
+        "Consider power source availability and environment",
+        "Evaluate control complexity, cost and safety"
+      ],
+      "note": "Ashby-style charts plotting actuation stress vs strain help compare actuator classes.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Sensor-Actuator Integration",
+      "bullets": [
+        "Collocated sensors and actuators simplify stable control",
+        "Self-sensing actuators (e.g., piezo, SMA resistance)",
+        "Smart actuators with integrated drive electronics and networking",
+        "Mechatronic design considers sensing and actuation together"
+      ],
+      "note": "Integrated smart actuators reduce wiring and simplify system design.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Case Study: Precision Positioning Stage",
+      "bullets": [
+        "Coarse stage with linear motor and fine stage with piezo actuator",
+        "Capacitive or interferometric position sensing",
+        "Dual-stage control architecture",
+        "Achieves long travel with nanometer precision"
+      ],
+      "note": "Semiconductor lithography machines use such dual-stage systems.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Smart materials and MEMS extend actuation to micro and precision domains",
+        "Systematic selection balances performance, cost and integration",
+        "Q1: Compare piezo, SMA and electromagnetic actuators on speed and stroke",
+        "Q2: Explain why electrostatic actuation is favored in MEMS"
+      ],
+      "note": "This completes the sensors and actuators course.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Fraden, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016.",
+    "Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019.",
+    "Alciatore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. McGraw-Hill, 2019."
+  ]
+}

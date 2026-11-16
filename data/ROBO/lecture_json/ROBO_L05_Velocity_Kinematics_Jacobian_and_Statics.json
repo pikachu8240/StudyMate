@@ -1,0 +1,217 @@
+{
+  "subject": "Robotics Engineering",
+  "lecture_number": 5,
+  "lecture_title": "Velocity Kinematics, Jacobian and Statics",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Relate joint velocities to end-effector velocities",
+        "Derive the manipulator Jacobian",
+        "Identify and classify singularities",
+        "Relate joint torques to end-effector forces (statics)"
+      ],
+      "note": "The Jacobian is central to motion control, force control and IK.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Linear and Angular Velocity",
+      "bullets": [
+        "Linear velocity v of a point and angular velocity omega of a body",
+        "Twist (spatial velocity) combines v and omega in a 6-vector",
+        "Velocities transform between frames by rotation",
+        "Angular velocity relates to rotation matrix derivative: R' = [omega] R"
+      ],
+      "note": "[omega] denotes the skew-symmetric matrix of omega.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "The Manipulator Jacobian",
+      "bullets": [
+        "x' = J(q) q'",
+        "J is 6 x n for spatial manipulators",
+        "Depends on configuration q",
+        "Each column describes motion due to one joint"
+      ],
+      "note": "The Jacobian is the derivative of forward kinematics with respect to joint variables.",
+      "equations": [
+        "\\begin{pmatrix}\\mathbf{v}\\\\\\boldsymbol{\\omega}\\end{pmatrix}=J(\\mathbf{q})\\,\\dot{\\mathbf{q}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Computing Jacobian Columns",
+      "bullets": [
+        "Revolute joint i: J_vi = z_(i-1) x (o_n - o_(i-1)), J_wi = z_(i-1)",
+        "Prismatic joint i: J_vi = z_(i-1), J_wi = 0",
+        "z and o from forward kinematics frames",
+        "Expressed in the base frame"
+      ],
+      "note": "This geometric method follows Spong's derivation.",
+      "equations": [
+        "J_i=\\left[\\begin{array}{c}\\mathbf{z}_{i-1}\\times(\\mathbf{o}_n-\\mathbf{o}_{i-1})\\\\\\mathbf{z}_{i-1}\\end{array}\\right]"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Two-Link Planar Arm Jacobian",
+      "bullets": [
+        "J = [-l1 s1 - l2 s12, -l2 s12; l1 c1 + l2 c12, l2 c12]",
+        "det(J) = l1 l2 sin(theta2)",
+        "Singular when theta2 = 0 or pi (arm fully stretched or folded)",
+        "Near singularity, small Cartesian motions require large joint motions"
+      ],
+      "note": "s12 means sin(theta1 + theta2) and c12 cos(theta1 + theta2).",
+      "equations": [
+        "J=\\left[\\begin{array}{cc}-l_1s_1-l_2s_{12}&-l_2s_{12}\\\\l_1c_1+l_2c_{12}&l_2c_{12}\\end{array}\\right],\\ \\det J=l_1l_2\\sin\\theta_2"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Singularities",
+      "bullets": [
+        "Configurations where J loses rank",
+        "Boundary singularities at workspace edges",
+        "Interior singularities, e.g., wrist singularity when axes 4 and 6 align",
+        "Robot loses ability to move in some directions"
+      ],
+      "note": "Industrial controllers warn or slow down when approaching singularities.",
+      "equations": [],
+      "figure": "plot | Two-link arm: det J vs elbow angle | θ2 (deg) | det J (l1 = l2 = 1) | -180,180 | sin(x*pi/180) ; det J = l1 l2 sin θ2 | hline:0 ; singular at θ2 = 0, ±180°"
+    },
+    {
+      "slide_number": 7,
+      "title": "Manipulability",
+      "bullets": [
+        "Yoshikawa's measure: w = sqrt(det(J J^T))",
+        "Manipulability ellipsoid shows ease of motion in each direction",
+        "w = 0 at singularities",
+        "Used to choose good configurations and in redundancy resolution"
+      ],
+      "note": "Maximizing manipulability keeps the robot far from singular poses.",
+      "equations": [
+        "w=\\sqrt{\\det(JJ^T)}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Inverse Velocity Kinematics",
+      "bullets": [
+        "q' = J^-1 x' for square, non-singular J",
+        "q' = J^+ x' for redundant robots",
+        "Resolved-rate control integrates q' to follow Cartesian paths",
+        "Damping needed near singularities"
+      ],
+      "note": "Resolved-rate motion control was introduced by Whitney in 1969.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Analytical vs Geometric Jacobian",
+      "bullets": [
+        "Geometric Jacobian uses angular velocity omega",
+        "Analytical Jacobian uses derivatives of orientation parameters (e.g., Euler angles)",
+        "Related by a transformation matrix depending on the representation",
+        "Analytical Jacobian has additional representation singularities"
+      ],
+      "note": "Most control applications use the geometric Jacobian.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Statics: Force-Torque Relationship",
+      "bullets": [
+        "Joint torques: tau = J^T(q) F",
+        "F is the wrench (force and moment) at the end-effector",
+        "Derived from principle of virtual work",
+        "Duality between velocity and force mappings"
+      ],
+      "note": "At singularities the robot can resist some forces with zero joint torque.",
+      "equations": [
+        "\\boldsymbol{\\tau}=J^T(\\mathbf{q})\\,\\mathbf{F}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Example: Static Torques",
+      "bullets": [
+        "Two-link arm holding a force F at the tip",
+        "tau1 and tau2 computed from J^T F",
+        "Include gravity torques of links in total",
+        "Size motors with peak static and dynamic torques"
+      ],
+      "note": "Static analysis is a first step in actuator sizing.",
+      "equations": [],
+      "figure": "arm2r | 1.0 | 0.8 | 20 | 40"
+    },
+    {
+      "slide_number": 12,
+      "title": "Force Ellipsoid",
+      "bullets": [
+        "Dual to the manipulability ellipsoid",
+        "Directions of easy motion are directions of low force capability",
+        "Useful for task planning involving force exertion",
+        "Configuration choice depends on whether speed or force is needed"
+      ],
+      "note": "Pushing in the direction of the stretched arm uses this force advantage.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Jacobian in Control Applications",
+      "bullets": [
+        "Cartesian impedance control: tau = J^T (K e + D e')",
+        "Operational space control (Khatib)",
+        "Visual servoing uses image Jacobians",
+        "Teleoperation maps operator motions to robot velocities"
+      ],
+      "note": "Khatib's operational space formulation controls end-effector dynamics directly.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Numerical Considerations",
+      "bullets": [
+        "Condition number of J indicates closeness to singularity",
+        "Compute J analytically or by finite differences for verification",
+        "Update J at each control cycle",
+        "Use SVD for robust pseudoinverse computation"
+      ],
+      "note": "SVD reveals singular directions as small singular values.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "The Jacobian maps joint velocities to end-effector twists",
+        "J^T maps end-effector wrenches to joint torques",
+        "Q1: Find the singular configurations of a two-link arm",
+        "Q2: Compute joint torques for a given tip force"
+      ],
+      "note": "Next lecture covers manipulator dynamics and control.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Craig, J.J. Introduction to Robotics: Mechanics and Control, 4th Ed. Pearson, 2017.",
+    "MIT OpenCourseWare 2.12 Introduction to Robotics (Fall 2005), H. Asada and J. Leonard. https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/"
+  ]
+}

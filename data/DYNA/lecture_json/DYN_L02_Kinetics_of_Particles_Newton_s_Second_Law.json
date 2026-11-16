@@ -1,0 +1,231 @@
+{
+  "subject": "Engineering Dynamics",
+  "lecture_number": 2,
+  "lecture_title": "Kinetics of Particles: Newton's Second Law",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "State Newton's second law for a particle",
+        "Draw free-body and kinetic diagrams",
+        "Apply the law in different coordinate systems",
+        "Analyze friction, springs, drag and central forces"
+      ],
+      "note": "Kinetics connects forces to motion.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Newton's Second Law",
+      "bullets": [
+        "Sum F = m a in an inertial frame",
+        "Mass measures resistance to acceleration",
+        "Weight W = m g with g = 9.81 m/s^2",
+        "Inertial frame: fixed or moving at constant velocity"
+      ],
+      "note": "Earth-fixed frames are usually inertial enough for machines.",
+      "equations": [
+        "\\sum\\mathbf{F}=m\\,\\mathbf{a}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Equation of Motion Procedure",
+      "bullets": [
+        "Choose a coordinate system",
+        "Draw free-body diagram (forces) and kinetic diagram (m a)",
+        "Write equations in each direction",
+        "Add kinematic relations if unknowns remain"
+      ],
+      "note": "Assume acceleration directions; a negative result means the opposite direction.",
+      "equations": [],
+      "figure": "vchain | Free-body diagram (forces) > Kinetic diagram (m a) > Equations ΣF = ma per axis > Kinematics if needed > Solve"
+    },
+    {
+      "slide_number": 4,
+      "title": "Rectangular Coordinates",
+      "bullets": [
+        "Sum Fx = m ax, sum Fy = m ay, sum Fz = m az",
+        "Common for blocks on planes and projectiles with drag",
+        "Choose axes along the motion to simplify",
+        "Friction F = mu_k N opposes relative sliding"
+      ],
+      "note": "Aligning one axis with the incline often eliminates coupling.",
+      "equations": [
+        "\\sum F_x=ma_x,\\qquad \\sum F_y=ma_y,\\qquad \\sum F_z=ma_z"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Block on an Incline",
+      "bullets": [
+        "Weight components: m g sin(theta) down slope, m g cos(theta) into slope",
+        "Normal force N = m g cos(theta)",
+        "With kinetic friction a = g (sin(theta) - mu_k cos(theta))",
+        "Block stays at rest if tan(theta) <= mu_s"
+      ],
+      "note": "Friction sets a threshold angle below which nothing moves.",
+      "equations": [
+        "a=g(\\sin\\theta-\\mu_k\\cos\\theta)"
+      ],
+      "figure": "plot | Acceleration down an incline | slope angle θ (deg) | acceleration (m/s²) | 0,60 | where(9.81*(sin(x*pi/180)-0.3*cos(x*pi/180))>0,9.81*(sin(x*pi/180)-0.3*cos(x*pi/180)),0) ; μk = 0.3 | 9.81*sin(x*pi/180) ; frictionless"
+    },
+    {
+      "slide_number": 6,
+      "title": "Connected Bodies",
+      "bullets": [
+        "Isolate each body separately",
+        "Cable tension is internal to the system but external to each body",
+        "Use cable constraints for accelerations",
+        "Atwood machine: a = g (m1 - m2) / (m1 + m2)"
+      ],
+      "note": "Elevators and counterweights follow the same model.",
+      "equations": [
+        "a=\\frac{(m_1-m_2)\\,g}{m_1+m_2},\\qquad T=\\frac{2m_1m_2\\,g}{m_1+m_2}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Normal and Tangential Coordinates",
+      "bullets": [
+        "Sum F_t = m dv/dt",
+        "Sum F_n = m v^2 / rho",
+        "Banked curves, pendulums and loops",
+        "Normal force may vanish at the top of a loop"
+      ],
+      "note": "The required centripetal force must be supplied by real forces.",
+      "equations": [
+        "\\sum F_t=m\\dot v,\\qquad \\sum F_n=m\\frac{v^2}{\\rho}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Banked and Flat Curves",
+      "bullets": [
+        "Flat curve: friction supplies centripetal force, v_max = sqrt(mu g r)",
+        "Banked curve without friction: tan(theta) = v^2 / (g r)",
+        "Design speed matches bank angle",
+        "Vehicles and conveyors use these limits"
+      ],
+      "note": "Lower friction greatly reduces safe cornering speed.",
+      "equations": [
+        "v_{max}=\\sqrt{\\mu_sgr},\\qquad \\tan\\theta=\\frac{v^2}{gr}"
+      ],
+      "figure": "plot | Maximum cornering speed on a flat curve | curve radius r (m) | v_max (km/h) | 10,200 | 3.6*sqrt(0.8*9.81*x) ; dry road μ = 0.8 | 3.6*sqrt(0.3*9.81*x) ; wet / icy μ = 0.3"
+    },
+    {
+      "slide_number": 9,
+      "title": "Cylindrical Coordinates",
+      "bullets": [
+        "Sum F_r = m (r'' - r theta'^2)",
+        "Sum F_theta = m (r theta'' + 2 r' theta')",
+        "Sum F_z = m z''",
+        "Used for rotating arms with sliding collars"
+      ],
+      "note": "The Coriolis term requires a side force on a collar sliding outward on a rotating rod.",
+      "equations": [
+        "\\sum F_r=m(\\ddot r-r\\dot\\theta^2),\\qquad \\sum F_\\theta=m(r\\ddot\\theta+2\\dot r\\dot\\theta)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Spring Forces",
+      "bullets": [
+        "Linear spring F = k s, s = deformation",
+        "Force always opposes deformation",
+        "Springs couple position and force",
+        "Stiff springs give fast, high-frequency motion"
+      ],
+      "note": "Springs appear in suspensions, grippers and series elastic actuators.",
+      "equations": [
+        "F_s=k\\,(l-l_0)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Velocity-Dependent Forces: Drag",
+      "bullets": [
+        "Viscous drag F = c v at low speed",
+        "Quadratic drag F = 0.5 rho Cd A v^2 at high speed",
+        "Terminal velocity when drag balances weight",
+        "Requires solving differential equations"
+      ],
+      "note": "Drones and parachutes are designed around terminal velocity.",
+      "equations": [
+        "v_t=\\sqrt{\\frac{2mg}{\\rho C_DA}}"
+      ],
+      "figure": "plot | Falling body with quadratic drag | time (s) | velocity (m/s) | 0,20 | 50*tanh(9.81*x/50) ; with drag (v_t = 50 m/s) | 9.81*x ; no drag"
+    },
+    {
+      "slide_number": 12,
+      "title": "Central-Force Motion",
+      "bullets": [
+        "Force directed toward a fixed center",
+        "Angular momentum about the center is conserved",
+        "Satellite orbit: G M m / r^2 = m v^2 / r",
+        "Circular orbit speed v = sqrt(G M / r)"
+      ],
+      "note": "Kepler's second law follows from conservation of angular momentum.",
+      "equations": [
+        "v_{circ}=\\sqrt{\\frac{GM}{r}},\\qquad r^2\\dot\\theta=h=\\mathrm{const}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Elevator Cable Tension",
+      "bullets": [
+        "Elevator mass 800 kg accelerating upward at 1.5 m/s^2",
+        "T - m g = m a",
+        "T = 800 (9.81 + 1.5) = 9048 N",
+        "Same cable carries 6648 N when decelerating upward at 1.5 m/s^2"
+      ],
+      "note": "Cables are sized for the maximum dynamic load, not static weight.",
+      "equations": [
+        "T=m(g+a)=800(9.81+1.5)\\approx9.05\\ \\mathrm{kN}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Sizing actuators for required acceleration",
+        "Conveyor and pick-and-place force estimates",
+        "Vehicle traction and cornering limits",
+        "Model-based control uses equations of motion"
+      ],
+      "note": "Newton's law is the first model every controller designer writes.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Sum F = m a in an inertial frame",
+        "Draw free-body and kinetic diagrams first",
+        "Normal force supplies or limits centripetal acceleration",
+        "Q: Why does the Atwood machine acceleration depend on mass difference?"
+      ],
+      "note": "Next: energy and momentum methods.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Hibbeler, R.C. Engineering Mechanics: Dynamics, 14th Ed. Pearson, 2016.",
+    "Meriam, J.L., Kraige, L.G., Bolton, J.N. Engineering Mechanics: Dynamics, 9th Ed. Wiley, 2020.",
+    "Beer, F.P., Johnston, E.R., Cornwell, P.J. Vector Mechanics for Engineers: Dynamics, 12th Ed. McGraw-Hill, 2019.",
+    "Rao, S.S. Mechanical Vibrations, 6th Ed. Pearson, 2017."
+  ]
+}

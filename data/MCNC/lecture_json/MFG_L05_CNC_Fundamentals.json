@@ -1,0 +1,219 @@
+{
+  "subject": "Manufacturing Processes and CNC",
+  "lecture_number": 5,
+  "lecture_title": "CNC Fundamentals",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Describe the architecture of CNC machines",
+        "Define axes and coordinate systems",
+        "Explain interpolation and motion control",
+        "Introduce G-code structure"
+      ],
+      "note": "CNC turns digital geometry into precise motion.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "From NC to CNC",
+      "bullets": [
+        "NC: punched tape control (1950s)",
+        "CNC: computer-based control with memory",
+        "DNC and networked machines",
+        "Modern CNC: high-speed, multi-axis, networked"
+      ],
+      "note": "CNC revolutionized precision manufacturing.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "CNC System Architecture",
+      "bullets": [
+        "Part program input",
+        "Controller: interpreter, interpolator, servo control",
+        "Drives and motors for each axis",
+        "Feedback from encoders and scales"
+      ],
+      "note": "The controller is a real-time motion computer.",
+      "equations": [],
+      "figure": "chain | Part program (G-code) > Interpreter > Interpolator > Servo drives > Motors + ball screws > Encoder feedback"
+    },
+    {
+      "slide_number": 4,
+      "title": "Axis Nomenclature (ISO 841)",
+      "bullets": [
+        "Z axis parallel to spindle",
+        "X axis horizontal, largest travel",
+        "Y axis completes right-hand system",
+        "Rotary axes A, B, C about X, Y, Z"
+      ],
+      "note": "5-axis machines add two rotary axes.",
+      "equations": [],
+      "figure": "vectors | X:4,0 ; Y:2.2,2.2 ; Z:0,4"
+    },
+    {
+      "slide_number": 5,
+      "title": "Coordinate Systems",
+      "bullets": [
+        "Machine coordinate system (home)",
+        "Work coordinate systems (G54-G59)",
+        "Tool length and radius offsets",
+        "Absolute (G90) vs incremental (G91)"
+      ],
+      "note": "Correct offsets prevent crashes.",
+      "equations": [
+        "P_{machine}=P_{program}+\\mathrm{WCS\\ offset}+\\mathrm{tool\\ offset}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Open-Loop vs Closed-Loop CNC",
+      "bullets": [
+        "Open-loop: stepper motors without feedback",
+        "Closed-loop: servo motors with encoders",
+        "Semi-closed loop: rotary encoder on motor",
+        "Fully closed: linear scales on axes"
+      ],
+      "note": "Linear scales eliminate ball screw errors from the loop.",
+      "equations": [],
+      "figure": "chain | Open loop (stepper) > Semi-closed (motor encoder) > Fully closed (linear scale)"
+    },
+    {
+      "slide_number": 7,
+      "title": "Positioning Resolution and Accuracy",
+      "bullets": [
+        "Resolution: smallest commanded increment",
+        "Ball screw lead and encoder counts determine resolution",
+        "Accuracy vs repeatability",
+        "Backlash compensation"
+      ],
+      "note": "Repeatability is usually better than accuracy.",
+      "equations": [
+        "\\Delta x=\\frac{p}{N_{enc}\\cdot i}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Interpolation",
+      "bullets": [
+        "Linear interpolation (G01) coordinates multiple axes",
+        "Circular interpolation (G02/G03)",
+        "Spline and NURBS interpolation in high-end controllers",
+        "Interpolator outputs position commands each cycle"
+      ],
+      "note": "Both axes start and stop together for a straight line.",
+      "equations": [],
+      "figure": "plot | Linear interpolation: X and Y position commands | time (s) | position (mm) | 0,2 | 30*clip(x,0,1.5)/1.5 ; X axis (0 → 30 mm) | 20*clip(x,0,1.5)/1.5 ; Y axis (0 → 20 mm)"
+    },
+    {
+      "slide_number": 9,
+      "title": "Acceleration and Jerk Control",
+      "bullets": [
+        "Trapezoidal or S-curve velocity profiles",
+        "Jerk limitation reduces vibration",
+        "Look-ahead adjusts speed at corners",
+        "Higher dynamics shorten cycle times"
+      ],
+      "note": "S-curves reduce excitation of machine resonances.",
+      "equations": [],
+      "figure": "plot | Velocity profiles: trapezoidal vs S-curve | time (s) | feed velocity (mm/s) | 0,3 | clip(where(x<1.5,100*x,100*(3-x)),0,80) ; trapezoidal | 80*where(x<1.5,(1-cos(pi*clip(x,0,1)))/2,(1-cos(pi*clip(3-x,0,1)))/2) ; S-curve (jerk-limited)"
+    },
+    {
+      "slide_number": 10,
+      "title": "Servo Control in CNC",
+      "bullets": [
+        "Cascaded position, velocity and current loops",
+        "Following error = commanded − actual position",
+        "Feedforward reduces following error",
+        "Contour error in multi-axis motion"
+      ],
+      "note": "Following error grows with feed rate.",
+      "equations": [
+        "e_f=\\frac{v}{K_v}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "G-Code Program Structure",
+      "bullets": [
+        "Blocks (lines) with N numbers",
+        "Words: letter address + number (G01, X10, F200)",
+        "Preparatory codes (G), miscellaneous (M)",
+        "Feed (F), speed (S), tool (T)"
+      ],
+      "note": "ISO 6983 defines the basic G-code format.",
+      "equations": [
+        "\\mathtt{N10\\ G01\\ X50.0\\ Y20.0\\ F300}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Common G and M Codes",
+      "bullets": [
+        "G00 rapid, G01 linear feed, G02/G03 circular arcs",
+        "G17/G18/G19 plane selection; G20/G21 inch/mm",
+        "G90/G91 absolute/incremental; G54 work offset",
+        "M03/M05 spindle on/off, M06 tool change, M08/M09 coolant, M30 end"
+      ],
+      "note": "Controller dialects differ slightly (Fanuc, Siemens, Haas).",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Resolution",
+      "bullets": [
+        "Ball screw lead p = 5 mm, direct drive (i = 1)",
+        "Encoder 2500 lines × 4 = 10000 counts/rev",
+        "Resolution = 5 / 10000 = 0.5 µm",
+        "Following error at 3000 mm/min with K_v = 33 1/s ≈ 1.5 mm"
+      ],
+      "note": "Feedforward cuts following error dramatically.",
+      "equations": [
+        "\\Delta x=\\frac{5}{10000}=0.5\\ \\mu\\mathrm{m},\\qquad e_f=\\frac{50\\ \\mathrm{mm/s}}{33\\ \\mathrm{s^{-1}}}\\approx1.5\\ \\mathrm{mm}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "CNC routers, lathes and mills",
+        "Dental milling machines (4/5-axis)",
+        "Laser cutters and 3D printers (G-code controlled)",
+        "Open-source controllers (GRBL, LinuxCNC)"
+      ],
+      "note": "Hobby and research CNC often use GRBL on microcontrollers.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "CNC = interpreter + interpolator + servo control",
+        "Axes: Z along spindle; work offsets G54-G59",
+        "G00/G01/G02/G03 and M codes",
+        "Q: Why do linear scales improve accuracy over motor encoders?"
+      ],
+      "note": "Next: CNC programming and CAM.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Kalpakjian, S., Schmid, S.R. Manufacturing Engineering and Technology, 8th Ed. Pearson, 2020.",
+    "Groover, M.P. Fundamentals of Modern Manufacturing, 7th Ed. Wiley, 2019.",
+    "Smid, P. CNC Programming Handbook, 3rd Ed. Industrial Press, 2008.",
+    "ISO 6983-1:2009 Numerical control of machines — Program format and definitions of address words."
+  ]
+}

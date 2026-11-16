@@ -1,0 +1,421 @@
+﻿question,topic,type,n,split
+Statics is the branch of mechanics that studies:,lec1,mcq,1,train
+A particle in mechanics is:,lec1,mcq,2,train
+A rigid body is one that:,lec1,mcq,3,train
+Newton's first law states that a body:,lec1,mcq,4,train
+Newton's third law states that:,lec1,mcq,5,train
+The SI unit of force is:,lec1,mcq,6,train
+The weight of a 10 kg mass on Earth is about:,lec1,mcq,7,train
+A scalar quantity has:,lec1,mcq,8,test
+A vector quantity has:,lec1,mcq,9,train
+The parallelogram law is used to:,lec1,mcq,10,train
+Two perpendicular forces of 3 N and 4 N have a resultant of:,lec1,mcq,11,test
+The x-component of a force F at angle θ from the x-axis is:,lec1,mcq,12,train
+The law of sines is useful for:,lec1,mcq,13,train
+The law of cosines gives the resultant R of forces F1 and F2 with angle φ between them (head-to-tail triangle) as:,lec1,mcq,14,train
+A unit vector has magnitude:,lec1,mcq,15,test
+A position vector from A to B is:,lec1,mcq,16,train
+A force F directed along line AB is written as:,lec1,mcq,17,train
+The direction cosines of a vector satisfy:,lec1,mcq,18,train
+The dot product A·B equals:,lec1,mcq,19,test
+The dot product is used to find:,lec1,mcq,20,train
+Two vectors are perpendicular when their dot product is:,lec1,mcq,21,test
+The component of F along a unit vector u is:,lec1,mcq,22,train
+"Prefix ""kilo"" represents:",lec1,mcq,23,test
+1 kN equals:,lec1,mcq,24,train
+Concurrent forces are forces whose lines of action:,lec1,mcq,25,train
+The principle of transmissibility states that a force on a rigid body can be:,lec1,mcq,26,train
+Collinear forces act:,lec1,mcq,27,train
+The resultant of a force system is:,lec1,mcq,28,train
+Coplanar forces lie:,lec1,mcq,29,test
+Significant figures in engineering answers are typically reported to:,lec1,mcq,30,train
+Rectangular components of a 100 N force at 30° to the x-axis are:,lec1,mcq,31,train
+"The magnitude of vector (3, 4, 12) is:",lec1,mcq,32,train
+Gravitational acceleration used in statics problems is:,lec1,mcq,33,train
+Mass and weight differ because:,lec1,mcq,34,train
+A free vector can be:,lec1,mcq,35,train
+The cross product A × B produces:,lec1,mcq,36,train
+Dimensional homogeneity requires:,lec1,mcq,37,train
+Statics considers bodies in equilibrium. ( ) True ✔ ( ) False,lec1,tf,38,train
+Force is a scalar quantity. ( ) True ( ) False ✔,lec1,tf,39,test
+Mass is measured in newtons. ( ) True ( ) False ✔,lec1,tf,40,train
+Vectors can be added using the triangle rule. ( ) True ✔ ( ) False,lec1,tf,41,train
+The magnitude of a unit vector is 1. ( ) True ✔ ( ) False,lec1,tf,42,train
+The dot product of two vectors is a vector. ( ) True ( ) False ✔,lec1,tf,43,test
+The cross product of two parallel vectors is zero. ( ) True ✔ ( ) False,lec1,tf,44,train
+Weight depends on gravitational acceleration. ( ) True ✔ ( ) False,lec1,tf,45,train
+Newton's third law forces act on the same body. ( ) True ( ) False ✔,lec1,tf,46,train
+Transmissibility applies to rigid bodies. ( ) True ✔ ( ) False,lec1,tf,47,train
+Concurrent forces meet at one point. ( ) True ✔ ( ) False,lec1,tf,48,train
+The resultant of two equal and opposite collinear forces is zero. ( ) True ✔ ( ) False,lec1,tf,49,train
+Direction cosines can be greater than 1. ( ) True ( ) False ✔,lec1,tf,50,test
+1 MN equals one million newtons. ( ) True ✔ ( ) False,lec1,tf,51,train
+Statics problems always involve acceleration. ( ) True ( ) False ✔,lec1,tf,52,test
+The component of a force can be larger than the force itself. ( ) True ( ) False ✔,lec1,tf,53,train
+Position vectors are used to express forces in 3D. ( ) True ✔ ( ) False,lec1,tf,54,train
+A rigid body deforms significantly under load. ( ) True ( ) False ✔,lec1,tf,55,train
+The parallelogram law applies to forces. ( ) True ✔ ( ) False,lec1,tf,56,train
+Units must be consistent in engineering calculations. ( ) True ✔ ( ) False,lec1,tf,57,train
+The angle between two vectors can be found from the dot product. ( ) True ✔ ( ) False,lec1,tf,58,train
+"Scalars include time, mass and temperature. ( ) True ✔ ( ) False",lec1,tf,59,train
+Free-body diagrams are rarely used in statics. ( ) True ( ) False ✔,lec1,tf,60,test
+A particle is in equilibrium when:,lec2,mcq,61,train
+"For 2D particle equilibrium, the scalar equations are:",lec2,mcq,62,test
+"For 3D particle equilibrium, the number of independent scalar equations is:",lec2,mcq,63,train
+A free-body diagram (FBD) shows:,lec2,mcq,64,test
+The tension in an ideal cable is:,lec2,mcq,65,train
+An ideal frictionless pulley changes:,lec2,mcq,66,train
+A linear spring force equals:,lec2,mcq,67,test
+A spring with k = 500 N/m stretched 0.2 m exerts:,lec2,mcq,68,test
+A 100 N weight hangs from two cables at equal angles of 30° from horizontal. Each tension is:,lec2,mcq,69,train
+A 100 N weight hangs from two cables each at 45° from horizontal. Each tension is about:,lec2,mcq,70,train
+"As the angle of two symmetric supporting cables approaches horizontal, tension:",lec2,mcq,71,train
+A two-force member in equilibrium has forces that are:,lec2,mcq,72,train
+Lami's theorem applies to:,lec2,mcq,73,train
+"In a smooth contact, the reaction force acts:",lec2,mcq,74,test
+"In 3D cable problems, each cable force is written as:",lec2,mcq,75,train
+The number of unknowns solvable in a 2D particle equilibrium problem is:,lec2,mcq,76,train
+A collar sliding on a smooth vertical rod experiences a rod reaction:,lec2,mcq,77,test
+"In a pulley system with one cable over several pulleys, the tension:",lec2,mcq,78,train
+equals: A block of weight W rests on a smooth incline at angle θ held by a force parallel to the incline. The force,lec2,mcq,79,train
+The normal force on a block on a smooth incline (force parallel to incline) is:,lec2,mcq,80,train
+Equilibrium of a particle does NOT require:,lec2,mcq,81,train
+A spring's unstretched length L0 and stretched length L give deformation:,lec2,mcq,82,train
+"For a cable supporting a weight, the cable must remain in:",lec2,mcq,83,train
+"When solving a 3D equilibrium problem, the forces are typically expressed as:",lec2,mcq,84,train
+"A force F = 200 N along unit vector (0.6, 0.8, 0) has a y-component of:",lec2,mcq,85,train
+A negative answer for an unknown force magnitude in equilibrium means:,lec2,mcq,86,train
+A system of three non-parallel coplanar forces in equilibrium must be:,lec2,mcq,87,train
+The tension in a rope lifting a 50 kg mass at constant velocity is about:,lec2,mcq,88,train
+The angle of a cable whose horizontal component is 60 N and vertical 80 N is (from horizontal):,lec2,mcq,89,train
+The magnitude of the cable force above is:,lec2,mcq,90,train
+Equilibrium problems are statically determinate when:,lec2,mcq,91,train
+A force polygon that closes indicates:,lec2,mcq,92,train
+A traffic light hangs from two cables. The cable with smaller angle to the horizontal carries:,lec2,mcq,93,train
+"In equilibrium, the sum of force vectors forms:",lec2,mcq,94,train
+The equilibrium position of a mass on a spring under gravity occurs at deflection:,lec2,mcq,95,test
+A crate hanging from a crane hook is analyzed as a particle when:,lec2,mcq,96,test
+A 200 N lamp hangs from a single vertical cable. The cable tension is:,lec2,mcq,97,train
+A particle in equilibrium may move at constant velocity. ( ) True ✔ ( ) False,lec2,tf,98,train
+"In 2D particle equilibrium, three unknowns can always be solved. ( ) True ( ) False ✔",lec2,tf,99,train
+Cables can only support tension. ( ) True ✔ ( ) False,lec2,tf,100,test
+The FBD should include internal forces between particles of the same body. ( ) True ( ) False ✔,lec2,tf,101,train
+Spring force increases linearly with deformation for linear springs. ( ) True ✔ ( ) False,lec2,tf,102,train
+A frictionless pulley changes the magnitude of tension. ( ) True ( ) False ✔,lec2,tf,103,train
+Three-dimensional particle equilibrium requires three scalar equations. ( ) True ✔ ( ) False,lec2,tf,104,test
+Smooth surfaces exert forces normal to the contact. ( ) True ✔ ( ) False,lec2,tf,105,train
+Cable tension decreases as cable angle approaches horizontal under the same load. ( ) True ( ) False ✔,lec2,tf,106,train
+A negative result indicates the assumed force direction should be reversed. ( ) True ✔ ( ) False,lec2,tf,107,test
+Lami's theorem applies to any number of forces. ( ) True ( ) False ✔,lec2,tf,108,train
+Weight acts at the center of gravity and points downward. ( ) True ✔ ( ) False,lec2,tf,109,train
+A two-force member's forces act along the line joining the two points of application. ( ) True ✔ ( ) False,lec2,tf,110,test
+A particle can be in equilibrium under a single nonzero force. ( ) True ( ) False ✔,lec2,tf,111,train
+A force polygon closing graphically indicates equilibrium. ( ) True ✔ ( ) False,lec2,tf,112,train
+Spring stiffness k has units of N/m. ( ) True ✔ ( ) False,lec2,tf,113,train
+Statically indeterminate problems can be solved using equilibrium equations alone. ( ) True ( ) False ✔,lec2,tf,114,train
+"For symmetric cables supporting a central load, both tensions are equal. ( ) True ✔ ( ) False",lec2,tf,115,train
+A free-body diagram includes the support reactions as forces. ( ) True ✔ ( ) False,lec2,tf,116,train
+The direction of a cable force is along the cable. ( ) True ✔ ( ) False,lec2,tf,117,train
+Particle equilibrium includes moment equations. ( ) True ( ) False ✔,lec2,tf,118,train
+Vertical and horizontal components of cable forces must each sum to zero for equilibrium. ( ) True ✔ ( ) False,lec2,tf,119,train
+Gravity forces can be ignored when masses are significant. ( ) True ( ) False ✔,lec2,tf,120,train
+The moment of a force about a point measures its tendency to:,lec3,mcq,121,train
+The scalar moment of a force is:,lec3,mcq,122,train
+The SI unit of moment is:,lec3,mcq,123,train
+A 50 N force with a perpendicular distance of 0.4 m produces a moment of:,lec3,mcq,124,train
+The vector moment of a force about point O is:,lec3,mcq,125,train
+Varignon's theorem states that:,lec3,mcq,126,train
+The moment of a force about a point on its line of action is:,lec3,mcq,127,test
+Counterclockwise moments are commonly taken as:,lec3,mcq,128,test
+A couple consists of:,lec3,mcq,129,test
+The moment of a couple is:,lec3,mcq,130,train
+The resultant force of a couple is:,lec3,mcq,131,train
+A force can be moved to a parallel line of action if we add:,lec3,mcq,132,test
+The moment of a force about an axis is found using:,lec3,mcq,133,train
+A force parallel to an axis produces a moment about that axis of:,lec3,mcq,134,train
+A force that intersects an axis produces a moment about that axis of:,lec3,mcq,135,train
+An equivalent force system has the same:,lec3,mcq,136,train
+A system of parallel forces can be reduced to:,lec3,mcq,137,train
+A wrench (screw) is:,lec3,mcq,138,train
+Forces 100 N down at x = 0 and 200 N down at x = 3 m have a resultant at:,lec3,mcq,139,train
+A wrench of 0.25 m length with 200 N applied perpendicular gives a torque of:,lec3,mcq,140,train
+Moment magnitude is maximized when the force is:,lec3,mcq,141,train
+The cross product i × j equals:,lec3,mcq,142,train
+The cross product j × i equals:,lec3,mcq,143,test
+The determinant method computes:,lec3,mcq,144,test
+Two couples in the same plane can be combined by:,lec3,mcq,145,train
+"The moment of a force F = (0, 10, 0) N at r = (2, 0, 0) m about the origin is:",lec3,mcq,146,train
+Opening a door is easiest when pushing:,lec3,mcq,147,train
+A force-couple system at point O can replace:,lec3,mcq,148,test
+The moment arm d is:,lec3,mcq,149,train
+A couple of 30 N·m acts on a beam. Its effect on support reactions:,lec3,mcq,150,train
+Torque applied by a motor shaft is an example of:,lec3,mcq,151,train
+The resultant of a coplanar force system acting at 3 m with 400 N gives moment about origin:,lec3,mcq,152,train
+"In 2D, the moment vector of a coplanar force is directed:",lec3,mcq,153,test
+Moment of a force about a point changes when the force slides along its line of action:,lec3,mcq,154,test
+A couple's moment vector direction is given by:,lec3,mcq,155,train
+The scalar triple product u·(r × F) gives:,lec3,mcq,156,train
+Reducing a distributed system to a single resultant requires:,lec3,mcq,157,test
+The moment of a force depends on the point about which it is taken. ( ) True ✔ ( ) False,lec3,tf,158,train
+A couple produces translation of a rigid body. ( ) True ( ) False ✔,lec3,tf,159,train
+Varignon's theorem allows computing moments from components. ( ) True ✔ ( ) False,lec3,tf,160,train
+The cross product is commutative. ( ) True ( ) False ✔,lec3,tf,161,test
+A couple moment is a free vector. ( ) True ✔ ( ) False,lec3,tf,162,train
+Moving a force parallel to itself requires adding a couple. ( ) True ✔ ( ) False,lec3,tf,163,train
+A force passing through a point has zero moment about that point. ( ) True ✔ ( ) False,lec3,tf,164,train
+Moments are measured in newtons per meter. ( ) True ( ) False ✔,lec3,tf,165,train
+Any force system can be reduced to a single force and a couple at a chosen point. ( ) True ✔ ( ) False,lec3,tf,166,train
+The moment about an axis can be found with the triple scalar product. ( ) True ✔ ( ) False,lec3,tf,167,train
+Increasing the moment arm reduces the moment for the same force. ( ) True ( ) False ✔,lec3,tf,168,test
+Parallel forces can sometimes reduce to a pure couple. ( ) True ✔ ( ) False,lec3,tf,169,train
+Two couples with equal and opposite moments are in equilibrium. ( ) True ✔ ( ) False,lec3,tf,170,train
+The right-hand rule defines the direction of moment vectors. ( ) True ✔ ( ) False,lec3,tf,171,train
+The moment of a force about an axis is a scalar projection of its moment about a point on that axis. ( ) True ✔ ( ) False,lec3,tf,172,train
+The position vector in M = r × F can go from the point to any point on the line of action of F. ( ) True ✔ ( ) False,lec3,tf,173,train
+The moment of a couple depends on the reference point. ( ) True ( ) False ✔,lec3,tf,174,train
+Torque wrenches measure applied moment. ( ) True ✔ ( ) False,lec3,tf,175,train
+A wrench resultant combines a force with a parallel moment. ( ) True ✔ ( ) False,lec3,tf,176,train
+The moment of the resultant equals the sum of the moments of individual forces. ( ) True ✔ ( ) False,lec3,tf,177,train
+Clockwise moments are always defined as positive in all conventions. ( ) True ( ) False ✔,lec3,tf,178,train
+i × i equals zero. ( ) True ✔ ( ) False,lec3,tf,179,train
+A steering wheel turned with both hands applies a couple. ( ) True ✔ ( ) False,lec3,tf,180,train
+A rigid body is in equilibrium when:,lec4,mcq,181,test
+The number of independent equilibrium equations for a 2D rigid body is:,lec4,mcq,182,train
+The number of independent equilibrium equations for a 3D rigid body is:,lec4,mcq,183,train
+A pin (hinge) support in 2D provides:,lec4,mcq,184,train
+A roller support in 2D provides:,lec4,mcq,185,train
+A fixed support in 2D provides:,lec4,mcq,186,train
+A cantilever beam is:,lec4,mcq,187,train
+A simply supported beam has:,lec4,mcq,188,train
+A simply supported beam of span 6 m with a 600 N load at midspan has reactions of:,lec4,mcq,189,train
+A 10 m beam with supports at ends carries 1000 N at 2 m from the left. The right reaction is:,lec4,mcq,190,train
+The left reaction in the previous case is:,lec4,mcq,191,test
+A cantilever of length 2 m with a 500 N tip load has a fixed-end moment of:,lec4,mcq,192,train
+A two-force member in equilibrium:,lec4,mcq,193,train
+A three-force member in equilibrium has forces that are:,lec4,mcq,194,train
+Choosing a moment point at an unknown reaction location helps by:,lec4,mcq,195,train
+A statically indeterminate structure has:,lec4,mcq,196,train
+Improper constraints occur when:,lec4,mcq,197,train
+A ball-and-socket joint in 3D provides:,lec4,mcq,198,train
+"A journal bearing (single, aligned) in 3D typically provides:",lec4,mcq,199,train
+A smooth surface contact provides:,lec4,mcq,200,test
+The weight of a uniform beam acts at:,lec4,mcq,201,train
+A uniform 4 m beam of weight 200 N is pinned at one end and held horizontal by a vertical cable at the other. Cable tension:,lec4,mcq,202,train
+"For a ladder leaning on a smooth wall, the wall reaction is:",lec4,mcq,203,train
+The free-body diagram of a rigid body must include:,lec4,mcq,204,train
+"A beam with a pin and roller, loaded by a couple M, has reactions forming:",lec4,mcq,205,test
+Equilibrium of a lever (seesaw) requires:,lec4,mcq,206,train
+"A 600 N person stands 1 m from a fulcrum; to balance, a load at 3 m on the other side must be:",lec4,mcq,207,test
+"In 2D, alternative equilibrium equations can use:",lec4,mcq,208,test
+Degree of static indeterminacy equals:,lec4,mcq,209,train
+A wheelbarrow is an example of:,lec4,mcq,210,test
+Mechanical advantage of a lever equals:,lec4,mcq,211,train
+"In 3D, the moment equilibrium ΣM_O = 0 gives:",lec4,mcq,212,train
+A rocker (pin-connected) member is analyzed using:,lec4,mcq,213,test
+The reaction at a fixed support resists:,lec4,mcq,214,train
+"For a crane jib, the cable tension is usually found by taking moments about:",lec4,mcq,215,train
+Support reactions can be computed before internal forces because:,lec4,mcq,216,train
+A beam with a pin at A and a roller at B has how many unknown reactions?,lec4,mcq,217,train
+Rigid body equilibrium requires both zero force and zero moment. ( ) True ✔ ( ) False,lec4,tf,218,train
+A roller support can resist horizontal forces. ( ) True ( ) False ✔,lec4,tf,219,test
+A fixed support can resist a moment. ( ) True ✔ ( ) False,lec4,tf,220,train
+A 2D rigid body problem with four unknown reactions is statically determinate. ( ) True ( ) False ✔,lec4,tf,221,train
+Taking moments about a point where unknowns act simplifies equations. ( ) True ✔ ( ) False,lec4,tf,222,train
+Two-force members carry forces along their axes. ( ) True ✔ ( ) False,lec4,tf,223,train
+A pin support provides a moment reaction. ( ) True ( ) False ✔,lec4,tf,224,test
+Self-weight of members is often neglected in truss and frame problems unless stated. ( ) True ✔ ( ) False,lec4,tf,225,train
+Improper constraints can lead to motion even with three reactions. ( ) True ✔ ( ) False,lec4,tf,226,train
+A cantilever's fixed-end moment increases with load distance from the support. ( ) True ✔ ( ) False,lec4,tf,227,train
+Three-force members must have concurrent or parallel forces. ( ) True ✔ ( ) False,lec4,tf,228,train
+Support reactions are external forces in the FBD. ( ) True ✔ ( ) False,lec4,tf,229,train
+"In 3D, rigid body equilibrium gives three equations. ( ) True ( ) False ✔",lec4,tf,230,train
+A smooth wall exerts a force parallel to the wall. ( ) True ( ) False ✔,lec4,tf,231,train
+Simply supported beams are statically determinate under general planar loading. ( ) True ✔ ( ) False,lec4,tf,232,train
+Levers can provide mechanical advantage. ( ) True ✔ ( ) False,lec4,tf,233,train
+A couple applied to a simply supported beam produces reactions forming an opposite couple. ( ) True ✔ ( ) False,lec4,tf,234,train
+Statically indeterminate structures cannot be analyzed at all. ( ) True ( ) False ✔,lec4,tf,235,train
+The FBD is drawn after isolating the body from supports. ( ) True ✔ ( ) False,lec4,tf,236,train
+Ball-and-socket joints resist moments. ( ) True ( ) False ✔,lec4,tf,237,train
+Negative reaction results indicate the opposite direction. ( ) True ✔ ( ) False,lec4,tf,238,train
+Equilibrium equations are independent of the chosen coordinate system orientation. ( ) True ✔ ( ) False,lec4,tf,239,test
+A beam's reactions depend on load position. ( ) True ✔ ( ) False,lec4,tf,240,test
+A simple truss is built from:,lec5,mcq,241,train
+"In ideal truss analysis, members are assumed to be:",lec5,mcq,242,train
+"For a plane truss to be statically determinate and stable, m + r should equal:",lec5,mcq,243,test
+The method of joints applies equilibrium to:,lec5,mcq,244,train
+The method of sections cuts:,lec5,mcq,245,train
+A member force that pulls on the joint is in:,lec5,mcq,246,test
+A zero-force member at an unloaded joint occurs when:,lec5,mcq,247,train
+"At an unloaded joint with three members, two collinear, the third member:",lec5,mcq,248,train
+Zero-force members are often included in trusses to:,lec5,mcq,249,test
+Space trusses are analyzed in 3D with joints providing:,lec5,mcq,250,train
+A simple space truss basic element is:,lec5,mcq,251,test
+Frames differ from trusses because:,lec5,mcq,252,train
+Machines are structures designed to:,lec5,mcq,253,train
+"In frame analysis, forces at a pin between two members are:",lec5,mcq,254,train
+"In the method of sections, a moment equation about the intersection of two unknown member lines gives:",lec5,mcq,255,train
+Common truss types include:,lec5,mcq,256,test
+"In a Pratt truss under gravity loads, diagonals are typically in:",lec5,mcq,257,train
+Compression members in trusses are designed to resist:,lec5,mcq,258,train
+Pliers multiply the hand force because:,lec5,mcq,259,train
+"If pliers have handle arm 100 mm and jaw arm 20 mm, a 50 N grip gives jaw force:",lec5,mcq,260,test
+"For a truss with 9 members, 3 reactions and 6 joints, the truss is:",lec5,mcq,261,train
+"If m + r > 2j, the plane truss is:",lec5,mcq,262,test
+"If m + r < 2j, the plane truss is:",lec5,mcq,263,train
+"In the method of joints, it is best to start at a joint with:",lec5,mcq,264,train
+Gusset plates in real trusses:,lec5,mcq,265,train
+"Real truss joints are often welded or bolted, but analysis assumes pins because:",lec5,mcq,266,train
+Disassembling a frame for analysis requires:,lec5,mcq,267,train
+Identifying two-force members in a frame first helps because:,lec5,mcq,268,train
+A force in a truss member of +10 kN (sign convention) indicates:,lec5,mcq,269,test
+The load path in a roof truss transfers loads from:,lec5,mcq,270,train
+A crane boom with a pin and a cable is analyzed as:,lec5,mcq,271,train
+Bridge trusses commonly place loads at:,lec5,mcq,272,train
+"In a symmetric truss with symmetric loading, member forces are:",lec5,mcq,273,test
+A K-truss is used to:,lec5,mcq,274,train
+"In a machine such as a toggle clamp, high output force results from:",lec5,mcq,275,train
+The method of sections is particularly efficient when:,lec5,mcq,276,test
+Space truss members connected by ball-and-socket joints are assumed to be:,lec5,mcq,277,train
+Truss members are assumed to carry only axial forces. ( ) True ✔ ( ) False,lec5,tf,278,train
+Truss loads are applied at mid-member in the ideal model. ( ) True ( ) False ✔,lec5,tf,279,train
+The method of joints uses two equations per joint in 2D. ( ) True ✔ ( ) False,lec5,tf,280,train
+The method of sections can cut through any number of unknown members in 2D. ( ) True ( ) False ✔,lec5,tf,281,train
+Zero-force members can be identified by inspection. ( ) True ✔ ( ) False,lec5,tf,282,train
+Frames contain at least one multi-force member. ( ) True ✔ ( ) False,lec5,tf,283,train
+Machines are designed to transmit and change forces. ( ) True ✔ ( ) False,lec5,tf,284,train
+Interaction forces at frame pins are equal and opposite on connected members. ( ) True ✔ ( ) False,lec5,tf,285,train
+A tension member pushes on the joint. ( ) True ( ) False ✔,lec5,tf,286,train
+Triangular arrangements make trusses rigid. ( ) True ✔ ( ) False,lec5,tf,287,train
+m + r = 2j guarantees stability of every plane truss. ( ) True ( ) False ✔,lec5,tf,288,test
+Compression members can fail by buckling. ( ) True ✔ ( ) False,lec5,tf,289,train
+Zero-force members can be removed without any effect under all loads. ( ) True ( ) False ✔,lec5,tf,290,train
+Pliers use lever action to multiply force. ( ) True ✔ ( ) False,lec5,tf,291,train
+Space trusses use tetrahedral units. ( ) True ✔ ( ) False,lec5,tf,292,train
+The method of sections uses rigid body equilibrium on a part of the truss. ( ) True ✔ ( ) False,lec5,tf,293,train
+Member force signs can be checked by consistency at multiple joints. ( ) True ✔ ( ) False,lec5,tf,294,train
+Frames can always be analyzed using only the method of joints. ( ) True ( ) False ✔,lec5,tf,295,train
+Symmetry can reduce truss analysis effort. ( ) True ✔ ( ) False,lec5,tf,296,train
+Warren trusses use equilateral or isosceles triangles. ( ) True ✔ ( ) False,lec5,tf,297,test
+"In ideal trusses, members experience bending moments. ( ) True ( ) False ✔",lec5,tf,298,train
+External reactions are often found first before using the method of sections. ( ) True ✔ ( ) False,lec5,tf,299,train
+Real structures may differ from ideal truss assumptions due to joint rigidity. ( ) True ✔ ( ) False,lec5,tf,300,train
+The center of gravity is the point where:,lec6,mcq,301,train
+The centroid of an area is its:,lec6,mcq,302,train
+The centroid of a rectangle is at:,lec6,mcq,303,train
+The centroid of a triangle is located at:,lec6,mcq,304,train
+The centroid of a semicircle (radius r) is located from the diameter at:,lec6,mcq,305,train
+The centroid of a quarter circle from each straight edge is:,lec6,mcq,306,train
+The x-coordinate of a composite area centroid is:,lec6,mcq,307,train
+Holes in composite areas are treated as:,lec6,mcq,308,train
+An axis of symmetry always contains:,lec6,mcq,309,train
+A uniformly distributed load w over length L has a resultant of:,lec6,mcq,310,train
+A triangular distributed load with peak w over length L has a resultant of:,lec6,mcq,311,train
+A uniform load of 2 kN/m over 5 m has a resultant of:,lec6,mcq,312,train
+A triangular load rising from 0 to 6 kN/m over 3 m has a resultant of:,lec6,mcq,313,train
+The resultant of a distributed load equals:,lec6,mcq,314,train
+The resultant of a distributed load acts through:,lec6,mcq,315,train
+The center of mass coincides with the center of gravity when:,lec6,mcq,316,train
+The centroid of a uniform rod bent into an L shape lies:,lec6,mcq,317,train
+Pappus-Guldinus theorems compute:,lec6,mcq,318,test
+The volume generated by revolving an area A about an axis at centroid distance r̄ (full turn) is:,lec6,mcq,319,train
+The centroid of a solid cone from its base is at:,lec6,mcq,320,test
+The centroid of a solid hemisphere from its flat face is at:,lec6,mcq,321,train
+First moment of area Q about an axis is:,lec6,mcq,322,train
+Hydrostatic pressure on a vertical wall is an example of:,lec6,mcq,323,train
+"For stability, a vehicle's center of gravity should be:",lec6,mcq,324,train
+A composite area of a 10×10 square with a 5×5 square removed from a corner has area:,lec6,mcq,325,test
+"Two masses, 2 kg at x = 0 and 6 kg at x = 4 m, have center of mass at:",lec6,mcq,326,train
+The centroid of a uniform circular arc of radius r and angle 2α from the center is at:,lec6,mcq,327,train
+Integration to find a centroid uses differential elements chosen to:,lec6,mcq,328,train
+The center of gravity of a body made of different materials is found by weighting with:,lec6,mcq,329,test
+A distributed load on a beam can be replaced by its resultant for:,lec6,mcq,330,train
+A uniform beam's own weight is modeled as:,lec6,mcq,331,train
+"For a T-section, the centroid lies:",lec6,mcq,332,train
+The centroid location is important for:,lec6,mcq,333,train
+A tipping test can locate the center of gravity of:,lec6,mcq,334,train
+Load intensity w(x) has units of:,lec6,mcq,335,test
+A trapezoidal distributed load can be split into:,lec6,mcq,336,test
+The centroid of a uniform straight rod is located at:,lec6,mcq,337,train
+The centroid of a symmetric area lies on the axis of symmetry. ( ) True ✔ ( ) False,lec6,tf,338,test
+A distributed load's resultant equals its maximum intensity. ( ) True ( ) False ✔,lec6,tf,339,train
+Holes are subtracted when finding composite centroids. ( ) True ✔ ( ) False,lec6,tf,340,test
+The centroid of a triangle lies at the intersection of its medians. ( ) True ✔ ( ) False,lec6,tf,341,train
+Center of mass and center of gravity coincide in a uniform gravity field. ( ) True ✔ ( ) False,lec6,tf,342,train
+Pappus-Guldinus theorems relate centroids to revolved areas and volumes. ( ) True ✔ ( ) False,lec6,tf,343,train
+The centroid of an L-shaped area may lie outside the area. ( ) True ✔ ( ) False,lec6,tf,344,train
+A uniform load's resultant acts at the center of the loaded length. ( ) True ✔ ( ) False,lec6,tf,345,train
+A triangular load's resultant acts at its midpoint. ( ) True ( ) False ✔,lec6,tf,346,test
+Lower center of gravity improves vehicle rollover stability. ( ) True ✔ ( ) False,lec6,tf,347,train
+The first moment of area about a centroidal axis is zero. ( ) True ✔ ( ) False,lec6,tf,348,test
+The centroid of a solid cone is at half its height. ( ) True ( ) False ✔,lec6,tf,349,train
+Distributed loads have units of force per unit length. ( ) True ✔ ( ) False,lec6,tf,350,train
+Hydrostatic pressure on a vertical dam face increases linearly with depth. ( ) True ✔ ( ) False,lec6,tf,351,train
+The center of gravity depends on the body's orientation in a uniform gravity field. ( ) True ( ) False ✔,lec6,tf,352,train
+Composite body centroids use weighted averages of component centroids. ( ) True ✔ ( ) False,lec6,tf,353,train
+A semicircle's centroid lies at r/2 from its diameter. ( ) True ( ) False ✔,lec6,tf,354,test
+Replacing a distributed load with its resultant is valid for overall equilibrium. ( ) True ✔ ( ) False,lec6,tf,355,train
+Integration can find centroids of irregular shapes. ( ) True ✔ ( ) False,lec6,tf,356,test
+The centroid of a semicircular area lies on its axis of symmetry. ( ) True ✔ ( ) False,lec6,tf,357,train
+The resultant of a trapezoidal load can be found by combining rectangular and triangular parts. ( ) True ✔ ( ) False,lec6,tf,358,train
+Material density does not affect the center of gravity of composite bodies. ( ) True ( ) False ✔,lec6,tf,359,train
+Centroid and center of mass are identical for homogeneous bodies. ( ) True ✔ ( ) False,lec6,tf,360,train
+Dry (Coulomb) friction force opposes:,lec7,mcq,361,train
+The maximum static friction force is:,lec7,mcq,362,train
+Kinetic friction force during sliding is:,lec7,mcq,363,train
+"Typically, the coefficient of kinetic friction is:",lec7,mcq,364,train
+"Before sliding begins, the friction force:",lec7,mcq,365,train
+The angle of repose relates to friction by:,lec7,mcq,366,test
+A block on an incline starts to slip when the incline angle θ satisfies:,lec7,mcq,367,train
+A 100 N block on a horizontal floor with μs = 0.4 requires horizontal force to start moving of:,lec7,mcq,368,train
+Tipping versus slipping of a block depends on:,lec7,mcq,369,train
+Wedges are used to:,lec7,mcq,370,train
+A wedge is self-locking when:,lec7,mcq,371,train
+Square-threaded screws are analyzed as:,lec7,mcq,372,train
+A screw is self-locking if:,lec7,mcq,373,train
+The capstan (belt friction) equation is:,lec7,mcq,374,train
+A rope wrapped around a fixed post (μ = 0.3) for one full turn (2π) has a tension ratio of about:,lec7,mcq,375,train
+Belt drives rely on friction between:,lec7,mcq,376,train
+Rolling resistance arises mainly from:,lec7,mcq,377,train
+Journal bearing friction produces a moment that depends on:,lec7,mcq,378,train
+The area moment of inertia I_x is defined as:,lec7,mcq,379,train
+The moment of inertia of a rectangle about its centroidal axis parallel to b is:,lec7,mcq,380,train
+The moment of inertia of a rectangle about its base is:,lec7,mcq,381,train
+The parallel-axis theorem states:,lec7,mcq,382,train
+The polar moment of inertia J equals:,lec7,mcq,383,train
+The moment of inertia of a circle about its centroidal diameter is:,lec7,mcq,384,test
+The radius of gyration k is:,lec7,mcq,385,train
+I-beams are efficient in bending because:,lec7,mcq,386,train
+Increasing beam depth h increases I for a rectangle as:,lec7,mcq,387,train
+The product of inertia Ixy is zero when:,lec7,mcq,388,train
+Principal axes are axes for which:,lec7,mcq,389,test
+Mohr's circle for moments of inertia is used to find:,lec7,mcq,390,train
+A force of 50 N is needed to slide a 200 N box. The static friction coefficient is:,lec7,mcq,391,test
+Friction is beneficial in:,lec7,mcq,392,train
+Friction force does NOT depend (ideally) on:,lec7,mcq,393,train
+Ladder problems often involve friction at:,lec7,mcq,394,train
+The moment of inertia of a composite area is found by:,lec7,mcq,395,test
+A hollow circular shaft compared with a solid shaft of same area has:,lec7,mcq,396,train
+Friction between a car tire and the road during normal rolling (no skid) is:,lec7,mcq,397,test
+Static friction can be less than μs·N when motion is not impending. ( ) True ✔ ( ) False,lec7,tf,398,train
+The coefficient of kinetic friction is usually greater than the static coefficient. ( ) True ( ) False ✔,lec7,tf,399,train
+Friction force acts tangent to the contact surface. ( ) True ✔ ( ) False,lec7,tf,400,train
+Coulomb friction force depends on the apparent contact area. ( ) True ( ) False ✔,lec7,tf,401,test
+The capstan equation shows tension grows exponentially with wrap angle. ( ) True ✔ ( ) False,lec7,tf,402,train
+Self-locking screws hold loads without applied torque. ( ) True ✔ ( ) False,lec7,tf,403,train
+Wedges always slide out when the force is removed. ( ) True ( ) False ✔,lec7,tf,404,train
+Moment of inertia of an area has units of length to the fourth power. ( ) True ✔ ( ) False,lec7,tf,405,train
+The parallel-axis theorem decreases I when moving away from the centroid. ( ) True ( ) False ✔,lec7,tf,406,test
+The polar moment of inertia is the sum of two perpendicular area moments. ( ) True ✔ ( ) False,lec7,tf,407,train
+Deeper beams resist bending better due to higher moment of inertia. ( ) True ✔ ( ) False,lec7,tf,408,train
+The product of inertia is zero for axes of symmetry. ( ) True ✔ ( ) False,lec7,tf,409,test
+Radius of gyration has units of length. ( ) True ✔ ( ) False,lec7,tf,410,train
+The minimum moment of inertia about any axis is through the centroid (for parallel axes). ( ) True ✔ ( ) False,lec7,tf,411,train
+Friction is always undesirable in machines. ( ) True ( ) False ✔,lec7,tf,412,train
+The angle of repose depends on the static friction coefficient. ( ) True ✔ ( ) False,lec7,tf,413,test
+Belt friction allows small tension to hold large loads with enough wraps. ( ) True ✔ ( ) False,lec7,tf,414,train
+Mohr's circle can determine principal moments of inertia. ( ) True ✔ ( ) False,lec7,tf,415,train
+I-beams place most material near the neutral axis. ( ) True ( ) False ✔,lec7,tf,416,train
+Rolling resistance is usually larger than sliding friction. ( ) True ( ) False ✔,lec7,tf,417,test
+A block may tip before it slides if the force is applied high enough. ( ) True ✔ ( ) False,lec7,tf,418,train
+Hollow shafts can be more weight-efficient in torsion than solid shafts. ( ) True ✔ ( ) False,lec7,tf,419,train
+The moment of inertia of a rectangle about its base is larger than about its centroidal axis. ( ) True ✔ ( ) False,lec7,tf,420,test

@@ -49,3 +49,5 @@ data/myfiles/
 
 backups/
 data/exam_dates.json
+models/image_model/image_model.joblib
+data/assistant_archive/

@@ -1,0 +1,224 @@
+{
+  "subject": "Heat Transfer",
+  "lecture_number": 7,
+  "lecture_title": "Radiation and Heat Exchangers",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Describe blackbody and real-surface radiation",
+        "Use view factors and radiation networks",
+        "Classify heat exchangers",
+        "Apply LMTD and effectiveness-NTU methods"
+      ],
+      "note": "Radiation and heat exchangers complete the thermal toolkit.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Blackbody Radiation",
+      "bullets": [
+        "Ideal emitter and absorber",
+        "Emissive power E_b = sigma T^4",
+        "Planck's law gives spectral distribution",
+        "Wien's law: lambda_max T = 2898 µm·K"
+      ],
+      "note": "Hotter bodies emit more and at shorter wavelengths.",
+      "equations": [
+        "E_b=\\sigma T^4,\\qquad \\lambda_{max}T=2898\\ \\mu\\mathrm{m\\cdot K}"
+      ],
+      "figure": "plot | Planck blackbody spectral emissive power | wavelength λ (µm) | E_λ (relative, log) | 0.2,30,logx,logy,1e-8:2 | 3.742e8/(x**5*(exp(14388/(x*5800))-1))/8.3e7 ; 5800 K (sun) | 3.742e8/(x**5*(exp(14388/(x*1000))-1))/8.3e7 ; 1000 K | 3.742e8/(x**5*(exp(14388/(x*300))-1))/8.3e7 ; 300 K"
+    },
+    {
+      "slide_number": 3,
+      "title": "Real Surfaces",
+      "bullets": [
+        "Emissivity epsilon = E / E_b (0 to 1)",
+        "Absorptivity alpha, reflectivity rho, transmissivity tau",
+        "alpha + rho + tau = 1",
+        "Kirchhoff: epsilon = alpha for gray surfaces"
+      ],
+      "note": "Polished metals have low emissivity; black paint is near 0.95.",
+      "equations": [
+        "\\alpha+\\rho+\\tau=1,\\qquad \\varepsilon=\\alpha\\ (\\mathrm{gray})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "View Factors",
+      "bullets": [
+        "F_ij: fraction of radiation leaving i that reaches j",
+        "Reciprocity: A_i F_ij = A_j F_ji",
+        "Summation: sum over j of F_ij = 1",
+        "Charts and formulas for common geometries"
+      ],
+      "note": "View factors depend only on geometry.",
+      "equations": [
+        "A_iF_{ij}=A_jF_{ji},\\qquad \\sum_jF_{ij}=1"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Radiation Exchange Between Surfaces",
+      "bullets": [
+        "Two-surface enclosure network: surface and space resistances",
+        "Large parallel plates: q = sigma A (T1^4 - T2^4) / (1/eps1 + 1/eps2 - 1)",
+        "Small object in large enclosure: q = eps1 sigma A1 (T1^4 - T2^4)",
+        "Radiation shields reduce exchange"
+      ],
+      "note": "Shields are used in cryogenics and thermal insulation.",
+      "equations": [
+        "q_{12}=\\frac{\\sigma A(T_1^4-T_2^4)}{1/\\varepsilon_1+1/\\varepsilon_2-1}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Heat Exchanger Types",
+      "bullets": [
+        "Double-pipe: parallel flow or counterflow",
+        "Shell-and-tube with baffles",
+        "Cross-flow (finned, unmixed/mixed)",
+        "Compact plate and plate-fin exchangers"
+      ],
+      "note": "Car radiators are compact cross-flow exchangers.",
+      "equations": [],
+      "figure": "chain | Double-pipe (parallel / counter) > Shell-and-tube > Cross-flow finned > Compact plate"
+    },
+    {
+      "slide_number": 7,
+      "title": "Overall Heat Transfer Coefficient",
+      "bullets": [
+        "1/(U A) = 1/(h_i A_i) + R_wall + 1/(h_o A_o) + fouling",
+        "Fouling factors grow with time",
+        "Thin wall: 1/U ≈ 1/h_i + 1/h_o",
+        "Smallest h dominates U"
+      ],
+      "note": "Fins are added on the side with the lower h.",
+      "equations": [
+        "\\frac{1}{UA}=\\frac{1}{h_iA_i}+R_w+\\frac{R''_f}{A}+\\frac{1}{h_oA_o}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "LMTD Method",
+      "bullets": [
+        "q = U A ΔT_lm",
+        "Counterflow gives larger ΔT_lm than parallel flow",
+        "Correction factor F for multi-pass and cross-flow",
+        "Used when inlet and outlet temperatures are known"
+      ],
+      "note": "Counterflow can heat the cold fluid above the hot outlet temperature.",
+      "equations": [
+        "q=UAF\\,\\Delta T_{lm}"
+      ],
+      "figure": "plot | Temperature profiles in parallel and counterflow exchangers | position along exchanger x / L | temperature (°C) | 0,1 | 90-40*(1-exp(-1.6*x))/(1-exp(-1.6)) ; hot (parallel) | 20+30*(1-exp(-1.6*x))/(1-exp(-1.6)) ; cold (parallel) | 90-40*x ; hot (counter) | 60-40*x ; cold (counter, enters at x = L)"
+    },
+    {
+      "slide_number": 9,
+      "title": "Effectiveness-NTU Method",
+      "bullets": [
+        "Effectiveness epsilon = q / q_max",
+        "q_max = C_min (T_h,i - T_c,i)",
+        "NTU = U A / C_min; C_r = C_min / C_max",
+        "Used when outlet temperatures are unknown"
+      ],
+      "note": "The NTU method avoids iteration in rating problems.",
+      "equations": [
+        "\\varepsilon=\\frac{q}{C_{min}(T_{h,i}-T_{c,i})},\\qquad NTU=\\frac{UA}{C_{min}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Effectiveness Relations",
+      "bullets": [
+        "Counterflow: epsilon = (1 - exp(-NTU(1-C_r))) / (1 - C_r exp(-NTU(1-C_r)))",
+        "Parallel flow: epsilon = (1 - exp(-NTU(1+C_r))) / (1 + C_r)",
+        "C_r = 0 (condenser/evaporator): epsilon = 1 - exp(-NTU)",
+        "Diminishing returns beyond NTU ≈ 3"
+      ],
+      "note": "Counterflow is the most effective arrangement.",
+      "equations": [],
+      "figure": "plot | Effectiveness vs NTU (C_r = 0.5) | NTU | effectiveness ε | 0,5 | (1-exp(-x*0.5))/(1-0.5*exp(-x*0.5)) ; counterflow | (1-exp(-x*1.5))/1.5 ; parallel flow | 1-exp(-x) ; C_r = 0 (phase change)"
+    },
+    {
+      "slide_number": 11,
+      "title": "Worked Example: Oil Cooler",
+      "bullets": [
+        "Oil (C = 2 kW/K) cooled from 100 °C by water at 20 °C (C = 4 kW/K)",
+        "Counterflow, U A = 3 kW/K: NTU = 1.5, C_r = 0.5",
+        "epsilon ≈ 0.68; q = 0.68 × 2 × 80 ≈ 109 kW",
+        "Oil outlet ≈ 100 - 109/2 ≈ 45.6 °C"
+      ],
+      "note": "Effectiveness-NTU gives outlet temperatures directly.",
+      "equations": [
+        "\\varepsilon=\\frac{1-e^{-0.75}}{1-0.5e^{-0.75}}\\approx0.68,\\qquad q\\approx109\\ \\mathrm{kW}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Hydraulic oil coolers and spindle chillers",
+        "Radiators in vehicles and robots",
+        "Thermal imaging and IR temperature sensors",
+        "Spacecraft radiators rely purely on radiation"
+      ],
+      "note": "IR thermometers measure emitted radiation and need correct emissivity.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Radiation in Electronics Enclosures",
+      "bullets": [
+        "Painted (high epsilon) surfaces radiate more heat",
+        "Anodized aluminum heat sinks: epsilon ≈ 0.8",
+        "Polished metal: epsilon ≈ 0.05, poor radiator",
+        "Radiation can be 20-40% of natural cooling"
+      ],
+      "note": "Black anodizing improves passive heat sinks.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Fouling and Maintenance",
+      "bullets": [
+        "Deposits add thermal resistance over time",
+        "Typical fouling factors 0.0001-0.0009 m^2·K/W",
+        "Oversizing compensates for expected fouling",
+        "Cleaning schedules restore performance"
+      ],
+      "note": "Neglecting fouling leads to undersized exchangers.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "E_b = sigma T^4; real surfaces use emissivity",
+        "View factor reciprocity and summation rules",
+        "q = U A F ΔT_lm or epsilon-NTU method",
+        "Q: Why is counterflow more effective than parallel flow?"
+      ],
+      "note": "Heat transfer analysis keeps mechatronic systems within safe temperatures.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Bergman, T.L., Lavine, A.S., Incropera, F.P., DeWitt, D.P. Fundamentals of Heat and Mass Transfer, 8th Ed. Wiley, 2017.",
+    "Cengel, Y.A., Ghajar, A.J. Heat and Mass Transfer: Fundamentals and Applications, 6th Ed. McGraw-Hill, 2020.",
+    "Holman, J.P. Heat Transfer, 10th Ed. McGraw-Hill, 2010."
+  ]
+}

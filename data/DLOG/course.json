@@ -1,0 +1,15 @@
+{
+ "name_en": "Digital Logic Design",
+ "name_ar": "التصميم المنطقي الرقمي",
+ "full": false,
+ "curated": true,
+ "source": "Mechatronics course material + question bank (Mechatronics_Question_Banks_v7)",
+ "examples_en": [
+  "Standard ASCII uses how many bits?",
+  "A 3-bit ADC has how many output levels?",
+  "A seven-segment decoder has how many outputs?",
+  "A seven-segment decoder from BCD has how many inputs?",
+  "A 3-variable K-map has how many cells?"
+ ],
+ "examples_ar": []
+}

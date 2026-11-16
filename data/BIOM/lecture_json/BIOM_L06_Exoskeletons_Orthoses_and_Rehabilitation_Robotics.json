@@ -1,0 +1,212 @@
+{
+  "subject": "Biomechatronics",
+  "lecture_number": 6,
+  "lecture_title": "Exoskeletons, Orthoses and Rehabilitation Robotics",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Classify exoskeletons and active orthoses",
+        "Analyze physical interaction and alignment issues",
+        "Present impedance and admittance control",
+        "Describe rehabilitation robots and assist-as-needed control"
+      ],
+      "note": "Exoskeletons work in parallel with the human body rather than replacing it.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Exoskeleton Classification",
+      "bullets": [
+        "By body region: upper limb, lower limb, full body, hand",
+        "By purpose: rehabilitation, mobility assistance, augmentation, industrial support",
+        "By actuation: passive (springs), active (motors), soft exosuits",
+        "Grounded (stationary) vs wearable (mobile)"
+      ],
+      "note": "Industrial passive exoskeletons support the shoulders or back during repetitive tasks.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Medical Mobility Exoskeletons",
+      "bullets": [
+        "Enable people with spinal cord injury to stand and walk with crutches",
+        "Powered hip and knee joints follow pre-programmed gait trajectories",
+        "Examples include ReWalk, Ekso and Indego",
+        "FDA-cleared devices typically require training and supervision"
+      ],
+      "note": "ReWalk received US FDA clearance for personal use in 2014.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Augmentation and Soft Exosuits",
+      "bullets": [
+        "Aim to reduce metabolic cost or fatigue in healthy users",
+        "Soft exosuits use textiles and cables, adding little inertia",
+        "Studies have reported metabolic reductions in the order of 10-20% for some devices",
+        "Assistance timing relative to gait is critical"
+      ],
+      "note": "Human-in-the-loop optimization tunes assistance parameters using measured metabolic cost.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Kinematic Alignment and Misalignment",
+      "bullets": [
+        "Human joints are not ideal hinges (e.g., knee rolls and glides)",
+        "Misalignment causes interaction forces and discomfort",
+        "Self-aligning mechanisms add passive degrees of freedom",
+        "Cuff design distributes pressure on soft tissue"
+      ],
+      "note": "Pressure on skin should remain low to avoid injury, especially in users without sensation.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Physical Interaction Control",
+      "bullets": [
+        "Position control: device enforces trajectory (stiff)",
+        "Force/torque control: device applies specified forces",
+        "Impedance control: regulates dynamic relationship between motion and force",
+        "Admittance control: measures force, commands motion"
+      ],
+      "note": "Hogan's 1985 impedance control framework is foundational for interaction control.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Impedance Control",
+      "bullets": [
+        "Desired behavior: F = K (x_d - x) + B (x_d' - x') + M (x_d'' - x'')",
+        "Low impedance gives transparency; high impedance gives guidance",
+        "Suited for backdrivable actuators",
+        "Stable interaction when the device behaves passively"
+      ],
+      "note": "Varying K and B across gait phases lets the device assist only when needed.",
+      "equations": [
+        "F=K(x_d-x)+B(\\dot x_d-\\dot x)"
+      ],
+      "figure": "block | x_d | x | Exoskeleton + user | Position sensor | Impedance law"
+    },
+    {
+      "slide_number": 8,
+      "title": "Admittance Control",
+      "bullets": [
+        "Measure interaction force with force sensor",
+        "Compute desired motion from virtual dynamics: M x'' + B x' = F",
+        "Suited for non-backdrivable, high-gear-ratio actuators",
+        "Risk of instability with stiff environments"
+      ],
+      "note": "Admittance control can make a heavy robot feel light to the user.",
+      "equations": [
+        "M\\ddot x+B\\dot x=F_{ext}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Rehabilitation Robotics",
+      "bullets": [
+        "Provide repetitive, intensive, measurable therapy",
+        "End-effector devices (e.g., MIT-Manus) move the hand along planar paths",
+        "Exoskeleton-type devices control individual joints (e.g., Lokomat for gait)",
+        "Complement rather than replace therapists"
+      ],
+      "note": "MIT-Manus was one of the first robots used in clinical stroke rehabilitation studies.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Neuroplasticity and Therapy Principles",
+      "bullets": [
+        "Motor learning requires repetition, intensity and active participation",
+        "Task-specific practice improves transfer to daily activities",
+        "Feedback and motivation through games",
+        "Passive movement alone yields limited recovery"
+      ],
+      "note": "These principles motivate assist-as-needed rather than fully guided control.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Assist-as-Needed Control",
+      "bullets": [
+        "Provide only the assistance needed to complete the task",
+        "Adapt support based on performance and effort",
+        "Use EMG or force to detect user participation",
+        "Avoid slacking where patient reduces effort"
+      ],
+      "note": "Adaptive forgetting factors reduce assistance gradually when the patient performs well.",
+      "equations": [],
+      "figure": "plot | Assist-as-needed: assistance vs tracking error | tracking error (deg) | assistive torque (N·m) | 0,20 | where(x<4,0,2*(x-4)) ; assist only beyond dead zone"
+    },
+    {
+      "slide_number": 12,
+      "title": "Upper-Limb Exoskeletons",
+      "bullets": [
+        "Shoulder complex is difficult to replicate due to scapular motion",
+        "Applications: stroke rehabilitation, overhead industrial work",
+        "Gravity compensation for arm support",
+        "Hand exoskeletons for grasp assistance"
+      ],
+      "note": "Passive gravity compensation alone can significantly reduce shoulder muscle activity in overhead tasks.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Safety of Wearable Robots",
+      "bullets": [
+        "Mechanical joint limits and torque limits",
+        "Emergency stop and fault detection",
+        "ISO 13482 for personal care robots; IEC 80601-2-78 for rehabilitation robots",
+        "Risk management according to ISO 14971"
+      ],
+      "note": "Standards provide structured requirements for hazards specific to wearable robots.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Evaluation of Exoskeletons",
+      "bullets": [
+        "Metabolic cost, muscle activity (EMG), kinematics",
+        "Clinical scales: walking tests like 10-meter walk and 6-minute walk",
+        "Usability and comfort questionnaires",
+        "Long-term adherence in real-world use"
+      ],
+      "note": "Laboratory benefits do not always translate to daily life, so field trials are important.",
+      "equations": [
+        "\\Delta\\mathrm{metabolic}=\\frac{P_{exo\\,on}-P_{exo\\,off}}{P_{exo\\,off}}\\times100\\%"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Exoskeletons act in parallel with the human and must manage interaction forces",
+        "Impedance and admittance control regulate human-robot interaction",
+        "Q1: Compare impedance and admittance control and their hardware requirements",
+        "Q2: Explain assist-as-needed in rehabilitation robotics"
+      ],
+      "note": "Final lecture covers neural interfaces, regulation and the future of biomechatronics.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Popovic, M.B. (Ed.) Biomechatronics, 2nd Ed. Academic Press (Elsevier), 2024."
+  ]
+}

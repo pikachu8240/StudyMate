@@ -1,0 +1,20 @@
+{% if recent %}
+  <p class="muted small vis-count">{{ t('vis_showing', a=(pg - 1) * 10 + 1, b=(pg - 1) * 10 + recent|length, n=total_recent) }}</p>
+  <div class="table-wrap"><table class="vis-table">
+    <thead><tr><th>{{ t('vis_when') }}</th><th>{{ t('vis_who') }}</th><th>{{ t('vis_device') }}</th><th>{{ t('vis_ip') }}</th><th>{{ t('vis_place') }}</th><th>{{ t('vis_page') }}</th></tr></thead>
+    <tbody>{% for r in recent %}
+    <tr>
+      <td dir="ltr" class="small">{{ r.t[5:16] }}</td>
+      <td>{% if r.who %}<b dir="auto">{{ names[r.who][0] }}</b><small class="muted"> · {{ names[r.who][1] }}</small>{% else %}<span class="muted">{{ t('vis_guest') }}</span>{% endif %}</td>
+      <td><span class="vis-d">{{ icon({'phone': 'phone', 'tablet': 'tablet'}.get(r.dev, 'monitor'), 16) }}{{ r.os }} · {{ r.br }}</span></td>
+      <td dir="ltr"><a class="vis-ip" href="{{ url_for('visitors_page', p=period, q=r.ip) }}">{{ r.ip }}</a></td>
+      <td><span class="cc{{ ' eg' if r.cc == 'EG' }}">{{ r.cc if r.cc != '--' else '?' }}</span> <span dir="auto">{{ r.country }}</span>{% if r.net %}<small class="muted" dir="auto"> · {{ r.net }}</small>{% endif %}</td>
+      <td dir="ltr" class="small muted">{{ r.page }}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% if pages > 1 %}<nav class="pager" aria-label="pages">
+    <a class="pg-btn{{ ' off' if pg == 1 }}" href="{{ url_for('visitors_page', p=period, q=q or None, pg=pg - 1) }}" aria-label="{{ t('pg_prev') }}">{{ icon('arrow-l' if lang != 'ar' else 'arrow', 16) }}</a>
+    {% for n in page_list %}{% if n %}<a class="pg-btn{{ ' on' if n == pg }}" href="{{ url_for('visitors_page', p=period, q=q or None, pg=n) }}">{{ n }}</a>{% else %}<span class="pg-dots">…</span>{% endif %}{% endfor %}
+    <a class="pg-btn{{ ' off' if pg == pages }}" href="{{ url_for('visitors_page', p=period, q=q or None, pg=pg + 1) }}" aria-label="{{ t('pg_next') }}">{{ icon('arrow' if lang != 'ar' else 'arrow-l', 16) }}</a>
+  </nav>{% endif %}
+  {% else %}{{ empty(t('vis_none'), 'list') }}{% endif %}

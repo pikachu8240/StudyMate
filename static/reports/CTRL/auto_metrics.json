@@ -1,38 +1,38 @@
 {
  "course": "CTRL",
- "when": "2026-11-15 19:58",
+ "when": "2026-11-16 14:58",
  "slides": 105,
  "lectures": 7,
- "n_queries": 7,
+ "n_queries": 103,
  "methods": {
   "tfidf": {
    "name": "TF-IDF",
-   "top1": 0.143,
-   "top3": 0.143,
-   "mrr": 0.236
+   "top1": 0.184,
+   "top3": 0.35,
+   "mrr": 0.305
   },
   "bm25": {
    "name": "BM25",
-   "top1": 0.143,
-   "top3": 0.143,
-   "mrr": 0.239
+   "top1": 0.184,
+   "top3": 0.359,
+   "mrr": 0.302
   },
   "hybrid": {
    "name": "Hybrid (TF-IDF + semantic)",
-   "top1": 0.143,
-   "top3": 0.143,
-   "mrr": 0.285
+   "top1": 0.184,
+   "top3": 0.359,
+   "mrr": 0.301
   },
   "lsa": {
    "name": "Semantic (LSA)",
-   "top1": 0.143,
-   "top3": 0.143,
-   "mrr": 0.285
+   "top1": 0.184,
+   "top3": 0.359,
+   "mrr": 0.302
   }
  },
  "offtopic": {
   "total": 40,
-  "rejected": 26
+  "rejected": 22
  },
  "topic": {
   "labels": [
@@ -65,8 +65,8 @@
    ],
    [
     0,
-    2,
-    12,
+    1,
+    13,
     1,
     0,
     0,
@@ -86,17 +86,17 @@
     3,
     1,
     1,
-    9,
-    0,
+    8,
+    1,
     1
    ],
    [
+    2,
     1,
-    1,
     0,
     0,
     0,
-    13,
+    12,
     0
    ],
    [
@@ -109,28 +109,28 @@
     10
    ]
   ],
-  "accuracy": 0.743,
+  "accuracy": 0.733,
   "n": 105,
   "per_class": [
    {
     "topic": "lec1",
-    "precision": 0.67,
+    "precision": 0.62,
     "recall": 0.67,
-    "f1": 0.67,
+    "f1": 0.65,
     "n": 15
    },
    {
     "topic": "lec2",
-    "precision": 0.55,
+    "precision": 0.58,
     "recall": 0.73,
-    "f1": 0.63,
+    "f1": 0.65,
     "n": 15
    },
    {
     "topic": "lec3",
-    "precision": 0.75,
-    "recall": 0.8,
-    "f1": 0.77,
+    "precision": 0.76,
+    "recall": 0.87,
+    "f1": 0.81,
     "n": 15
    },
    {
@@ -142,16 +142,16 @@
    },
    {
     "topic": "lec5",
-    "precision": 0.9,
-    "recall": 0.6,
-    "f1": 0.72,
+    "precision": 0.89,
+    "recall": 0.53,
+    "f1": 0.67,
     "n": 15
    },
    {
     "topic": "lec6",
-    "precision": 1.0,
-    "recall": 0.87,
-    "f1": 0.93,
+    "precision": 0.92,
+    "recall": 0.8,
+    "f1": 0.86,
     "n": 15
    },
    {
@@ -165,12 +165,28 @@
  },
  "history": [
   {
-   "when": "2026-11-15 19:58",
+   "when": "2026-11-16 14:24",
    "slides": 105,
-   "tfidf": 0.143,
-   "bm25": 0.143,
-   "hybrid": 0.143,
-   "lsa": 0.143
+   "tfidf": 0.0,
+   "bm25": 0.0,
+   "hybrid": 0.0,
+   "lsa": 0.0
+  },
+  {
+   "when": "2026-11-16 14:57",
+   "slides": 105,
+   "tfidf": 0.184,
+   "bm25": 0.184,
+   "hybrid": 0.184,
+   "lsa": 0.184
+  },
+  {
+   "when": "2026-11-16 14:58",
+   "slides": 105,
+   "tfidf": 0.184,
+   "bm25": 0.184,
+   "hybrid": 0.184,
+   "lsa": 0.184
   }
  ]
 }

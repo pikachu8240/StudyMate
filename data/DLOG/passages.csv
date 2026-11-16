@@ -1,0 +1,783 @@
+﻿passage_id,course,lecture,lecture_title,slide,text,display,topic,topic_source
+L01S01,DLOG,1,Number Systems And Codes,1,"DIGITAL LOGIC DESIGN | OF 7 Number Systems and Codes Lecture Overview and Objectives Distinguish analog and digital signals Convert between binary, octal, decimal and hexadecimal Represent signed numbers in two's complement Use common binary codes Note: Digital systems represent everything with bits.","DIGITAL LOGIC DESIGN | LECTURE 1 OF 7
+Number Systems and Codes
+Lecture Overview and Objectives
+Distinguish analog and digital signals
+Convert between binary, octal, decimal and hexadecimal
+Represent signed numbers in two's complement
+Use common binary codes
+Note:
+Digital systems represent everything with bits.",lec1,topic_map
+L01S02,DLOG,1,Number Systems And Codes,2,"Analog vs Digital Analog: continuous values Digital: discrete levels, usually two (0 and 1) Noise immunity through thresholds ADCs and DACs bridge the two worlds Note: Digital signals tolerate noise below the threshold margins.","Analog vs Digital
+Analog: continuous values
+Digital: discrete levels, usually two (0 and 1)
+Noise immunity through thresholds
+ADCs and DACs bridge the two worlds
+Note:
+Digital signals tolerate noise below the threshold margins.",lec1,topic_map
+L01S03,DLOG,1,Number Systems And Codes,3,"Positional Number Systems Value = sum of d_i × r^i Binary (r = 2), octal (r = 8), decimal (r = 10), hexadecimal (r = 16) Hex digits 0-9, A-F MSB and LSB Note: Hexadecimal is a compact way to write binary.","Positional Number Systems
+Value = sum of d_i × r^i
+Binary (r = 2), octal (r = 8), decimal (r = 10), hexadecimal (r = 16)
+Hex digits 0-9, A-F
+MSB and LSB
+Note:
+Hexadecimal is a compact way to write binary.",lec1,topic_map
+L01S04,DLOG,1,Number Systems And Codes,4,Binary to Decimal Conversion Multiply each bit by its power of two 1011.01 = 8 + 2 + 1 + 0.25 = 11.25 n bits represent 0 to 2^n − 1 8 bits: 0-255 Note: Memorize powers of two up to 2^16.,"Binary to Decimal Conversion
+Multiply each bit by its power of two
+1011.01 = 8 + 2 + 1 + 0.25 = 11.25
+n bits represent 0 to 2^n − 1
+8 bits: 0-255
+Note:
+Memorize powers of two up to 2^16.",lec1,topic_map
+L01S05,DLOG,1,Number Systems And Codes,5,"Decimal to Binary Conversion Integer part: repeated division by 2, read remainders upward Fraction: repeated multiplication by 2, read integer parts 25 = 11001 0.625 = 0.101 Note: Some decimal fractions have infinite binary expansions (0.1).","Decimal to Binary Conversion
+Integer part: repeated division by 2, read remainders upward
+Fraction: repeated multiplication by 2, read integer parts
+25 = 11001
+0.625 = 0.101
+Note:
+Some decimal fractions have infinite binary expansions (0.1).",lec1,topic_map
+L01S06,DLOG,1,Number Systems And Codes,6,Octal and Hexadecimal Group binary bits in threes (octal) or fours (hex) 1101 0110 = D6 (hex) Hex used in memory addresses and registers Prefix 0x in C programming Note: Register maps in data sheets are written in hex.,"Octal and Hexadecimal
+Group binary bits in threes (octal) or fours (hex)
+1101 0110 = D6 (hex)
+Hex used in memory addresses and registers
+Prefix 0x in C programming
+Note:
+Register maps in data sheets are written in hex.",lec1,topic_map
+L01S07,DLOG,1,Number Systems And Codes,7,Signed Number Representations Sign-magnitude One's complement Two's complement (standard) n-bit two's complement range: −2^(n−1) to 2^(n−1) − 1 Note: 8-bit signed range is −128 to +127.,"Signed Number Representations
+Sign-magnitude
+One's complement
+Two's complement (standard)
+n-bit two's complement range: −2^(n−1) to 2^(n−1) − 1
+Note:
+8-bit signed range is −128 to +127.",lec1,topic_map
+L01S08,DLOG,1,Number Systems And Codes,8,Two's Complement Negate: invert bits and add 1 −5 in 8 bits = 11111011 Single zero representation Same adder works for signed and unsigned Note: Two's complement simplifies arithmetic hardware.,"Two's Complement
+Negate: invert bits and add 1
+−5 in 8 bits = 11111011
+Single zero representation
+Same adder works for signed and unsigned
+Note:
+Two's complement simplifies arithmetic hardware.",lec1,topic_map
+L01S09,DLOG,1,Number Systems And Codes,9,Binary Arithmetic Addition with carry Subtraction by adding two's complement Overflow when result exceeds range Overflow if carry into MSB ≠ carry out of MSB Note: Overflow detection matters in embedded arithmetic.,"Binary Arithmetic
+Addition with carry
+Subtraction by adding two's complement
+Overflow when result exceeds range
+Overflow if carry into MSB ≠ carry out of MSB
+Note:
+Overflow detection matters in embedded arithmetic.",lec1,topic_map
+L01S10,DLOG,1,Number Systems And Codes,10,Binary Codes: BCD Binary-coded decimal: each decimal digit in 4 bits 59 = 0101 1001 in BCD Used in displays and real-time clocks Less efficient than pure binary Note: Seven-segment displays are often driven from BCD.,"Binary Codes: BCD
+Binary-coded decimal: each decimal digit in 4 bits
+59 = 0101 1001 in BCD
+Used in displays and real-time clocks
+Less efficient than pure binary
+Note:
+Seven-segment displays are often driven from BCD.",lec1,topic_map
+L01S11,DLOG,1,Number Systems And Codes,11,Gray Code Adjacent values differ by one bit Avoids glitches in encoders Binary to Gray: g_i = b_i XOR b_(i+1) Used in absolute encoders and FIFO pointers Note: Gray code prevents misreads at position boundaries.,"Gray Code
+Adjacent values differ by one bit
+Avoids glitches in encoders
+Binary to Gray: g_i = b_i XOR b_(i+1)
+Used in absolute encoders and FIFO pointers
+Note:
+Gray code prevents misreads at position boundaries.",lec1,topic_map
+L01S12,DLOG,1,Number Systems And Codes,12,ASCII and Unicode ASCII: 7-bit character codes ('A' = 0x41) Extended to 8 bits in many systems Unicode (UTF-8) supports all languages Used in serial communication and displays Note: UART terminals send ASCII characters.,"ASCII and Unicode
+ASCII: 7-bit character codes ('A' = 0x41)
+Extended to 8 bits in many systems
+Unicode (UTF-8) supports all languages
+Used in serial communication and displays
+Note:
+UART terminals send ASCII characters.",lec1,topic_map
+L01S13,DLOG,1,Number Systems And Codes,13,Error Detection: Parity Even or odd parity bit added to data Detects single-bit errors Cannot correct errors CRC and Hamming codes for stronger protection Note: CAN and Ethernet use CRCs for error detection.,"Error Detection: Parity
+Even or odd parity bit added to data
+Detects single-bit errors
+Cannot correct errors
+CRC and Hamming codes for stronger protection
+Note:
+CAN and Ethernet use CRCs for error detection.",lec1,topic_map
+L01S14,DLOG,1,Number Systems And Codes,14,Worked Example: Conversions 200 decimal = 11001000 binary = C8 hex −56 in 8-bit two's complement: 56 = 00111000 → 11001000 Same bit pattern means 200 unsigned or −56 signed Interpretation depends on the data type Note: Always know whether a variable is signed in C.,"Worked Example: Conversions
+200 decimal = 11001000 binary = C8 hex
+−56 in 8-bit two's complement: 56 = 00111000 → 11001000
+Same bit pattern means 200 unsigned or −56 signed
+Interpretation depends on the data type
+Note:
+Always know whether a variable is signed in C.",lec1,topic_map
+L01S15,DLOG,1,Number Systems And Codes,15,"Summary and Review Questions Positional systems: binary, octal, decimal, hex Two's complement: invert and add one Gray code, BCD, ASCII, parity Q: Why do absolute encoders use Gray code? References: [1] Mano, M.M., Cile tt i, M.D. Digital Design: With an Introduction to the Ver i log HDL, VHDL, and System Ver i log, 6th Ed. Pearson, 2018. [2] Harris, S.L., Harris, D.M. Digital Design and Computer Architecture: RISC-V Edition. Morgan Kaufman n, 2022. [3] Wake rly, J.F. Digital Design: Principles and Practices, 5th Ed. Pearson, 2018. Note: Next: Boolean algebra and logic gates.","Summary and Review Questions
+Positional systems: binary, octal, decimal, hex
+Two's complement: invert and add one
+Gray code, BCD, ASCII, parity
+Q: Why do absolute encoders use Gray code?
+References:
+[1] Mano, M.M., Cile tt i, M.D. Digital Design: With an Introduction to the Ver i log HDL, VHDL, and System Ver i log, 6th Ed. Pearson, 2018.
+[2] Harris, S.L., Harris, D.M. Digital Design and Computer Architecture: RISC-V Edition. Morgan Kaufman n, 2022.
+[3] Wake rly, J.F. Digital Design: Principles and Practices, 5th Ed. Pearson, 2018.
+Note:
+Next: Boolean algebra and logic gates.",lec1,topic_map
+L02S01,DLOG,2,Boolean Algebra And Logic Gates,1,DIGITAL LOGIC DESIGN | OF 7 Boolean Algebra and Logic Gates Lecture Overview and Objectives Define logic gates and truth tables Apply Boolean algebra laws and theorems Use De Morgan's theorems Express functions in canonical forms Note: Boolean algebra is the mathematics of digital circuits.,"DIGITAL LOGIC DESIGN | LECTURE 2 OF 7
+Boolean Algebra and Logic Gates
+Lecture Overview and Objectives
+Define logic gates and truth tables
+Apply Boolean algebra laws and theorems
+Use De Morgan's theorems
+Express functions in canonical forms
+Note:
+Boolean algebra is the mathematics of digital circuits.",lec2,topic_map
+L02S02,DLOG,2,Boolean Algebra And Logic Gates,2,Basic Logic Gates AND: output 1 if all inputs are 1 OR: output 1 if any input is 1 NOT: inverts the input Truth tables list outputs for all input combinations Note: Every digital system is built from gates.,"Basic Logic Gates
+AND: output 1 if all inputs are 1
+OR: output 1 if any input is 1
+NOT: inverts the input
+Truth tables list outputs for all input combinations
+Note:
+Every digital system is built from gates.",lec2,topic_map
+L02S03,DLOG,2,Boolean Algebra And Logic Gates,3,"NAND, NOR, XOR and XNOR NAND = NOT AND; NOR = NOT OR XOR: output 1 when inputs differ XNOR: output 1 when inputs are equal XOR used in adders and parity Note: XOR is the core of binary addition.","NAND, NOR, XOR and XNOR
+NAND = NOT AND; NOR = NOT OR
+XOR: output 1 when inputs differ
+XNOR: output 1 when inputs are equal
+XOR used in adders and parity
+Note:
+XOR is the core of binary addition.",lec2,topic_map
+L02S04,DLOG,2,Boolean Algebra And Logic Gates,4,Universal Gates NAND alone can implement any logic function NOR alone can also implement any function NOT from NAND: tie inputs together CMOS processes favor NAND and NOR Note: Universal gates simplify manufacturing.,"Universal Gates
+NAND alone can implement any logic function
+NOR alone can also implement any function
+NOT from NAND: tie inputs together
+CMOS processes favor NAND and NOR
+Note:
+Universal gates simplify manufacturing.",lec2,topic_map
+L02S05,DLOG,2,Boolean Algebra And Logic Gates,5,"Boolean Algebra Laws Identity: A + 0 = A, A · 1 = A Null: A + 1 = 1, A · 0 = 0 I dem potent: A + A = A; complement: A + A' = 1 Commutative, associative and distributive laws Note: Laws allow algebraic simplification.","Boolean Algebra Laws
+Identity: A + 0 = A, A · 1 = A
+Null: A + 1 = 1, A · 0 = 0
+I dem potent: A + A = A; complement: A + A' = 1
+Commutative, associative and distributive laws
+Note:
+Laws allow algebraic simplification.",lec2,topic_map
+L02S06,DLOG,2,Boolean Algebra And Logic Gates,6,"De Morgan's Theorems (A · B)' = A' + B' (A + B)' = A' · B' Break the bar, change the operator Convert between NAND/NOR implementations Note: De Morgan is used constantly in logic design.","De Morgan's Theorems
+(A · B)' = A' + B'
+(A + B)' = A' · B'
+Break the bar, change the operator
+Convert between NAND/NOR implementations
+Note:
+De Morgan is used constantly in logic design.",lec2,topic_map
+L02S07,DLOG,2,Boolean Algebra And Logic Gates,7,"Additional Theorems Absorption: A + AB = A A + A'B = A + B Consensus: AB + A'C + BC = AB + A'C Duality: swap + and ·, 0 and 1 Note: Consensus terms are redundant but useful against hazards.","Additional Theorems
+Absorption: A + AB = A
+A + A'B = A + B
+Consensus: AB + A'C + BC = AB + A'C
+Duality: swap + and ·, 0 and 1
+Note:
+Consensus terms are redundant but useful against hazards.",lec2,topic_map
+L02S08,DLOG,2,Boolean Algebra And Logic Gates,8,"Truth Tables and Boolean Functions n inputs give 2^n rows Each function maps input combinations to outputs Same function, many expressions Simplest expression gives cheapest circuit Note: A truth table fully specifies combination al logic.","Truth Tables and Boolean Functions
+n inputs give 2^n rows
+Each function maps input combinations to outputs
+Same function, many expressions
+Simplest expression gives cheapest circuit
+Note:
+A truth table fully specifies combination al logic.",lec2,topic_map
+L02S09,DLOG,2,Boolean Algebra And Logic Gates,9,"Min terms and Sum of Products Min term: product term with every variable, true for one row SOP: OR of min terms where output is 1 F = sum m(1, 3, 5) Implemented with AND-OR or NAND-NAND Note: Canonical SOP is easy to write from the truth table.","Min terms and Sum of Products
+Min term: product term with every variable, true for one row
+SOP: OR of min terms where output is 1
+F = sum m(1, 3, 5)
+Implemented with AND-OR or NAND-NAND
+Note:
+Canonical SOP is easy to write from the truth table.",lec2,topic_map
+L02S10,DLOG,2,Boolean Algebra And Logic Gates,10,"Max terms and Product of Sums Max term: sum term with every variable, false for one row POS: AND of max terms where output is 0 F = product M(0, 2, 4) Implemented with OR-AND or NOR-NOR Note: Choose SOP or POS depending on the number of 1s and 0s.","Max terms and Product of Sums
+Max term: sum term with every variable, false for one row
+POS: AND of max terms where output is 0
+F = product M(0, 2, 4)
+Implemented with OR-AND or NOR-NOR
+Note:
+Choose SOP or POS depending on the number of 1s and 0s.",lec2,topic_map
+L02S11,DLOG,2,Boolean Algebra And Logic Gates,11,"Logic Families and Levels TTL and CMOS families Logic levels: V_IH, V_IL, V_OH, V_OL Noise margins NM_H = V_OH − V_IH 3.3 V and 5 V systems need level shifting Note: Mixing 5 V and 3.3 V logic can damage inputs.","Logic Families and Levels
+TTL and CMOS families
+Logic levels: V_IH, V_IL, V_OH, V_OL
+Noise margins NM_H = V_OH − V_IH
+3.3 V and 5 V systems need level shifting
+Note:
+Mixing 5 V and 3.3 V logic can damage inputs.",lec2,topic_map
+L02S12,DLOG,2,Boolean Algebra And Logic Gates,12,Propagation Delay and Fan-Out Propagation delay t_pd from input change to output change Limits maximum operating frequency Fan-out: number of inputs one output can drive Power consumption rises with switching frequency Note: Delay accumulates through long logic paths.,"Propagation Delay and Fan-Out
+Propagation delay t_pd from input change to output
+change
+Limits maximum operating frequency
+Fan-out: number of inputs one output can drive
+Power consumption rises with switching frequency
+Note:
+Delay accumulates through long logic paths.",lec2,topic_map
+L02S13,DLOG,2,Boolean Algebra And Logic Gates,13,Worked Example: Simplification F = A'B'C + A'BC + AB'C + ABC Factor C: F = C (A'B' + A'B + AB' + AB) Bracket equals 1 F = C Note: Simplification reduces gate count and cost.,"Worked Example: Simplification
+F = A'B'C + A'BC + AB'C + ABC
+Factor C: F = C (A'B' + A'B + AB' + AB)
+Bracket equals 1
+F = C
+Note:
+Simplification reduces gate count and cost.",lec2,topic_map
+L02S14,DLOG,2,Boolean Algebra And Logic Gates,14,Applications in Mechatronics Interlock logic in machine safety Enable signals for motor drivers Glue logic between microcontrollers and peripherals PLC ladder logic is Boolean algebra Note: Ladder logic contacts in series are AND; in parallel are OR.,"Applications in Mechatronics
+Interlock logic in machine safety
+Enable signals for motor drivers
+Glue logic between microcontrollers and peripherals
+PLC ladder logic is Boolean algebra
+Note:
+Ladder logic contacts in series are AND; in parallel are OR.",lec2,topic_map
+L02S15,DLOG,2,Boolean Algebra And Logic Gates,15,"Summary and Review Questions Gates: AND, OR, NOT, NAND, NOR, XOR, XNOR NAND and NOR are universal De Morgan: break the bar, change the sign Q: Why are NAND gates called universal? References: [1] Mano, M.M., Cile tt i, M.D. Digital Design: With an Introduction to the Ver i log HDL, VHDL, and System Ver i log, 6th Ed. Pearson, 2018. [2] Harris, S.L., Harris, D.M. Digital Design and Computer Architecture: RISC-V Edition. Morgan Kaufman n, 2022. [3] Wake rly, J.F. Digital Design: Principles and Practices, 5th Ed. Pearson, 2018. Note: Next: systematic minimization with K-maps.","Summary and Review Questions
+Gates: AND, OR, NOT, NAND, NOR, XOR, XNOR
+NAND and NOR are universal
+De Morgan: break the bar, change the sign
+Q: Why are NAND gates called universal?
+References:
+[1] Mano, M.M., Cile tt i, M.D. Digital Design: With an Introduction to the Ver i log HDL, VHDL, and System Ver i log, 6th Ed. Pearson, 2018.
+[2] Harris, S.L., Harris, D.M. Digital Design and Computer Architecture: RISC-V Edition. Morgan Kaufman n, 2022.
+[3] Wake rly, J.F. Digital Design: Principles and Practices, 5th Ed. Pearson, 2018.
+Note:
+Next: systematic minimization with K-maps.",lec2,topic_map
+L03S01,DLOG,3,Combinational Logic Minimization,1,DIGITAL LOGIC DESIGN | OF 7 Combination al Logic Minimization Lecture Overview and Objectives Use Karn a ugh maps to simplify functions Identify prime imp li cants Handle don't-care conditions Recognize hazards in combination al circuits Note: K-maps give minimal two-level circuits quickly.,"DIGITAL LOGIC DESIGN | LECTURE 3 OF 7
+Combination al Logic Minimization
+Lecture Overview and Objectives
+Use Karn a ugh maps to simplify functions
+Identify prime imp li cants
+Handle don't-care conditions
+Recognize hazards in combination al circuits
+Note:
+K-maps give minimal two-level circuits quickly.",lec3,topic_map
+L03S02,DLOG,3,Combinational Logic Minimization,2,Karn a ugh Map Concept Grid arrangement of truth table cells Adjacent cells differ by one variable (Gray order) Group adjacent 1s in powers of two Larger groups give simpler terms Note: Wrap-around edges are adjacent too.,"Karn a ugh Map Concept
+Grid arrangement of truth table cells
+Adjacent cells differ by one variable (Gray order)
+Group adjacent 1s in powers of two
+Larger groups give simpler terms
+Note:
+Wrap-around edges are adjacent too.",lec3,topic_map
+L03S03,DLOG,3,Combinational Logic Minimization,3,"Two- and Three-Variable Maps 2 variables: 2×2 map 3 variables: 2×4 map with columns 00, 01, 11, 10 Group of 2 eliminates one variable Group of 4 eliminates two variables Note: Column order 00, 01, 11, 10 is essential.","Two- and Three-Variable Maps
+2 variables: 2×2 map
+3 variables: 2×4 map with columns 00, 01, 11, 10
+Group of 2 eliminates one variable
+Group of 4 eliminates two variables
+Note:
+Column order 00, 01, 11, 10 is essential.",lec3,topic_map
+L03S04,DLOG,3,Combinational Logic Minimization,4,Four-Variable Maps 4×4 map with Gray ordering on both axes Corners are mutually adjacent Groups of 8 eliminate three variables Standard for most hand minimization Note: Look for the largest possible groups first.,"Four-Variable Maps
+4×4 map with Gray ordering on both axes
+Corners are mutually adjacent
+Groups of 8 eliminate three variables
+Standard for most hand minimization
+Note:
+Look for the largest possible groups first.",lec3,topic_map
+L03S05,DLOG,3,Combinational Logic Minimization,5,Prime Imp li cants Prime imp li cant: largest possible group Essential prime imp li cant: covers a 1 no other PI covers Include all essential PIs Cover remaining 1s with fewest additional PIs Note: Minimal covers may not be unique.,"Prime Imp li cants
+Prime imp li cant: largest possible group
+Essential prime imp li cant: covers a 1 no other PI covers
+Include all essential PIs
+Cover remaining 1s with fewest additional PIs
+Note:
+Minimal covers may not be unique.",lec3,topic_map
+L03S06,DLOG,3,Combinational Logic Minimization,6,Don't-Care Conditions Input combinations that never occur or whose output is irrelevant Marked X in the K-map Use X as 1 when it enlarges a group Common in BCD decoder s (codes 10-15) Note: Don't-cares often give large simplifications.,"Don't-Care Conditions
+Input combinations that never occur or whose output is irrelevant
+Marked X in the K-map
+Use X as 1 when it enlarges a group
+Common in BCD decoder s (codes 10-15)
+Note:
+Don't-cares often give large simplifications.",lec3,topic_map
+L03S07,DLOG,3,Combinational Logic Minimization,7,POS Minimization Group the 0s instead of the 1s Each group gives a sum term Result is product of sums Useful when there are fewer 0s Note: Compare SOP and POS costs before choosing.,"POS Minimization
+Group the 0s instead of the 1s
+Each group gives a sum term
+Result is product of sums
+Useful when there are fewer 0s
+Note:
+Compare SOP and POS costs before choosing.",lec3,topic_map
+L03S08,DLOG,3,Combinational Logic Minimization,8,Quine-Mc Clu s key Method Tabular method for many variables Systematic and suitable for computers Finds all prime imp li cants Basis of logic synthesis tools Note: K-maps become impractical beyond five or six variables.,"Quine-Mc Clu s key Method
+Tabular method for many variables
+Systematic and suitable for computers
+Finds all prime imp li cants
+Basis of logic synthesis tools
+Note:
+K-maps become impractical beyond five or six variables.",lec3,topic_map
+L03S09,DLOG,3,Combinational Logic Minimization,9,Multi-Level Logic Factoring reduces gate count Trade-off between delay and area Synthesis tools optimize automatically NAND-NAND realization of SOP Note: Two-level is fastest; multi-level is smallest.,"Multi-Level Logic
+Factoring reduces gate count
+Trade-off between delay and area
+Synthesis tools optimize automatically
+NAND-NAND realization of SOP
+Note:
+Two-level is fastest; multi-level is smallest.",lec3,topic_map
+L03S10,DLOG,3,Combinational Logic Minimization,10,Timing Hazards Static-1 hazard: output momentarily drops to 0 Caused by unequal path delays Detected as adjacent groups not overlapping in K-map Fixed by adding the consensus term Note: Glitches can trigger flip-flops or counters incorrectly.,"Timing Hazards
+Static-1 hazard: output momentarily drops to 0
+Caused by unequal path delays
+Detected as adjacent groups not overlapping in
+K-map
+Fixed by adding the consensus term
+Note:
+Glitches can trigger flip-flops or counters incorrectly.",lec3,topic_map
+L03S11,DLOG,3,Combinational Logic Minimization,11,Design Procedure for Combination al Circuits Specify inputs and outputs Build the truth table Minimize each output Draw the circuit and verify by simulation Note: Simulation catches errors before hardware is built.,"Design Procedure for Combination al Circuits
+Specify inputs and outputs
+Build the truth table
+Minimize each output
+Draw the circuit and verify by simulation
+Note:
+Simulation catches errors before hardware is built.",lec3,topic_map
+L03S12,DLOG,3,Combinational Logic Minimization,12,Example: Seven-Segment Decoder Inputs: BCD digit (4 bits) Outputs: segments a-g Codes 10-15 are don't-cares Each segment minimized with its own K-map Note: Seven-segment decoder s are classic K-map exercises.,"Example: Seven-Segment Decoder
+Inputs: BCD digit (4 bits)
+Outputs: segments a-g
+Codes 10-15 are don't-cares
+Each segment minimized with its own K-map
+Note:
+Seven-segment decoder s are classic K-map exercises.",lec3,topic_map
+L03S13,DLOG,3,Combinational Logic Minimization,13,Example: Majority Function Output 1 when at least two of three inputs are 1 F = AB + BC + AC Used in voting and fault-tolerant systems Triple modular redundancy Note: Majority voting masks single faults.,"Example: Majority Function
+Output 1 when at least two of three inputs are 1
+F = AB + BC + AC
+Used in voting and fault-tolerant systems
+Triple modular redundancy
+Note:
+Majority voting masks single faults.",lec3,topic_map
+L03S14,DLOG,3,Combinational Logic Minimization,14,"Worked Example: K-Map Minimization F(A,B,C,D) = sum m(0, 2, 5, 7, 8, 10, 13, 15) Corners 0, 2, 8, 10 form B'D' Cells 5, 7, 13, 15 form BD F = B'D' + BD = (B XNOR D) Note: Recognizing XOR/XNOR patterns saves gates.","Worked Example: K-Map Minimization
+F(A,B,C,D) = sum m(0, 2, 5, 7, 8, 10, 13, 15)
+Corners 0, 2, 8, 10 form B'D'
+Cells 5, 7, 13, 15 form BD
+F = B'D' + BD = (B XNOR D)
+Note:
+Recognizing XOR/XNOR patterns saves gates.",lec3,topic_map
+L03S15,DLOG,3,Combinational Logic Minimization,15,"Summary and Review Questions K-map groups of 2^k eliminate k variables Use don't-cares to enlarge groups Hazards fixed with consensus terms Q: Why must K-map columns follow Gray code order? References: [1] Mano, M.M., Cile tt i, M.D. Digital Design: With an Introduction to the Ver i log HDL, VHDL, and System Ver i log, 6th Ed. Pearson, 2018. [2] Harris, S.L., Harris, D.M. Digital Design and Computer Architecture: RISC-V Edition. Morgan Kaufman n, 2022. [3] Wake rly, J.F. Digital Design: Principles and Practices, 5th Ed. Pearson, 2018. Note: Next: combination al building blocks.","Summary and Review Questions
+K-map groups of 2^k eliminate k variables
+Use don't-cares to enlarge groups
+Hazards fixed with consensus terms
+Q: Why must K-map columns follow Gray code order?
+References:
+[1] Mano, M.M., Cile tt i, M.D. Digital Design: With an Introduction to the Ver i log HDL, VHDL, and System Ver i log, 6th Ed. Pearson, 2018.
+[2] Harris, S.L., Harris, D.M. Digital Design and Computer Architecture: RISC-V Edition. Morgan Kaufman n, 2022.
+[3] Wake rly, J.F. Digital Design: Principles and Practices, 5th Ed. Pearson, 2018.
+Note:
+Next: combination al building blocks.",lec3,topic_map
+L04S01,DLOG,4,Combinational Building Blocks,1,"DIGITAL LOGIC DESIGN | OF 7 Combination al Building Blocks Lecture Overview and Objectives Design half and full adders Build ripple-carry and fast adders Use multiplexers, decoder s and encoders Apply comparator s and ALUs Note: Building blocks are reused in all digital systems.","DIGITAL LOGIC DESIGN | LECTURE 4 OF 7
+Combination al Building Blocks
+Lecture Overview and Objectives
+Design half and full adders
+Build ripple-carry and fast adders
+Use multiplexers, decoder s and encoders
+Apply comparator s and ALUs
+Note:
+Building blocks are reused in all digital systems.",lec4,topic_map
+L04S02,DLOG,4,Combinational Building Blocks,2,Half Adder Adds two bits A and B Sum S = A XOR B Carry C = A AND B No carry input Note: Half adders are the simplest arithmetic circuit.,"Half Adder
+Adds two bits A and B
+Sum S = A XOR B
+Carry C = A AND B
+No carry input
+Note:
+Half adders are the simplest arithmetic circuit.",lec4,topic_map
+L04S03,DLOG,4,Combinational Building Blocks,3,"Full Adder Adds A, B and carry-in C_in S = A XOR B XOR C_in C_out = AB + C_in (A XOR B) Built from two half adders and an OR gate Note: Full adders chain to form multi-bit adders.","Full Adder
+Adds A, B and carry-in C_in
+S = A XOR B XOR C_in
+C_out = AB + C_in (A XOR B)
+Built from two half adders and an OR gate
+Note:
+Full adders chain to form multi-bit adders.",lec4,topic_map
+L04S04,DLOG,4,Combinational Building Blocks,4,Ripple-Carry Adder n full adders in series Carry ripples from LSB to MSB Delay grows linearly with n Simple but slow for wide words Note: A 32-bit ripple adder has 32 carry delays.,"Ripple-Carry Adder
+n full adders in series
+Carry ripples from LSB to MSB
+Delay grows linearly with n
+Simple but slow for wide words
+Note:
+A 32-bit ripple adder has 32 carry delays.",lec4,topic_map
+L04S05,DLOG,4,Combinational Building Blocks,5,"Carry-Look ahead Adder Generate G = AB, propagate P = A XOR B C_(i+1) = G_i + P_i C_i computed in parallel Delay grows logarithmic ally Used in processors Note: Fast adders trade area for speed.","Carry-Look ahead Adder
+Generate G = AB, propagate P = A XOR B
+C_(i+1) = G_i + P_i C_i computed in parallel
+Delay grows logarithmic ally
+Used in processors
+Note:
+Fast adders trade area for speed.",lec4,topic_map
+L04S06,DLOG,4,Combinational Building Blocks,6,Subtract or and Adder-Subtract or A − B = A + B' + 1 (two's complement) XOR gates conditionally invert B Mode bit feeds carry-in One circuit for both operations Note: ALUs use this trick to share hardware.,"Subtract or and Adder-Subtract or
+A − B = A + B' + 1 (two's complement)
+XOR gates conditionally invert B
+Mode bit feeds carry-in
+One circuit for both operations
+Note:
+ALUs use this trick to share hardware.",lec4,topic_map
+L04S07,DLOG,4,Combinational Building Blocks,7,Multiplexers Select one of 2^n inputs using n select lines 4:1 MUX: Y = S1'S0'I0 + S1'S0 I1 + S1S0'I2 + S1S0 I3 Implement any function of n+1 variables Data routing in processors Note: MUXes are building blocks of FPGA logic.,"Multiplexers
+Select one of 2^n inputs using n select lines
+4:1 MUX: Y = S1'S0'I0 + S1'S0 I1 + S1S0'I2 + S1S0 I3
+Implement any function of n+1 variables
+Data routing in processors
+Note:
+MUXes are building blocks of FPGA logic.",lec4,topic_map
+L04S08,DLOG,4,Combinational Building Blocks,8,"Demultiplexer s and Decoder s Decoder: n inputs to 2^n outputs, one active 3-to-8 decoder (74HC138) Address decoding for memory and peripherals Demultiplexer routes one input to one of many outputs Note: Chip-select generation uses decoder s.","Demultiplexer s and Decoder s
+Decoder: n inputs to 2^n outputs, one active
+3-to-8 decoder (74HC138)
+Address decoding for memory and peripherals
+Demultiplexer routes one input to one of many outputs
+Note:
+Chip-select generation uses decoder s.",lec4,topic_map
+L04S09,DLOG,4,Combinational Building Blocks,9,Encoders and Priority Encoders Encoder: 2^n inputs to n-bit code Priority encoder outputs highest active input Valid output flag Interrupt controllers use priority encoding Note: Priority encoders resolve simultaneous requests.,"Encoders and Priority Encoders
+Encoder: 2^n inputs to n-bit code
+Priority encoder outputs highest active input
+Valid output flag
+Interrupt controllers use priority encoding
+Note:
+Priority encoders resolve simultaneous requests.",lec4,topic_map
+L04S10,DLOG,4,Combinational Building Blocks,10,"Magnitude Comparator s Compare A and B: A > B, A = B, A < B Equality: XNOR of each bit pair ANDed Casca d able for wide words Used in limit checks and sorting Note: Digital comparator s implement threshold detection.","Magnitude Comparator s
+Compare A and B: A > B, A = B, A < B
+Equality: XNOR of each bit pair ANDed
+Casca d able for wide words
+Used in limit checks and sorting
+Note:
+Digital comparator s implement threshold detection.",lec4,topic_map
+L04S11,DLOG,4,Combinational Building Blocks,11,"Arithmetic Logic Unit (ALU) Performs arithmetic and logic operations Operation selected by control inputs Flags: zero, carry, overflow, negative Heart of every processor Note: Microcontroller status registers hold ALU flags.","Arithmetic Logic Unit (ALU)
+Performs arithmetic and logic operations
+Operation selected by control inputs
+Flags: zero, carry, overflow, negative
+Heart of every processor
+Note:
+Microcontroller status registers hold ALU flags.",lec4,topic_map
+L04S12,DLOG,4,Combinational Building Blocks,12,Code Converters BCD to seven-segment Binary to Gray and back BCD to binary Implemented with gates or ROM lookup Note: Lookup tables trade logic for memory.,"Code Converters
+BCD to seven-segment
+Binary to Gray and back
+BCD to binary
+Implemented with gates or ROM lookup
+Note:
+Lookup tables trade logic for memory.",lec4,topic_map
+L04S13,DLOG,4,Combinational Building Blocks,13,"Worked Example: 4-bit Addition A = 0110 (6), B = 0111 (7) Sum = 1101 (13) with carry-out 0 As signed 4-bit: 6 + 7 = −3 → overflow Overflow flag V = C3 XOR C4 = 1 Note: Unsigned result is correct; signed result overflowed.","Worked Example: 4-bit Addition
+A = 0110 (6), B = 0111 (7)
+Sum = 1101 (13) with carry-out 0
+As signed 4-bit: 6 + 7 = −3 → overflow
+Overflow flag V = C3 XOR C4 = 1
+Note:
+Unsigned result is correct; signed result overflowed.",lec4,topic_map
+L04S14,DLOG,4,Combinational Building Blocks,14,Applications in Mechatronics Address decoding for memory-mapped I/O Multiplexed sensor inputs to a single ADC Seven-segment and LED display drivers Encoder signal processing in FPGAs Note: Analog multiplexers share one ADC among many sensors.,"Applications in Mechatronics
+Address decoding for memory-mapped I/O
+Multiplexed sensor inputs to a single ADC
+Seven-segment and LED display drivers
+Encoder signal processing in FPGAs
+Note:
+Analog multiplexers share one ADC among many sensors.",lec4,topic_map
+L04S15,DLOG,4,Combinational Building Blocks,15,"Summary and Review Questions Full adder: S = A ⊕ B ⊕ C_in Carry-look ahead reduces delay MUX, decoder, encoder, comparator, ALU Q: Why is a ripple-carry adder slow for 64 bits? References: [1] Mano, M.M., Cile tt i, M.D. Digital Design: With an Introduction to the Ver i log HDL, VHDL, and System Ver i log, 6th Ed. Pearson, 2018. [2] Harris, S.L., Harris, D.M. Digital Design and Computer Architecture: RISC-V Edition. Morgan Kaufman n, 2022. [3] Wake rly, J.F. Digital Design: Principles and Practices, 5th Ed. Pearson, 2018. Note: Next: sequential logic.","Summary and Review Questions
+Full adder: S = A ⊕ B ⊕ C_in
+Carry-look ahead reduces delay
+MUX, decoder, encoder, comparator, ALU
+Q: Why is a ripple-carry adder slow for 64 bits?
+References:
+[1] Mano, M.M., Cile tt i, M.D. Digital Design: With an Introduction to the Ver i log HDL, VHDL, and System Ver i log, 6th Ed. Pearson, 2018.
+[2] Harris, S.L., Harris, D.M. Digital Design and Computer Architecture: RISC-V Edition. Morgan Kaufman n, 2022.
+[3] Wake rly, J.F. Digital Design: Principles and Practices, 5th Ed. Pearson, 2018.
+Note:
+Next: sequential logic.",lec4,topic_map
+L05S01,DLOG,5,Sequential Logic Latches And Flip Flops,1,DIGITAL LOGIC DESIGN | OF 7 Sequential Logic: Latches and Flip-Flops Lecture Overview and Objectives Distinguish combination al and sequential logic Analyze SR and D latches Describe edge-triggered flip-flops Understand timing parameters and metastability Note: Sequential circuits have memory.,"DIGITAL LOGIC DESIGN | LECTURE 5 OF 7
+Sequential Logic: Latches and Flip-Flops
+Lecture Overview and Objectives
+Distinguish combination al and sequential logic
+Analyze SR and D latches
+Describe edge-triggered flip-flops
+Understand timing parameters and metastability
+Note:
+Sequential circuits have memory.",lec5,topic_map
+L05S02,DLOG,5,Sequential Logic Latches And Flip Flops,2,Combination al vs Sequential Combination al: output depends only on present inputs Sequential: output depends on inputs and stored state State stored in latches or flip-flops Synchronous circuits use a clock Note: Feedback creates memory.,"Combination al vs Sequential
+Combination al: output depends only on present
+inputs
+Sequential: output depends on inputs and stored
+state
+State stored in latches or flip-flops
+Synchronous circuits use a clock
+Note:
+Feedback creates memory.",lec5,topic_map
+L05S03,DLOG,5,Sequential Logic Latches And Flip Flops,3,"SR Latch Cross-coupled NOR (or NAND) gates S sets Q = 1, R resets Q = 0 S = R = 1 is forbidden (NOR latch) Basic one-bit memory Note: Switch de bouncing can use SR latches.","SR Latch
+Cross-coupled NOR (or NAND) gates
+S sets Q = 1, R resets Q = 0
+S = R = 1 is forbidden (NOR latch)
+Basic one-bit memory
+Note:
+Switch de bouncing can use SR latches.",lec5,topic_map
+L05S04,DLOG,5,Sequential Logic Latches And Flip Flops,4,Gated D Latch D input copied to Q while enable is high Holds value when enable is low Transparent latch Eliminates forbidden state Note: Transparency can cause races in pipelines.,"Gated D Latch
+D input copied to Q while enable is high
+Holds value when enable is low
+Transparent latch
+Eliminates forbidden state
+Note:
+Transparency can cause races in pipelines.",lec5,topic_map
+L05S05,DLOG,5,Sequential Logic Latches And Flip Flops,5,Edge-Triggered D Flip-Flop Samples D only at the clock edge Q holds value between edges Master-slave construction Foundation of synchronous design Note: Q changes only at rising clock edges.,"Edge-Triggered D Flip-Flop
+Samples D only at the clock edge
+Q holds value between edges
+Master-slave construction
+Foundation of synchronous design
+Note:
+Q changes only at rising clock edges.",lec5,topic_map
+L05S06,DLOG,5,Sequential Logic Latches And Flip Flops,6,"JK and T Flip-Flops JK: J sets, K resets, J = K = 1 toggles T: toggles when T = 1 Characteristic equations describe next state T flip-flops form counters Note: Modern designs mostly use D flip-flops.","JK and T Flip-Flops
+JK: J sets, K resets, J = K = 1 toggles
+T: toggles when T = 1
+Characteristic equations describe next state
+T flip-flops form counters
+Note:
+Modern designs mostly use D flip-flops.",lec5,topic_map
+L05S07,DLOG,5,Sequential Logic Latches And Flip Flops,7,Characteristic and Excitation Tables Characteristic table: next state from inputs Excitation table: inputs needed for a transition Used in counter and FSM design D flip-flop excitation: D = Q+ Note: D flip-flops have the simplest excitation table.,"Characteristic and Excitation Tables
+Characteristic table: next state from inputs
+Excitation table: inputs needed for a transition
+Used in counter and FSM design
+D flip-flop excitation: D = Q+
+Note:
+D flip-flops have the simplest excitation table.",lec5,topic_map
+L05S08,DLOG,5,Sequential Logic Latches And Flip Flops,8,Asynchronous Set and Reset Preset and clear inputs override the clock Used for initialization at power-up Synchronous reset alternative Reset strategy matters in FPGA design Note: Every sequential design needs a known reset state.,"Asynchronous Set and Reset
+Preset and clear inputs override the clock
+Used for initialization at power-up
+Synchronous reset alternative
+Reset strategy matters in FPGA design
+Note:
+Every sequential design needs a known reset state.",lec5,topic_map
+L05S09,DLOG,5,Sequential Logic Latches And Flip Flops,9,Timing Parameters Setup time t_su: D stable before clock edge Hold time t_h: D stable after clock edge Clock-to-Q delay t_cq Maximum frequency f_max = 1 / (t_cq + t_logic + t_su) Note: Static timing analysis checks these constraints.,"Timing Parameters
+Setup time t_su: D stable before clock edge
+Hold time t_h: D stable after clock edge
+Clock-to-Q delay t_cq
+Maximum frequency f_max = 1 / (t_cq + t_logic + t_su)
+Note:
+Static timing analysis checks these constraints.",lec5,topic_map
+L05S10,DLOG,5,Sequential Logic Latches And Flip Flops,10,Metastability Violating setup/hold can leave Q undecided Resolves after random time Asynchronous inputs must be synchronized Two flip-flop synchronize r reduces failure probability Note: Button and sensor inputs need synchronize rs.,"Metastability
+Violating setup/hold can leave Q undecided
+Resolves after random time
+Asynchronous inputs must be synchronized
+Two flip-flop synchronize r reduces failure probability
+Note:
+Button and sensor inputs need synchronize rs.",lec5,topic_map
+L05S11,DLOG,5,Sequential Logic Latches And Flip Flops,11,"Clock Signals Period, frequency, duty cycle Clock skew between flip-flops Clock gating saves power Crystal oscillators and PLLs generate clocks Note: Clock distribution is critical in high-speed design.","Clock Signals
+Period, frequency, duty cycle
+Clock skew between flip-flops
+Clock gating saves power
+Crystal oscillators and PLLs generate clocks
+Note:
+Clock distribution is critical in high-speed design.",lec5,topic_map
+L05S12,DLOG,5,Sequential Logic Latches And Flip Flops,12,Switch De bouncing Mechanical contacts bounce for milliseconds SR latch de bounce with SPDT switches RC filter plus Schmitt trigger Software de bounce by sampling Note: Without de bouncing one press counts as many.,"Switch De bouncing
+Mechanical contacts bounce for milliseconds
+SR latch de bounce with SPDT switches
+RC filter plus Schmitt trigger
+Software de bounce by sampling
+Note:
+Without de bouncing one press counts as many.",lec5,topic_map
+L05S13,DLOG,5,Sequential Logic Latches And Flip Flops,13,"Worked Example: Maximum Clock Frequency t_cq = 1 ns, logic delay = 6 ns, t_su = 1 ns Minimum period = 8 ns f_max = 125 MHz Pipe lining splits logic to raise f_max Note: The slowest path limits the whole design.","Worked Example: Maximum Clock Frequency
+t_cq = 1 ns, logic delay = 6 ns, t_su = 1 ns
+Minimum period = 8 ns
+f_max = 125 MHz
+Pipe lining splits logic to raise f_max
+Note:
+The slowest path limits the whole design.",lec5,topic_map
+L05S14,DLOG,5,Sequential Logic Latches And Flip Flops,14,Applications in Mechatronics Registers holding control outputs Synchronizing encoder and sensor signals De bouncing buttons and limit switches Timing generation for PWM and communication Note: Flip-flops underlie microcontroller peripherals.,"Applications in Mechatronics
+Registers holding control outputs
+Synchronizing encoder and sensor signals
+De bouncing buttons and limit switches
+Timing generation for PWM and communication
+Note:
+Flip-flops underlie microcontroller peripherals.",lec5,topic_map
+L05S15,DLOG,5,Sequential Logic Latches And Flip Flops,15,"Summary and Review Questions Latches are level-sensitive; flip-flops are edge-triggered D flip-flop: Q+ = D at the clock edge Setup, hold and metastability Q: Why do asynchronous inputs need two-stage synchronize rs? References: [1] Mano, M.M., Cile tt i, M.D. Digital Design: With an Introduction to the Ver i log HDL, VHDL, and System Ver i log, 6th Ed. Pearson, 2018. [2] Harris, S.L., Harris, D.M. Digital Design and Computer Architecture: RISC-V Edition. Morgan Kaufman n, 2022. [3] Wake rly, J.F. Digital Design: Principles and Practices, 5th Ed. Pearson, 2018. Note: Next: counters, registers and state machines.","Summary and Review Questions
+Latches are level-sensitive; flip-flops are edge-triggered
+D flip-flop: Q+ = D at the clock edge
+Setup, hold and metastability
+Q: Why do asynchronous inputs need two-stage synchronize rs?
+References:
+[1] Mano, M.M., Cile tt i, M.D. Digital Design: With an Introduction to the Ver i log HDL, VHDL, and System Ver i log, 6th Ed. Pearson, 2018.
+[2] Harris, S.L., Harris, D.M. Digital Design and Computer Architecture: RISC-V Edition. Morgan Kaufman n, 2022.
+[3] Wake rly, J.F. Digital Design: Principles and Practices, 5th Ed. Pearson, 2018.
+Note:
+Next: counters, registers and state machines.",lec5,topic_map
+L06S01,DLOG,6,Counters Registers And Finite State Machines,1,"DIGITAL LOGIC DESIGN | OF 7 Counters, Registers and Finite State Machines Lecture Overview and Objectives Design registers and shift registers Build asynchronous and synchronous counters Model systems as finite state machines Design Moore and Mealy machines Note: FSMs are the standard way to design control logic.","DIGITAL LOGIC DESIGN | LECTURE 6 OF 7
+Counters, Registers and Finite State Machines
+Lecture Overview and Objectives
+Design registers and shift registers
+Build asynchronous and synchronous counters
+Model systems as finite state machines
+Design Moore and Mealy machines
+Note:
+FSMs are the standard way to design control logic.",lec6,topic_map
+L06S02,DLOG,6,Counters Registers And Finite State Machines,2,Registers Group of flip-flops sharing a clock Parallel load with enable Store data words Microcontroller special function registers Note: An 8-bit register holds one byte.,"Registers
+Group of flip-flops sharing a clock
+Parallel load with enable
+Store data words
+Microcontroller special function registers
+Note:
+An 8-bit register holds one byte.",lec6,topic_map
+L06S03,DLOG,6,Counters Registers And Finite State Machines,3,"Shift Registers Serial-in serial-out, serial-in parallel-out, etc. Shift data by one position per clock Serial communication (SPI) 74HC595 expands MCU outputs Note: Shift registers convert between serial and parallel data.","Shift Registers
+Serial-in serial-out, serial-in parallel-out, etc.
+Shift data by one position per clock
+Serial communication (SPI)
+74HC595 expands MCU outputs
+Note:
+Shift registers convert between serial and parallel data.",lec6,topic_map
+L06S04,DLOG,6,Counters Registers And Finite State Machines,4,Asynchronous (Ripple) Counters Each flip-flop clocked by previous output Simple but delays accumulate Glitches in decoded outputs Used for frequency division Note: Each stage divides frequency by two.,"Asynchronous (Ripple) Counters
+Each flip-flop clocked by previous output
+Simple but delays accumulate
+Glitches in decoded outputs
+Used for frequency division
+Note:
+Each stage divides frequency by two.",lec6,topic_map
+L06S05,DLOG,6,Counters Registers And Finite State Machines,5,"Synchronous Counters All flip-flops share the same clock Next-state logic computes the count No ripple delay accumulation Up/down, modulo-N and BCD counters Note: Synchronous counters are preferred in modern designs.","Synchronous Counters
+All flip-flops share the same clock
+Next-state logic computes the count
+No ripple delay accumulation
+Up/down, modulo-N and BCD counters
+Note:
+Synchronous counters are preferred in modern designs.",lec6,topic_map
+L06S06,DLOG,6,Counters Registers And Finite State Machines,6,Modulo-N Counters Count from 0 to N−1 then reset Decade counter: modulo 10 Frequency divider by N Timer peripherals in microcontrollers Note: Pre scale rs in timers are modulo-N counters.,"Modulo-N Counters
+Count from 0 to N−1 then reset
+Decade counter: modulo 10
+Frequency divider by N
+Timer peripherals in microcontrollers
+Note:
+Pre scale rs in timers are modulo-N counters.",lec6,topic_map
+L06S07,DLOG,6,Counters Registers And Finite State Machines,7,"Finite State Machines States, inputs, outputs and transitions Next-state logic, state register and output logic State diagrams and state tables Model sequential control behavior Note: FSMs make control logic explicit and testable.","Finite State Machines
+States, inputs, outputs and transitions
+Next-state logic, state register and output logic
+State diagrams and state tables
+Model sequential control behavior
+Note:
+FSMs make control logic explicit and testable.",lec6,topic_map
+L06S08,DLOG,6,Counters Registers And Finite State Machines,8,Moore and Mealy Machines Moore: outputs depend only on state Mealy: outputs depend on state and inputs Mealy often needs fewer states Moore outputs are glitch-free and registered Note: Moore machines are easier to verify.,"Moore and Mealy Machines
+Moore: outputs depend only on state
+Mealy: outputs depend on state and inputs
+Mealy often needs fewer states
+Moore outputs are glitch-free and registered
+Note:
+Moore machines are easier to verify.",lec6,topic_map
+L06S09,DLOG,6,Counters Registers And Finite State Machines,9,FSM Design Procedure Draw the state diagram from specifications Assign binary codes to states Derive next-state and output equations Implement with flip-flops and logic Note: State assignment affects circuit complexity.,"FSM Design Procedure
+Draw the state diagram from specifications
+Assign binary codes to states
+Derive next-state and output equations
+Implement with flip-flops and logic
+Note:
+State assignment affects circuit complexity.",lec6,topic_map
+L06S10,DLOG,6,Counters Registers And Finite State Machines,10,"State Encoding Binary: fewest flip-flops (ceil(log2 N)) One-hot: one flip-flop per state, simple logic Gray encoding for low-power transitions FPGAs often favor one-hot Note: One-hot trades flip-flops for faster logic.","State Encoding
+Binary: fewest flip-flops (ceil(log2 N))
+One-hot: one flip-flop per state, simple logic
+Gray encoding for low-power transitions
+FPGAs often favor one-hot
+Note:
+One-hot trades flip-flops for faster logic.",lec6,topic_map
+L06S11,DLOG,6,Counters Registers And Finite State Machines,11,Example: Sequence Detector Detect the input pattern 101 on a serial line States record progress through the pattern Overlapping vs non-overlapping detection Output pulse when pattern found Note: Sequence detectors are classic FSM exercises.,"Example: Sequence Detector
+Detect the input pattern 101 on a serial line
+States record progress through the pattern
+Overlapping vs non-overlapping detection
+Output pulse when pattern found
+Note:
+Sequence detectors are classic FSM exercises.",lec6,topic_map
+L06S12,DLOG,6,Counters Registers And Finite State Machines,12,"Example: Traffic Light Controller States: green, yellow, red for each direction Timer inputs trigger transitions Pedestrian request input Safety: never green in both directions Note: Safety properties should be checked formally.","Example: Traffic Light Controller
+States: green, yellow, red for each direction
+Timer inputs trigger transitions
+Pedestrian request input
+Safety: never green in both directions
+Note:
+Safety properties should be checked formally.",lec6,topic_map
+L06S13,DLOG,6,Counters Registers And Finite State Machines,13,"Worked Example: Mod-6 Counter Needs 3 flip-flops (2^3 = 8 ≥ 6) Count 000 → 101, then back to 000 Detect 110 to reset, or design next-state logic directly Unused states 110 and 111 should return to 000 Note: Always handle unused states to avoid lock-up.","Worked Example: Mod-6 Counter
+Needs 3 flip-flops (2^3 = 8 ≥ 6)
+Count 000 → 101, then back to 000
+Detect 110 to reset, or design next-state logic directly
+Unused states 110 and 111 should return to 000
+Note:
+Always handle unused states to avoid lock-up.",lec6,topic_map
+L06S14,DLOG,6,Counters Registers And Finite State Machines,14,Applications in Mechatronics Machine sequencing (pick-and-place cycles) Communication protocol handlers Quadrature encoder decoding PLC sequential function charts are FSMs Note: Embedded firmware often implements FSMs in switch statements.,"Applications in Mechatronics
+Machine sequencing (pick-and-place cycles)
+Communication protocol handlers
+Quadrature encoder decoding
+PLC sequential function charts are FSMs
+Note:
+Embedded firmware often implements FSMs in switch statements.",lec6,topic_map
+L06S15,DLOG,6,Counters Registers And Finite State Machines,15,"Summary and Review Questions Registers and shift registers store data Synchronous counters avoid ripple delays Moore vs Mealy FSMs Q: Why should unused counter states be handled? References: [1] Mano, M.M., Cile tt i, M.D. Digital Design: With an Introduction to the Ver i log HDL, VHDL, and System Ver i log, 6th Ed. Pearson, 2018. [2] Harris, S.L., Harris, D.M. Digital Design and Computer Architecture: RISC-V Edition. Morgan Kaufman n, 2022. [3] Wake rly, J.F. Digital Design: Principles and Practices, 5th Ed. Pearson, 2018. Note: Next: memory and programmable logic.","Summary and Review Questions
+Registers and shift registers store data
+Synchronous counters avoid ripple delays
+Moore vs Mealy FSMs
+Q: Why should unused counter states be handled?
+References:
+[1] Mano, M.M., Cile tt i, M.D. Digital Design: With an Introduction to the Ver i log HDL, VHDL, and System Ver i log, 6th Ed. Pearson, 2018.
+[2] Harris, S.L., Harris, D.M. Digital Design and Computer Architecture: RISC-V Edition. Morgan Kaufman n, 2022.
+[3] Wake rly, J.F. Digital Design: Principles and Practices, 5th Ed. Pearson, 2018.
+Note:
+Next: memory and programmable logic.",lec6,topic_map
+L07S01,DLOG,7,Memory Programmable Logic And Hdls,1,"DIGITAL LOGIC DESIGN | OF 7 Memory, Programmable Logic and HDLs Lecture Overview and Objectives Classify memory types Describe memory organization and addressing Explain PLDs and FPGAs Introduce hardware description languages Note: Programmable hardware brings flexibility to digital design.","DIGITAL LOGIC DESIGN | LECTURE 7 OF 7
+Memory, Programmable Logic and HDLs
+Lecture Overview and Objectives
+Classify memory types
+Describe memory organization and addressing
+Explain PLDs and FPGAs
+Introduce hardware description languages
+Note:
+Programmable hardware brings flexibility to digital design.",lec7,topic_map
+L07S02,DLOG,7,Memory Programmable Logic And Hdls,2,"Memory Types RAM: SRAM (fast, volatile) and DRAM (dense, refresh needed) ROM, EPROM, EEPROM, Flash (non-volatile) FRAM and MRAM emerging Microcontrollers combine Flash and SRAM Note: Flash holds program code; SRAM holds variables.","Memory Types
+RAM: SRAM (fast, volatile) and DRAM (dense, refresh
+needed)
+ROM, EPROM, EEPROM, Flash (non-volatile)
+FRAM and MRAM emerging
+Microcontrollers combine Flash and SRAM
+Note:
+Flash holds program code; SRAM holds variables.",lec7,topic_map
+L07S03,DLOG,7,Memory Programmable Logic And Hdls,3,Memory Organization 2^n words × m bits Address decoder selects a word Read and write control signals Capacity = 2^n × m bits Note: A 16-bit address accesses 64 K locations.,"Memory Organization
+2^n words × m bits
+Address decoder selects a word
+Read and write control signals
+Capacity = 2^n × m bits
+Note:
+A 16-bit address accesses 64 K locations.",lec7,topic_map
+L07S04,DLOG,7,Memory Programmable Logic And Hdls,4,"Memory Timing and Interfaces Access time and cycle time Parallel buses vs serial (SPI, I2C) memories Wait states for slow memories Caches bridge processor and memory speed Note: Serial memories save pins in embedded systems.","Memory Timing and Interfaces
+Access time and cycle time
+Parallel buses vs serial (SPI, I2C) memories
+Wait states for slow memories
+Caches bridge processor and memory speed
+Note:
+Serial memories save pins in embedded systems.",lec7,topic_map
+L07S05,DLOG,7,Memory Programmable Logic And Hdls,5,"ROM as Combination al Logic Address inputs = function inputs Data outputs = function outputs Any truth table stored directly Lookup tables for sine, logarithm, conversions Note: Lookup tables trade memory for computation time.","ROM as Combination al Logic
+Address inputs = function inputs
+Data outputs = function outputs
+Any truth table stored directly
+Lookup tables for sine, logarithm, conversions
+Note:
+Lookup tables trade memory for computation time.",lec7,topic_map
+L07S06,DLOG,7,Memory Programmable Logic And Hdls,6,"Programmable Logic Devices PLA: programmable AND and OR arrays PAL: programmable AND, fixed OR CPLD: multiple PAL-like blocks, non-volatile Replaced discrete glue logic Note: CPLDs start instantly at power-up.","Programmable Logic Devices
+PLA: programmable AND and OR arrays
+PAL: programmable AND, fixed OR
+CPLD: multiple PAL-like blocks, non-volatile
+Replaced discrete glue logic
+Note:
+CPLDs start instantly at power-up.",lec7,topic_map
+L07S07,DLOG,7,Memory Programmable Logic And Hdls,7,"FPGAs Configurable logic blocks with lookup tables (LUTs) Flip-flops, routing, block RAM, DSP slices SRAM-based configuration loaded at power-up Massive parallelism for real-time processing Note: FPGAs implement custom hardware without fabrication.","FPGAs
+Configurable logic blocks with lookup tables (LUTs)
+Flip-flops, routing, block RAM, DSP slices
+SRAM-based configuration loaded at power-up
+Massive parallelism for real-time processing
+Note:
+FPGAs implement custom hardware without fabrication.",lec7,topic_map
+L07S08,DLOG,7,Memory Programmable Logic And Hdls,8,"FPGA vs Microcontroller MCU: sequential software, easy programming FPGA: parallel hardware, deterministic timing FPGAs suit high-speed motor control and vision SoC FPGAs combine both Note: Many systems use an MCU and FPGA together.","FPGA vs Microcontroller
+MCU: sequential software, easy programming
+FPGA: parallel hardware, deterministic timing
+FPGAs suit high-speed motor control and vision
+SoC FPGAs combine both
+Note:
+Many systems use an MCU and FPGA together.",lec7,topic_map
+L07S09,DLOG,7,Memory Programmable Logic And Hdls,9,"Hardware Description Languages Ver i log and VHDL describe hardware behavior and structure Synthesized into gates and flip-flops Simulation verifies designs before hardware Not software: statements describe parallel hardware Note: HDL code becomes circuits, not instructions.","Hardware Description Languages
+Ver i log and VHDL describe hardware behavior and structure
+Synthesized into gates and flip-flops
+Simulation verifies designs before hardware
+Not software: statements describe parallel hardware
+Note:
+HDL code becomes circuits, not instructions.",lec7,topic_map
+L07S10,DLOG,7,Memory Programmable Logic And Hdls,10,Ver i log Basics module with inputs and outputs assign for combination al logic always @(pos edge clk) for sequential logic Non-blocking assignment (<=) in clocked blocks Note: Coding style determines what hardware is inferred.,"Ver i log Basics
+module with inputs and outputs
+assign for combination al logic
+always @(pos edge clk) for sequential logic
+Non-blocking assignment (<=) in clocked blocks
+Note:
+Coding style determines what hardware is inferred.",lec7,topic_map
+L07S11,DLOG,7,Memory Programmable Logic And Hdls,11,"Design Flow Specification and HDL coding Simulation (test benches) Synthesis, placement and routing Timing analysis and bitstream generation Note: Timing closure is often the hardest step.","Design Flow
+Specification and HDL coding
+Simulation (test benches)
+Synthesis, placement and routing
+Timing analysis and bitstream generation
+Note:
+Timing closure is often the hardest step.",lec7,topic_map
+L07S12,DLOG,7,Memory Programmable Logic And Hdls,12,Test benches and Verification Apply stimulus and check outputs automatically Waveform viewers for debugging Assertions and coverage Hardware-in-the-loop testing Note: Verification often takes more effort than design.,"Test benches and Verification
+Apply stimulus and check outputs automatically
+Waveform viewers for debugging
+Assertions and coverage
+Hardware-in-the-loop testing
+Note:
+Verification often takes more effort than design.",lec7,topic_map
+L07S13,DLOG,7,Memory Programmable Logic And Hdls,13,"Worked Example: Memory Sizing Microcontroller with 20-bit address bus, 8-bit data Addressable locations = 2^20 = 1,048,576 Capacity = 1 MB A 32 KB SRAM needs 15 address lines Note: Address lines grow with log2 of memory size.","Worked Example: Memory Sizing
+Microcontroller with 20-bit address bus, 8-bit data
+Addressable locations = 2^20 = 1,048,576
+Capacity = 1 MB
+A 32 KB SRAM needs 15 address lines
+Note:
+Address lines grow with log2 of memory size.",lec7,topic_map
+L07S14,DLOG,7,Memory Programmable Logic And Hdls,14,Applications in Mechatronics FPGA-based motor control and PWM generation High-speed encoder counting Image processing for machine vision EEPROM for storing calibration data Note: FPGAs give microsecond-level deterministic control.,"Applications in Mechatronics
+FPGA-based motor control and PWM generation
+High-speed encoder counting
+Image processing for machine vision
+EEPROM for storing calibration data
+Note:
+FPGAs give microsecond-level deterministic control.",lec7,topic_map
+L07S15,DLOG,7,Memory Programmable Logic And Hdls,15,"Summary and Review Questions SRAM, DRAM, Flash, EEPROM characteristics FPGAs use LUTs, flip-flops and routing Ver i log/VHDL describe hardware Q: Why is HDL code not the same as software? References: [1] Mano, M.M., Cile tt i, M.D. Digital Design: With an Introduction to the Ver i log HDL, VHDL, and System Ver i log, 6th Ed. Pearson, 2018. [2] Harris, S.L., Harris, D.M. Digital Design and Computer Architecture: RISC-V Edition. Morgan Kaufman n, 2022. [3] Wake rly, J.F. Digital Design: Principles and Practices, 5th Ed. Pearson, 2018. Note: Digital logic is the foundation of all embedded and control hardware.","Summary and Review Questions
+SRAM, DRAM, Flash, EEPROM characteristics
+FPGAs use LUTs, flip-flops and routing
+Ver i log/VHDL describe hardware
+Q: Why is HDL code not the same as software?
+References:
+[1] Mano, M.M., Cile tt i, M.D. Digital Design: With an Introduction to the Ver i log HDL, VHDL, and System Ver i log, 6th Ed. Pearson, 2018.
+[2] Harris, S.L., Harris, D.M. Digital Design and Computer Architecture: RISC-V Edition. Morgan Kaufman n, 2022.
+[3] Wake rly, J.F. Digital Design: Principles and Practices, 5th Ed. Pearson, 2018.
+Note:
+Digital logic is the foundation of all embedded and control hardware.",lec7,topic_map

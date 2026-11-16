@@ -1,0 +1,220 @@
+{
+  "subject": "Sensors and Actuators",
+  "lecture_number": 6,
+  "lecture_title": "Fluid Power Actuators: Hydraulics and Pneumatics",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Explain fluid power principles",
+        "Describe hydraulic system components",
+        "Describe pneumatic system components",
+        "Compare fluid power with electric actuation"
+      ],
+      "note": "Fluid power provides high force and robust actuation in heavy and industrial machines.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Fluid Power Fundamentals",
+      "bullets": [
+        "Pascal's law: pressure applied to a confined fluid acts equally in all directions",
+        "Force F = p A; flow rate Q = A v",
+        "Hydraulic power P = p Q",
+        "Hydraulics use liquids (oil); pneumatics use compressed air"
+      ],
+      "note": "At 200 bar, a piston of 50 mm diameter produces about 39 kN.",
+      "equations": [
+        "p=\\frac{F}{A},\\qquad P_{hyd}=p\\,Q"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Hydraulic System Components",
+      "bullets": [
+        "Reservoir, pump, prime mover (electric motor or engine)",
+        "Valves: directional, pressure and flow control",
+        "Actuators: cylinders and hydraulic motors",
+        "Filters, accumulators, coolers and hoses"
+      ],
+      "note": "Clean oil is critical; contamination is a leading cause of hydraulic failures.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Hydraulic Pumps",
+      "bullets": [
+        "Gear pumps: simple, fixed displacement",
+        "Vane pumps: quieter, fixed or variable displacement",
+        "Piston pumps (axial/radial): high pressure and efficiency, variable displacement",
+        "Flow Q = displacement * speed * volumetric efficiency"
+      ],
+      "note": "Variable displacement pumps adjust flow to demand, improving efficiency.",
+      "equations": [
+        "Q=V_d\\,n\\,\\eta_v"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Hydraulic Cylinders and Motors",
+      "bullets": [
+        "Single-acting and double-acting cylinders",
+        "Extension force uses full bore area; retraction uses annulus area",
+        "Hydraulic motors convert flow to rotation with high torque",
+        "Cushioning prevents impact at end of stroke"
+      ],
+      "note": "Retraction is faster but weaker than extension for the same flow and pressure.",
+      "equations": [
+        "F=pA,\\qquad v=\\frac{Q}{A}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Hydraulic Valves",
+      "bullets": [
+        "Directional control valves described by ports and positions (e.g., 4/3 valve)",
+        "Pressure relief valves protect the system",
+        "Flow control valves set actuator speed",
+        "Center configurations: closed, open, tandem, float"
+      ],
+      "note": "ISO 1219 defines graphical symbols for fluid power circuits.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Servo and Proportional Valves",
+      "bullets": [
+        "Proportional valves: spool position proportional to solenoid current",
+        "Servo valves: high bandwidth, precise flow control (e.g., flapper-nozzle)",
+        "Enable closed-loop position, velocity and force control",
+        "Require clean fluid and careful tuning"
+      ],
+      "note": "Electrohydraulic servo systems are used in flight simulators and test rigs.",
+      "equations": [
+        "Q=K_vx_v\\sqrt{\\Delta p}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Pneumatic Systems",
+      "bullets": [
+        "Compressor, air treatment (filter, regulator, lubricator), receiver tank",
+        "Typical working pressure around 6 bar",
+        "Actuators: cylinders, rotary actuators, grippers, vacuum cups",
+        "Clean, fast and inexpensive for light loads"
+      ],
+      "note": "Air compressibility makes precise position control difficult.",
+      "equations": [
+        "pV=mRT"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Pneumatic Valves and Logic",
+      "bullets": [
+        "Directional valves: 3/2, 5/2, 5/3 solenoid-operated valves",
+        "Speed control by throttling exhaust air (meter-out)",
+        "Pneumatic logic elements (AND, OR) and sequence circuits",
+        "Electro-pneumatic control with PLCs"
+      ],
+      "note": "Meter-out control gives smoother cylinder motion than meter-in for pneumatics.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Circuit Design Example",
+      "bullets": [
+        "Double-acting cylinder controlled by a 5/2 solenoid valve",
+        "Limit switches or reed sensors detect end positions",
+        "PLC sequence: extend, dwell, retract",
+        "Add flow controls for speed adjustment"
+      ],
+      "note": "Displacement-step diagrams document sequences in multi-cylinder circuits.",
+      "equations": [],
+      "figure": "chain | PLC output > 5/2 solenoid valve > Flow controls (speed) > Double-acting cylinder > Reed / limit switches back to PLC"
+    },
+    {
+      "slide_number": 11,
+      "title": "Hydraulic System Modeling",
+      "bullets": [
+        "Fluid compressibility described by bulk modulus beta",
+        "Pressure dynamics: p' = (beta / V)(Q_in - Q_out - A x')",
+        "Orifice equation: Q = Cd A sqrt(2 delta p / rho)",
+        "Hydraulic natural frequency limits control bandwidth"
+      ],
+      "note": "Oil bulk modulus is often taken around 1.4-1.8 GPa in calculations, reduced by entrained air.",
+      "equations": [
+        "\\frac{V}{\\beta}\\frac{dp}{dt}=Q-A\\dot x"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Energy Efficiency in Fluid Power",
+      "bullets": [
+        "Throttling losses in valves generate heat",
+        "Load-sensing systems match pump pressure to load demand",
+        "Electro-hydrostatic actuators (EHA) combine motor, pump and cylinder",
+        "Compressed air leaks are a major energy waste in plants"
+      ],
+      "note": "Air leak audits often yield substantial energy savings in factories.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Safety in Fluid Power",
+      "bullets": [
+        "High-pressure injection injuries from hydraulic leaks",
+        "Stored energy in accumulators must be released before maintenance",
+        "Lockout/tagout procedures",
+        "ISO 4413 (hydraulics) and ISO 4414 (pneumatics) safety requirements"
+      ],
+      "note": "Never search for hydraulic leaks with bare hands.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Electric vs Fluid Power Actuation",
+      "bullets": [
+        "Hydraulics: highest force density, robust, but leaks and noise",
+        "Pneumatics: cheap, fast, clean, but hard to control precisely",
+        "Electric: precise, efficient, clean, easy to network",
+        "Trend toward electrification of actuators where feasible"
+      ],
+      "note": "Electromechanical actuators are replacing hydraulics in some aircraft and machines.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Fluid power uses pressure and flow to deliver high force",
+        "Valves, pumps and actuators form hydraulic and pneumatic circuits",
+        "Q1: Compute extension and retraction forces of a cylinder",
+        "Q2: Compare meter-in and meter-out speed control"
+      ],
+      "note": "Final lecture covers smart material actuators, MEMS and actuator selection.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Fraden, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016.",
+    "Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019.",
+    "Alciatore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. McGraw-Hill, 2019."
+  ]
+}

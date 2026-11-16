@@ -50,7 +50,7 @@
     text = (text || '').trim(); if (!text || busy) return;
     busy = true; chips.hidden = true; add(text, 'me'); input.value = '';
     var wait = add(C.wait, 'bot wait');
-    fetch(C.url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({q: text}), credentials: 'same-origin'})
+    fetch(C.url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({q: text, page: location.pathname}), credentials: 'same-origin'})
       .then(function (r) { return r.json(); })
       .then(function (j) { wait.remove(); if (j && j.ok) add(j.answer, 'bot', j.actions); else add(C.err, 'bot'); })
       .catch(function () { wait.remove(); add(C.err, 'bot'); })

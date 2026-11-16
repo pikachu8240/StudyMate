@@ -1,0 +1,231 @@
+{
+  "subject": "Strength of Materials",
+  "lecture_number": 1,
+  "lecture_title": "Stress and Strain Fundamentals",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Define internal loadings using the method of sections",
+        "Compute normal and shear stresses",
+        "Define normal and shear strain",
+        "Introduce allowable stress and factor of safety"
+      ],
+      "note": "Strength of materials links loads to stresses and deformations.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Internal Resultant Loadings",
+      "bullets": [
+        "Cut the body with an imaginary section",
+        "Internal forces: normal force N, shear force V",
+        "Internal moments: bending moment M, torque T",
+        "Equilibrium of one segment gives the resultants"
+      ],
+      "note": "The method of sections is the starting point of every stress problem.",
+      "equations": [],
+      "figure": "chain | External loads > Imaginary section > Free-body of one part > Internal N, V, M, T"
+    },
+    {
+      "slide_number": 3,
+      "title": "Normal Stress",
+      "bullets": [
+        "sigma = N / A for axial loading",
+        "Tension positive, compression negative",
+        "Assumes uniform stress away from load points",
+        "Units: Pa = N/m^2; MPa = N/mm^2"
+      ],
+      "note": "1 MPa equals 1 N/mm^2, a convenient unit for hand calculations.",
+      "equations": [
+        "\\sigma=\\frac{N}{A}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Average Shear Stress",
+      "bullets": [
+        "tau_avg = V / A",
+        "Single shear: one shear plane",
+        "Double shear: two shear planes, tau = V / (2A)",
+        "Bolts, pins and rivets"
+      ],
+      "note": "Double shear halves the stress for the same pin.",
+      "equations": [
+        "\\tau_{avg}=\\frac{V}{A},\\qquad \\tau_{double}=\\frac{V}{2A}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Bearing Stress",
+      "bullets": [
+        "Contact pressure between pin and plate",
+        "sigma_b = P / (d t)",
+        "Uses projected area d × t",
+        "Can govern thin plates"
+      ],
+      "note": "Bolted joints are checked for shear, bearing and net-section tension.",
+      "equations": [
+        "\\sigma_b=\\frac{P}{d\\,t}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Stress Concentration",
+      "bullets": [
+        "Holes, notches and fillets raise local stress",
+        "sigma_max = K_t sigma_nom",
+        "K_t from charts depends on geometry",
+        "Critical for fatigue"
+      ],
+      "note": "Generous fillets reduce stress concentration.",
+      "equations": [
+        "\\sigma_{max}=K_t\\,\\sigma_{nom}"
+      ],
+      "figure": "plot | Stress concentration factor for a hole in a plate | hole diameter / plate width d/w | K_t | 0,0.6 | 3-3.14*x+3.667*x**2-1.527*x**3 ; circular hole, axial tension"
+    },
+    {
+      "slide_number": 7,
+      "title": "Normal Strain",
+      "bullets": [
+        "epsilon = Δ L / L0",
+        "Dimensionless (mm/mm, often micro-strain)",
+        "Positive in elongation",
+        "Measured with strain gauges"
+      ],
+      "note": "Strains in metals are typically much less than 1%.",
+      "equations": [
+        "\\varepsilon=\\frac{\\delta}{L_0}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Shear Strain",
+      "bullets": [
+        "gamma = change in a right angle (radians)",
+        "Small-angle approximation",
+        "Related to shear stress by modulus G",
+        "Occurs in torsion and transverse shear"
+      ],
+      "note": "Shear strain distorts shape without changing volume.",
+      "equations": [
+        "\\gamma=\\frac{\\pi}{2}-\\theta'"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "State of Stress at a Point",
+      "bullets": [
+        "Three normal and three shear components in 3D",
+        "Shear stresses on perpendicular planes are equal",
+        "Plane stress: only sigma_x, sigma_y, tau_xy",
+        "Represented by a stress element"
+      ],
+      "note": "Thin plates are often analyzed in plane stress.",
+      "equations": [
+        "\\boldsymbol\\sigma=\\left[\\begin{array}{ccc}\\sigma_x&\\tau_{xy}&\\tau_{xz}\\\\\\tau_{xy}&\\sigma_y&\\tau_{yz}\\\\\\tau_{xz}&\\tau_{yz}&\\sigma_z\\end{array}\\right]"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Allowable Stress and Factor of Safety",
+      "bullets": [
+        "FS = failure load / allowable load",
+        "sigma_allow = sigma_yield / FS",
+        "FS accounts for uncertainty in loads and materials",
+        "Typical FS 1.5 to 4 depending on application"
+      ],
+      "note": "Codes specify minimum factors of safety.",
+      "equations": [
+        "FS=\\frac{\\sigma_{fail}}{\\sigma_{allow}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Design of Simple Connections",
+      "bullets": [
+        "Required area A = P / sigma_allow",
+        "Pin diameter from shear: A = V / tau_allow",
+        "Check bearing and tension at net section",
+        "Choose next standard size"
+      ],
+      "note": "Design inverts the stress formulas.",
+      "equations": [
+        "A_{req}=\\frac{P}{\\sigma_{allow}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Worked Example: Rod in Tension",
+      "bullets": [
+        "Steel rod diameter 20 mm carries 50 kN",
+        "A = pi × 20^2 / 4 = 314 mm^2",
+        "sigma = 50000 / 314 = 159 MPa",
+        "With yield 250 MPa: FS = 1.57"
+      ],
+      "note": "A larger diameter would be needed for FS = 2.",
+      "equations": [
+        "\\sigma=\\frac{50000}{\\pi(20)^2/4}\\approx159\\ \\mathrm{MPa},\\qquad FS=\\frac{250}{159}\\approx1.57"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Pin in Double Shear",
+      "bullets": [
+        "Clevis pin diameter 12 mm carries 20 kN",
+        "Two shear planes, each A = 113 mm^2",
+        "tau = 20000 / (2 × 113) = 88.4 MPa",
+        "Compare with allowable shear stress"
+      ],
+      "note": "Clevis joints are common in actuators and linkages.",
+      "equations": [
+        "\\tau=\\frac{20000}{2(113)}\\approx88.4\\ \\mathrm{MPa}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Sizing robot links, brackets and shafts",
+        "Bolt and pin checks in actuator mounts",
+        "Load cells use stress-strain relations",
+        "Lightweight design needs accurate stress analysis"
+      ],
+      "note": "Mechatronic devices must be strong yet light.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "sigma = N / A, tau = V / A, sigma_b = P / (d t)",
+        "Strain is deformation per unit length",
+        "FS = failure / allowable",
+        "Q: Why does double shear reduce pin stress?"
+      ],
+      "note": "Next: material properties and axial deformation.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Hibbeler, R.C. Mechanics of Materials, 10th Ed. Pearson, 2017.",
+    "Gere, J.M., Goodno, B.J. Mechanics of Materials, 9th Ed. Cengage, 2018.",
+    "Beer, F.P., Johnston, E.R., DeWolf, J.T., Mazurek, D.F. Mechanics of Materials, 8th Ed. McGraw-Hill, 2020.",
+    "Budynas, R.G., Nisbett, J.K. Shigley's Mechanical Engineering Design, 11th Ed. McGraw-Hill, 2020."
+  ]
+}

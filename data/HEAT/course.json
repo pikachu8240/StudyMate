@@ -1,0 +1,12 @@
+{
+ "name_en": "Heat Transfer",
+ "name_ar": "انتقال الحرارة",
+ "full": false,
+ "curated": true,
+ "source": "Mechatronics course material + question bank (Mechatronics_Question_Banks_v7)",
+ "examples_en": [
+  "Which material has the highest thermal conductivity?",
+  "At high surface temperatures, which mode often dominates?"
+ ],
+ "examples_ar": []
+}

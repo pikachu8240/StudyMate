@@ -1,0 +1,337 @@
+﻿passage_id,question
+L03S09,Synthesis tools minimize logic automatically. ( ) True ✔ ( ) False
+L07S09,HDL code becomes hardware circuits. ( ) True ✔ ( ) False
+L01S10,Decimal 0.1 in binary is:
+L07S08,FPGAs offer deterministic timing. ( ) True ✔ ( ) False
+L05S05,Edge-triggered flip-flops use master-slave latches. ( ) True ✔ ( ) False
+L02S13,An AND gate outputs 1 when:
+L02S03,XNOR outputs 1 for equal inputs. ( ) True ✔ ( ) False
+L06S08,Moore machine outputs are:
+L02S07,A + AB simplifies to:
+L05S14,Flip-flops in microcontroller peripherals hold:
+L04S08,A demultiplexer selects one of many inputs. ( ) True ( ) False ✔
+L03S09,Two-level logic is always smallest in area. ( ) True ( ) False ✔
+L07S13,A 32 KB memory needs 15 address lines. ( ) True ✔ ( ) False
+L02S13,A + 1 equals:
+L05S01,Sequential circuits have memory. ( ) True ✔ ( ) False
+L01S12,The ASCII code for 'A' is:
+L05S08,Every sequential design needs:
+L06S10,FPGAs often favor:
+L03S02,K-map adjacent cells differ by one variable. ( ) True ✔ ( ) False
+L06S01,PLC SFCs are state machines. ( ) True ✔ ( ) False
+L02S12,Fan-out is:
+L05S05,A D flip-flop changes its output:
+L02S12,Fan-out describes delay. ( ) True ( ) False ✔
+L06S10,Binary encoding uses the fewest flip-flops. ( ) True ✔ ( ) False
+L04S13,"As signed 4-bit numbers, 6 + 7 produces:"
+L03S02,A group of 8 cells in a 4-variable map gives a term with:
+L05S07,Combinational outputs depend on past inputs. ( ) True ( ) False ✔
+L02S11,Noise margin high NM_H equals:
+L02S09,3.3 V and 5 V logic can always be mixed directly. ( ) True ( ) False ✔
+L06S04,"In a ripple counter, each flip-flop is clocked by:"
+L07S05,A ROM can implement combinational logic by:
+L03S15,The first step in combinational design is:
+L03S02,Map edges wrap around. ( ) True ✔ ( ) False
+L03S12,A seven-segment decoder has how many outputs?
+L02S09,"F = sum m(1, 3, 5, 7) for variables A, B, C simplifies to:"
+L04S02,A half adder lacks:
+L02S08,Simplification changes the function's truth table. ( ) True ( ) False ✔
+L04S14,Generate signal is A AND B. ( ) True ✔ ( ) False
+L03S04,POS minimization groups zeros. ( ) True ✔ ( ) False
+L07S02,Flash memory is:
+L03S04,Groups in a K-map must contain:
+L05S01,Latches are edge-triggered. ( ) True ( ) False ✔
+L01S12,ASCII 'A' is 0x41. ( ) True ✔ ( ) False
+L06S09,FSM design starts with the state diagram. ( ) True ✔ ( ) False
+L05S01,A PLL can:
+L02S04,NOR gates are universal. ( ) True ✔ ( ) False
+L07S02,FRAM and MRAM are:
+L01S03,Hexadecimal 0xFF equals 256. ( ) True ( ) False ✔
+L05S04,A D latch with enable low will:
+L05S09,Static timing analysis checks setup and hold constraints. ( ) True ✔ ( ) False
+L03S09,Multi-level logic compared with two-level logic usually has:
+L04S09,Priority encoders output the lowest active input. ( ) True ( ) False ✔
+L06S04,Ripple counters can produce decoding glitches. ( ) True ✔ ( ) False
+L07S02,Flash memory has limited:
+L02S07,Duality swaps AND with OR. ( ) True ✔ ( ) False
+L05S06,T flip-flops are used in counters. ( ) True ✔ ( ) False
+L02S13,A · A' equals:
+L05S09,Hold time is:
+L06S14,Embedded firmware often implements FSMs using:
+L05S07,The excitation table of a flip-flop gives:
+L01S06,Octal groups binary bits by three. ( ) True ✔ ( ) False
+L04S04,Full adder carry-out is:
+L04S03,Two half adders and an OR gate form a full adder. ( ) True ✔ ( ) False
+L06S06,A mod-N counter used as a frequency divider gives f_out:
+L04S14,Analog multiplexers let one ADC read many sensors. ( ) True ✔ ( ) False
+L05S11,Duty cycle of a clock is:
+L03S10,Static hazards can be eliminated by:
+L06S03,A shift register moves data:
+L01S07,The MSB of a signed number gives its sign. ( ) True ✔ ( ) False
+L01S03,Binary 11010110 in hexadecimal is:
+L02S01,A minterm is:
+L06S12,Traffic light controllers are FSM examples. ( ) True ✔ ( ) False
+L01S07,An 8-bit two's complement number ranges from:
+L07S11,Timing closure means:
+L03S15,Specification is the first design step. ( ) True ✔ ( ) False
+L07S06,A PLA has:
+L05S05,D flip-flop output follows D at the clock edge. ( ) True ✔ ( ) False
+L03S09,Multi-level logic can reduce gate count. ( ) True ✔ ( ) False
+L04S04,Carry-lookahead is slower than ripple-carry. ( ) True ( ) False ✔
+L06S10,One-hot encoding uses one flip-flop per state. ( ) True ✔ ( ) False
+L04S10,Decoders are commonly used for:
+L04S09,Interrupt controllers use:
+L01S11,"In Gray code, consecutive values differ by:"
+L07S03,A 16-bit address bus addresses 64 K locations. ( ) True ✔ ( ) False
+L05S05,A synchronous circuit is one where:
+L07S03,A 16-bit address bus can address:
+L01S01,An n-bit unsigned number can represent 2^n values. ( ) True ✔ ( ) False
+L01S11,Gray code changes multiple bits between consecutive values. ( ) True ( ) False ✔
+L05S08,Asynchronous preset and clear inputs:
+L02S04,CMOS logic consumes most power during:
+L04S09,An encoder converts:
+L07S09,HDL code is synthesized into:
+L07S11,Synthesis converts HDL into a netlist. ( ) True ✔ ( ) False
+L04S04,"In a ripple-carry adder, delay grows:"
+L02S02,"The output of a 2-input NAND with A = 1, B = 0 is:"
+L01S03,Hexadecimal 0x1A equals decimal:
+L06S06,A decade (mod-10) counter counts from:
+L05S09,Setup time is measured after the clock edge. ( ) True ( ) False ✔
+L06S13,A ring counter with n flip-flops has 2^n states. ( ) True ( ) False ✔
+L02S04,NAND is a universal gate. ( ) True ✔ ( ) False
+L03S02,A 3-variable K-map has how many cells?
+L01S06,Hex 0x3F equals decimal:
+L05S06,JK flip-flop with J = K = 0 will:
+L07S06,A PAL has:
+L06S07,A finite state machine consists of:
+L07S07,SRAM-based FPGAs:
+L06S05,Ripple counters use a common clock. ( ) True ( ) False ✔
+L05S13,Pipelining increases f_max by:
+L07S08,SoC FPGAs combine:
+L05S07,A flip-flop stores one bit. ( ) True ✔ ( ) False
+L03S13,The majority function is AB + BC + AC. ( ) True ✔ ( ) False
+L02S11,Mixing 5 V outputs with 3.3 V inputs may require:
+L04S13,The zero flag indicates a zero result. ( ) True ✔ ( ) False
+L07S05,FPGAs use lookup tables. ( ) True ✔ ( ) False
+L07S10,Non-blocking assignment (<=) is used in:
+L02S13,A + A' equals:
+L04S11,The negative flag N reflects:
+L01S14,The same pattern 11001000 as signed 8-bit is:
+L02S09,SOP can be implemented with NAND-NAND logic. ( ) True ✔ ( ) False
+L04S04,A 4-bit ripple-carry adder needs how many full adders?
+L06S06,A 3-bit binary counter counts from:
+L01S09,Overflow occurs when the result exceeds the representable range. ( ) True ✔ ( ) False
+L06S08,"In a Moore machine, outputs depend on:"
+L02S13,De Morgan's theorem states (A · B)' equals:
+L04S09,A priority encoder outputs:
+L03S14,B'D' + BD equals:
+L04S13,Signed 4-bit 6 + 7 is correct without overflow. ( ) True ( ) False ✔
+L07S10,"In Verilog, a clocked register is described with:"
+L03S02,Larger groups give simpler terms. ( ) True ✔ ( ) False
+L04S13,The overflow flag in addition equals:
+L05S10,Violating setup time can cause metastability. ( ) True ✔ ( ) False
+L07S07,FPGAs implement logic using:
+L04S03,A 16:1 multiplexer can be built from:
+L01S10,Decimal 59 in BCD is:
+L01S06,The hexadecimal prefix in C is:
+L06S08,Moore outputs depend on inputs directly. ( ) True ( ) False ✔
+L06S14,PLC sequential function charts correspond to:
+L05S08,Asynchronous reset waits for the clock. ( ) True ( ) False ✔
+L05S09,Maximum clock frequency is:
+L03S06,Don't-cares must always be treated as 0. ( ) True ( ) False ✔
+L07S10,Non-blocking assignments are used in clocked always blocks. ( ) True ✔ ( ) False
+L01S04,Decimal 25 in binary is:
+L03S05,Minimal solutions are always unique. ( ) True ( ) False ✔
+L06S09,The first step in FSM design is:
+L02S14,"In ladder logic, contacts in series implement:"
+L05S09,Hold time is the stability requirement after the clock edge. ( ) True ✔ ( ) False
+L07S13,A 32 KB memory needs how many address lines?
+L03S04,POS minimization groups:
+L01S14,The bit pattern 11001000 interpreted as unsigned is:
+L05S08,Every sequential circuit needs a defined reset state. ( ) True ✔ ( ) False
+L04S02,Carry-lookahead adders compute carries using:
+L07S11,Timing closure means all timing constraints are met. ( ) True ✔ ( ) False
+L07S08,FPGAs compared with microcontrollers offer:
+L07S07,A k-input LUT can implement:
+L03S08,Quine-McCluskey is suited for computer implementation. ( ) True ✔ ( ) False
+L02S03,XOR outputs 1 when inputs are equal. ( ) True ( ) False ✔
+L02S12,Propagation delay is zero in real gates. ( ) True ( ) False ✔
+L07S06,CPLDs are non-volatile. ( ) True ✔ ( ) False
+L01S07,The MSB of a two's complement number indicates:
+L01S09,Overflow in two's complement addition is detected when:
+L06S03,The 74HC595 expands microcontroller outputs. ( ) True ✔ ( ) False
+L06S05,Up/down counters count:
+L05S06,JK flip-flop with J = K = 1 will:
+L06S03,Shift registers convert serial to parallel data. ( ) True ✔ ( ) False
+L01S08,Negation in two's complement inverts bits and adds 1. ( ) True ✔ ( ) False
+L05S10,Asynchronous inputs should be passed through:
+L06S03,The 74HC595 is a:
+L03S09,Logic synthesis tools:
+L05S09,Pipelining reduces the maximum clock frequency. ( ) True ( ) False ✔
+L02S10,Product of sums is naturally implemented with:
+L05S06,JK with J = K = 1 toggles. ( ) True ✔ ( ) False
+L01S07,−5 in 8-bit two's complement is:
+L01S02,A 3-bit ADC has how many output levels?
+L05S04,A gated D latch is transparent when:
+L06S08,"In a Mealy machine, outputs depend on:"
+L06S11,A sequence detector for 101 needs states to remember:
+L01S02,Digital signals are robust to noise because:
+L03S06,Don't-cares should be treated as 1 when:
+L05S03,An SR latch made of NOR gates has a forbidden input:
+L01S13,CRCs detect errors in communication frames. ( ) True ✔ ( ) False
+L04S08,A demultiplexer:
+L04S05,Generate signal G_i equals:
+L06S08,Mealy outputs depend on state and inputs. ( ) True ✔ ( ) False
+L01S03,2^10 equals:
+L03S10,Hazards can cause false triggering. ( ) True ✔ ( ) False
+L04S07,An 8:1 multiplexer needs how many select lines?
+L05S09,Static timing analysis checks:
+L05S12,Mechanical switch bounce lasts typically:
+L06S05,Johnson counters have 2n states. ( ) True ✔ ( ) False
+L06S03,SPI communication internally uses:
+L01S13,Parity can correct errors. ( ) True ( ) False ✔
+L04S08,Subtraction uses two's complement addition. ( ) True ✔ ( ) False
+L07S02,"In microcontrollers, program code is typically stored in:"
+L04S08,Decoders are used for chip select generation. ( ) True ✔ ( ) False
+L02S07,The duality principle swaps:
+L03S07,Choosing SOP vs POS depends on:
+L07S02,Flash is non-volatile. ( ) True ✔ ( ) False
+L07S02,SRAM is:
+L03S08,The Quine-McCluskey method is:
+L03S03,The column order of a 2-variable K-map axis is:
+L03S06,BCD codes 10-15 are don't-cares in decoders. ( ) True ✔ ( ) False
+L04S10,Equality of two n-bit numbers is detected with:
+L05S03,Hardware debouncing can use:
+L05S13,"With t_cq = 1 ns, t_logic = 6 ns, t_su = 1 ns, f_max is:"
+L06S04,Each stage of a binary ripple counter divides frequency by:
+L02S04,Dynamic power in CMOS is proportional to:
+L01S14,The same bit pattern always has one meaning. ( ) True ( ) False ✔
+L02S08,Simplifying Boolean expressions reduces:
+L02S09,Sum of products is naturally implemented with:
+L01S03,Hexadecimal groups binary bits in sets of:
+L03S02,K-map groups can contain three cells. ( ) True ( ) False ✔
+L01S07,8-bit two's complement range is −127 to 127. ( ) True ( ) False ✔
+L02S09,A · A' = 0. ( ) True ✔ ( ) False
+L05S01,Latches are:
+L03S13,Triple modular redundancy uses:
+L01S05,Binary 0.101 equals decimal:
+L01S03,Hexadecimal digit F equals decimal:
+L01S13,A parity bit can:
+L02S09,A + 1 = A. ( ) True ( ) False ✔
+L04S14,Analog multiplexers in data acquisition:
+L07S11,The step that converts HDL into a netlist is:
+L02S01,A maxterm is:
+L02S09,NOT can be made from a NAND with tied inputs. ( ) True ✔ ( ) False
+L01S10,0.1 decimal is exactly representable in binary. ( ) True ( ) False ✔
+L07S02,DRAM requires:
+L04S03,A full adder can be built from:
+L04S12,Code converters such as binary-to-Gray use:
+L06S13,A Johnson counter with n flip-flops has:
+L04S13,The zero flag Z is set when:
+L01S13,Hamming codes can:
+L07S13,An 8 KB × 8 memory needs how many address lines?
+L04S10,Equality comparators use XNOR gates. ( ) True ✔ ( ) False
+L04S02,A half adder has a carry input. ( ) True ( ) False ✔
+L03S12,A seven-segment decoder from BCD has how many inputs?
+L04S08,74HC138 is a:
+L02S10,POS can be implemented with NOR-NOR logic. ( ) True ✔ ( ) False
+L05S11,Clock gating increases power consumption. ( ) True ( ) False ✔
+L04S13,The negative flag equals the result MSB. ( ) True ✔ ( ) False
+L03S14,B'D' + BD equals B XNOR D. ( ) True ✔ ( ) False
+L06S09,State assignment does not affect logic complexity. ( ) True ( ) False ✔
+L01S07,An 8-bit unsigned number ranges from:
+L02S13,A · 0 equals:
+L01S10,BCD is more efficient than pure binary. ( ) True ( ) False ✔
+L01S11,Gray code is used in absolute encoders because it:
+L01S07,Two's complement has two zeros. ( ) True ( ) False ✔
+L06S13,A mod-10 counter counts 0 to 9. ( ) True ✔ ( ) False
+L07S15,Verilog and VHDL are:
+L07S04,Caches are slower than main memory. ( ) True ( ) False ✔
+L07S05,Variables at run time are stored in:
+L07S08,FPGAs are well suited for:
+L07S05,ROM can implement any combinational function. ( ) True ✔ ( ) False
+L06S13,Unused states in counters should:
+L03S02,Karnaugh maps arrange cells so that adjacent cells differ by:
+L05S03,SR latches can be built from:
+L07S02,Flash has unlimited write endurance. ( ) True ( ) False ✔
+L01S11,Absolute encoders often use Gray code. ( ) True ✔ ( ) False
+L07S01,A testbench is used to:
+L06S05,Prescalers are mod-N counters. ( ) True ✔ ( ) False
+L01S07,Sign-magnitude has two zeros. ( ) True ✔ ( ) False
+L06S09,State assignment affects:
+L01S03,Shifting a binary number left by one position:
+L05S06,T flip-flops are useful for building:
+L06S05,Johnson counters are built from:
+L03S03,A group of 8 in a 4-variable map leaves one literal. ( ) True ✔ ( ) False
+L01S04,Binary 1011 equals 11. ( ) True ✔ ( ) False
+L05S13,f_max depends on the critical path delay. ( ) True ✔ ( ) False
+L05S09,Clock-to-Q delay is:
+L05S11,Clock skew is the difference in clock arrival times. ( ) True ✔ ( ) False
+L02S09,A minterm is true for exactly one input combination. ( ) True ✔ ( ) False
+L07S04,Access time of memory is:
+L06S13,A mod-6 counter needs 6 flip-flops. ( ) True ( ) False ✔
+L05S03,S = R = 1 is allowed in a NOR SR latch. ( ) True ( ) False ✔
+L04S05,Propagate signal P_i equals:
+L02S03,The XOR expression is:
+L07S13,A memory with n address lines and m-bit words stores:
+L04S04,Ripple-carry delay grows linearly with word length. ( ) True ✔ ( ) False
+L02S14,"In ladder logic, contacts in parallel implement:"
+L06S13,A 4-bit synchronous binary counter has how many states?
+L06S10,One-hot encoding uses:
+L02S12,Propagation delay is the time:
+L04S07,A multiplexer with n select lines can implement any function of:
+L04S13,0110 + 0111 = 1101. ( ) True ✔ ( ) False
+L06S13,A ring counter with n flip-flops has:
+L05S11,Duty cycle is the ratio of high time to period. ( ) True ✔ ( ) False
+L02S13,De Morgan's theorem states (A + B)' equals:
+L01S13,CRCs are used in protocols such as:
+L03S02,A group of 4 cells in a 4-variable map gives a term with:
+L03S09,Two-level logic gives:
+L02S13,NOR gate output is 1 only when:
+L07S04,Caches are used to:
+L05S05,Master-slave construction is used in:
+L01S04,The binary number 1011 equals decimal:
+L03S10,"In a K-map, a hazard shows up as:"
+L07S06,PALs have programmable OR arrays. ( ) True ( ) False ✔
+L03S15,Consensus terms can eliminate hazards. ( ) True ✔ ( ) False
+L03S08,K-maps become impractical beyond about:
+L06S06,Microcontroller timer prescalers are:
+L03S11,Simulation of a combinational design checks:
+L05S01,Sequential circuits differ from combinational circuits because they:
+L07S08,Testbenches program the FPGA. ( ) True ( ) False ✔
+L02S08,A Boolean function of 4 variables has truth table rows:
+L06S05,"In a synchronous counter, all flip-flops:"
+L03S10,A static-1 hazard is:
+L04S08,A 3-to-8 decoder activates:
+L04S13,0110 + 0111 in 4-bit binary equals:
+L04S12,Subtraction A − B in hardware is implemented as:
+L03S02,K-map edges are:
+L03S06,Don't-care conditions are marked as:
+L06S13,Number of flip-flops for a mod-6 counter is:
+L03S05,Minimal covers in K-maps are:
+L07S02,DRAM does not need refresh. ( ) True ( ) False ✔
+L07S06,CPLDs are typically:
+L01S07,Sign-magnitude representation has the disadvantage of:
+L06S05,Ripple counters suffer from:
+L05S15,Two-stage synchronizers reduce metastability failures. ( ) True ✔ ( ) False
+L03S13,The majority function of three inputs is:
+L01S09,Adding two positive numbers giving a negative result indicates:
+L03S04,Corners of a 4-variable map are adjacent. ( ) True ✔ ( ) False
+L02S03,An XOR gate outputs 1 when:
+L02S03,NAND gate output is 0 only when:
+L06S12,Traffic light controllers are classic examples of:
+L03S10,Static hazards are caused by unequal path delays. ( ) True ✔ ( ) False
+L02S07,A + AB = B. ( ) True ( ) False ✔
+L06S02,A register is:
+L04S12,ROM lookup tables can implement combinational logic. ( ) True ✔ ( ) False
+L04S06,Using XOR gates on B controlled by a mode bit allows:
+L07S02,SRAM is volatile. ( ) True ✔ ( ) False
+L02S09,A + A'B = A + B. ( ) True ✔ ( ) False
+L07S13,A 20-bit address bus with 8-bit data gives capacity:
+L04S11,ALUs perform arithmetic and logic operations. ( ) True ✔ ( ) False
+L03S05,An isolated 1 can be omitted from the cover. ( ) True ( ) False ✔
+L04S02,Full adder sum is:
+L02S07,The consensus term BC is redundant in AB + A'C + BC. ( ) True ✔ ( ) False
+L04S07,Multiplexers can implement Boolean functions. ( ) True ✔ ( ) False
+L04S07,A 4:1 MUX needs 2 select lines. ( ) True ✔ ( ) False
+L02S12,CMOS dynamic power grows with frequency. ( ) True ✔ ( ) False

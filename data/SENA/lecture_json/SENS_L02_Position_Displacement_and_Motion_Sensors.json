@@ -1,0 +1,220 @@
+{
+  "subject": "Sensors and Actuators",
+  "lecture_number": 2,
+  "lecture_title": "Position, Displacement and Motion Sensors",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Describe potentiometers and LVDTs",
+        "Explain incremental and absolute encoders",
+        "Present Hall effect and proximity sensors",
+        "Introduce velocity and acceleration sensors"
+      ],
+      "note": "Position and motion sensing is fundamental to almost every mechatronic system.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Potentiometers",
+      "bullets": [
+        "Resistive element with sliding wiper; output voltage proportional to position",
+        "Linear and rotary types",
+        "Simple and low cost, absolute position",
+        "Wear, noise and loading effects limit performance"
+      ],
+      "note": "Loading error occurs when the measuring circuit draws current from the wiper.",
+      "equations": [
+        "V_{out}=V_s\\frac{x}{L}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Linear Variable Differential Transformer (LVDT)",
+      "bullets": [
+        "Primary coil excited with AC; two secondary coils connected in opposition",
+        "Movable ferromagnetic core changes coupling",
+        "Output amplitude proportional to displacement, phase gives direction",
+        "Frictionless, high resolution, robust; needs AC signal conditioning"
+      ],
+      "note": "Rotary variable differential transformers (RVDTs) measure angles similarly.",
+      "equations": [],
+      "figure": "plot | LVDT output vs core displacement | core position (mm) | output amplitude (V, signed) | -10,10 | where(abs(x)<7,0.3*x,sign(x)*(2.1+0.05*(abs(x)-7))) ; linear range ±7 mm"
+    },
+    {
+      "slide_number": 4,
+      "title": "Capacitive and Inductive Displacement Sensors",
+      "bullets": [
+        "Capacitance C = epsilon A / d changes with gap or area",
+        "High resolution, nanometer-level in precision applications",
+        "Inductive (eddy current) sensors measure distance to conductive targets",
+        "Non-contact measurement suitable for vibration and shaft runout"
+      ],
+      "note": "Eddy-current probes are widely used to monitor rotating machinery shafts.",
+      "equations": [
+        "C=\\frac{\\varepsilon_0\\varepsilon_rA}{d}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Optical Incremental Encoders",
+      "bullets": [
+        "Disk with slots between light source and photodetectors",
+        "Two channels A and B in quadrature (90 degrees apart) determine direction",
+        "Index pulse (Z) gives one reference per revolution",
+        "Quadrature decoding yields 4 counts per line"
+      ],
+      "note": "A 1000-line encoder gives 4000 counts per revolution with 4x decoding.",
+      "equations": [
+        "\\Delta\\theta=\\frac{360^\\circ}{4N}\\quad(\\times4\\ \\mathrm{decoding})"
+      ],
+      "figure": "plot | Quadrature encoder channels A and B | angle (counts) | logic level | 0,4 | 0.9*sq(x,0.5,1)+1.2 ; channel A | 0.9*sq(x-0.25,0.5,1) ; channel B (90° lag)"
+    },
+    {
+      "slide_number": 6,
+      "title": "Absolute Encoders",
+      "bullets": [
+        "Unique code for each position",
+        "Gray code changes only one bit between adjacent positions",
+        "Retains position after power loss",
+        "Multi-turn versions count revolutions"
+      ],
+      "note": "Gray code avoids large errors from misaligned bit transitions.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Magnetic Encoders and Resolvers",
+      "bullets": [
+        "Magnetic encoders use Hall or magnetoresistive sensors with magnetized targets",
+        "Resolvers: rotary transformers producing sine and cosine signals",
+        "Resolvers are very robust to temperature, vibration and contamination",
+        "Used in electric vehicle motors and aerospace"
+      ],
+      "note": "Resolver-to-digital converters compute angle from the sine and cosine signals.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Hall Effect Sensors",
+      "bullets": [
+        "Voltage generated across a conductor in a magnetic field: V_H proportional to I B",
+        "Linear Hall sensors measure field strength",
+        "Digital Hall switches detect magnet presence",
+        "Used for BLDC commutation, current sensing, proximity"
+      ],
+      "note": "BLDC motors commonly use three Hall sensors spaced 120 electrical degrees apart.",
+      "equations": [
+        "V_H=\\frac{IB}{nqt}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Proximity Sensors",
+      "bullets": [
+        "Inductive: detect metal objects",
+        "Capacitive: detect metallic and non-metallic objects",
+        "Photoelectric: through-beam, retro-reflective, diffuse",
+        "Ultrasonic: distance by time of flight"
+      ],
+      "note": "Proximity sensors are the most common discrete sensors in factory automation.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Velocity Sensors",
+      "bullets": [
+        "Tachogenerator: DC voltage proportional to speed",
+        "Encoder-based: count pulses per time or measure time between pulses",
+        "Doppler radar and laser velocimetry for non-contact measurement",
+        "Velocity estimation from position requires filtering"
+      ],
+      "note": "At low speeds, measuring time between pulses gives better resolution than counting pulses.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Accelerometers",
+      "bullets": [
+        "Seismic mass on spring; displacement proportional to acceleration below resonance",
+        "Piezoelectric: high frequency, no DC response",
+        "Piezoresistive and capacitive MEMS: DC capable, low cost",
+        "Specifications: range (g), sensitivity, bandwidth, noise density"
+      ],
+      "note": "MEMS accelerometers are used in phones, airbags and vibration monitoring.",
+      "equations": [
+        "\\ddot x+2\\zeta\\omega_n\\dot x+\\omega_n^2x=-\\ddot y"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Gyroscopes",
+      "bullets": [
+        "MEMS vibratory gyroscopes use the Coriolis effect",
+        "Fiber optic and ring laser gyroscopes for high accuracy navigation",
+        "Key errors: bias, bias instability, angle random walk",
+        "Combined with accelerometers in IMUs"
+      ],
+      "note": "Allan variance analysis characterizes gyroscope noise terms.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Distance and Ranging Sensors",
+      "bullets": [
+        "Laser triangulation for short-range precise distance",
+        "Time-of-flight sensors and lidar",
+        "Ultrasonic range finders",
+        "Structured light and stereo cameras for 3D sensing"
+      ],
+      "note": "Triangulation sensors achieve micrometer resolution over short ranges.",
+      "equations": [
+        "d=\\frac{v\\,t}{2}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Selecting a Position Sensor",
+      "bullets": [
+        "Required range, resolution and accuracy",
+        "Absolute vs incremental requirement",
+        "Environment: dust, oil, temperature, vibration",
+        "Interface, cost and size"
+      ],
+      "note": "Matching the sensor to environment often matters more than nominal resolution.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Encoders, LVDTs, potentiometers and Hall sensors measure position",
+        "MEMS accelerometers and gyroscopes measure motion",
+        "Q1: Compute encoder resolution in degrees for a 2048-line encoder with 4x decoding",
+        "Q2: Explain how quadrature signals reveal direction"
+      ],
+      "note": "Next lecture covers force, pressure, strain and temperature sensors.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Fraden, J. Handbook of Modern Sensors: Physics, Designs, and Applications, 5th Ed. Springer, 2016.",
+    "Bolton, W. Mechatronics: Electronic Control Systems in Mechanical and Electrical Engineering, 7th Ed. Pearson, 2019.",
+    "Alciatore, D.G. Introduction to Mechatronics and Measurement Systems, 5th Ed. McGraw-Hill, 2019."
+  ]
+}

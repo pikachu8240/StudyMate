@@ -1,0 +1,215 @@
+{
+  "subject": "Autonomous Systems Engineering",
+  "lecture_number": 3,
+  "lecture_title": "Probabilistic State Estimation: Bayes and Kalman Filters",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Represent uncertainty with probability distributions",
+        "Derive the recursive Bayes filter",
+        "Develop the Kalman filter and Extended Kalman Filter (EKF)",
+        "Introduce the Unscented Kalman Filter and particle filter"
+      ],
+      "note": "State estimation fuses noisy measurements and motion models into a best estimate.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Belief and Probability",
+      "bullets": [
+        "Belief bel(x_t) = p(x_t | z_1:t, u_1:t)",
+        "Bayes rule: p(x|z) = p(z|x) p(x) / p(z)",
+        "Markov assumption: current state summarizes the past",
+        "Motion model p(x_t | x_t-1, u_t) and measurement model p(z_t | x_t)"
+      ],
+      "note": "These two models are the only system-specific ingredients of a Bayes filter.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Recursive Bayes Filter",
+      "bullets": [
+        "Prediction: bel_bar(x_t) = integral of p(x_t | u_t, x_t-1) bel(x_t-1) dx_t-1",
+        "Correction: bel(x_t) = eta * p(z_t | x_t) * bel_bar(x_t)",
+        "eta is a normalization constant",
+        "Exact implementation is intractable in general continuous spaces"
+      ],
+      "note": "Kalman and particle filters are different tractable approximations of this recursion.",
+      "equations": [
+        "bel(x_t)=\\eta\\,p(z_t\\mid x_t)\\int p(x_t\\mid u_t,x_{t-1})\\,bel(x_{t-1})\\,dx_{t-1}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Linear Gaussian Systems",
+      "bullets": [
+        "Motion: x_t = A x_t-1 + B u_t + w_t, w ~ N(0, Q)",
+        "Measurement: z_t = C x_t + v_t, v ~ N(0, R)",
+        "Gaussian belief stays Gaussian under linear transformations",
+        "Belief fully described by mean and covariance"
+      ],
+      "note": "This property makes the Kalman filter the optimal estimator for linear Gaussian systems.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Kalman Filter Prediction Step",
+      "bullets": [
+        "Predicted mean: x_pred = A x + B u",
+        "Predicted covariance: P_pred = A P A^T + Q",
+        "Uncertainty grows during prediction",
+        "Q represents process noise from unmodeled dynamics"
+      ],
+      "note": "Without measurements, covariance keeps growing, reflecting dead-reckoning drift.",
+      "equations": [
+        "\\hat x_{k|k-1}=F\\hat x_{k-1}+Bu_k,\\qquad P_{k|k-1}=FP_{k-1}F^T+Q"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Kalman Filter Update Step",
+      "bullets": [
+        "Innovation: y = z - C x_pred",
+        "Innovation covariance: S = C P_pred C^T + R",
+        "Kalman gain: K = P_pred C^T S^-1",
+        "Update: x = x_pred + K y, P = (I - K C) P_pred"
+      ],
+      "note": "The gain weighs the measurement more when it is precise relative to the prediction.",
+      "equations": [
+        "K_k=P_{k|k-1}H^T\\left(HP_{k|k-1}H^T+R\\right)^{-1}",
+        "\\hat x_k=\\hat x_{k|k-1}+K_k\\left(z_k-H\\hat x_{k|k-1}\\right),\\quad P_k=(I-K_kH)P_{k|k-1}"
+      ],
+      "figure": "plot | Bayesian fusion of two Gaussian estimates | x | probability density | -4,8 | exp(-(x-0)**2/(2*1.5**2))/(1.5*sqrt(2*pi)) ; prediction | exp(-(x-3)**2/(2*1**2))/(1*sqrt(2*pi)) ; measurement | exp(-(x-2.08)**2/(2*0.832**2))/(0.832*sqrt(2*pi)) ; posterior"
+    },
+    {
+      "slide_number": 7,
+      "title": "Example: 1D Position-Velocity Tracking",
+      "bullets": [
+        "State [position, velocity], constant velocity model",
+        "A = [1 dt; 0 1], measurement of position only: C = [1 0]",
+        "Filter estimates velocity even though it is not measured",
+        "Tuning Q and R trades responsiveness against smoothness"
+      ],
+      "note": "This simple example illustrates how dynamics let filters infer unmeasured states.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Extended Kalman Filter (EKF)",
+      "bullets": [
+        "Handles nonlinear models x_t = g(u_t, x_t-1), z_t = h(x_t)",
+        "Linearizes using Jacobians G and H around current estimate",
+        "Same predict/update structure with Jacobians replacing A and C",
+        "Can diverge if nonlinearities are strong or initial error is large"
+      ],
+      "note": "EKF is widely used for GNSS/IMU fusion and vehicle localization.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Unscented Kalman Filter (UKF)",
+      "bullets": [
+        "Propagates sigma points through the nonlinear functions",
+        "Recovers mean and covariance from transformed points",
+        "No Jacobians needed",
+        "Often more accurate than EKF for strongly nonlinear systems"
+      ],
+      "note": "For n states, the standard UKF uses 2n + 1 sigma points.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Particle Filter",
+      "bullets": [
+        "Represents belief by a set of weighted samples (particles)",
+        "Steps: sample from motion model, weight by measurement likelihood, resample",
+        "Handles multimodal and non-Gaussian distributions",
+        "Computational cost grows with number of particles and state dimension"
+      ],
+      "note": "Monte Carlo Localization is the particle filter applied to robot localization.",
+      "equations": [],
+      "figure": "vchain | Sample particles > Propagate with motion model > Weight by likelihood > Resample"
+    },
+    {
+      "slide_number": 11,
+      "title": "Error-State and Sensor Fusion Filters",
+      "bullets": [
+        "Error-state EKF estimates errors relative to a nominal IMU-integrated state",
+        "IMU drives prediction at high rate; GNSS, lidar or camera correct at lower rates",
+        "Handles rotations properly using quaternions or rotation matrices",
+        "Standard approach in inertial navigation systems"
+      ],
+      "note": "The University of Toronto state estimation course builds an error-state EKF for a vehicle.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Filter Consistency and Tuning",
+      "bullets": [
+        "Normalized innovation squared (NIS) tests consistency",
+        "Overconfident filters ignore measurements and may diverge",
+        "Q and R tuned from sensor data sheets and experiments",
+        "Outlier rejection using chi-square gating"
+      ],
+      "note": "A consistent filter produces covariance that matches actual estimation errors.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Observability",
+      "bullets": [
+        "A state is observable if it can be determined from measurements over time",
+        "Example: absolute position is unobservable from odometry and IMU alone",
+        "Observability analysis guides sensor selection",
+        "Unobservable states lead to growing uncertainty"
+      ],
+      "note": "Adding GNSS makes global position observable and bounds drift.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Choosing an Estimator",
+      "bullets": [
+        "Linear Gaussian: Kalman filter",
+        "Mildly nonlinear: EKF or UKF",
+        "Multimodal or global localization: particle filter",
+        "Large-scale problems: factor graph optimization (smoothing)"
+      ],
+      "note": "Modern SLAM systems often use factor graph optimization instead of filtering.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Bayes filter is the general framework for recursive estimation",
+        "Kalman family and particle filters are practical approximations",
+        "Q1: Derive the Kalman gain for a scalar system",
+        "Q2: When is a particle filter preferable to an EKF?"
+      ],
+      "note": "Next lecture applies these tools to localization and SLAM.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Siegwart, R., Nourbakhsh, I.R., Scaramuzza, D. Introduction to Autonomous Mobile Robots, 2nd Ed. MIT Press, 2011.",
+    "University of Toronto, Self-Driving Cars Specialization (Waslander, Kelly). Coursera. https://www.coursera.org/specializations/self-driving-cars",
+    "SAE J3016_202104 Taxonomy and Definitions for Terms Related to Driving Automation Systems. https://www.sae.org/standards/content/j3016_202104/"
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "subject": "Heat Transfer",
+  "lecture_number": 6,
+  "lecture_title": "Internal Flow and Natural Convection",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Analyze convection in pipes and channels",
+        "Use mean temperature and log-mean temperature difference",
+        "Apply internal flow correlations",
+        "Analyze natural convection"
+      ],
+      "note": "Liquid cooling loops and heat exchangers rely on internal flow.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Internal Flow Basics",
+      "bullets": [
+        "Mean velocity u_m and mean temperature T_m",
+        "Hydrodynamic and thermal entry lengths",
+        "Fully developed flow: profile shape unchanged",
+        "Re_D = u_m D / nu; laminar below about 2300"
+      ],
+      "note": "Short tubes have higher average h due to entry effects.",
+      "equations": [
+        "Re_D=\\frac{u_mD}{\\nu},\\qquad x_{fd,h}\\approx0.05\\,Re_DD\\ (\\mathrm{laminar})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Energy Balance for Tube Flow",
+      "bullets": [
+        "q = m_dot c_p (T_m,o - T_m,i)",
+        "Constant surface heat flux: T_m rises linearly",
+        "Constant surface temperature: exponential approach",
+        "Log-mean temperature difference for constant T_s"
+      ],
+      "note": "The boundary condition determines the temperature profile.",
+      "equations": [
+        "q=\\dot mc_p(T_{m,o}-T_{m,i}),\\qquad \\frac{T_s-T_{m,o}}{T_s-T_{m,i}}=\\exp\\left(-\\frac{PL\\bar h}{\\dot mc_p}\\right)"
+      ],
+      "figure": "plot | Mean fluid temperature along a heated tube | position x / L | mean temperature (°C) | 0,1 | 20+40*x ; constant heat flux | 80-60*exp(-2*x) ; constant wall temperature (Ts = 80 °C)"
+    },
+    {
+      "slide_number": 4,
+      "title": "Log-Mean Temperature Difference",
+      "bullets": [
+        "ΔT_lm = (ΔT_o - ΔT_i) / ln(ΔT_o / ΔT_i)",
+        "q = h A_s ΔT_lm",
+        "Used for tubes and heat exchangers",
+        "Arithmetic mean overestimates driving force"
+      ],
+      "note": "LMTD appears again in heat exchanger design.",
+      "equations": [
+        "\\Delta T_{lm}=\\frac{\\Delta T_o-\\Delta T_i}{\\ln(\\Delta T_o/\\Delta T_i)}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Laminar Fully Developed Flow",
+      "bullets": [
+        "Circular tube, constant q'': Nu_D = 4.36",
+        "Constant T_s: Nu_D = 3.66",
+        "h independent of velocity in fully developed laminar flow",
+        "Microchannels exploit small D for high h"
+      ],
+      "note": "Smaller diameter gives higher h in laminar flow.",
+      "equations": [
+        "Nu_D=4.36\\ (q''_s=\\mathrm{const}),\\qquad Nu_D=3.66\\ (T_s=\\mathrm{const})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Turbulent Flow in Tubes",
+      "bullets": [
+        "Dittus-Boelter: Nu_D = 0.023 Re^0.8 Pr^n",
+        "n = 0.4 heating, 0.3 cooling",
+        "Gnielinski correlation more accurate",
+        "Valid for Re > 10000, 0.6 < Pr < 160"
+      ],
+      "note": "Turbulent water flow gives very high h.",
+      "equations": [
+        "Nu_D=0.023\\,Re_D^{4/5}Pr^n"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Non-Circular Channels",
+      "bullets": [
+        "Hydraulic diameter D_h = 4 A_c / P",
+        "Use with turbulent correlations",
+        "Laminar Nu depends on aspect ratio",
+        "Cold plates and rectangular channels"
+      ],
+      "note": "Cold plates for batteries use rectangular or serpentine channels.",
+      "equations": [
+        "D_h=\\frac{4A_c}{P}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Natural Convection",
+      "bullets": [
+        "Flow driven by buoyancy from density differences",
+        "Grashof Gr = g beta ΔT L^3 / nu^2",
+        "Rayleigh Ra = Gr Pr",
+        "Laminar for Ra < 10^9 on vertical plates"
+      ],
+      "note": "No fan needed, but h is low.",
+      "equations": [
+        "Ra_L=\\frac{g\\beta(T_s-T_\\infty)L^3}{\\nu\\alpha}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Natural Convection Correlations",
+      "bullets": [
+        "Vertical plate: Nu = 0.59 Ra^(1/4) (laminar)",
+        "Turbulent: Nu = 0.10 Ra^(1/3)",
+        "Horizontal plates: hot side up vs down differ",
+        "Churchill-Chu correlation covers full range"
+      ],
+      "note": "Natural convection h in air is typically 3-8 W/(m^2·K).",
+      "equations": [
+        "\\overline{Nu}_L=0.59\\,Ra_L^{1/4}\\quad(10^4<Ra_L<10^9)"
+      ],
+      "figure": "plot | Natural convection h on a 0.2 m vertical plate in air | surface − ambient ΔT (K) | h (W/m²·K) | 2,80 | 0.59*(9.81*(1/300)*x*0.2**3/(1.6e-5*2.2e-5))**0.25*0.026/0.2 ; laminar correlation"
+    },
+    {
+      "slide_number": 10,
+      "title": "Enclosures and Cavities",
+      "bullets": [
+        "Fluid between two surfaces at different temperatures",
+        "Effective conductivity k_eff increases with Ra",
+        "Double-glazed windows and electronics enclosures",
+        "Conduction only below critical Ra"
+      ],
+      "note": "Gap width is chosen to suppress convection in windows.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Mixed Convection",
+      "bullets": [
+        "Forced and natural convection both significant",
+        "Gr / Re^2 ≈ 1 indicates mixed convection",
+        "Gr / Re^2 ≪ 1: forced dominates",
+        "Gr / Re^2 ≫ 1: natural dominates"
+      ],
+      "note": "Low-speed fans may operate in mixed regime.",
+      "equations": [
+        "\\frac{Gr}{Re^2}\\sim1"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Worked Example: Water Cooling Tube",
+      "bullets": [
+        "Water 0.05 kg/s in D = 10 mm tube, mu = 8e-4, k = 0.6, Pr = 5.5",
+        "Re = 4 m_dot / (pi D mu) ≈ 7960 (turbulent, approx.)",
+        "Nu = 0.023 × 7960^0.8 × 5.5^0.4 ≈ 61",
+        "h = 61 × 0.6 / 0.01 ≈ 3660 W/(m^2·K)"
+      ],
+      "note": "Water cooling is hundreds of times more effective than natural air convection.",
+      "equations": [
+        "Re=\\frac{4\\dot m}{\\pi D\\mu}\\approx7960,\\quad Nu\\approx61,\\quad h\\approx3660\\ \\mathrm{W/m^2K}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Liquid-cooled motor housings and inverters",
+        "Battery cold plates in electric vehicles",
+        "Passive cooling of sealed enclosures",
+        "Thermal management of laser and CNC spindles"
+      ],
+      "note": "Fanless designs depend on natural convection.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Microchannel and Jet Impingement Cooling",
+      "bullets": [
+        "Microchannels: very small D gives very high h",
+        "Large pressure drop and pumping power",
+        "Jet impingement creates thin boundary layers",
+        "Used for high-power chips and lasers"
+      ],
+      "note": "Cooling technology scales with heat flux density.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "q = m_dot c_p ΔT_m; ΔT_lm for constant wall temperature",
+        "Laminar Nu = 3.66 / 4.36; turbulent Dittus-Boelter",
+        "Natural convection uses Ra = Gr Pr",
+        "Q: Why is h in fully developed laminar flow independent of velocity?"
+      ],
+      "note": "Next: radiation and heat exchangers.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Bergman, T.L., Lavine, A.S., Incropera, F.P., DeWitt, D.P. Fundamentals of Heat and Mass Transfer, 8th Ed. Wiley, 2017.",
+    "Cengel, Y.A., Ghajar, A.J. Heat and Mass Transfer: Fundamentals and Applications, 6th Ed. McGraw-Hill, 2020.",
+    "Holman, J.P. Heat Transfer, 10th Ed. McGraw-Hill, 2010."
+  ]
+}

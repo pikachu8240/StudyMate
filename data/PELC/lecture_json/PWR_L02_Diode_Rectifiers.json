@@ -1,0 +1,220 @@
+{
+  "subject": "Power Electronics",
+  "lecture_number": 2,
+  "lecture_title": "Diode Rectifiers",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Analyze single-phase half-wave and full-wave rectifiers",
+        "Analyze three-phase diode bridge rectifiers",
+        "Design capacitor and LC output filters",
+        "Understand input current harmonics and power factor"
+      ],
+      "note": "Rectifiers are the front end of most AC-powered electronics.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Waveform Basics",
+      "bullets": [
+        "Average value V_avg and RMS value V_rms",
+        "Sine wave: V_rms = Vm / sqrt(2)",
+        "Form factor = V_rms / V_avg; crest factor = peak / RMS",
+        "Ripple factor = RMS of AC part / DC value"
+      ],
+      "note": "Average values set DC output; RMS values set heating.",
+      "equations": [
+        "V_{rms}=\\frac{V_m}{\\sqrt2},\\qquad V_{avg}=\\frac{1}{T}\\int_0^Tv\\,dt"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Half-Wave Rectifier",
+      "bullets": [
+        "One diode conducts on positive half cycles",
+        "Resistive load: V_avg = Vm / pi ≈ 0.318 Vm",
+        "High ripple at line frequency",
+        "Transformer DC current and poor utilization"
+      ],
+      "note": "Used only for very low-power circuits.",
+      "equations": [
+        "V_{dc}=\\frac{V_m}{\\pi}"
+      ],
+      "figure": "circuit | half_wave"
+    },
+    {
+      "slide_number": 4,
+      "title": "Full-Wave Rectifiers",
+      "bullets": [
+        "Center-tapped: two diodes, each blocks 2 Vm",
+        "Bridge: four diodes, each blocks Vm",
+        "Resistive load: V_avg = 2 Vm / pi ≈ 0.637 Vm",
+        "Ripple at twice line frequency (100 Hz on 50 Hz mains)"
+      ],
+      "note": "The bridge rectifier is the standard single-phase choice.",
+      "equations": [
+        "V_{dc}=\\frac{2V_m}{\\pi}"
+      ],
+      "figure": "plot | Half-wave vs full-wave rectified output | angle ωt (rad) | voltage (p.u.) | 0,12.57 | where(sin(x)>0,sin(x),0)+1.3 ; half-wave (offset) | abs(sin(x)) ; full-wave"
+    },
+    {
+      "slide_number": 5,
+      "title": "Inductive and RL Loads",
+      "bullets": [
+        "Inductance smooths and prolongs current",
+        "Highly inductive load: nearly constant DC current",
+        "Input current approaches a square wave",
+        "Freewheeling diodes provide current paths"
+      ],
+      "note": "DC motor armatures and chokes behave as RL loads.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Capacitor Filter",
+      "bullets": [
+        "Capacitor charges near the peak and supplies load between peaks",
+        "Ripple ΔV ≈ I / (2 f C) for full-wave",
+        "Larger C reduces ripple but increases peak diode current",
+        "Inrush current at power-up must be limited"
+      ],
+      "note": "Capacitor-input rectifiers draw narrow current pulses.",
+      "equations": [
+        "\\Delta V_{pp}\\approx\\frac{I_{dc}}{2fC}"
+      ],
+      "figure": "circuit | bridge_rectifier"
+    },
+    {
+      "slide_number": 7,
+      "title": "Three-Phase Bridge Rectifier",
+      "bullets": [
+        "Six diodes; two conduct at any time",
+        "V_avg = 1.35 V_LL (RMS line voltage)",
+        "Ripple at six times line frequency (300 Hz)",
+        "Standard front end of industrial drives"
+      ],
+      "note": "Three-phase rectifiers deliver smoother DC with smaller filters.",
+      "equations": [
+        "V_{dc}=\\frac{3\\sqrt3V_m}{\\pi}=1.35\\,V_{LL,rms}"
+      ],
+      "figure": "plot | Three-phase bridge output (6-pulse) | angle ωt (deg) | voltage (p.u. of V_LL peak) | 0,360 | (maximum(maximum(sin(x*pi/180),sin((x-120)*pi/180)),sin((x-240)*pi/180))-minimum(minimum(sin(x*pi/180),sin((x-120)*pi/180)),sin((x-240)*pi/180)))/sqrt(3) ; DC output (6-pulse, p.u. of V_LL peak) | sin(x*pi/180) ; phase a | sin((x-120)*pi/180) ; phase b | sin((x-240)*pi/180) ; phase c"
+    },
+    {
+      "slide_number": 8,
+      "title": "Commutation and Source Inductance",
+      "bullets": [
+        "Line inductance delays current transfer between diodes",
+        "Overlap angle reduces average output voltage",
+        "Produces notches in the line voltage",
+        "Line reactors reduce harmonics and protect equipment"
+      ],
+      "note": "Real rectifier output is slightly below the ideal value.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Input Current Harmonics",
+      "bullets": [
+        "Six-pulse rectifiers produce 5th, 7th, 11th, 13th harmonics",
+        "Capacitor-input single-phase rectifiers produce strong 3rd harmonic",
+        "Harmonics cause heating, voltage distortion and resonance",
+        "Limits: IEC 61000-3-2, IEEE 519"
+      ],
+      "note": "Total PF = displacement factor × distortion factor.",
+      "equations": [],
+      "figure": "plot | Harmonic spectrum of a capacitor-filtered rectifier | harmonic order h | I_h / I_1 (%) | 1,15 | pts:1,100 3,80 5,60 7,40 9,22 11,10 13,6 15,5 ; typical spectrum"
+    },
+    {
+      "slide_number": 10,
+      "title": "Harmonic Mitigation",
+      "bullets": [
+        "AC or DC line reactors",
+        "12-pulse and 18-pulse rectifiers with phase-shifting transformers",
+        "Passive tuned filters",
+        "Active front ends and active filters"
+      ],
+      "note": "Multi-pulse rectifiers cancel low-order harmonics.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Power Factor Correction (PFC)",
+      "bullets": [
+        "Boost PFC after the diode bridge shapes current sinusoidally",
+        "Achieves PF > 0.95 and regulated DC bus (e.g., 400 V)",
+        "Continuous, critical and discontinuous conduction variants",
+        "Required for most supplies above 75 W in the EU"
+      ],
+      "note": "PFC improves grid utilization and reduces harmonics.",
+      "equations": [
+        "PF=\\frac{\\cos\\phi}{\\sqrt{1+THD^2}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Voltage Multipliers and Special Rectifiers",
+      "bullets": [
+        "Voltage doubler: output ≈ 2 Vm",
+        "Cockcroft-Walton multipliers for high voltage",
+        "Synchronous rectification with MOSFETs at low voltage",
+        "Diode selection: PIV, average current, surge current"
+      ],
+      "note": "Synchronous rectifiers save large losses in low-voltage supplies.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Bridge With Capacitor Filter",
+      "bullets": [
+        "230 V rms, 50 Hz: Vm ≈ 325 V",
+        "Load 1 A, desired ripple 20 V peak-to-peak",
+        "C ≈ I / (2 f ΔV) = 1 / (2 × 50 × 20) = 500 µF",
+        "Average output ≈ 325 − 10 = 315 V"
+      ],
+      "note": "Choose capacitor voltage and ripple-current ratings with margin.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "DC bus generation for motor drives and servo amplifiers",
+        "Battery chargers and lab power supplies",
+        "Industrial controllers powered from mains",
+        "Electroplating and welding power sources"
+      ],
+      "note": "The rectifier sets DC-bus quality for the whole system.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Full-wave and three-phase rectifiers give lower ripple",
+        "Capacitor filters create harmonic input currents",
+        "Q1: Find V_avg of a three-phase bridge on 400 V line-line",
+        "Q2: Size C for 2 A load with 10 V ripple on a 50 Hz bridge"
+      ],
+      "note": "Next lecture covers phase-controlled rectifiers.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Mohan, N., Undeland, T.M., Robbins, W.P. Power Electronics: Converters, Applications and Design, 3rd Ed. Wiley, 2003.",
+    "Erickson, R.W., Maksimović, D. Fundamentals of Power Electronics, 3rd Ed. Springer, 2020.",
+    "Rashid, M.H. Power Electronics: Devices, Circuits and Applications, 4th Ed. Pearson, 2014."
+  ]
+}

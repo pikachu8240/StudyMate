@@ -1,0 +1,801 @@
+﻿passage_id,course,lecture,lecture_title,slide,text,display,topic,topic_source
+L01S01,DYNA,1,Kinematics Of Particles,1,"ENGINEERING DYNAMICS | OF 7 Kinematics of Particles Lecture Overview and Objectives Describe motion with position, velocity and acceleration Analyze rectilinear and curvilinear motion Use rectangular, normal-tangential and polar coordinates Solve relative and dependent motion problems Note: Kinematics describes motion without asking what causes it.","ENGINEERING DYNAMICS | LECTURE 1 OF 7
+Kinematics of Particles
+Lecture Overview and Objectives
+Describe motion with position, velocity and acceleration
+Analyze rectilinear and curvilinear motion
+Use rectangular, normal-tangential and polar coordinates
+Solve relative and dependent motion problems
+Note:
+Kinematics describes motion without asking what causes it.",lec1,topic_map
+L01S02,DYNA,1,Kinematics Of Particles,2,"Position, Velocity and Acceleration Position s(t) measured from a fixed origin Velocity v = ds/dt; acceleration a = dv/dt Differential relation a ds = v dv eliminates time Units: m, m/s, m/s^2 Note: These three relations solve every rectilinear kinematics problem.","Position, Velocity and Acceleration
+Position s(t) measured from a fixed origin
+Velocity v = ds/dt; acceleration a = dv/dt
+Differential relation a ds = v dv eliminates time
+Units: m, m/s, m/s^2
+Note:
+These three relations solve every rectilinear kinematics problem.",lec1,topic_map
+L01S03,DYNA,1,Kinematics Of Particles,3,"Constant Acceleration Valid only when a is constant, e.g. free fall near Earth v = v0 + a t s = s0 + v0 t + a t^2 / 2 v^2 = v0^2 + 2 a (s - s0) Note: Using these formulas when a varies is a very common mistake.","Constant Acceleration
+Valid only when a is constant, e.g. free fall near Earth
+v = v0 + a t
+s = s0 + v0 t + a t^2 / 2
+v^2 = v0^2 + 2 a (s - s0)
+Note:
+Using these formulas when a varies is a very common mistake.",lec1,topic_map
+L01S04,DYNA,1,Kinematics Of Particles,4,Erratic Motion and Graphs Slope of s-t graph gives velocity Slope of v-t graph gives acceleration Area under v-t graph gives displacement Area under a-t graph gives change in velocity Note: Graphical methods handle piecewise motion such as drive cycles.,"Erratic Motion and Graphs
+Slope of s-t graph gives velocity
+Slope of v-t graph gives acceleration
+Area under v-t graph gives displacement
+Area under a-t graph gives change in velocity
+Note:
+Graphical methods handle piecewise motion such as drive cycles.",lec1,topic_map
+L01S05,DYNA,1,Kinematics Of Particles,5,Curvilinear Motion: Rectangular Components Position vector r = x i + y j + z k v = dr/dt and a = dv/dt component by component Velocity is always tangent to the path Acceleration is generally not tangent to the path Note: Rectangular components are best when motion is naturally Cartesian.,"Curvilinear Motion: Rectangular Components
+Position vector r = x i + y j + z k
+v = dr/dt and a = dv/dt component by component
+Velocity is always tangent to the path
+Acceleration is generally not tangent to the path
+Note:
+Rectangular components are best when motion is naturally Cartesian.",lec1,topic_map
+L01S06,DYNA,1,Kinematics Of Particles,6,"Projectile Motion Horizontal acceleration zero, vertical acceleration -g x = x0 + v0x t; y = y0 + v0y t - g t^2 / 2 Range on level ground R = v0^2 sin(2 theta) / g Maximum range at 45 degrees without air drag Note: Complementary angles give the same range without drag.","Projectile Motion
+Horizontal acceleration zero, vertical acceleration -g
+x = x0 + v0x t; y = y0 + v0y t - g t^2 / 2
+Range on level ground R = v0^2 sin(2 theta) / g
+Maximum range at 45 degrees without air drag
+Note:
+Complementary angles give the same range without drag.",lec1,topic_map
+L01S07,DYNA,1,Kinematics Of Particles,7,Normal and Tangential Components Unit vectors u_t along path and u_n toward center of curvature a_t = dv/dt changes speed a_n = v^2 / rho changes direction Magnitude a = sqrt(a_t^2 + a_n^2) Note: A car at constant speed on a curve still accelerates toward the center.,"Normal and Tangential Components
+Unit vectors u_t along path and u_n toward center of curvature
+a_t = dv/dt changes speed
+a_n = v^2 / rho changes direction
+Magnitude a = sqrt(a_t^2 + a_n^2)
+Note:
+A car at constant speed on a curve still accelerates toward the center.",lec1,topic_map
+L01S08,DYNA,1,Kinematics Of Particles,8,"Radius of Curvature For a path y = f(x): rho = [1 + (dy/dx)^2]^(3/2) / |d^2y/dx^2| Straight line: rho is infinite, a_n = 0 Circle: rho equals the radius Used for road, track and cam design Note: Sudden curvature changes cause jerk and passenger discomfort.","Radius of Curvature
+For a path y = f(x): rho = [1 + (dy/dx)^2]^(3/2) / |d^2y/dx^2|
+Straight line: rho is infinite, a_n = 0
+Circle: rho equals the radius
+Used for road, track and cam design
+Note:
+Sudden curvature changes cause jerk and passenger discomfort.",lec1,topic_map
+L01S09,DYNA,1,Kinematics Of Particles,9,Cylindrical (Polar) Components Position r = r u_r; angle theta measured from reference axis v = r' u_r + r theta' u_theta a = (r'' - r theta'^2) u_r + (r theta'' + 2 r' theta') u_theta Term 2 r' theta' is the Coriolis acceleration Note: Polar coordinates suit radar tracking and rotating arms with sliders.,"Cylindrical (Polar) Components
+Position r = r u_r; angle theta measured from reference axis
+v = r' u_r + r theta' u_theta
+a = (r'' - r theta'^2) u_r + (r theta'' + 2 r' theta') u_theta
+Term 2 r' theta' is the Coriolis acceleration
+Note:
+Polar coordinates suit radar tracking and rotating arms with sliders.",lec1,topic_map
+L01S10,DYNA,1,Kinematics Of Particles,10,Absolute Dependent Motion Particles connected by in extensible cables Write cable length as a sum of position coordinates Differentiate: velocities and accelerations are related Typical in pulley systems and hoists Note: Measure each position from a fixed datum.,"Absolute Dependent Motion
+Particles connected by in extensible cables
+Write cable length as a sum of position coordinates
+Differentiate: velocities and accelerations are related
+Typical in pulley systems and hoists
+Note:
+Measure each position from a fixed datum.",lec1,topic_map
+L01S11,DYNA,1,Kinematics Of Particles,11,Relative Motion of Two Particles r_B = r_A + r_B/A v_B = v_A + v_B/A a_B = a_A + a_B/A Valid for translating (non-rotating) reference frames Note: Rotating frames require extra terms covered in rigid-body kinematics.,"Relative Motion of Two Particles
+r_B = r_A + r_B/A
+v_B = v_A + v_B/A
+a_B = a_A + a_B/A
+Valid for translating (non-rotating) reference frames
+Note:
+Rotating frames require extra terms covered in rigid-body kinematics.",lec1,topic_map
+L01S12,DYNA,1,Kinematics Of Particles,12,Motion Sensing in Mechatronics Encoders measure position; velocity is estimated by differentiation Acc el ero meters measure acceleration directly Numerical differentiation amplifies noise Filtering and observers improve estimates Note: Kinematic relations are the basis of sensor fusion.,"Motion Sensing in Mechatronics
+Encoders measure position; velocity is estimated by differentiation
+Acc el ero meters measure acceleration directly
+Numerical differentiation amplifies noise
+Filtering and observers improve estimates
+Note:
+Kinematic relations are the basis of sensor fusion.",lec1,topic_map
+L01S13,DYNA,1,Kinematics Of Particles,13,Worked Example: Braking Distance Car at 25 m/s brakes at a constant 6 m/s^2 Time to stop t = 25 / 6 = 4.17 s Distance d = v0^2 / (2a) = 625 / 12 = 52.1 m Doubling speed quadruples braking distance Note: Add reaction distance for total stopping distance.,"Worked Example: Braking Distance
+Car at 25 m/s brakes at a constant 6 m/s^2
+Time to stop t = 25 / 6 = 4.17 s
+Distance d = v0^2 / (2a) = 625 / 12 = 52.1 m
+Doubling speed quadruples braking distance
+Note:
+Add reaction distance for total stopping distance.",lec1,topic_map
+L01S14,DYNA,1,Kinematics Of Particles,14,Numerical Kinematics Sample position data with time step dt Central difference v_i = (s_(i+1) - s_(i-1)) / (2 dt) Numerical integration: trapezoidal or Simpson rules Used in motion capture and robot logging Note: Smaller dt reduces truncation error but increases noise.,"Numerical Kinematics
+Sample position data with time step dt
+Central difference v_i = (s_(i+1) - s_(i-1)) / (2 dt)
+Numerical integration: trapezoidal or Simpson rules
+Used in motion capture and robot logging
+Note:
+Smaller dt reduces truncation error but increases noise.",lec1,topic_map
+L01S15,DYNA,1,Kinematics Of Particles,15,"Summary and Review Questions Rectilinear motion uses v = ds/dt, a = dv/dt, a ds = v dv Choose coordinates that match the problem geometry Normal acceleration v^2 / rho always points to the center of curvature Q: Why does doubling speed quadruple braking distance? References: [1] Hi b be ler, R.C. Engineering Mechanics: Dynamics, 14th Ed. Pearson, 2016. [2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Dynamics, 9th Ed. Wiley, 2020. [3] Beer, F.P., Johnston, E.R., Cornwell, P.J. Vector Mechanics for Engineers: Dynamics, 12th Ed. Mc Graw-Hill, 2019. [4] Rao, S.S. Mechanical Vibrations, 6th Ed. Pearson, 2017. Note: Next: forces that cause motion.","Summary and Review Questions
+Rectilinear motion uses v = ds/dt, a = dv/dt, a ds = v dv
+Choose coordinates that match the problem geometry
+Normal acceleration v^2 / rho always points to the center of curvature
+Q: Why does doubling speed quadruple braking distance?
+References:
+[1] Hi b be ler, R.C. Engineering Mechanics: Dynamics, 14th Ed. Pearson, 2016.
+[2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Dynamics, 9th Ed. Wiley, 2020.
+[3] Beer, F.P., Johnston, E.R., Cornwell, P.J. Vector Mechanics for Engineers: Dynamics, 12th Ed. Mc Graw-Hill, 2019.
+[4] Rao, S.S. Mechanical Vibrations, 6th Ed. Pearson, 2017.
+Note:
+Next: forces that cause motion.",lec1,topic_map
+L02S01,DYNA,2,Kinetics Of Particles Newton S Second Law,1,"ENGINEERING DYNAMICS | OF 7 Kinetics of Particles: Newton's Second Law Lecture Overview and Objectives State Newton's second law for a particle Draw free-body and kinetic diagrams Apply the law in different coordinate systems Analyze friction, springs, drag and central forces Note: Kinetics connects forces to motion.","ENGINEERING DYNAMICS | LECTURE 2 OF 7
+Kinetics of Particles: Newton's Second Law
+Lecture Overview and Objectives
+State Newton's second law for a particle
+Draw free-body and kinetic diagrams
+Apply the law in different coordinate systems
+Analyze friction, springs, drag and central forces
+Note:
+Kinetics connects forces to motion.",lec2,topic_map
+L02S02,DYNA,2,Kinetics Of Particles Newton S Second Law,2,Newton's Second Law Sum F = m a in an inertial frame Mass measures resistance to acceleration Weight W = m g with g = 9.81 m/s^2 Inertial frame: fixed or moving at constant velocity Note: Earth-fixed frames are usually inertial enough for machines.,"Newton's Second Law
+Sum F = m a in an inertial frame
+Mass measures resistance to acceleration
+Weight W = m g with g = 9.81 m/s^2
+Inertial frame: fixed or moving at constant velocity
+Note:
+Earth-fixed frames are usually inertial enough for machines.",lec2,topic_map
+L02S03,DYNA,2,Kinetics Of Particles Newton S Second Law,3,Equation of Motion Procedure Choose a coordinate system Draw free-body diagram (forces) and kinetic diagram (m a) Write equations in each direction Add kinematic relations if unknowns remain Note: Assume acceleration directions; a negative result means the opposite direction.,"Equation of Motion Procedure
+Choose a coordinate system
+Draw free-body diagram (forces) and kinetic diagram
+(m a)
+Write equations in each direction
+Add kinematic relations if unknowns remain
+Note:
+Assume acceleration directions; a negative result means the opposite direction.",lec2,topic_map
+L02S04,DYNA,2,Kinetics Of Particles Newton S Second Law,4,"Rectangular Coordinates Sum Fx = m ax, sum Fy = m ay, sum Fz = m az Common for blocks on planes and projectiles with drag Choose axes along the motion to simplify Friction F = mu_k N opposes relative sliding Note: Aligning one axis with the incline often eliminates coupling.","Rectangular Coordinates
+Sum Fx = m ax, sum Fy = m ay, sum Fz = m az
+Common for blocks on planes and projectiles with drag
+Choose axes along the motion to simplify
+Friction F = mu_k N opposes relative sliding
+Note:
+Aligning one axis with the incline often eliminates coupling.",lec2,topic_map
+L02S05,DYNA,2,Kinetics Of Particles Newton S Second Law,5,"Block on an Incline Weight components: m g sin(theta) down slope, m g cos(theta) into slope Normal force N = m g cos(theta) With kinetic friction a = g (sin(theta) - mu_k cos(theta)) Block stays at rest if tan(theta) <= mu_s Note: Friction sets a threshold angle below which nothing moves.","Block on an Incline
+Weight components: m g sin(theta) down slope, m g
+cos(theta) into slope
+Normal force N = m g cos(theta)
+With kinetic friction a = g (sin(theta) - mu_k
+cos(theta))
+Block stays at rest if tan(theta) <= mu_s
+Note:
+Friction sets a threshold angle below which nothing moves.",lec2,topic_map
+L02S06,DYNA,2,Kinetics Of Particles Newton S Second Law,6,Connected Bodies Isolate each body separately Cable tension is internal to the system but external to each body Use cable constraints for accelerations Atwood machine: a = g (m1 - m2) / (m1 + m2) Note: Elevators and counterweights follow the same model.,"Connected Bodies
+Isolate each body separately
+Cable tension is internal to the system but external to each body
+Use cable constraints for accelerations
+Atwood machine: a = g (m1 - m2) / (m1 + m2)
+Note:
+Elevators and counterweights follow the same model.",lec2,topic_map
+L02S07,DYNA,2,Kinetics Of Particles Newton S Second Law,7,"Normal and Tangential Coordinates Sum F_t = m dv/dt Sum F_n = m v^2 / rho Banked curves, pendulums and loops Normal force may vanish at the top of a loop Note: The required centripetal force must be supplied by real forces.","Normal and Tangential Coordinates
+Sum F_t = m dv/dt
+Sum F_n = m v^2 / rho
+Banked curves, pendulums and loops
+Normal force may vanish at the top of a loop
+Note:
+The required centripetal force must be supplied by real forces.",lec2,topic_map
+L02S08,DYNA,2,Kinetics Of Particles Newton S Second Law,8,"Banked and Flat Curves Flat curve: friction supplies centripetal force, v_max = sqrt(mu g r) Banked curve without friction: tan(theta) = v^2 / (g r) Design speed matches bank angle Vehicles and conveyors use these limits Note: Lower friction greatly reduces safe cornering speed.","Banked and Flat Curves
+Flat curve: friction supplies centripetal force, v_max
+= sqrt(mu g r)
+Banked curve without friction: tan(theta) = v^2 / (g
+r)
+Design speed matches bank angle
+Vehicles and conveyors use these limits
+Note:
+Lower friction greatly reduces safe cornering speed.",lec2,topic_map
+L02S09,DYNA,2,Kinetics Of Particles Newton S Second Law,9,Cylindrical Coordinates Sum F_r = m (r'' - r theta'^2) Sum F_theta = m (r theta'' + 2 r' theta') Sum F_z = m z'' Used for rotating arms with sliding collars Note: The Coriolis term requires a side force on a collar sliding outward on a rotating rod.,"Cylindrical Coordinates
+Sum F_r = m (r'' - r theta'^2)
+Sum F_theta = m (r theta'' + 2 r' theta')
+Sum F_z = m z''
+Used for rotating arms with sliding collars
+Note:
+The Coriolis term requires a side force on a collar sliding outward on a rotating rod.",lec2,topic_map
+L02S10,DYNA,2,Kinetics Of Particles Newton S Second Law,10,"Spring Forces Linear spring F = k s, s = deformation Force always opposes deformation Springs couple position and force Stiff springs give fast, high-frequency motion Note: Springs appear in suspensions, gripper s and series elastic actuators.","Spring Forces
+Linear spring F = k s, s = deformation
+Force always opposes deformation
+Springs couple position and force
+Stiff springs give fast, high-frequency motion
+Note:
+Springs appear in suspensions, gripper s and series elastic actuators.",lec2,topic_map
+L02S11,DYNA,2,Kinetics Of Particles Newton S Second Law,11,Velocity-Dependent Forces: Drag Viscous drag F = c v at low speed Quadratic drag F = 0.5 rho Cd A v^2 at high speed Terminal velocity when drag balances weight Requires solving differential equations Note: Drones and parachutes are designed around terminal velocity.,"Velocity-Dependent Forces: Drag
+Viscous drag F = c v at low speed
+Quadratic drag F = 0.5 rho Cd A v^2 at high speed
+Terminal velocity when drag balances weight
+Requires solving differential equations
+Note:
+Drones and parachutes are designed around terminal velocity.",lec2,topic_map
+L02S12,DYNA,2,Kinetics Of Particles Newton S Second Law,12,Central-Force Motion Force directed toward a fixed center Angular momentum about the center is conserved Satellite orbit: G M m / r^2 = m v^2 / r Circular orbit speed v = sqrt(G M / r) Note: Kepler's second law follows from conservation of angular momentum.,"Central-Force Motion
+Force directed toward a fixed center
+Angular momentum about the center is conserved
+Satellite orbit: G M m / r^2 = m v^2 / r
+Circular orbit speed v = sqrt(G M / r)
+Note:
+Kepler's second law follows from conservation of angular momentum.",lec2,topic_map
+L02S13,DYNA,2,Kinetics Of Particles Newton S Second Law,13,"Worked Example: Elevator Cable Tension Elevator mass 800 kg accelerating upward at 1.5 m/s^2 T - m g = m a T = 800 (9.81 + 1.5) = 9048 N Same cable carries 6648 N when decelerating upward at 1.5 m/s^2 Note: Cables are sized for the maximum dynamic load, not static weight.","Worked Example: Elevator Cable Tension
+Elevator mass 800 kg accelerating upward at 1.5 m/s^2
+T - m g = m a
+T = 800 (9.81 + 1.5) = 9048 N
+Same cable carries 6648 N when decelerating upward at 1.5 m/s^2
+Note:
+Cables are sized for the maximum dynamic load, not static weight.",lec2,topic_map
+L02S14,DYNA,2,Kinetics Of Particles Newton S Second Law,14,Applications in Mechatronics Sizing actuators for required acceleration Conveyor and pick-and-place force estimates Vehicle traction and cornering limits Model-based control uses equations of motion Note: Newton's law is the first model every controller designer writes.,"Applications in Mechatronics
+Sizing actuators for required acceleration
+Conveyor and pick-and-place force estimates
+Vehicle traction and cornering limits
+Model-based control uses equations of motion
+Note:
+Newton's law is the first model every controller designer writes.",lec2,topic_map
+L02S15,DYNA,2,Kinetics Of Particles Newton S Second Law,15,"Summary and Review Questions Sum F = m a in an inertial frame Draw free-body and kinetic diagrams first Normal force supplies or limits centripetal acceleration Q: Why does the Atwood machine acceleration depend on mass difference? References: [1] Hi b be ler, R.C. Engineering Mechanics: Dynamics, 14th Ed. Pearson, 2016. [2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Dynamics, 9th Ed. Wiley, 2020. [3] Beer, F.P., Johnston, E.R., Cornwell, P.J. Vector Mechanics for Engineers: Dynamics, 12th Ed. Mc Graw-Hill, 2019. [4] Rao, S.S. Mechanical Vibrations, 6th Ed. Pearson, 2017. Note: Next: energy and momentum methods.","Summary and Review Questions
+Sum F = m a in an inertial frame
+Draw free-body and kinetic diagrams first
+Normal force supplies or limits centripetal acceleration
+Q: Why does the Atwood machine acceleration depend on mass difference?
+References:
+[1] Hi b be ler, R.C. Engineering Mechanics: Dynamics, 14th Ed. Pearson, 2016.
+[2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Dynamics, 9th Ed. Wiley, 2020.
+[3] Beer, F.P., Johnston, E.R., Cornwell, P.J. Vector Mechanics for Engineers: Dynamics, 12th Ed. Mc Graw-Hill, 2019.
+[4] Rao, S.S. Mechanical Vibrations, 6th Ed. Pearson, 2017.
+Note:
+Next: energy and momentum methods.",lec2,topic_map
+L03S01,DYNA,3,Work Energy And Impulse Momentum For Particles,1,ENGINEERING DYNAMICS | OF 7 Work-Energy and Impulse-Momentum for Particles Lecture Overview and Objectives Compute work done by forces Apply the principle of work and energy Use power and efficiency Apply impulse-momentum and collision theory Note: Integrated forms avoid computing accelerations.,"ENGINEERING DYNAMICS | LECTURE 3 OF 7
+Work-Energy and Impulse-Momentum for Particles
+Lecture Overview and Objectives
+Compute work done by forces
+Apply the principle of work and energy
+Use power and efficiency
+Apply impulse-momentum and collision theory
+Note:
+Integrated forms avoid computing accelerations.",lec3,topic_map
+L03S02,DYNA,3,Work Energy And Impulse Momentum For Particles,2,Work of a Force U = integral of F · dr along the path Only the component along displacement does work Normal forces on fixed surfaces do no work Units: joule (N·m) Note: Work is a scalar.,"Work of a Force
+U = integral of F · dr along the path
+Only the component along displacement does work
+Normal forces on fixed surfaces do no work
+Units: joule (N·m)
+Note:
+Work is a scalar.",lec3,topic_map
+L03S03,DYNA,3,Work Energy And Impulse Momentum For Particles,3,Work of Weight and Spring Weight: U = -W Δy (negative when moving up) Spring: U = -(k s2^2 / 2 - k s1^2 / 2) Friction: U = -mu_k N d Constant force: U = F d cos(theta) Note: Weight and spring forces are conservative; friction is not.,"Work of Weight and Spring
+Weight: U = -W Δy (negative when moving up)
+Spring: U = -(k s2^2 / 2 - k s1^2 / 2)
+Friction: U = -mu_k N d
+Constant force: U = F d cos(theta)
+Note:
+Weight and spring forces are conservative; friction is not.",lec3,topic_map
+L03S04,DYNA,3,Work Energy And Impulse Momentum For Particles,4,Principle of Work and Energy T1 + sum U(1-2) = T2 Kinetic energy T = m v^2 / 2 Solves for speed after a displacement directly Avoids computing acceleration over time Note: Work-energy is ideal when forces depend on position.,"Principle of Work and Energy
+T1 + sum U(1-2) = T2
+Kinetic energy T = m v^2 / 2
+Solves for speed after a displacement directly
+Avoids computing acceleration over time
+Note:
+Work-energy is ideal when forces depend on position.",lec3,topic_map
+L03S05,DYNA,3,Work Energy And Impulse Momentum For Particles,5,"Power and Efficiency Power P = F · v Efficiency eta = output power / input power Motors are rated by power at a given speed Drive trains multiply losses: eta_total = eta1 eta2 ... Note: Peak power, not average power, often sizes the motor.","Power and Efficiency
+Power P = F · v
+Efficiency eta = output power / input power
+Motors are rated by power at a given speed
+Drive trains multiply losses: eta_total = eta1 eta2 ...
+Note:
+Peak power, not average power, often sizes the motor.",lec3,topic_map
+L03S06,DYNA,3,Work Energy And Impulse Momentum For Particles,6,Conservative Forces and Potential Energy Gravitational potential V_g = W y Elastic potential V_e = k s^2 / 2 Conservation: T1 + V1 = T2 + V2 Valid when no friction or other dissipative forces act Note: Energy conservation is a powerful check on simulation code.,"Conservative Forces and Potential Energy
+Gravitational potential V_g = W y
+Elastic potential V_e = k s^2 / 2
+Conservation: T1 + V1 = T2 + V2
+Valid when no friction or other dissipative forces act
+Note:
+Energy conservation is a powerful check on simulation code.",lec3,topic_map
+L03S07,DYNA,3,Work Energy And Impulse Momentum For Particles,7,Linear Impulse and Momentum Impulse = integral of F dt m v1 + sum integral F dt = m v2 Useful when force-time history is known Average force = change in momentum / contact time Note: Padding increases contact time and lowers peak force.,"Linear Impulse and Momentum
+Impulse = integral of F dt
+m v1 + sum integral F dt = m v2
+Useful when force-time history is known
+Average force = change in momentum / contact time
+Note:
+Padding increases contact time and lowers peak force.",lec3,topic_map
+L03S08,DYNA,3,Work Energy And Impulse Momentum For Particles,8,"Conservation of Linear Momentum If external impulses are zero, total momentum is conserved Applies to explosions, recoil and coupling Internal forces cancel in pairs Energy may not be conserved Note: Momentum is conserved in collisions even when energy is lost.","Conservation of Linear Momentum
+If external impulses are zero, total momentum is conserved
+Applies to explosions, recoil and coupling
+Internal forces cancel in pairs
+Energy may not be conserved
+Note:
+Momentum is conserved in collisions even when energy is lost.",lec3,topic_map
+L03S09,DYNA,3,Work Energy And Impulse Momentum For Particles,9,"Impact and Coefficient of Restitution e = (v_B2 - v_A2) / (v_A1 - v_B1) e = 1 perfectly elastic, e = 0 perfectly plastic Central impact: velocities along the line of impact Oblique impact: tangential components unchanged if smooth Note: Real materials have 0 < e < 1.","Impact and Coefficient of Restitution
+e = (v_B2 - v_A2) / (v_A1 - v_B1)
+e = 1 perfectly elastic, e = 0 perfectly plastic
+Central impact: velocities along the line of impact
+Oblique impact: tangential components unchanged if smooth
+Note:
+Real materials have 0 < e < 1.",lec3,topic_map
+L03S10,DYNA,3,Work Energy And Impulse Momentum For Particles,10,"Energy Loss in Collisions Kinetic energy lost to heat, sound and deformation Plastic impact of equal masses loses half the kinetic energy Loss increases as e decreases Important in crash and drop testing Note: Crumple zones absorb energy to protect occupants.","Energy Loss in Collisions
+Kinetic energy lost to heat, sound and deformation
+Plastic impact of equal masses loses half the kinetic energy
+Loss increases as e decreases
+Important in crash and drop testing
+Note:
+Crumple zones absorb energy to protect occupants.",lec3,topic_map
+L03S11,DYNA,3,Work Energy And Impulse Momentum For Particles,11,Angular Momentum of a Particle H_O = r × m v Sum M_O = dH_O / dt Conserved when moment about O is zero Explains spinning skater and orbit behavior Note: Angular momentum is the rotational analog of linear momentum.,"Angular Momentum of a Particle
+H_O = r × m v
+Sum M_O = dH_O / dt
+Conserved when moment about O is zero
+Explains spinning skater and orbit behavior
+Note:
+Angular momentum is the rotational analog of linear momentum.",lec3,topic_map
+L03S12,DYNA,3,Work Energy And Impulse Momentum For Particles,12,Steady Flow and Variable Mass Steady stream: sum F = m_dot (v_out - v_in) Rocket thrust from ejected mass Conveyor belts adding material Jet forces on vanes Note: The same principle gives forces on pipe bends in fluid mechanics.,"Steady Flow and Variable Mass
+Steady stream: sum F = m_dot (v_out - v_in)
+Rocket thrust from ejected mass
+Conveyor belts adding material
+Jet forces on vanes
+Note:
+The same principle gives forces on pipe bends in fluid mechanics.",lec3,topic_map
+L03S13,DYNA,3,Work Energy And Impulse Momentum For Particles,13,Worked Example: Spring Launcher Spring k = 2000 N/m compressed 0.1 m launches 0.2 kg ball horizontally Spring energy = 0.5 × 2000 × 0.01 = 10 J v = sqrt(2 × 10 / 0.2) = 10 m/s With 20% friction loss: v = sqrt(2 × 8 / 0.2) ≈ 8.94 m/s Note: Energy methods give speed without time integration.,"Worked Example: Spring Launcher
+Spring k = 2000 N/m compressed 0.1 m launches 0.2 kg ball horizontally
+Spring energy = 0.5 × 2000 × 0.01 = 10 J
+v = sqrt(2 × 10 / 0.2) = 10 m/s
+With 20% friction loss: v = sqrt(2 × 8 / 0.2) ≈ 8.94 m/s
+Note:
+Energy methods give speed without time integration.",lec3,topic_map
+L03S14,DYNA,3,Work Energy And Impulse Momentum For Particles,14,"Choosing the Right Method Force-acceleration: need acceleration or forces at an instant Work-energy: forces vary with position, need speed Impulse-momentum: forces vary with time, need velocity Combine methods for multi-phase problems Note: The right method often turns a hard problem into one line.","Choosing the Right Method
+Force-acceleration: need acceleration or forces at an
+instant
+Work-energy: forces vary with position, need speed
+Impulse-momentum: forces vary with time, need
+velocity
+Combine methods for multi-phase problems
+Note:
+The right method often turns a hard problem into one line.",lec3,topic_map
+L03S15,DYNA,3,Work Energy And Impulse Momentum For Particles,15,"Summary and Review Questions T1 + sum U = T2; T1 + V1 = T2 + V2 for conservative forces Impulse changes momentum Coefficient of restitution characterizes impact Q: Why is momentum conserved in a plastic collision but energy is not? References: [1] Hi b be ler, R.C. Engineering Mechanics: Dynamics, 14th Ed. Pearson, 2016. [2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Dynamics, 9th Ed. Wiley, 2020. [3] Beer, F.P., Johnston, E.R., Cornwell, P.J. Vector Mechanics for Engineers: Dynamics, 12th Ed. Mc Graw-Hill, 2019. [4] Rao, S.S. Mechanical Vibrations, 6th Ed. Pearson, 2017. Note: Next: rigid-body kinematics.","Summary and Review Questions
+T1 + sum U = T2; T1 + V1 = T2 + V2 for conservative forces
+Impulse changes momentum
+Coefficient of restitution characterizes impact
+Q: Why is momentum conserved in a plastic collision but energy is not?
+References:
+[1] Hi b be ler, R.C. Engineering Mechanics: Dynamics, 14th Ed. Pearson, 2016.
+[2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Dynamics, 9th Ed. Wiley, 2020.
+[3] Beer, F.P., Johnston, E.R., Cornwell, P.J. Vector Mechanics for Engineers: Dynamics, 12th Ed. Mc Graw-Hill, 2019.
+[4] Rao, S.S. Mechanical Vibrations, 6th Ed. Pearson, 2017.
+Note:
+Next: rigid-body kinematics.",lec3,topic_map
+L04S01,DYNA,4,Planar Kinematics Of Rigid Bodies,1,ENGINEERING DYNAMICS | OF 7 Planar Kinematics of Rigid Bodies Lecture Overview and Objectives Classify planar rigid-body motion Analyze rotation about a fixed axis Use relative velocity and acceleration equations Apply instantaneous center and rotating frames Note: Machines are made of rigid links moving in planes.,"ENGINEERING DYNAMICS | LECTURE 4 OF 7
+Planar Kinematics of Rigid Bodies
+Lecture Overview and Objectives
+Classify planar rigid-body motion
+Analyze rotation about a fixed axis
+Use relative velocity and acceleration equations
+Apply instantaneous center and rotating frames
+Note:
+Machines are made of rigid links moving in planes.",lec4,topic_map
+L04S02,DYNA,4,Planar Kinematics Of Rigid Bodies,2,"Types of Planar Motion Translation: rectilinear or curvilinear, no rotation Rotation about a fixed axis General plane motion: translation plus rotation All points of a translating body have the same velocity Note: A connecting rod performs general plane motion.","Types of Planar Motion
+Translation: rectilinear or curvilinear, no rotation
+Rotation about a fixed axis
+General plane motion: translation plus rotation
+All points of a translating body have the same
+velocity
+Note:
+A connecting rod performs general plane motion.",lec4,topic_map
+L04S03,DYNA,4,Planar Kinematics Of Rigid Bodies,3,"Rotation About a Fixed Axis Angular position theta, velocity omega, acceleration alpha omega = d theta/dt, alpha = d omega/dt Constant alpha: omega = omega0 + alpha t omega^2 = omega0^2 + 2 alpha (theta - theta0) Note: Same structure as rectilinear constant acceleration.","Rotation About a Fixed Axis
+Angular position theta, velocity omega, acceleration alpha
+omega = d theta/dt, alpha = d omega/dt
+Constant alpha: omega = omega0 + alpha t
+omega^2 = omega0^2 + 2 alpha (theta - theta0)
+Note:
+Same structure as rectilinear constant acceleration.",lec4,topic_map
+L04S04,DYNA,4,Planar Kinematics Of Rigid Bodies,4,Point on a Rotating Body Speed v = omega r Tangential acceleration a_t = alpha r Normal acceleration a_n = omega^2 r toward the axis Vector form: v = omega × r Note: Gear teeth and pulley rims share the same contact speed.,"Point on a Rotating Body
+Speed v = omega r
+Tangential acceleration a_t = alpha r
+Normal acceleration a_n = omega^2 r toward the axis
+Vector form: v = omega × r
+Note:
+Gear teeth and pulley rims share the same contact speed.",lec4,topic_map
+L04S05,DYNA,4,Planar Kinematics Of Rigid Bodies,5,Gears and Belt Drives Contact points have equal speed: omega_A r_A = omega_B r_B Gear ratio N = omega_in / omega_out = r_out / r_in Torque increases as speed decreases (ideal) Belt drives follow the same relation without slip Note: Gear ratios match motor speed to load speed.,"Gears and Belt Drives
+Contact points have equal speed: omega_A r_A = omega_B r_B
+Gear ratio N = omega_in / omega_out = r_out / r_in
+Torque increases as speed decreases (ideal)
+Belt drives follow the same relation without slip
+Note:
+Gear ratios match motor speed to load speed.",lec4,topic_map
+L04S06,DYNA,4,Planar Kinematics Of Rigid Bodies,6,Absolute Motion Analysis Relate position coordinate to angle geometrically Differentiate with respect to time Example: slider position x = r cos(theta) + ... Works well for simple mechanisms Note: Direct differentiation gives exact relations.,"Absolute Motion Analysis
+Relate position coordinate to angle geometrically
+Differentiate with respect to time
+Example: slider position x = r cos(theta) + ...
+Works well for simple mechanisms
+Note:
+Direct differentiation gives exact relations.",lec4,topic_map
+L04S07,DYNA,4,Planar Kinematics Of Rigid Bodies,7,Relative Velocity Equation v_B = v_A + omega × r_B/A Relative velocity is perpendicular to the line AB Magnitude of relative velocity = omega × AB Solve graphically or with vector components Note: This is the workhorse of linkage velocity analysis.,"Relative Velocity Equation
+v_B = v_A + omega × r_B/A
+Relative velocity is perpendicular to the line AB
+Magnitude of relative velocity = omega × AB
+Solve graphically or with vector components
+Note:
+This is the workhorse of linkage velocity analysis.",lec4,topic_map
+L04S08,DYNA,4,Planar Kinematics Of Rigid Bodies,8,"Slider-Crank Mechanism Crank OA rotates at constant omega Connecting rod AB in general plane motion Slider B translates along a line Used in engines, compressors and presses Note: Piston speed is not sinusoidal because of the finite rod length.","Slider-Crank Mechanism
+Crank OA rotates at constant omega
+Connecting rod AB in general plane motion
+Slider B translates along a line
+Used in engines, compressors and presses
+Note:
+Piston speed is not sinusoidal because of the finite rod length.",lec4,topic_map
+L04S09,DYNA,4,Planar Kinematics Of Rigid Bodies,9,Instantaneous Center of Zero Velocity Point with zero velocity at an instant All points move as if rotating about the IC v = omega × distance from IC Rolling wheel: IC at the contact point Note: The IC moves over time; it has zero velocity but not zero acceleration.,"Instantaneous Center of Zero Velocity
+Point with zero velocity at an instant
+All points move as if rotating about the IC
+v = omega × distance from IC
+Rolling wheel: IC at the contact point
+Note:
+The IC moves over time; it has zero velocity but not zero acceleration.",lec4,topic_map
+L04S10,DYNA,4,Planar Kinematics Of Rigid Bodies,10,Rolling Without Slipping Center velocity v_G = omega r Center acceleration a_G = alpha r Contact point velocity is zero Top point moves at 2 v_G Note: Wheeled robot o dome try assumes rolling without slipping.,"Rolling Without Slipping
+Center velocity v_G = omega r
+Center acceleration a_G = alpha r
+Contact point velocity is zero
+Top point moves at 2 v_G
+Note:
+Wheeled robot o dome try assumes rolling without slipping.",lec4,topic_map
+L04S11,DYNA,4,Planar Kinematics Of Rigid Bodies,11,Relative Acceleration Equation a_B = a_A + alpha × r_B/A - omega^2 r_B/A Tangential part depends on alpha Normal part points from B toward A Requires velocity analysis first for omega Note: Acceleration analysis drives inertia force calculations.,"Relative Acceleration Equation
+a_B = a_A + alpha × r_B/A - omega^2 r_B/A
+Tangential part depends on alpha
+Normal part points from B toward A
+Requires velocity analysis first for omega
+Note:
+Acceleration analysis drives inertia force calculations.",lec4,topic_map
+L04S12,DYNA,4,Planar Kinematics Of Rigid Bodies,12,Rotating Reference Frames v_B = v_A + Omega × r_B/A + (v_B/A)_xyz a_B adds Coriolis term 2 Omega × (v_B/A)_xyz Needed for sliders on rotating links Quick-return and Geneva mechanisms Note: The Coriolis term is easy to forget and often large.,"Rotating Reference Frames
+v_B = v_A + Omega × r_B/A + (v_B/A)_xyz
+a_B adds Coriolis term 2 Omega × (v_B/A)_xyz
+Needed for sliders on rotating links
+Quick-return and Geneva mechanisms
+Note:
+The Coriolis term is easy to forget and often large.",lec4,topic_map
+L04S13,DYNA,4,Planar Kinematics Of Rigid Bodies,13,"Worked Example: Gear Train Motor 3000 rpm drives 20-tooth pinion meshing with 80-tooth gear Ratio 4:1, output speed 750 rpm Output omega = 750 × 2 pi / 60 = 78.5 rad/s Ideal output torque is four times motor torque Note: Real gearboxes lose a few percent per stage.","Worked Example: Gear Train
+Motor 3000 rpm drives 20-tooth pinion meshing with 80-tooth gear
+Ratio 4:1, output speed 750 rpm
+Output omega = 750 × 2 pi / 60 = 78.5 rad/s
+Ideal output torque is four times motor torque
+Note:
+Real gearboxes lose a few percent per stage.",lec4,topic_map
+L04S14,DYNA,4,Planar Kinematics Of Rigid Bodies,14,Applications in Mechatronics Robot link velocity and Jacobi an s Cam-follower and linkage design Wheel o dome try for mobile robots Encoder-based speed estimation Note: Rigid-body kinematics underlies robot forward kinematics.,"Applications in Mechatronics
+Robot link velocity and Jacobi an s
+Cam-follower and linkage design
+Wheel o dome try for mobile robots
+Encoder-based speed estimation
+Note:
+Rigid-body kinematics underlies robot forward kinematics.",lec4,topic_map
+L04S15,DYNA,4,Planar Kinematics Of Rigid Bodies,15,"Summary and Review Questions v = omega r, a_t = alpha r, a_n = omega^2 r v_B = v_A + omega × r_B/A IC simplifies velocity analysis Q: Why is the contact point of a rolling wheel at rest? References: [1] Hi b be ler, R.C. Engineering Mechanics: Dynamics, 14th Ed. Pearson, 2016. [2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Dynamics, 9th Ed. Wiley, 2020. [3] Beer, F.P., Johnston, E.R., Cornwell, P.J. Vector Mechanics for Engineers: Dynamics, 12th Ed. Mc Graw-Hill, 2019. [4] Rao, S.S. Mechanical Vibrations, 6th Ed. Pearson, 2017. Note: Next: forces and moments on rigid bodies.","Summary and Review Questions
+v = omega r, a_t = alpha r, a_n = omega^2 r
+v_B = v_A + omega × r_B/A
+IC simplifies velocity analysis
+Q: Why is the contact point of a rolling wheel at rest?
+References:
+[1] Hi b be ler, R.C. Engineering Mechanics: Dynamics, 14th Ed. Pearson, 2016.
+[2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Dynamics, 9th Ed. Wiley, 2020.
+[3] Beer, F.P., Johnston, E.R., Cornwell, P.J. Vector Mechanics for Engineers: Dynamics, 12th Ed. Mc Graw-Hill, 2019.
+[4] Rao, S.S. Mechanical Vibrations, 6th Ed. Pearson, 2017.
+Note:
+Next: forces and moments on rigid bodies.",lec4,topic_map
+L05S01,DYNA,5,Planar Kinetics Of Rigid Bodies,1,"ENGINEERING DYNAMICS | OF 7 Planar Kinetics of Rigid Bodies Lecture Overview and Objectives Define mass moment of inertia Write planar equations of motion Analyze translation, fixed-axis rotation and general motion Apply to rolling, sliding and linkages Note: Kinetics adds forces and moments to rigid-body kinematics.","ENGINEERING DYNAMICS | LECTURE 5 OF 7
+Planar Kinetics of Rigid Bodies
+Lecture Overview and Objectives
+Define mass moment of inertia
+Write planar equations of motion
+Analyze translation, fixed-axis rotation and general motion
+Apply to rolling, sliding and linkages
+Note:
+Kinetics adds forces and moments to rigid-body kinematics.",lec5,topic_map
+L05S02,DYNA,5,Planar Kinetics Of Rigid Bodies,2,Mass Moment of Inertia I = integral of r^2 dm Measures resistance to angular acceleration Radius of gyration k: I = m k^2 Depends on axis location Note: Mass far from the axis increases inertia strongly.,"Mass Moment of Inertia
+I = integral of r^2 dm
+Measures resistance to angular acceleration
+Radius of gyration k: I = m k^2
+Depends on axis location
+Note:
+Mass far from the axis increases inertia strongly.",lec5,topic_map
+L05S03,DYNA,5,Planar Kinetics Of Rigid Bodies,3,Common Mass Moments of Inertia Slender rod about center: m L^2 / 12 Slender rod about end: m L^2 / 3 Solid disk about center: m r^2 / 2 Thin ring about center: m r^2 Note: Tables in textbooks list many other shapes.,"Common Mass Moments of Inertia
+Slender rod about center: m L^2 / 12
+Slender rod about end: m L^2 / 3
+Solid disk about center: m r^2 / 2
+Thin ring about center: m r^2
+Note:
+Tables in textbooks list many other shapes.",lec5,topic_map
+L05S04,DYNA,5,Planar Kinetics Of Rigid Bodies,4,Parallel-Axis Theorem I = I_G + m d^2 I_G is about the parallel axis through the mass center Minimum inertia is about the mass center Used for composite bodies Note: Add parallel-axis terms for each component of a robot link.,"Parallel-Axis Theorem
+I = I_G + m d^2
+I_G is about the parallel axis through the mass center
+Minimum inertia is about the mass center
+Used for composite bodies
+Note:
+Add parallel-axis terms for each component of a robot link.",lec5,topic_map
+L05S05,DYNA,5,Planar Kinetics Of Rigid Bodies,5,Planar Equations of Motion Sum Fx = m a_Gx Sum Fy = m a_Gy Sum M_G = I_G alpha Or sum M_P = sum (M_k)_P including m a_G moment Note: Three equations for three unknowns in planar problems.,"Planar Equations of Motion
+Sum Fx = m a_Gx
+Sum Fy = m a_Gy
+Sum M_G = I_G alpha
+Or sum M_P = sum (M_k)_P including m a_G moment
+Note:
+Three equations for three unknowns in planar problems.",lec5,topic_map
+L05S06,DYNA,5,Planar Kinetics Of Rigid Bodies,6,Translation alpha = 0 for all translating bodies Sum M_G = 0 Check for tipping: normal force must stay positive Example: braking truck with tall load Note: Tall vehicles can tip during hard braking.,"Translation
+alpha = 0 for all translating bodies
+Sum M_G = 0
+Check for tipping: normal force must stay positive
+Example: braking truck with tall load
+Note:
+Tall vehicles can tip during hard braking.",lec5,topic_map
+L05S07,DYNA,5,Planar Kinetics Of Rigid Bodies,7,"Rotation About a Fixed Axis Sum M_O = I_O alpha Normal and tangential mass-center accelerations Bearing reactions from force equations Pendulums, flywheels and rotors Note: Using the fixed point O eliminates bearing reactions from the moment equation.","Rotation About a Fixed Axis
+Sum M_O = I_O alpha
+Normal and tangential mass-center accelerations
+Bearing reactions from force equations
+Pendulums, flywheels and rotors
+Note:
+Using the fixed point O eliminates bearing reactions from the moment equation.",lec5,topic_map
+L05S08,DYNA,5,Planar Kinetics Of Rigid Bodies,8,Motor and Load Inertia Reflected load inertia through gear ratio N: J_L / N^2 Total J = J_m + J_L / N^2 Torque T = J_total alpha + friction + load Inertia matching N = sqrt(J_L / J_m) minimizes acceleration time Note: Inertia matching is a classic servo sizing rule.,"Motor and Load Inertia
+Reflected load inertia through gear ratio N: J_L / N^2
+Total J = J_m + J_L / N^2
+Torque T = J_total alpha + friction + load
+Inertia matching N = sqrt(J_L / J_m) minimizes
+acceleration time
+Note:
+Inertia matching is a classic servo sizing rule.",lec5,topic_map
+L05S09,DYNA,5,Planar Kinetics Of Rigid Bodies,9,General Plane Motion Use all three equations Relate a_G and alpha by kinematics Rolling without slip: a_G = alpha r Check friction F <= mu_s N Note: Unknown friction must be checked after solving.,"General Plane Motion
+Use all three equations
+Relate a_G and alpha by kinematics
+Rolling without slip: a_G = alpha r
+Check friction F <= mu_s N
+Note:
+Unknown friction must be checked after solving.",lec5,topic_map
+L05S10,DYNA,5,Planar Kinetics Of Rigid Bodies,10,Rolling on an Incline Rolling: a = g sin(theta) / (1 + k^2 / r^2) Solid cylinder: a = 2 g sin(theta) / 3 Hoop: a = g sin(theta) / 2 Friction required: F = I alpha / r Note: Bodies with mass concentrated at the rim roll more slowly.,"Rolling on an Incline
+Rolling: a = g sin(theta) / (1 + k^2 / r^2)
+Solid cylinder: a = 2 g sin(theta) / 3
+Hoop: a = g sin(theta) / 2
+Friction required: F = I alpha / r
+Note:
+Bodies with mass concentrated at the rim roll more slowly.",lec5,topic_map
+L05S11,DYNA,5,Planar Kinetics Of Rigid Bodies,11,"Slipping vs Rolling Assume rolling, solve, then check F <= mu_s N If check fails, motion is slipping Slipping: F = mu_k N and a_G, alpha independent Relevant to wheel traction control Note: Traction control keeps wheels near the slip limit.","Slipping vs Rolling
+Assume rolling, solve, then check F <= mu_s N
+If check fails, motion is slipping
+Slipping: F = mu_k N and a_G, alpha independent
+Relevant to wheel traction control
+Note:
+Traction control keeps wheels near the slip limit.",lec5,topic_map
+L05S12,DYNA,5,Planar Kinetics Of Rigid Bodies,12,D'Alembert Principle Treat -m a_G and -I_G alpha as inertia forces Dynamic problem becomes static equilibrium Useful for linkages and machine elements Same results as Newton-Euler Note: Many machine design texts use the inertia force method.,"D'Alembert Principle
+Treat -m a_G and -I_G alpha as inertia forces
+Dynamic problem becomes static equilibrium
+Useful for linkages and machine elements
+Same results as Newton-Euler
+Note:
+Many machine design texts use the inertia force method.",lec5,topic_map
+L05S13,DYNA,5,Planar Kinetics Of Rigid Bodies,13,"Worked Example: Flywheel Spin-Up Disk m = 20 kg, r = 0.2 m, I = 0.4 kg·m^2 Constant torque 4 N·m: alpha = 10 rad/s^2 Time to reach 300 rad/s: t = 30 s Stored energy = 0.5 × 0.4 × 300^2 = 18 kJ Note: Flywheels store energy in rotation.","Worked Example: Flywheel Spin-Up
+Disk m = 20 kg, r = 0.2 m, I = 0.4 kg·m^2
+Constant torque 4 N·m: alpha = 10 rad/s^2
+Time to reach 300 rad/s: t = 30 s
+Stored energy = 0.5 × 0.4 × 300^2 = 18 kJ
+Note:
+Flywheels store energy in rotation.",lec5,topic_map
+L05S14,DYNA,5,Planar Kinetics Of Rigid Bodies,14,Applications in Mechatronics Servo motor sizing for robot joints Conveyor start-up torque Vehicle braking and tipping Rotor balancing reduces bearing loads Note: Dynamic loads often exceed static loads.,"Applications in Mechatronics
+Servo motor sizing for robot joints
+Conveyor start-up torque
+Vehicle braking and tipping
+Rotor balancing reduces bearing loads
+Note:
+Dynamic loads often exceed static loads.",lec5,topic_map
+L05S15,DYNA,5,Planar Kinetics Of Rigid Bodies,15,"Summary and Review Questions Sum F = m a_G and sum M_G = I_G alpha Parallel-axis theorem shifts inertia between axes Check friction for rolling assumptions Q: Why does a hoop roll down an incline slower than a solid cylinder? References: [1] Hi b be ler, R.C. Engineering Mechanics: Dynamics, 14th Ed. Pearson, 2016. [2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Dynamics, 9th Ed. Wiley, 2020. [3] Beer, F.P., Johnston, E.R., Cornwell, P.J. Vector Mechanics for Engineers: Dynamics, 12th Ed. Mc Graw-Hill, 2019. [4] Rao, S.S. Mechanical Vibrations, 6th Ed. Pearson, 2017. Note: Next: energy and momentum methods for rigid bodies.","Summary and Review Questions
+Sum F = m a_G and sum M_G = I_G alpha
+Parallel-axis theorem shifts inertia between axes
+Check friction for rolling assumptions
+Q: Why does a hoop roll down an incline slower than a solid cylinder?
+References:
+[1] Hi b be ler, R.C. Engineering Mechanics: Dynamics, 14th Ed. Pearson, 2016.
+[2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Dynamics, 9th Ed. Wiley, 2020.
+[3] Beer, F.P., Johnston, E.R., Cornwell, P.J. Vector Mechanics for Engineers: Dynamics, 12th Ed. Mc Graw-Hill, 2019.
+[4] Rao, S.S. Mechanical Vibrations, 6th Ed. Pearson, 2017.
+Note:
+Next: energy and momentum methods for rigid bodies.",lec5,topic_map
+L06S01,DYNA,6,Energy And Momentum Methods For Rigid Bodies,1,ENGINEERING DYNAMICS | OF 7 Energy and Momentum Methods for Rigid Bodies Lecture Overview and Objectives Compute kinetic energy of rigid bodies Apply work-energy and conservation of energy Use angular impulse and momentum Analyze eccentric impact Note: Integrated methods simplify many rigid-body problems.,"ENGINEERING DYNAMICS | LECTURE 6 OF 7
+Energy and Momentum Methods for Rigid Bodies
+Lecture Overview and Objectives
+Compute kinetic energy of rigid bodies
+Apply work-energy and conservation of energy
+Use angular impulse and momentum
+Analyze eccentric impact
+Note:
+Integrated methods simplify many rigid-body problems.",lec6,topic_map
+L06S02,DYNA,6,Energy And Momentum Methods For Rigid Bodies,2,Kinetic Energy of a Rigid Body Translation: T = m v_G^2 / 2 Fixed-axis rotation: T = I_O omega^2 / 2 General plane motion: T = m v_G^2 / 2 + I_G omega^2 / 2 Or T = I_IC omega^2 / 2 about the instantaneous center Note: Both terms are needed for rolling wheels.,"Kinetic Energy of a Rigid Body
+Translation: T = m v_G^2 / 2
+Fixed-axis rotation: T = I_O omega^2 / 2
+General plane motion: T = m v_G^2 / 2 + I_G omega^2 / 2
+Or T = I_IC omega^2 / 2 about the instantaneous center
+Note:
+Both terms are needed for rolling wheels.",lec6,topic_map
+L06S03,DYNA,6,Energy And Momentum Methods For Rigid Bodies,3,Work of a Couple and Forces Couple moment: U = integral of M d theta Constant moment: U = M Δtheta Rolling contact force does no work Friction does work only when slipping Note: Static friction on a rolling wheel does no work.,"Work of a Couple and Forces
+Couple moment: U = integral of M d theta
+Constant moment: U = M Δtheta
+Rolling contact force does no work
+Friction does work only when slipping
+Note:
+Static friction on a rolling wheel does no work.",lec6,topic_map
+L06S04,DYNA,6,Energy And Momentum Methods For Rigid Bodies,4,Principle of Work and Energy T1 + sum U(1-2) = T2 Apply to the system of connected bodies Internal work cancels for rigid connections Gives speed after a rotation directly Note: Ideal for mechanisms driven through a range of motion.,"Principle of Work and Energy
+T1 + sum U(1-2) = T2
+Apply to the system of connected bodies
+Internal work cancels for rigid connections
+Gives speed after a rotation directly
+Note:
+Ideal for mechanisms driven through a range of motion.",lec6,topic_map
+L06S05,DYNA,6,Energy And Momentum Methods For Rigid Bodies,5,Conservation of Energy T1 + V1 = T2 + V2 for conservative systems Gravity and springs store potential energy Pendulum and spring-loaded mechanisms Gravity compensation springs in robot arms Note: Spring balancer s reduce motor torque in industrial arms.,"Conservation of Energy
+T1 + V1 = T2 + V2 for conservative systems
+Gravity and springs store potential energy
+Pendulum and spring-loaded mechanisms
+Gravity compensation springs in robot arms
+Note:
+Spring balancer s reduce motor torque in industrial arms.",lec6,topic_map
+L06S06,DYNA,6,Energy And Momentum Methods For Rigid Bodies,6,Power in Rotating Systems P = T omega Motor power curve limits speed and torque Efficiency of drive train reduces available power Regenerative braking recovers energy Note: Watt = N·m × rad/s.,"Power in Rotating Systems
+P = T omega
+Motor power curve limits speed and torque
+Efficiency of drive train reduces available power
+Regenerative braking recovers energy
+Note:
+Watt = N·m × rad/s.",lec6,topic_map
+L06S07,DYNA,6,Energy And Momentum Methods For Rigid Bodies,7,Linear and Angular Momentum Linear momentum L = m v_G Angular momentum about G: H_G = I_G omega About a fixed point O: H_O = I_O omega for fixed-axis rotation About any point: H_P = r_G/P × m v_G + I_G omega Note: Momentum quantities are vectors.,"Linear and Angular Momentum
+Linear momentum L = m v_G
+Angular momentum about G: H_G = I_G omega
+About a fixed point O: H_O = I_O omega for fixed-axis rotation
+About any point: H_P = r_G/P × m v_G + I_G omega
+Note:
+Momentum quantities are vectors.",lec6,topic_map
+L06S08,DYNA,6,Energy And Momentum Methods For Rigid Bodies,8,Impulse and Momentum Principles m v_G1 + sum integral F dt = m v_G2 I_G omega1 + sum integral M_G dt = I_G omega2 Use for short-duration forces and impacts Combine with kinematics for constrained motion Note: Angular impulse is moment integrated over time.,"Impulse and Momentum Principles
+m v_G1 + sum integral F dt = m v_G2
+I_G omega1 + sum integral M_G dt = I_G omega2
+Use for short-duration forces and impacts
+Combine with kinematics for constrained motion
+Note:
+Angular impulse is moment integrated over time.",lec6,topic_map
+L06S09,DYNA,6,Energy And Momentum Methods For Rigid Bodies,9,"Conservation of Angular Momentum If net external moment about an axis is zero, H is conserved Spinning body changing inertia: I1 omega1 = I2 omega2 Satellites use reaction wheels Divers and skaters control spin by changing posture Note: Reaction wheels exchange momentum with the spacecraft body.","Conservation of Angular Momentum
+If net external moment about an axis is zero, H is
+conserved
+Spinning body changing inertia: I1 omega1 = I2
+omega2
+Satellites use reaction wheels
+Divers and skaters control spin by changing posture
+Note:
+Reaction wheels exchange momentum with the spacecraft body.",lec6,topic_map
+L06S10,DYNA,6,Energy And Momentum Methods For Rigid Bodies,10,Eccentric Impact Line of impact does not pass through mass centers Conserve angular momentum about the pivot Use coefficient of restitution at the contact point Example: ball striking a pivoted bar Note: Center of percussion produces no pivot reaction.,"Eccentric Impact
+Line of impact does not pass through mass centers
+Conserve angular momentum about the pivot
+Use coefficient of restitution at the contact point
+Example: ball striking a pivoted bar
+Note:
+Center of percussion produces no pivot reaction.",lec6,topic_map
+L06S11,DYNA,6,Energy And Momentum Methods For Rigid Bodies,11,"Center of Percussion Impact point where pivot reaction is zero For a rod pivoted at its end: 2L/3 from pivot Bat and hammer ""sweet spot"" Reduces shock transmitted to the hand or bearing Note: Tool designers place grips relative to the center of percussion.","Center of Percussion
+Impact point where pivot reaction is zero
+For a rod pivoted at its end: 2L/3 from pivot
+Bat and hammer ""sweet spot""
+Reduces shock transmitted to the hand or bearing
+Note:
+Tool designers place grips relative to the center of percussion.",lec6,topic_map
+L06S12,DYNA,6,Energy And Momentum Methods For Rigid Bodies,12,Gyroscopic Effects (Preview) Spinning rotor resists changes in axis direction Precession rate Omega = M / (I omega) Gyroscopic moments on vehicle wheels and turbines Basis of gyroscopes and stabilizers Note: Full 3D rigid-body dynamics is covered in advanced courses.,"Gyroscopic Effects (Preview)
+Spinning rotor resists changes in axis direction
+Precession rate Omega = M / (I omega)
+Gyroscopic moments on vehicle wheels and turbines
+Basis of gyroscopes and stabilizers
+Note:
+Full 3D rigid-body dynamics is covered in advanced courses.",lec6,topic_map
+L06S13,DYNA,6,Energy And Momentum Methods For Rigid Bodies,13,Worked Example: Rolling Cylinder Speed Solid cylinder rolls 2 m down from rest (height drop) Energy: m g h = (1/2 m v^2) + (1/2)(1/2 m r^2)(v/r)^2 = 3/4 m v^2 v = sqrt(4 g h / 3) = sqrt(4 × 9.81 × 2 / 3) ≈ 5.11 m/s Sliding block without friction would reach 6.26 m/s Note: Rotational kinetic energy takes a share of the potential energy.,"Worked Example: Rolling Cylinder Speed
+Solid cylinder rolls 2 m down from rest (height drop)
+Energy: m g h = (1/2 m v^2) + (1/2)(1/2 m r^2)(v/r)^2 = 3/4 m v^2
+v = sqrt(4 g h / 3) = sqrt(4 × 9.81 × 2 / 3) ≈ 5.11 m/s
+Sliding block without friction would reach 6.26 m/s
+Note:
+Rotational kinetic energy takes a share of the potential energy.",lec6,topic_map
+L06S14,DYNA,6,Energy And Momentum Methods For Rigid Bodies,14,Applications in Mechatronics Energy-based actuator sizing Reaction wheels in satellites and balancing robots Impact analysis in gripper s and end stops Regenerative drives and flywheel storage Note: Energy and momentum methods are fast design checks.,"Applications in Mechatronics
+Energy-based actuator sizing
+Reaction wheels in satellites and balancing robots
+Impact analysis in gripper s and end stops
+Regenerative drives and flywheel storage
+Note:
+Energy and momentum methods are fast design checks.",lec6,topic_map
+L06S15,DYNA,6,Energy And Momentum Methods For Rigid Bodies,15,"Summary and Review Questions T = m v_G^2 / 2 + I_G omega^2 / 2 Energy conservation for conservative systems Angular momentum conserved without external moment Q: Where should a pivoted bar be struck to avoid pivot reaction? References: [1] Hi b be ler, R.C. Engineering Mechanics: Dynamics, 14th Ed. Pearson, 2016. [2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Dynamics, 9th Ed. Wiley, 2020. [3] Beer, F.P., Johnston, E.R., Cornwell, P.J. Vector Mechanics for Engineers: Dynamics, 12th Ed. Mc Graw-Hill, 2019. [4] Rao, S.S. Mechanical Vibrations, 6th Ed. Pearson, 2017. Note: Next: mechanical vibrations.","Summary and Review Questions
+T = m v_G^2 / 2 + I_G omega^2 / 2
+Energy conservation for conservative systems
+Angular momentum conserved without external moment
+Q: Where should a pivoted bar be struck to avoid pivot reaction?
+References:
+[1] Hi b be ler, R.C. Engineering Mechanics: Dynamics, 14th Ed. Pearson, 2016.
+[2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Dynamics, 9th Ed. Wiley, 2020.
+[3] Beer, F.P., Johnston, E.R., Cornwell, P.J. Vector Mechanics for Engineers: Dynamics, 12th Ed. Mc Graw-Hill, 2019.
+[4] Rao, S.S. Mechanical Vibrations, 6th Ed. Pearson, 2017.
+Note:
+Next: mechanical vibrations.",lec6,topic_map
+L07S01,DYNA,7,Mechanical Vibrations,1,"ENGINEERING DYNAMICS | OF 7 Mechanical Vibrations Lecture Overview and Objectives Model single-degree-of-freedom vibration Analyze free un damped and damped vibration Study forced vibration and resonance Apply vibration isolation and measurement Note: Vibration limits accuracy, comfort and fatigue life.","ENGINEERING DYNAMICS | LECTURE 7 OF 7
+Mechanical Vibrations
+Lecture Overview and Objectives
+Model single-degree-of-freedom vibration
+Analyze free un damped and damped vibration
+Study forced vibration and resonance
+Apply vibration isolation and measurement
+Note:
+Vibration limits accuracy, comfort and fatigue life.",lec7,topic_map
+L07S02,DYNA,7,Mechanical Vibrations,2,Free Un damped Vibration Mass-spring: m x'' + k x = 0 Natural frequency omega_n = sqrt(k / m) Solution x = A sin(omega_n t + phi) Period tau = 2 pi / omega_n Note: Stiffer or lighter systems vibrate faster.,"Free Un damped Vibration
+Mass-spring: m x'' + k x = 0
+Natural frequency omega_n = sqrt(k / m)
+Solution x = A sin(omega_n t + phi)
+Period tau = 2 pi / omega_n
+Note:
+Stiffer or lighter systems vibrate faster.",lec7,topic_map
+L07S03,DYNA,7,Mechanical Vibrations,3,Energy Method and Pendulum Conservation of energy gives equation of motion Simple pendulum: omega_n = sqrt(g / L) for small angles Compound pendulum: omega_n = sqrt(m g d / I_O) Static deflection: omega_n = sqrt(g / delta_st) Note: Measuring static deflection gives a quick estimate of natural frequency.,"Energy Method and Pendulum
+Conservation of energy gives equation of motion
+Simple pendulum: omega_n = sqrt(g / L) for small angles
+Compound pendulum: omega_n = sqrt(m g d / I_O)
+Static deflection: omega_n = sqrt(g / delta_st)
+Note:
+Measuring static deflection gives a quick estimate of natural frequency.",lec7,topic_map
+L07S04,DYNA,7,Mechanical Vibrations,4,"Viscous Damping Equation m x'' + c x' + k x = 0 Damping ratio zeta = c / (2 sqrt(k m)) Under damped (zeta < 1), critically damped (zeta = 1), over damped (zeta > 1) Damped frequency omega_d = omega_n sqrt(1 - zeta^2) Note: Critical damping returns fastest without oscillation.","Viscous Damping
+Equation m x'' + c x' + k x = 0
+Damping ratio zeta = c / (2 sqrt(k m))
+Under damped (zeta < 1), critically damped (zeta =
+1), over damped (zeta > 1)
+Damped frequency omega_d = omega_n sqrt(1 -
+zeta^2)
+Note:
+Critical damping returns fastest without oscillation.",lec7,topic_map
+L07S05,DYNA,7,Mechanical Vibrations,5,Logarithmic Dec re ment delta = ln(x1 / x2) between successive peaks zeta = delta / sqrt(4 pi^2 + delta^2) Measured from a free-decay test Common method for identifying damping Note: Light damping gives many slowly decaying peaks.,"Logarithmic Dec re ment
+delta = ln(x1 / x2) between successive peaks
+zeta = delta / sqrt(4 pi^2 + delta^2)
+Measured from a free-decay test
+Common method for identifying damping
+Note:
+Light damping gives many slowly decaying peaks.",lec7,topic_map
+L07S06,DYNA,7,Mechanical Vibrations,6,"Forced Vibration m x'' + c x' + k x = F0 sin(omega t) Steady-state amplitude X = (F0 / k) × magnification factor Phase lag grows from 0 to 180 degrees through resonance Transient response decays with damping Note: Near resonance, amplitude is limited only by damping.","Forced Vibration
+m x'' + c x' + k x = F0 sin(omega t)
+Steady-state amplitude X = (F0 / k) × magnification
+factor
+Phase lag grows from 0 to 180 degrees through
+resonance
+Transient response decays with damping
+Note:
+Near resonance, amplitude is limited only by damping.",lec7,topic_map
+L07S07,DYNA,7,Mechanical Vibrations,7,"Resonance Occurs when forcing frequency approaches natural frequency Peak magnification about 1 / (2 zeta) Causes noise, fatigue and failures Avoid by changing stiffness, mass or operating speed Note: Machines often accelerate quickly through resonance during start-up.","Resonance
+Occurs when forcing frequency approaches natural frequency
+Peak magnification about 1 / (2 zeta)
+Causes noise, fatigue and failures
+Avoid by changing stiffness, mass or operating speed
+Note:
+Machines often accelerate quickly through resonance during start-up.",lec7,topic_map
+L07S08,DYNA,7,Mechanical Vibrations,8,"Rotating Un balance Un balance m e rotating at omega creates force m e omega^2 Amplitude grows with speed squared Balancing reduces vibration at the source Common in fans, pumps and motors Note: Balance grades (ISO 21940) specify allowable un balance.","Rotating Un balance
+Un balance m e rotating at omega creates force m e omega^2
+Amplitude grows with speed squared
+Balancing reduces vibration at the source
+Common in fans, pumps and motors
+Note:
+Balance grades (ISO 21940) specify allowable un balance.",lec7,topic_map
+L07S09,DYNA,7,Mechanical Vibrations,9,Base Excitation and Isolation Trans miss i bil it y TR = transmitted / input amplitude Isolation only when r > sqrt(2) Soft mounts lower omega_n and improve isolation Damping helps at resonance but hurts at high frequency Note: Isolation mounts must be soft enough to place r well above sqrt(2).,"Base Excitation and Isolation
+Trans miss i bil it y TR = transmitted / input amplitude
+Isolation only when r > sqrt(2)
+Soft mounts lower omega_n and improve isolation
+Damping helps at resonance but hurts at high
+frequency
+Note:
+Isolation mounts must be soft enough to place r well above sqrt(2).",lec7,topic_map
+L07S10,DYNA,7,Mechanical Vibrations,10,Two-Degree-of-Freedom Systems Two masses give two natural frequencies and mode shapes Mass and stiffness matrices: M x'' + K x = 0 Eigenvalue problem det(K - omega^2 M) = 0 Tuned mass dampers use a second mass to absorb vibration Note: Tall buildings and wind turbines use tuned mass dampers.,"Two-Degree-of-Freedom Systems
+Two masses give two natural frequencies and mode shapes
+Mass and stiffness matrices: M x'' + K x = 0
+Eigenvalue problem det(K - omega^2 M) = 0
+Tuned mass dampers use a second mass to absorb vibration
+Note:
+Tall buildings and wind turbines use tuned mass dampers.",lec7,topic_map
+L07S11,DYNA,7,Mechanical Vibrations,11,Equivalent Stiffness Springs in parallel: k = k1 + k2 Springs in series: 1/k = 1/k1 + 1/k2 Cantilever beam tip: k = 3 E I / L^3 Shafts in torsion: k_t = G J / L Note: Structures are reduced to equivalent springs for quick estimates.,"Equivalent Stiffness
+Springs in parallel: k = k1 + k2
+Springs in series: 1/k = 1/k1 + 1/k2
+Cantilever beam tip: k = 3 E I / L^3
+Shafts in torsion: k_t = G J / L
+Note:
+Structures are reduced to equivalent springs for quick estimates.",lec7,topic_map
+L07S12,DYNA,7,Mechanical Vibrations,12,Vibration Measurement Acc el ero meters (piezoelectric or MEMS) FFT analysis shows frequency content Modal testing with impact hammer Condition monitoring detects bearing faults early Note: Predictive maintenance relies on vibration trends.,"Vibration Measurement
+Acc el ero meters (piezoelectric or MEMS)
+FFT analysis shows frequency content
+Modal testing with impact hammer
+Condition monitoring detects bearing faults early
+Note:
+Predictive maintenance relies on vibration trends.",lec7,topic_map
+L07S13,DYNA,7,Mechanical Vibrations,13,"Worked Example: Motor on Mounts Motor mass 50 kg on mounts with total k = 200 kN/m omega_n = sqrt(200000 / 50) = 63.2 rad/s (10.1 Hz) Running at 1500 rpm = 25 Hz gives r ≈ 2.5 TR ≈ 1 / (r^2 - 1) ≈ 0.19 (81% isolation, low damping) Note: Softer mounts would improve isolation further.","Worked Example: Motor on Mounts
+Motor mass 50 kg on mounts with total k = 200 kN/m
+omega_n = sqrt(200000 / 50) = 63.2 rad/s (10.1 Hz)
+Running at 1500 rpm = 25 Hz gives r ≈ 2.5
+TR ≈ 1 / (r^2 - 1) ≈ 0.19 (81% isolation, low damping)
+Note:
+Softer mounts would improve isolation further.",lec7,topic_map
+L07S14,DYNA,7,Mechanical Vibrations,14,Applications in Mechatronics Machine tool chatter limits cutting accuracy Robot arm flexibility causes end-effect or oscillation Input shaping cancels residual vibration in fast moves Vibration sensors enable predictive maintenance Note: Controllers must respect structural resonances.,"Applications in Mechatronics
+Machine tool chatter limits cutting accuracy
+Robot arm flexibility causes end-effect or oscillation
+Input shaping cancels residual vibration in fast moves
+Vibration sensors enable predictive maintenance
+Note:
+Controllers must respect structural resonances.",lec7,topic_map
+L07S15,DYNA,7,Mechanical Vibrations,15,"Summary and Review Questions omega_n = sqrt(k / m); zeta = c / (2 sqrt(k m)) Resonance peak about 1 / (2 zeta) Isolation requires r > sqrt(2) Q: Why can extra damping worsen isolation at high frequencies? References: [1] Hi b be ler, R.C. Engineering Mechanics: Dynamics, 14th Ed. Pearson, 2016. [2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Dynamics, 9th Ed. Wiley, 2020. [3] Beer, F.P., Johnston, E.R., Cornwell, P.J. Vector Mechanics for Engineers: Dynamics, 12th Ed. Mc Graw-Hill, 2019. [4] Rao, S.S. Mechanical Vibrations, 6th Ed. Pearson, 2017. Note: Vibration analysis connects dynamics to machine reliability.","Summary and Review Questions
+omega_n = sqrt(k / m); zeta = c / (2 sqrt(k m))
+Resonance peak about 1 / (2 zeta)
+Isolation requires r > sqrt(2)
+Q: Why can extra damping worsen isolation at high frequencies?
+References:
+[1] Hi b be ler, R.C. Engineering Mechanics: Dynamics, 14th Ed. Pearson, 2016.
+[2] Meriam, J.L., Krai ge, L.G., Bolton, J.N. Engineering Mechanics: Dynamics, 9th Ed. Wiley, 2020.
+[3] Beer, F.P., Johnston, E.R., Cornwell, P.J. Vector Mechanics for Engineers: Dynamics, 12th Ed. Mc Graw-Hill, 2019.
+[4] Rao, S.S. Mechanical Vibrations, 6th Ed. Pearson, 2017.
+Note:
+Vibration analysis connects dynamics to machine reliability.",lec7,topic_map

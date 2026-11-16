@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "StudyMate — Course Study Assistant (AI Lab Project 1E)"
+message: "If you refer to this work, cite it as below. Use beyond reading and grading needs the author's written permission (see LICENSE)."
+type: software
+authors:
+  - family-names: "Hallawa"
+    given-names: "Ahmed Esam Yahia"
+    affiliation: "Faculty of Engineering, Benha University"
+repository-code: "https://github.com/pikachu8240/StudyMate"
+license-url: "https://github.com/pikachu8240/StudyMate/blob/main/LICENSE"
+date-released: 2026-11-15

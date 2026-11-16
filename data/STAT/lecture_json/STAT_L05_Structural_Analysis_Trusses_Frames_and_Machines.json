@@ -1,0 +1,218 @@
+{
+  "subject": "Statics",
+  "lecture_number": 5,
+  "lecture_title": "Structural Analysis: Trusses, Frames and Machines",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Define simple trusses and their assumptions",
+        "Apply the method of joints and method of sections",
+        "Identify zero-force members",
+        "Analyze frames and machines"
+      ],
+      "note": "Structural analysis finds forces inside connected members.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Simple Trusses",
+      "bullets": [
+        "Members connected by pins at joints",
+        "Loads applied at joints; member weight neglected",
+        "Members are two-force members (tension or compression)",
+        "Triangles form rigid units"
+      ],
+      "note": "Real trusses use gusset plates but behave nearly ideally.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Determinacy of Plane Trusses",
+      "bullets": [
+        "m + r = 2j for determinate trusses",
+        "m + r > 2j: statically indeterminate",
+        "m + r < 2j: unstable mechanism",
+        "Geometry must also prevent collapse"
+      ],
+      "note": "The count is necessary but not sufficient for stability.",
+      "equations": [
+        "m+r=2j"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Method of Joints",
+      "bullets": [
+        "Find support reactions first",
+        "Each joint gives two equations (sum Fx, sum Fy)",
+        "Start at joints with at most two unknowns",
+        "Assume tension; negative results mean compression"
+      ],
+      "note": "Work joint by joint through the truss.",
+      "equations": [
+        "\\sum F_x=0,\\quad \\sum F_y=0\\quad(\\mathrm{at\\ each\\ joint})"
+      ],
+      "figure": "vectors | F_AB:-3,3 ; F_AC:4,0 ; P:-1,-3"
+    },
+    {
+      "slide_number": 5,
+      "title": "Zero-Force Members",
+      "bullets": [
+        "Two non-collinear members at an unloaded joint: both zero",
+        "Three members, two collinear, unloaded: third is zero",
+        "Provide stability and reduce buckling length",
+        "May carry load under other load cases"
+      ],
+      "note": "Identifying zero-force members saves time.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Method of Sections",
+      "bullets": [
+        "Cut through at most three members with unknown forces",
+        "Apply three equilibrium equations to one part",
+        "Take moments at intersections of unknown lines",
+        "Efficient for finding specific member forces"
+      ],
+      "note": "Sections give answers without solving every joint.",
+      "equations": [
+        "\\sum M_{cut}=0\\ \\Rightarrow\\ F_{member}=\\frac{M}{d}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Common Truss Types",
+      "bullets": [
+        "Pratt: diagonals in tension under gravity loads",
+        "Howe: diagonals in compression",
+        "Warren: alternating diagonals, no verticals",
+        "K-truss reduces buckling lengths"
+      ],
+      "note": "Truss type is chosen for span, material and loads.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Space Trusses",
+      "bullets": [
+        "Basic unit: tetrahedron",
+        "Ball-and-socket joints, two-force members",
+        "Three equations per joint",
+        "Used in towers, roofs and satellite structures"
+      ],
+      "note": "Space frames are lightweight and stiff.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Frames and Machines",
+      "bullets": [
+        "Contain at least one multi-force member",
+        "Frames are stationary; machines transmit forces with moving parts",
+        "Disassemble into members with equal and opposite pin forces",
+        "Identify two-force members first"
+      ],
+      "note": "Frames carry bending; trusses do not.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Frame Analysis Procedure",
+      "bullets": [
+        "Analyze the whole structure for external reactions",
+        "Draw FBDs of individual members",
+        "Apply Newton's third law at connections",
+        "Solve member by member"
+      ],
+      "note": "Consistent force directions at pins avoid sign errors.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Machines: Pliers and Clamps",
+      "bullets": [
+        "Mechanical advantage from lever arms around the pin",
+        "Pliers: jaw force = grip force × handle arm / jaw arm",
+        "Example: 50 N × 100/20 = 250 N",
+        "Toggle clamps give high force near alignment"
+      ],
+      "note": "Machine analysis predicts output force for a given input.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Compression Members and Buckling",
+      "bullets": [
+        "Truss compression members may buckle before yielding",
+        "Slender members need bracing",
+        "Tension members are more efficient",
+        "Design checks follow equilibrium analysis"
+      ],
+      "note": "Statics finds forces; strength checks size members.",
+      "equations": [
+        "P_{cr}=\\frac{\\pi^2EI}{(KL)^2}"
+      ],
+      "figure": "plot | Euler buckling load vs column length | length L (m) | critical load P_cr (kN) | 0.5,4 | pi**2*200e9*8.33e-8/(x**2)/1000 ; pinned-pinned (K = 1) | pi**2*200e9*8.33e-8/((0.5*x)**2)/1000 ; fixed-fixed (K = 0.5)"
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Simple Truss",
+      "bullets": [
+        "Triangular truss: span 4 m, height 2 m, 10 kN at apex",
+        "Reactions 5 kN each by symmetry",
+        "Each inclined member: F = 5 / sin(45°) ≈ 7.07 kN compression",
+        "Bottom chord: 5 kN tension"
+      ],
+      "note": "Symmetry halves the work.",
+      "equations": [
+        "F_{AC}=F_{BC}=\\frac{5}{\\sin45^\\circ}\\approx7.07\\ \\mathrm{kN\\ (C)},\\qquad F_{AB}=5\\ \\mathrm{kN\\ (T)}"
+      ],
+      "figure": "truss | 0,0 4,0 2,2 | 0-1 1-2 0-2 | 2:10 kN | pin@0,roller@1"
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Machine frames and gantry structures",
+        "Robot grippers and linkage mechanisms",
+        "Lightweight drone frames",
+        "Lifting and clamping machines"
+      ],
+      "note": "Linkage forces determine actuator and pin sizing.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Trusses carry axial forces; frames and machines carry bending",
+        "Joints, sections and member FBDs solve internal forces",
+        "Q1: Identify zero-force members in a given Pratt truss",
+        "Q2: Find jaw force of pliers with 120 mm handle, 25 mm jaw, 60 N grip"
+      ],
+      "note": "Next lecture covers distributed loads and centroids.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Hibbeler, R.C. Engineering Mechanics: Statics, 14th Ed. Pearson, 2016.",
+    "Meriam, J.L., Kraige, L.G., Bolton, J.N. Engineering Mechanics: Statics, 9th Ed. Wiley, 2018.",
+    "Beer, F.P., Johnston, E.R., Mazurek, D.F. Vector Mechanics for Engineers: Statics, 12th Ed. McGraw-Hill, 2019."
+  ]
+}

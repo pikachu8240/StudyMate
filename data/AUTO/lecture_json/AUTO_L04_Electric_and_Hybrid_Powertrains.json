@@ -1,0 +1,211 @@
+{
+  "subject": "Automotive Engineering",
+  "lecture_number": 4,
+  "lecture_title": "Electric and Hybrid Powertrains",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Classify battery electric (BEV), hybrid (HEV), plug-in hybrid (PHEV) and fuel cell (FCEV) vehicles",
+        "Describe electric traction motors and inverters",
+        "Explain lithium-ion battery fundamentals and the battery management system",
+        "Introduce regenerative braking and energy management strategies"
+      ],
+      "note": "Electrification is transforming the automotive industry and the role of mechatronics engineers.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Vehicle Electrification Spectrum",
+      "bullets": [
+        "Mild hybrid (typically 48 V): start-stop, torque assist, limited regeneration",
+        "Full hybrid (HEV): can drive short distances electrically, battery charged by engine and braking",
+        "Plug-in hybrid (PHEV): larger battery charged from the grid",
+        "BEV: battery only; FCEV: hydrogen fuel cell generates electricity on board"
+      ],
+      "note": "Each step increases electric power, battery size and fuel savings potential.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Hybrid Architectures",
+      "bullets": [
+        "Series: engine drives a generator only; wheels driven by the electric motor",
+        "Parallel: engine and motor both connected mechanically to the wheels",
+        "Series-parallel (power-split): planetary gear splits engine power between mechanical and electrical paths",
+        "Toyota Hybrid System is a well-known power-split example"
+      ],
+      "note": "The power-split device acts like an electronic CVT, decoupling engine speed from vehicle speed.",
+      "equations": [],
+      "figure": "chain | Engine > Generator > Battery / DC link > Motor > Wheels"
+    },
+    {
+      "slide_number": 4,
+      "title": "Electric Traction Motors",
+      "bullets": [
+        "Permanent magnet synchronous motor (PMSM): high efficiency and power density, most common",
+        "Induction motor: robust, no rare-earth magnets, used in some vehicles",
+        "Switched reluctance and wound-rotor synchronous motors as magnet-free alternatives",
+        "Motors provide high torque from zero speed, often allowing a single-speed gearbox"
+      ],
+      "note": "Peak motor efficiencies above 95% are common, far exceeding combustion engines.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Motor Torque-Speed Characteristic",
+      "bullets": [
+        "Constant torque region up to base speed, limited by current",
+        "Constant power region above base speed using field weakening",
+        "Torque roughly inversely proportional to speed in constant power region",
+        "Peak (short-term) ratings exceed continuous ratings, limited by temperature"
+      ],
+      "note": "Thermal management determines how long peak power can be sustained.",
+      "equations": [],
+      "figure": "plot | Traction motor torque-speed envelope | speed (rpm) | torque (N·m) / power (kW) | 0,12000 | where(x<4000,300,300*4000/maximum(x,1)) ; torque | where(x<4000,300*x*2*pi/60/1000,125.7) ; power (kW)"
+    },
+    {
+      "slide_number": 6,
+      "title": "Power Electronics: Inverter",
+      "bullets": [
+        "Converts DC battery voltage to three-phase AC for the motor",
+        "Uses IGBTs or silicon carbide (SiC) MOSFETs switching at kHz rates",
+        "Field-oriented control (FOC) regulates motor torque precisely",
+        "DC-DC converter supplies the 12 V low-voltage network"
+      ],
+      "note": "SiC devices reduce switching losses and are increasingly used in 800 V platforms.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Lithium-Ion Battery Fundamentals",
+      "bullets": [
+        "Cells combine a cathode (e.g., NMC, LFP), graphite anode, electrolyte and separator",
+        "Nominal cell voltage roughly 3.2 V (LFP) to 3.7 V (NMC)",
+        "Cells connected in series for voltage and parallel for capacity",
+        "Energy (kWh) = nominal voltage * capacity (Ah) / 1000"
+      ],
+      "note": "A 400 V pack using NMC cells needs about 96-108 cells in series.",
+      "equations": [
+        "E_{pack}=V_{pack}\\,Q_{Ah},\\qquad V_{pack}=N_s V_{cell},\\ \\ Q=N_p Q_{cell}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Battery Management System (BMS)",
+      "bullets": [
+        "Monitors cell voltages, currents and temperatures",
+        "Estimates state of charge (SOC) and state of health (SOH)",
+        "Performs cell balancing to equalize SOC between cells",
+        "Protects against overcharge, over-discharge, over-current and over-temperature"
+      ],
+      "note": "SOC estimation commonly combines Coulomb counting with model-based observers like Kalman filters.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Battery Thermal Management",
+      "bullets": [
+        "Li-ion cells prefer roughly 15-35 C for performance and life",
+        "Liquid cooling plates or immersion cooling remove heat during fast charging",
+        "Heating needed in cold climates to allow charging and power delivery",
+        "Thermal runaway prevention is a key safety requirement"
+      ],
+      "note": "Temperature strongly affects internal resistance, capacity and degradation rate.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Charging Technologies",
+      "bullets": [
+        "AC charging through the on-board charger (typically up to 7-22 kW)",
+        "DC fast charging bypasses the on-board charger (50-350 kW)",
+        "Standards include CCS, CHAdeMO, NACS and GB/T",
+        "Charging power is limited by battery temperature and SOC (taper at high SOC)"
+      ],
+      "note": "Higher pack voltage (800 V) allows higher charging power at lower current.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Regenerative Braking",
+      "bullets": [
+        "Motor operates as generator, converting kinetic energy to electrical energy",
+        "Can recover a significant part of braking energy in urban driving",
+        "Limited by motor power, battery charge acceptance and stability requirements",
+        "Blended braking coordinates regenerative and friction brakes seamlessly"
+      ],
+      "note": "Brake blending is a mechatronic control problem requiring brake-by-wire actuation.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Energy Management in Hybrids",
+      "bullets": [
+        "Decide at each instant how power is split between engine and battery",
+        "Rule-based strategies: thresholds on SOC, power demand and speed",
+        "Optimization-based: equivalent consumption minimization strategy (ECMS), dynamic programming",
+        "Goal: minimize fuel use while maintaining charge sustenance"
+      ],
+      "note": "ECMS converts battery energy into an equivalent fuel cost using an equivalence factor.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Fuel Cell Vehicles",
+      "bullets": [
+        "Proton exchange membrane (PEM) fuel cell combines H2 and O2 to produce electricity and water",
+        "Hydrogen stored in high-pressure tanks (typically 700 bar)",
+        "Small battery buffers transients and captures regeneration",
+        "Challenges: hydrogen infrastructure, cost and production emissions"
+      ],
+      "note": "Fuel cell vehicles are electric vehicles with a different on-board energy source.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "BEV Range Estimation",
+      "bullets": [
+        "Range = usable battery energy / energy consumption per km",
+        "Typical consumption: about 15-20 kWh/100 km for passenger cars",
+        "Strongly affected by speed, temperature, HVAC use and terrain",
+        "Range estimation in the vehicle uses recent consumption history"
+      ],
+      "note": "A 75 kWh usable pack at 17 kWh/100 km gives about 440 km of range.",
+      "equations": [
+        "\\mathrm{Range}\\approx\\frac{E_{usable}}{e_{kWh/km}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Electrified powertrains combine motors, power electronics and batteries",
+        "BMS and thermal management are essential for safety and life",
+        "Q1: Size a battery pack for a target range and consumption",
+        "Q2: Compare series and parallel hybrid architectures"
+      ],
+      "note": "Next lecture moves to chassis systems: suspension, steering and brakes.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Gillespie, T.D. Fundamentals of Vehicle Dynamics, Revised Ed. SAE International, 2021.",
+    "Reif, K. (Ed.) Automotive Mechatronics: Automotive Networking, Driving Stability Systems, Electronics. Springer Vieweg, 2015."
+  ]
+}

@@ -1,0 +1,337 @@
+﻿passage_id,question
+L03S04,Inverting amplifier input resistance equals R_i. ( ) True ✔ ( ) False
+L07S10,Three-phase power is √3 V_L I_L cos(theta). ( ) True ✔ ( ) False
+L01S06,"A network with b branches, n nodes and l loops satisfies:"
+L07S04,Transformers are rated in kW. ( ) True ( ) False ✔
+L05S03,Higher Q means broader resonance. ( ) True ( ) False ✔
+L02S02,Nodal analysis applies:
+L02S05,Choosing nodal or mesh depends on the number of equations. ( ) True ✔ ( ) False
+L06S12,"R = 1 kΩ, C = 1 µF gives cutoff frequency about:"
+L02S07,A 10 V source in series with 5 Ω is equivalent to:
+L05S03,Higher Q in a resonant circuit means:
+L04S08,The RL time constant is L/R. ( ) True ✔ ( ) False
+L03S11,Sallen-Key is a second-order filter topology. ( ) True ✔ ( ) False
+L07S10,Per-phase analysis applies to balanced systems. ( ) True ✔ ( ) False
+L02S08,Thevenin resistance (independent sources only) is found by:
+L05S10,Second-order circuits contain two energy storage elements. ( ) True ✔ ( ) False
+L01S13,12 V across 3 kΩ and 1 kΩ in series gives across the 1 kΩ:
+L05S07,Current corresponds to:
+L06S10,Phase of an RC low-pass at cutoff is:
+L03S03,Ideal op-amps draw no input current. ( ) True ✔ ( ) False
+L06S11,Average-responding meters are accurate for all waveforms. ( ) True ( ) False ✔
+L02S01,Batteries are modeled as:
+L05S03,A circuit is overdamped when:
+L02S06,Superposition applies to nonlinear circuits. ( ) True ( ) False ✔
+L06S04,Resistor voltage and current are in phase. ( ) True ✔ ( ) False
+L04S10,An RC low-pass filter can convert PWM into:
+L03S04,Inverting amplifier gain is:
+L05S04,Critically damped means alpha = omega_0. ( ) True ✔ ( ) False
+L02S12,"V_oc = 9 V; with a 10 Ω load, V_L = 7.5 V. R_Th is:"
+L02S10,Maximum power occurs when R_L = R_Th. ( ) True ✔ ( ) False
+L06S03,"In phasor domain, differentiation corresponds to:"
+L07S02,"In a purely inductive load, average power is:"
+L03S10,A comparator is an op-amp used:
+L03S04,Inverting gain is 1 + R_f/R_i. ( ) True ( ) False ✔
+L03S12,An op-amp with GBW = 1 MHz used at gain 100 has bandwidth about:
+L02S11,"For circuits with dependent sources, R_Th is found by:"
+L04S09,The voltage-current relation of an inductor is:
+L02S14,Loading a sensor with low impedance causes measurement error. ( ) True ✔ ( ) False
+L04S05,A first-order response is about 99% complete after 5 tau. ( ) True ✔ ( ) False
+L03S08,Instrumentation amplifiers have high CMRR. ( ) True ✔ ( ) False
+L07S04,Apparent power is measured in:
+L03S03,"With negative feedback, an ideal op-amp has:"
+L05S09,omega_0 = 1/sqrt(LC). ( ) True ✔ ( ) False
+L01S01,Voltage dividers are unaffected by loading. ( ) True ( ) False ✔
+L06S10,Phase of a first-order low-pass at cutoff is −45°. ( ) True ✔ ( ) False
+L05S14,Inductive proximity sensors often use:
+L02S10,Maximum power transfer gives 100% efficiency. ( ) True ( ) False ✔
+L07S13,Correcting pf from 0.8 to 1.0 for a 10 kW load needs Q_C of:
+L01S03,Total absorbed power in a circuit sums to zero including sources. ( ) True ✔ ( ) False
+L05S03,"In a series RLC with L = 1 H and C = 1 µF, critical damping requires R of:"
+L05S07,Resistance corresponds to mass. ( ) True ( ) False ✔
+L03S08,Instrumentation amplifier gain is commonly set by:
+L04S05,The RC time constant is R/C. ( ) True ( ) False ✔
+L06S03,Differentiation in time corresponds to multiplication by j omega. ( ) True ✔ ( ) False
+L07S11,Unbalanced three-phase loads require:
+L02S07,Batteries can be modeled with a Thevenin equivalent. ( ) True ✔ ( ) False
+L05S10,Butterworth filters have Q = 0.707. ( ) True ✔ ( ) False
+L02S06,Dependent sources during superposition are:
+L05S06,Quality factor Q relates to zeta as:
+L06S11,True RMS meters are needed for:
+L05S09,RC snubbers are used to:
+L01S05,Conductance is measured in siemens. ( ) True ✔ ( ) False
+L04S01,Energy stored in an inductor is:
+L04S03,Interrupting inductor current safely requires no special care. ( ) True ( ) False ✔
+L06S13,Inductive reactance increases with:
+L04S10,RC filters can smooth PWM signals. ( ) True ✔ ( ) False
+L05S04,For that circuit alpha is:
+L03S09,Integrator output is:
+L06S02,RMS value of a sinusoid with peak V_m is:
+L01S04,An ideal voltage source has a fixed current. ( ) True ( ) False ✔
+L01S03,"In the passive sign convention, positive power means the element:"
+L02S10,Maximum power is transferred when:
+L06S05,Impedances in parallel add directly. ( ) True ( ) False ✔
+L01S05,Conductance is:
+L07S08,Three-phase transmission is preferred because it:
+L03S11,Anti-aliasing filters are placed after the ADC. ( ) True ( ) False ✔
+L07S02,Instantaneous power in a single-phase AC circuit oscillates at:
+L05S05,Underdamped responses do not oscillate. ( ) True ( ) False ✔
+L03S07,Difference amplifiers reject common-mode voltage. ( ) True ✔ ( ) False
+L04S03,Inductors act as short circuits in DC steady state. ( ) True ✔ ( ) False
+L06S08,"At cutoff, a first-order filter has −3 dB gain. ( ) True ✔ ( ) False"
+L04S01,"After five time constants, a first-order response is about:"
+L04S10,"In an RC low-pass filter, cutoff frequency is:"
+L01S10,Equivalent resistance of 100 Ω and 100 Ω in parallel is:
+L07S05,Parallel capacitors correct lagging power factor. ( ) True ✔ ( ) False
+L05S10,Butterworth second-order filters have Q equal to:
+L07S05,Induction motors typically have power factor that is:
+L01S11,Balanced delta resistance is one third of wye resistance. ( ) True ( ) False ✔
+L01S01,Series resistors carry the same current. ( ) True ✔ ( ) False
+L05S01,1/C corresponds to:
+L02S06,Linearity requires:
+L04S07,The general first-order response is:
+L07S08,Balanced three-phase total instantaneous power is:
+L07S07,Maximum AC power transfer needs Z_L = Z_Th*. ( ) True ✔ ( ) False
+L04S03,Current through an inductor cannot change:
+L02S02,The number of nodal equations equals:
+L01S10,Three 30 Ω resistors in parallel have equivalent resistance:
+L06S04,"In a resistor, current and voltage are:"
+L05S03,Increasing R increases damping in a parallel RLC. ( ) True ( ) False ✔
+L06S06,A single phasor analysis handles multiple frequencies. ( ) True ( ) False ✔
+L02S02,Nodal analysis uses KCL. ( ) True ✔ ( ) False
+L03S06,Binary-weighted summing amplifiers can form a:
+L01S02,The SI unit of charge is the:
+L05S04,Damped natural frequency is:
+L07S03,RMS of a square wave with amplitude V_m is:
+L06S09,Series impedances combine by:
+L07S09,"In a delta connection, line current is:"
+L06S04,Inductor impedance is 1/(j omega L). ( ) True ( ) False ✔
+L05S09,A lossless LC circuit:
+L07S13,"A 400 V, 10 A, pf 0.85 motor consumes about:"
+L05S04,Damped frequency is higher than omega_0. ( ) True ( ) False ✔
+L03S12,Slew rate limits fast large-signal changes. ( ) True ✔ ( ) False
+L02S13,A 12 V source with 4 Ω in series and 12 Ω to ground has V_Th:
+L04S05,After one time constant a charging capacitor reaches 63.2%. ( ) True ✔ ( ) False
+L07S08,Three-phase voltages are 120° apart. ( ) True ✔ ( ) False
+L07S11,The two-wattmeter method measures:
+L02S06,Superposition cannot be applied directly to:
+L04S14,A flyback diode across a relay coil:
+L01S04,A dependent source's value depends on:
+L02S08,Norton resistance equals Thevenin resistance. ( ) True ✔ ( ) False
+L04S03,Current through an inductor in steady DC with resistor R and source V is:
+L06S04,"In a capacitor, current:"
+L01S04,Dependent sources model transistors and amplifiers. ( ) True ✔ ( ) False
+L06S06,KVL and KCL in phasor form:
+L02S06,"When applying superposition, an inactive voltage source is replaced by:"
+L04S13,"R = 10 kΩ, C = 100 µF gives tau:"
+L03S12,Gain-bandwidth product limits:
+L04S12,Decoupling capacitors should be placed far from ICs. ( ) True ( ) False ✔
+L07S09,Star-delta starting is used to:
+L03S09,Integrators use a capacitor in the feedback path. ( ) True ✔ ( ) False
+L04S09,The initial capacitor voltage at t = 0+ equals:
+L05S07,Inductance is analogous to mass. ( ) True ✔ ( ) False
+L07S09,"In a wye connection, line voltage is:"
+L04S10,Doubling R in an RC circuit:
+L01S10,Equivalent resistance of 100 Ω and 200 Ω in series is:
+L01S02,Conventional current direction is:
+L06S06,KCL and KVL apply to phasors. ( ) True ✔ ( ) False
+L06S10,A band-pass filter can be built with:
+L05S09,Lossless LC circuits oscillate indefinitely. ( ) True ✔ ( ) False
+L05S15,"In a series RLC circuit, increasing R:"
+L03S05,Non-inverting amplifiers have low input resistance. ( ) True ( ) False ✔
+L07S03,Rectifier loads can distort current waveforms. ( ) True ✔ ( ) False
+L01S08,Voltage is:
+L03S06,Summing amplifiers add weighted inputs. ( ) True ✔ ( ) False
+L06S09,"In series resonance, impedance is:"
+L02S04,Mesh equations in matrix form are:
+L05S14,Supply ringing can be caused by parasitic LC resonance. ( ) True ✔ ( ) False
+L07S05,Power factor correction for inductive loads uses:
+L03S07,A difference amplifier amplifies:
+L01S11,Balanced delta-to-wye conversion gives:
+L05S07,1/C corresponds to spring stiffness. ( ) True ✔ ( ) False
+L04S02,"In DC steady state, a capacitor behaves as:"
+L07S11,Three-phase systems need more conductor material than single-phase for the same power. ( ) True ( ) False ✔
+L07S02,Three-phase real power is:
+L07S09,A 400 V line-to-line wye system has phase voltage about:
+L03S09,Differentiators reduce noise. ( ) True ( ) False ✔
+L02S04,Mesh analysis can be used for non-planar circuits. ( ) True ( ) False ✔
+L02S07,Source transformation converts a series voltage source to a parallel current source. ( ) True ✔ ( ) False
+L07S08,Balanced three-phase power is constant in time. ( ) True ✔ ( ) False
+L01S13,A 10 kΩ/10 kΩ divider from 12 V loaded by 10 kΩ outputs:
+L01S08,Kirchhoff's voltage law is based on:
+L06S14,Higher PWM frequency reduces motor current ripple. ( ) True ✔ ( ) False
+L06S14,Motor winding impedance is modeled as:
+L05S04,A circuit is critically damped when:
+L06S10,High-pass filters block high frequencies. ( ) True ( ) False ✔
+L01S08,KVL is based on conservation of energy. ( ) True ✔ ( ) False
+L05S07,Resistance corresponds to:
+L06S02,Peak voltage of 230 V rms mains is about:
+L03S12,Rail-to-rail op-amps can:
+L05S12,Duality maps inductors to capacitors. ( ) True ✔ ( ) False
+L02S10,"V_Th = 10 V, R_Th = 50 Ω: maximum load power is:"
+L05S05,Critically damped response is the fastest without overshoot. ( ) True ✔ ( ) False
+L01S05,Power dissipated in that resistor is about:
+L01S14,Pull-up resistors on digital inputs:
+L05S03,Neper frequency of a parallel RLC circuit is:
+L06S06,Circuits with sources at different frequencies require:
+L06S09,Series resonance bandwidth is:
+L01S14,"LED series resistor for 5 V supply, 2 V LED, 10 mA is:"
+L03S05,The main advantage of the non-inverting amplifier is:
+L05S12,Neper frequency of a series RLC circuit is:
+L01S14,Pull-up resistors define default logic levels. ( ) True ✔ ( ) False
+L04S13,A 100 µF capacitor at 10 V discharging through 10 kΩ has after 2 s:
+L04S03,"In DC steady state, an inductor behaves as:"
+L06S02,RMS value of a sinusoid equals its peak. ( ) True ( ) False ✔
+L01S03,Energy consumed by a 60 W device in 2 hours is:
+L03S08,Instrumentation amplifier gain is set by one resistor. ( ) True ✔ ( ) False
+L04S05,Time constant of an RC circuit is:
+L05S02,The characteristic equation of a series RLC is:
+L05S08,Second-order circuits need how many initial conditions?
+L06S02,Mains 230 V rms has peak about 325 V. ( ) True ✔ ( ) False
+L06S01,A phasor represents a sinusoid by its:
+L01S05,A short circuit has zero resistance. ( ) True ✔ ( ) False
+L04S02,Capacitor voltage can change instantaneously. ( ) True ( ) False ✔
+L07S04,Complex power S equals:
+L04S05,Time constant uses the Thevenin resistance seen by the storage element. ( ) True ✔ ( ) False
+L02S11,Thevenin resistance can be negative in:
+L03S13,"To amplify a 0-50 mV sensor to 0-3.3 V, gain should be about:"
+L07S03,|S|^2 = P^2 + Q^2. ( ) True ✔ ( ) False
+L07S01,Average power in an AC circuit is:
+L03S07,CMRR of a difference amplifier is limited by:
+L03S03,The ideal op-amp has:
+L03S11,Active filters require inductors. ( ) True ( ) False ✔
+L04S13,Energy initially stored in that capacitor is:
+L05S08,dv_C/dt at t = 0+ equals:
+L05S03,"In a parallel RLC circuit, increasing R:"
+L06S04,"In an inductor, current:"
+L02S10,Power systems are designed for:
+L01S03,"In the passive sign convention, negative power means absorbed power. ( ) True ( ) False ✔"
+L02S14,An ADC input with low impedance connected to a high-impedance sensor causes:
+L02S10,Efficiency at maximum power transfer is:
+L01S07,Kirchhoff's current law is based on:
+L03S03,Virtual short means v_+ = v_− with negative feedback. ( ) True ✔ ( ) False
+L01S07,KCL is based on conservation of energy. ( ) True ( ) False ✔
+L02S08,Current sources are shorted when turned off. ( ) True ( ) False ✔
+L05S14,Ringing in power supply rails is often caused by:
+L03S10,Hysteresis in a comparator prevents:
+L01S05,A short circuit has resistance:
+L01S03,Electric power absorbed by an element is:
+L01S04,Elements in series share the same:
+L02S06,Dependent sources stay active in superposition. ( ) True ✔ ( ) False
+L04S10,The 555 timer timing relies on:
+L07S12,Circuit breakers protect mainly against:
+L02S10,Maximum power delivered is:
+L02S06,Linearity implies homogeneity and additivity. ( ) True ✔ ( ) False
+L01S03,Resistor power equals i^2 R. ( ) True ✔ ( ) False
+L07S04,Reactive power is measured in:
+L04S02,Voltage across a capacitor cannot change:
+L04S12,Ceramic capacitors are commonly used for:
+L06S02,The phasor of v(t) = 10 cos(omega t + 30°) is:
+L04S03,Interrupting current in an inductive load produces:
+L01S09,Wheatstone bridges are used to:
+L07S05,A purely resistive load has power factor:
+L04S12,Electrolytic capacitors are non-polarized. ( ) True ( ) False ✔
+L04S02,Capacitor current is C dv/dt. ( ) True ✔ ( ) False
+L03S12,Slew rate is:
+L04S12,ESR of a capacitor stands for:
+L02S04,A supermesh handles a current source shared by two meshes. ( ) True ✔ ( ) False
+L05S01,RLC circuits behave like mass-spring-damper systems. ( ) True ✔ ( ) False
+L04S10,The 555 timer uses RC charging. ( ) True ✔ ( ) False
+L03S10,Hysteresis prevents comparator chattering. ( ) True ✔ ( ) False
+L06S09,At resonance X_L = X_C. ( ) True ✔ ( ) False
+L01S05,Ohm's law states:
+L02S08,R_Th also equals:
+L01S05,Ohm's law applies to all nonlinear devices. ( ) True ( ) False ✔
+L01S10,Parallel equivalent resistance is always:
+L01S12,A balanced Wheatstone bridge has zero output voltage. ( ) True ✔ ( ) False
+L06S11,Inductive reactance decreases with frequency. ( ) True ( ) False ✔
+L07S04,Apparent power for that motor is about:
+L07S12,Protective earth is unnecessary for metal-cased equipment. ( ) True ( ) False ✔
+L07S04,The power triangle relates:
+L07S05,Rectifier loads distort current and reduce:
+L07S05,Low power factor increases line current. ( ) True ✔ ( ) False
+L06S06,"At DC, a capacitor's impedance is:"
+L03S02,The open-loop gain of a typical op-amp is:
+L05S12,Duality maps series RLC to:
+L07S05,Power factor of a resistive load is 1. ( ) True ✔ ( ) False
+L01S02,Electron flow is opposite to conventional current. ( ) True ✔ ( ) False
+L07S12,An RCD (residual current device) detects:
+L06S05,Admittance equals 1/Z. ( ) True ✔ ( ) False
+L01S10,Current dividers give more current to the smaller resistor. ( ) True ✔ ( ) False
+L06S08,A circuit with X_L = X_C at a frequency is at:
+L01S03,"In a complete circuit, total power supplied equals:"
+L05S05,The fastest response without overshoot is:
+L06S14,Higher PWM frequency in a motor drive reduces:
+L03S12,Input offset voltage causes DC errors. ( ) True ✔ ( ) False
+L01S02,Current is the rate of flow of charge. ( ) True ✔ ( ) False
+L05S08,Second-order circuits need only one initial condition. ( ) True ( ) False ✔
+L05S12,Series RLC Q is:
+L05S04,Overdamped circuits have complex roots. ( ) True ( ) False ✔
+L02S03,A supernode handles voltage sources between non-reference nodes. ( ) True ✔ ( ) False
+L07S04,Required capacitor reactive power is:
+L06S04,Capacitors block DC. ( ) True ✔ ( ) False
+L05S03,Increasing R increases damping in a series RLC. ( ) True ✔ ( ) False
+L04S04,Capacitors in parallel combine as:
+L02S02,Nodal equations are written in matrix form as:
+L07S05,Power factor is:
+L04S02,Capacitors act as short circuits in DC steady state. ( ) True ( ) False ✔
+L02S12,Shorting a real battery to measure I_sc is:
+L06S12,Reactance of a 10 µF capacitor at 1 kHz is about:
+L06S10,First-order filters roll off at:
+L02S08,The R_Th of that circuit is:
+L04S08,Time constant of an RL circuit is:
+L04S07,"The general first-order response uses initial value, final value and time constant. ( ) True ✔ ( ) False"
+L06S08,Bode plots show:
+L05S02,The characteristic equation determines the response type. ( ) True ✔ ( ) False
+L02S07,An inactive current source is replaced by:
+L01S12,A balanced Wheatstone bridge satisfies:
+L03S03,Current into the ideal op-amp input terminals is:
+L03S04,The inverting input in an inverting amplifier is called:
+L02S02,Nodal analysis is preferred when:
+L07S07,"For maximum average power transfer in AC, the load impedance is:"
+L05S14,LC resonant frequency in Hz is:
+L01S02,Electric current is defined as:
+L03S08,Differentiators are rarely used because they:
+L07S02,Purely inductive loads absorb real power. ( ) True ( ) False ✔
+L03S03,Comparators operate without negative feedback. ( ) True ✔ ( ) False
+L03S01,Instrumentation amplifiers offer:
+L06S05,Admittance is:
+L03S03,Op-amp output voltage cannot exceed:
+L05S10,A second-order circuit contains:
+L07S12,RCDs detect earth leakage current. ( ) True ✔ ( ) False
+L02S01,Norton and Thevenin resistances are:
+L06S04,Impedance of a capacitor is:
+L03S09,An op-amp integrator uses:
+L04S05,"After one time constant, a charging capacitor reaches about:"
+L04S05,"For a first-order circuit with sources, tau uses:"
+L04S04,Capacitors in series combine as:
+L03S05,Non-inverting amplifier gain is:
+L03S04,Input resistance of an inverting amplifier equals:
+L06S07,Capacitive reactance decreases with:
+L03S09,Analog PI controllers can be built with:
+L07S04,Reactive power is measured in watts. ( ) True ( ) False ✔
+L07S08,Balanced three-phase voltages are separated by:
+L01S04,A CCVS is a:
+L06S04,Impedance of an inductor is:
+L05S06,Q = 1/(2 zeta). ( ) True ✔ ( ) False
+L03S10,Schmitt triggers use:
+L01S07,KCL states that at a node:
+L03S03,Op-amp output can exceed its supply voltage. ( ) True ( ) False ✔
+L02S04,Mesh analysis applies only to:
+L02S10,A supermesh is used when:
+L06S10,An RC high-pass filter passes:
+L03S10,Schmitt triggers use negative feedback. ( ) True ( ) False ✔
+L02S08,Voltage sources are shorted when turned off. ( ) True ✔ ( ) False
+L06S08,Angular frequency omega relates to frequency f by:
+L04S04,Inductors in series add like resistors. ( ) True ✔ ( ) False
+L04S09,Current in a capacitor at the instant a DC source is applied through R (uncharged) is:
+L07S02,Average power equals V_rms I_rms cos(theta). ( ) True ✔ ( ) False
+L02S11,The test-source method finds R_Th with dependent sources. ( ) True ✔ ( ) False
+L07S05,Low power factor causes:
+L04S11,Flyback diodes protect switches from inductive spikes. ( ) True ✔ ( ) False
+L03S14,Op-amps can implement analog PID controllers. ( ) True ✔ ( ) False
+L04S01,Energy stored in a capacitor is:
+L02S11,Thevenin resistance cannot be negative. ( ) True ( ) False ✔
+L04S01,Energy stored in an inductor is L i^2 / 2. ( ) True ✔ ( ) False
+L04S03,Inductor current can change instantaneously. ( ) True ( ) False ✔
+L02S10,Power systems aim for maximum power transfer. ( ) True ( ) False ✔

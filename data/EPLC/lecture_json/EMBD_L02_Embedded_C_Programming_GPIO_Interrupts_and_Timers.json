@@ -1,0 +1,217 @@
+{
+  "subject": "Embedded Systems and PLC Automation",
+  "lecture_number": 2,
+  "lecture_title": "Embedded C Programming, GPIO, Interrupts and Timers",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Apply C language features for embedded programming",
+        "Configure and use GPIO pins",
+        "Understand interrupts and interrupt service routines",
+        "Use hardware timers for timing and PWM"
+      ],
+      "note": "These are the basic building blocks of nearly every firmware project.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Embedded C Essentials",
+      "bullets": [
+        "Fixed-width integer types: uint8_t, int16_t, uint32_t (stdint.h)",
+        "Bitwise operators for register manipulation: &, |, ^, ~, <<, >>",
+        "volatile keyword for hardware registers and shared variables",
+        "const for data placed in flash"
+      ],
+      "note": "Without volatile, the compiler may optimize away repeated register reads.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Register-Level Programming",
+      "bullets": [
+        "Peripherals controlled by memory-mapped registers",
+        "Set bit: REG |= (1 << n); clear bit: REG &= ~(1 << n)",
+        "Toggle bit: REG ^= (1 << n); test bit: (REG >> n) & 1",
+        "Vendor headers define register addresses and bit names"
+      ],
+      "note": "Read-modify-write sequences can be unsafe if interrupts modify the same register.",
+      "equations": [
+        "\\mathrm{REG}\\ |\\!=\\ (1\\ll n);\\quad \\mathrm{REG}\\ \\&\\!=\\ \\sim(1\\ll n)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "GPIO Configuration",
+      "bullets": [
+        "Direction: input or output",
+        "Output type: push-pull or open-drain",
+        "Input options: pull-up, pull-down, floating",
+        "Alternate functions route pins to peripherals (UART, SPI, PWM)"
+      ],
+      "note": "Open-drain outputs allow multiple devices to share a line, as in I2C.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Digital Input Handling",
+      "bullets": [
+        "Switch bounce produces multiple transitions over a few milliseconds",
+        "Debouncing in hardware (RC filter, Schmitt trigger) or software (delay/sampling)",
+        "Pull-up resistors define idle level",
+        "Input protection against overvoltage and ESD"
+      ],
+      "note": "Software debouncing commonly samples the input and waits for a stable state.",
+      "equations": [],
+      "figure": "plot | Contact bounce and debounced signal | time (ms) | logic level | 0,30 | where(x<5,0,where(x<12,(sin(3*x)>0)*1.0,1)) ; raw switch | where(x<17,0,1)*1.0+0.0 ; debounced (after 5 ms stable)"
+    },
+    {
+      "slide_number": 6,
+      "title": "Driving Loads from GPIO",
+      "bullets": [
+        "GPIO current limits typically a few mA to around 20 mA per pin",
+        "Use transistors or MOSFETs for higher currents",
+        "Flyback diodes protect against inductive kickback from relays and motors",
+        "Level shifting between 3.3 V and 5 V logic"
+      ],
+      "note": "Exceeding pin current ratings can permanently damage the microcontroller.",
+      "equations": [
+        "R_B=\\frac{V_{GPIO}-V_{BE}}{I_C/\\beta},\\qquad R_{LED}=\\frac{V_{CC}-V_F}{I_F}"
+      ],
+      "figure": "circuit | transistor_switch"
+    },
+    {
+      "slide_number": 7,
+      "title": "Polling vs Interrupts",
+      "bullets": [
+        "Polling: CPU repeatedly checks a status flag",
+        "Interrupts: hardware signals the CPU when an event occurs",
+        "Interrupts give faster response and allow sleep between events",
+        "Polling is simpler and deterministic for some tasks"
+      ],
+      "note": "Combining interrupts with low-power modes is key for energy efficiency.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Interrupt Mechanism",
+      "bullets": [
+        "Event sets interrupt flag; CPU finishes current instruction",
+        "Context saved and program jumps to ISR via vector table",
+        "ISR clears the flag and handles the event",
+        "Return restores context and resumes main program"
+      ],
+      "note": "Cortex-M hardware automatically stacks key registers on interrupt entry.",
+      "equations": [],
+      "figure": "vchain | Event sets interrupt flag > CPU finishes instruction, saves context > Vector table → ISR runs > Restore context, resume main"
+    },
+    {
+      "slide_number": 9,
+      "title": "Interrupt Priorities and NVIC",
+      "bullets": [
+        "Nested Vectored Interrupt Controller (NVIC) on Cortex-M",
+        "Programmable priorities and nesting",
+        "Interrupt latency of about 12 cycles on Cortex-M3/M4",
+        "Critical sections disable interrupts briefly to protect shared data"
+      ],
+      "note": "Keep ISRs short and defer longer work to the main loop or RTOS tasks.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "ISR Best Practices",
+      "bullets": [
+        "Keep ISR execution time minimal",
+        "Avoid blocking calls and long loops inside ISRs",
+        "Use volatile flags or ring buffers to communicate with main code",
+        "Beware of race conditions on multi-byte variables"
+      ],
+      "note": "Ring buffers are a common pattern for UART receive interrupts.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Hardware Timers",
+      "bullets": [
+        "Counter increments with a prescaled clock",
+        "Timer period: T = (prescaler + 1) * (ARR + 1) / f_clk",
+        "Modes: overflow interrupt, input capture, output compare",
+        "SysTick timer on Cortex-M provides a periodic system tick"
+      ],
+      "note": "ARR is the auto-reload register value in STM32 terminology.",
+      "equations": [
+        "T_{overflow}=\\frac{(2^N-\\mathrm{reload})\\cdot\\mathrm{prescaler}}{f_{clk}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "PWM Generation",
+      "bullets": [
+        "Output compare mode toggles pin at compare match",
+        "Duty cycle = CCR / (ARR + 1)",
+        "Used for motor speed, LED brightness, servo control",
+        "Center-aligned PWM reduces harmonics in motor drives"
+      ],
+      "note": "Hobby servo PWM usually has a 20 ms period with 1-2 ms pulses.",
+      "equations": [
+        "f_{PWM}=\\frac{f_{clk}}{(\\mathrm{PSC}+1)(\\mathrm{ARR}+1)},\\qquad D=\\frac{\\mathrm{CCR}}{\\mathrm{ARR}+1}"
+      ],
+      "figure": "plot | PWM: same frequency, different duty cycles | time (ms) | output | 0,3 | 0.9*sq(x,0.25,1)+2.2 ; D = 25 % | 0.9*sq(x,0.5,1)+1.1 ; D = 50 % | 0.9*sq(x,0.75,1) ; D = 75 %"
+    },
+    {
+      "slide_number": 13,
+      "title": "Input Capture and Frequency Measurement",
+      "bullets": [
+        "Captures timer value at an input edge",
+        "Measures period, pulse width and frequency",
+        "Used for ultrasonic sensors, encoders, RPM measurement",
+        "Quadrature encoder interface mode on many timers"
+      ],
+      "note": "Many STM32 timers can decode quadrature encoders directly in hardware.",
+      "equations": [
+        "f_{in}=\\frac{f_{timer}}{\\mathrm{capture}_2-\\mathrm{capture}_1}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Watchdog Timer",
+      "bullets": [
+        "Resets the MCU if software stops servicing it",
+        "Recovers from software hangs",
+        "Independent watchdog vs window watchdog",
+        "Must be refreshed at appropriate points in the program"
+      ],
+      "note": "Refreshing the watchdog inside a timer ISR alone can hide main-loop lockups.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Bit manipulation and volatile are essential for register access",
+        "Interrupts and timers enable responsive, time-accurate firmware",
+        "Q1: Compute the timer settings for a 1 kHz interrupt at 72 MHz",
+        "Q2: Explain why shared variables between ISR and main need special care"
+      ],
+      "note": "Next lecture covers peripherals and communication interfaces.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Mazidi, M.A., Mazidi, J.G., McKinlay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006.",
+    "Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014."
+  ]
+}

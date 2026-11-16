@@ -1,0 +1,8 @@
+topic,name,name_ar,prerequisites,why
+lec1,L1: Stress and Strain Fundamentals,م1: أساسيات الإجهاد والانفعال,,the introduction of the course
+lec2,L2: Mechanical Properties and Axial Deformation,م2: الخواص الميكانيكية والتشوه المحوري,lec1,lecture 2 builds on lecture 1
+lec3,L3: Torsion of Shafts,م3: لي الأعمدة,lec2,lecture 3 builds on lecture 2
+lec4,L4: Shear Force and Bending Moment Diagrams,م4: مخططات قوى القص وعزوم الانحناء,lec3,lecture 4 builds on lecture 3
+lec5,L5: Bending and Shear Stresses in Beams,م5: إجهادات الانحناء والقص في الكمرات,lec4,lecture 5 builds on lecture 4
+lec6,"L6: Stress Transformation, Mohr's Circle and Combined Loading",م6: تحويل الإجهادات ودائرة مور والأحمال المركبة,lec5,lecture 6 builds on lecture 5
+lec7,L7: Beam Deflection and Column Buckling,م7: انحراف الكمرات وانبعاج الأعمدة,lec6,lecture 7 builds on lecture 6

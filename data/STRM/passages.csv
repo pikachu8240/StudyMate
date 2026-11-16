@@ -1,0 +1,791 @@
+﻿passage_id,course,lecture,lecture_title,slide,text,display,topic,topic_source
+L01S01,STRM,1,Stress And Strain Fundamentals,1,STRENGTH OF MATERIALS | OF 7 Stress and Strain Fundamentals Lecture Overview and Objectives Define internal loading s using the method of sections Compute normal and shear stresses Define normal and shear strain Introduce allowable stress and factor of safety Note: Strength of materials links loads to stresses and deformations.,"STRENGTH OF MATERIALS | LECTURE 1 OF 7
+Stress and Strain Fundamentals
+Lecture Overview and Objectives
+Define internal loading s using the method of sections
+Compute normal and shear stresses
+Define normal and shear strain
+Introduce allowable stress and factor of safety
+Note:
+Strength of materials links loads to stresses and deformations.",lec1,topic_map
+L01S02,STRM,1,Stress And Strain Fundamentals,2,"Internal Resultant Loading s Cut the body with an imaginary section Internal forces: normal force N, shear force V Internal moments: bending moment M, torque T Equilibrium of one segment gives the resultants Note: The method of sections is the starting point of every stress problem.","Internal Resultant Loading s
+Cut the body with an imaginary section
+Internal forces: normal force N, shear force V
+Internal moments: bending moment M, torque T
+Equilibrium of one segment gives the resultants
+Note:
+The method of sections is the starting point of every stress problem.",lec1,topic_map
+L01S03,STRM,1,Stress And Strain Fundamentals,3,"Normal Stress sigma = N / A for axial loading Tension positive, compression negative Assumes uniform stress away from load points Units: Pa = N/m^2; MPa = N/mm^2 Note: 1 MPa equals 1 N/mm^2, a convenient unit for hand calculations.","Normal Stress
+sigma = N / A for axial loading
+Tension positive, compression negative
+Assumes uniform stress away from load points
+Units: Pa = N/m^2; MPa = N/mm^2
+Note:
+1 MPa equals 1 N/mm^2, a convenient unit for hand calculations.",lec1,topic_map
+L01S04,STRM,1,Stress And Strain Fundamentals,4,"Average Shear Stress tau_avg = V / A Single shear: one shear plane Double shear: two shear planes, tau = V / (2A) Bolts, pins and rivets Note: Double shear halves the stress for the same pin.","Average Shear Stress
+tau_avg = V / A
+Single shear: one shear plane
+Double shear: two shear planes, tau = V / (2A)
+Bolts, pins and rivets
+Note:
+Double shear halves the stress for the same pin.",lec1,topic_map
+L01S05,STRM,1,Stress And Strain Fundamentals,5,"Bearing Stress Contact pressure between pin and plate sigma_b = P / (d t) Uses projected area d × t Can govern thin plates Note: Bolted joints are checked for shear, bearing and net-section tension.","Bearing Stress
+Contact pressure between pin and plate
+sigma_b = P / (d t)
+Uses projected area d × t
+Can govern thin plates
+Note:
+Bolted joints are checked for shear, bearing and net-section tension.",lec1,topic_map
+L01S06,STRM,1,Stress And Strain Fundamentals,6,"Stress Concentration Holes, notches and fillets raise local stress sigma_max = K_t sigma_nom K_t from charts depends on geometry Critical for fatigue Note: Generous fillets reduce stress concentration.","Stress Concentration
+Holes, notches and fillets raise local stress
+sigma_max = K_t sigma_nom
+K_t from charts depends on geometry
+Critical for fatigue
+Note:
+Generous fillets reduce stress concentration.",lec1,topic_map
+L01S07,STRM,1,Stress And Strain Fundamentals,7,"Normal Strain epsilon = Δ L / L0 Dimensionless (mm/mm, often micro-strain) Positive in elongation Measured with strain gauges Note: Strains in metals are typically much less than 1%.","Normal Strain
+epsilon = Δ L / L0
+Dimensionless (mm/mm, often micro-strain)
+Positive in elongation
+Measured with strain gauges
+Note:
+Strains in metals are typically much less than 1%.",lec1,topic_map
+L01S08,STRM,1,Stress And Strain Fundamentals,8,Shear Strain gamma = change in a right angle (radians) Small-angle approximation Related to shear stress by modulus G Occurs in torsion and transverse shear Note: Shear strain distorts shape without changing volume.,"Shear Strain
+gamma = change in a right angle (radians)
+Small-angle approximation
+Related to shear stress by modulus G
+Occurs in torsion and transverse shear
+Note:
+Shear strain distorts shape without changing volume.",lec1,topic_map
+L01S09,STRM,1,Stress And Strain Fundamentals,9,"State of Stress at a Point Three normal and three shear components in 3D Shear stresses on perpendicular planes are equal Plane stress: only sigma_x, sigma_y, tau_xy Represented by a stress element Note: Thin plates are often analyzed in plane stress.","State of Stress at a Point
+Three normal and three shear components in 3D
+Shear stresses on perpendicular planes are equal
+Plane stress: only sigma_x, sigma_y, tau_xy
+Represented by a stress element
+Note:
+Thin plates are often analyzed in plane stress.",lec1,topic_map
+L01S10,STRM,1,Stress And Strain Fundamentals,10,Allowable Stress and Factor of Safety FS = failure load / allowable load sigma_allow = sigma_yield / FS FS accounts for uncertainty in loads and materials Typical FS 1.5 to 4 depending on application Note: Codes specify minimum factors of safety.,"Allowable Stress and Factor of Safety
+FS = failure load / allowable load
+sigma_allow = sigma_yield / FS
+FS accounts for uncertainty in loads and materials
+Typical FS 1.5 to 4 depending on application
+Note:
+Codes specify minimum factors of safety.",lec1,topic_map
+L01S11,STRM,1,Stress And Strain Fundamentals,11,Design of Simple Connections Required area A = P / sigma_allow Pin diameter from shear: A = V / tau_allow Check bearing and tension at net section Choose next standard size Note: Design inverts the stress formulas.,"Design of Simple Connections
+Required area A = P / sigma_allow
+Pin diameter from shear: A = V / tau_allow
+Check bearing and tension at net section
+Choose next standard size
+Note:
+Design inverts the stress formulas.",lec1,topic_map
+L01S12,STRM,1,Stress And Strain Fundamentals,12,Worked Example: Rod in Tension Steel rod diameter 20 mm carries 50 kN A = pi × 20^2 / 4 = 314 mm^2 sigma = 50000 / 314 = 159 MPa With yield 250 MPa: FS = 1.57 Note: A larger diameter would be needed for FS = 2.,"Worked Example: Rod in Tension
+Steel rod diameter 20 mm carries 50 kN
+A = pi × 20^2 / 4 = 314 mm^2
+sigma = 50000 / 314 = 159 MPa
+With yield 250 MPa: FS = 1.57
+Note:
+A larger diameter would be needed for FS = 2.",lec1,topic_map
+L01S13,STRM,1,Stress And Strain Fundamentals,13,"Worked Example: Pin in Double Shear C lev is pin diameter 12 mm carries 20 kN Two shear planes, each A = 113 mm^2 tau = 20000 / (2 × 113) = 88.4 MPa Compare with allowable shear stress Note: C lev is joints are common in actuators and linkages.","Worked Example: Pin in Double Shear
+C lev is pin diameter 12 mm carries 20 kN
+Two shear planes, each A = 113 mm^2
+tau = 20000 / (2 × 113) = 88.4 MPa
+Compare with allowable shear stress
+Note:
+C lev is joints are common in actuators and linkages.",lec1,topic_map
+L01S14,STRM,1,Stress And Strain Fundamentals,14,"Applications in Mechatronics Sizing robot links, brackets and shafts Bolt and pin checks in actuator mounts Load cells use stress-strain relations Lightweight design needs accurate stress analysis Note: Mecha tronic devices must be strong yet light.","Applications in Mechatronics
+Sizing robot links, brackets and shafts
+Bolt and pin checks in actuator mounts
+Load cells use stress-strain relations
+Lightweight design needs accurate stress analysis
+Note:
+Mecha tronic devices must be strong yet light.",lec1,topic_map
+L01S15,STRM,1,Stress And Strain Fundamentals,15,"Summary and Review Questions sigma = N / A, tau = V / A, sigma_b = P / (d t) Strain is deformation per unit length FS = failure / allowable Q: Why does double shear reduce pin stress? References: [1] Hi b be ler, R.C. Mechanics of Materials, 10th Ed. Pearson, 2017. [2] Gere, J.M., Good no, B.J. Mechanics of Materials, 9th Ed. C engage, 2018. [3] Beer, F.P., Johnston, E.R., De Wolf, J.T., Mazurek, D.F. Mechanics of Materials, 8th Ed. Mc Graw-Hill, 2020. [4] Budy nas, R.G., N is be tt, J.K. S higley's Mechanical Engineering Design, 11th Ed. Mc Graw-Hill, 2020. Note: Next: material properties and axial deformation.","Summary and Review Questions
+sigma = N / A, tau = V / A, sigma_b = P / (d t)
+Strain is deformation per unit length
+FS = failure / allowable
+Q: Why does double shear reduce pin stress?
+References:
+[1] Hi b be ler, R.C. Mechanics of Materials, 10th Ed. Pearson, 2017.
+[2] Gere, J.M., Good no, B.J. Mechanics of Materials, 9th Ed. C engage, 2018.
+[3] Beer, F.P., Johnston, E.R., De Wolf, J.T., Mazurek, D.F. Mechanics of Materials, 8th Ed. Mc Graw-Hill, 2020.
+[4] Budy nas, R.G., N is be tt, J.K. S higley's Mechanical Engineering Design, 11th Ed. Mc Graw-Hill, 2020.
+Note:
+Next: material properties and axial deformation.",lec1,topic_map
+L02S01,STRM,2,Mechanical Properties And Axial Deformation,1,STRENGTH OF MATERIALS | OF 7 Mechanical Properties and Axial Deformation Lecture Overview and Objectives Interpret the stress-strain diagram Apply Hooke's law and Poisson's ratio Compute axial deformation Solve thermal and statically indeterminate problems Note: Material behavior connects stress to strain.,"STRENGTH OF MATERIALS | LECTURE 2 OF 7
+Mechanical Properties and Axial Deformation
+Lecture Overview and Objectives
+Interpret the stress-strain diagram
+Apply Hooke's law and Poisson's ratio
+Compute axial deformation
+Solve thermal and statically indeterminate problems
+Note:
+Material behavior connects stress to strain.",lec2,topic_map
+L02S02,STRM,2,Mechanical Properties And Axial Deformation,2,"Tension Test Standard specimen loaded in a testing machine Load and elongation recorded Engineering stress = P / A0, strain = δ / L0 Standard: ASTM E8 / ISO 6892 Note: The tension test is the basic material characterization.","Tension Test
+Standard specimen loaded in a testing machine
+Load and elongation recorded
+Engineering stress = P / A0, strain = δ / L0
+Standard: ASTM E8 / ISO 6892
+Note:
+The tension test is the basic material characterization.",lec2,topic_map
+L02S03,STRM,2,Mechanical Properties And Axial Deformation,3,Stress-Strain Diagram Linear elastic region up to proportional limit Yielding: permanent deformation begins Strain hardening up to ultimate stress Necking and fracture Note: Ductile materials show large plastic strain before fracture.,"Stress-Strain Diagram
+Linear elastic region up to proportional limit
+Yielding: permanent deformation begins
+Strain hardening up to ultimate stress
+Necking and fracture
+Note:
+Ductile materials show large plastic strain before fracture.",lec2,topic_map
+L02S04,STRM,2,Mechanical Properties And Axial Deformation,4,"Hooke's Law sigma = E epsilon in the linear region E: modulus of elasticity (Young's modulus) Steel E ≈ 200 GPa, aluminum ≈ 70 GPa Shear: tau = G gamma Note: Stiffness depends on E, not on strength.","Hooke's Law
+sigma = E epsilon in the linear region
+E: modulus of elasticity (Young's modulus)
+Steel E ≈ 200 GPa, aluminum ≈ 70 GPa
+Shear: tau = G gamma
+Note:
+Stiffness depends on E, not on strength.",lec2,topic_map
+L02S05,STRM,2,Mechanical Properties And Axial Deformation,5,"Ductile vs Brittle Materials Ductile: large elongation, yields before fracture (steel, aluminum) Brittle: little elongation, sudden fracture (cast iron, glass) Percent elongation and reduction of area measure ductility Brittle materials are stronger in compression Note: Ductility gives warning before failure.","Ductile vs Brittle Materials
+Ductile: large elongation, yields before fracture (steel, aluminum)
+Brittle: little elongation, sudden fracture (cast iron, glass)
+Percent elongation and reduction of area measure ductility
+Brittle materials are stronger in compression
+Note:
+Ductility gives warning before failure.",lec2,topic_map
+L02S06,STRM,2,Mechanical Properties And Axial Deformation,6,Offset Yield Strength Used when no clear yield point exists Draw line parallel to elastic slope at 0.2% strain Intersection with curve gives yield strength Common for aluminum alloys Note: The 0.2% offset method standardizes yield definition.,"Offset Yield Strength
+Used when no clear yield point exists
+Draw line parallel to elastic slope at 0.2% strain
+Intersection with curve gives yield strength
+Common for aluminum alloys
+Note:
+The 0.2% offset method standardizes yield definition.",lec2,topic_map
+L02S07,STRM,2,Mechanical Properties And Axial Deformation,7,Poisson's Ratio nu = -lateral strain / axial strain Metals: about 0.3 Rubber: close to 0.5 (incompressible) Relation: G = E / (2 (1 + nu)) Note: A stretched bar gets thinner.,"Poisson's Ratio
+nu = -lateral strain / axial strain
+Metals: about 0.3
+Rubber: close to 0.5 (incompressible)
+Relation: G = E / (2 (1 + nu))
+Note:
+A stretched bar gets thinner.",lec2,topic_map
+L02S08,STRM,2,Mechanical Properties And Axial Deformation,8,Axial Deformation δ = P L / (A E) for constant section Sum over segments for stepped bars Integral for varying load or area Axial stiffness k = A E / L Note: Rods behave like springs with stiffness A E / L.,"Axial Deformation
+δ = P L / (A E) for constant section
+Sum over segments for stepped bars
+Integral for varying load or area
+Axial stiffness k = A E / L
+Note:
+Rods behave like springs with stiffness A E / L.",lec2,topic_map
+L02S09,STRM,2,Mechanical Properties And Axial Deformation,9,"Principle of Superposition Total effect = sum of effects of individual loads Valid for linear elastic, small deformations Simplifies multi-load problems Used throughout mechanics of materials Note: Superposition fails once materials yield.","Principle of Superposition
+Total effect = sum of effects of individual loads
+Valid for linear elastic, small deformations
+Simplifies multi-load problems
+Used throughout mechanics of materials
+Note:
+Superposition fails once materials yield.",lec2,topic_map
+L02S10,STRM,2,Mechanical Properties And Axial Deformation,10,Statically Indeterminate Axial Members Equilibrium alone is not enough Add compatibility of deformations Use force-displacement relations Example: bar fixed at both ends Note: Stiffer members carry larger share of the load.,"Statically Indeterminate Axial Members
+Equilibrium alone is not enough
+Add compatibility of deformations
+Use force-displacement relations
+Example: bar fixed at both ends
+Note:
+Stiffer members carry larger share of the load.",lec2,topic_map
+L02S11,STRM,2,Mechanical Properties And Axial Deformation,11,Thermal Stress Free thermal strain epsilon_T = alpha ΔT Constrained bar: sigma = -E alpha ΔT Steel alpha ≈ 12e-6 /°C Expansion joints relieve thermal stress Note: Railway rails and pipelines need expansion allowance.,"Thermal Stress
+Free thermal strain epsilon_T = alpha ΔT
+Constrained bar: sigma = -E alpha ΔT
+Steel alpha ≈ 12e-6 /°C
+Expansion joints relieve thermal stress
+Note:
+Railway rails and pipelines need expansion allowance.",lec2,topic_map
+L02S12,STRM,2,Mechanical Properties And Axial Deformation,12,Strain Energy Energy stored in elastic deformation u = sigma^2 / (2 E) per unit volume Modulus of resilience: area under elastic curve Toughness: total area under stress-strain curve Note: Springs and impact absorbers are designed for strain energy.,"Strain Energy
+Energy stored in elastic deformation
+u = sigma^2 / (2 E) per unit volume
+Modulus of resilience: area under elastic curve
+Toughness: total area under stress-strain curve
+Note:
+Springs and impact absorbers are designed for strain energy.",lec2,topic_map
+L02S13,STRM,2,Mechanical Properties And Axial Deformation,13,"Worked Example: Stepped Bar Steel bar: 1 m of 400 mm^2 and 0.5 m of 200 mm^2, load 40 kN δ1 = 40000 × 1000 / (400 × 200000) = 0.5 mm δ2 = 40000 × 500 / (200 × 200000) = 0.5 mm Total elongation 1.0 mm Note: Smaller sections contribute more deformation per unit length.","Worked Example: Stepped Bar
+Steel bar: 1 m of 400 mm^2 and 0.5 m of 200 mm^2, load 40 kN
+δ1 = 40000 × 1000 / (400 × 200000) = 0.5 mm
+δ2 = 40000 × 500 / (200 × 200000) = 0.5 mm
+Total elongation 1.0 mm
+Note:
+Smaller sections contribute more deformation per unit length.",lec2,topic_map
+L02S14,STRM,2,Mechanical Properties And Axial Deformation,14,Applications in Mechatronics Load cells and strain-gauge sensors Thermal expansion in precision stages Bolt pre load and axial stiffness Material selection: stiffness vs weight Note: Thermal drift is a key error in precision machines.,"Applications in Mechatronics
+Load cells and strain-gauge sensors
+Thermal expansion in precision stages
+Bolt pre load and axial stiffness
+Material selection: stiffness vs weight
+Note:
+Thermal drift is a key error in precision machines.",lec2,topic_map
+L02S15,STRM,2,Mechanical Properties And Axial Deformation,15,"Summary and Review Questions sigma = E epsilon; δ = P L / (A E) Poisson's ratio links lateral and axial strain Indeterminate problems need compatibility Q: Why does a restrained heated bar develop compressive stress? References: [1] Hi b be ler, R.C. Mechanics of Materials, 10th Ed. Pearson, 2017. [2] Gere, J.M., Good no, B.J. Mechanics of Materials, 9th Ed. C engage, 2018. [3] Beer, F.P., Johnston, E.R., De Wolf, J.T., Mazurek, D.F. Mechanics of Materials, 8th Ed. Mc Graw-Hill, 2020. [4] Budy nas, R.G., N is be tt, J.K. S higley's Mechanical Engineering Design, 11th Ed. Mc Graw-Hill, 2020. Note: Next: torsion.","Summary and Review Questions
+sigma = E epsilon; δ = P L / (A E)
+Poisson's ratio links lateral and axial strain
+Indeterminate problems need compatibility
+Q: Why does a restrained heated bar develop compressive stress?
+References:
+[1] Hi b be ler, R.C. Mechanics of Materials, 10th Ed. Pearson, 2017.
+[2] Gere, J.M., Good no, B.J. Mechanics of Materials, 9th Ed. C engage, 2018.
+[3] Beer, F.P., Johnston, E.R., De Wolf, J.T., Mazurek, D.F. Mechanics of Materials, 8th Ed. Mc Graw-Hill, 2020.
+[4] Budy nas, R.G., N is be tt, J.K. S higley's Mechanical Engineering Design, 11th Ed. Mc Graw-Hill, 2020.
+Note:
+Next: torsion.",lec2,topic_map
+L03S01,STRM,3,Torsion Of Shafts,1,STRENGTH OF MATERIALS | OF 7 Torsion of Shafts Lecture Overview and Objectives Analyze torsional shear stress in circular shafts Compute angle of twist Design power transmission shafts Introduce statically indeterminate and non-circular shafts Note: Shafts transmit torque from motors to loads.,"STRENGTH OF MATERIALS | LECTURE 3 OF 7
+Torsion of Shafts
+Lecture Overview and Objectives
+Analyze torsional shear stress in circular shafts
+Compute angle of twist
+Design power transmission shafts
+Introduce statically indeterminate and non-circular shafts
+Note:
+Shafts transmit torque from motors to loads.",lec3,topic_map
+L03S02,STRM,3,Torsion Of Shafts,2,"Torsional Deformation Plane sections remain plane, radii stay straight Shear strain varies linearly with radius gamma = rho dphi/dx Maximum at the outer surface Note: These assumptions hold for circular shafts only.","Torsional Deformation
+Plane sections remain plane, radii stay straight
+Shear strain varies linearly with radius
+gamma = rho dphi/dx
+Maximum at the outer surface
+Note:
+These assumptions hold for circular shafts only.",lec3,topic_map
+L03S03,STRM,3,Torsion Of Shafts,3,Torsion Formula tau = T rho / J tau_max = T c / J at the outer radius c Linear elastic material J: polar moment of inertia Note: Material near the center carries little stress.,"Torsion Formula
+tau = T rho / J
+tau_max = T c / J at the outer radius c
+Linear elastic material
+J: polar moment of inertia
+Note:
+Material near the center carries little stress.",lec3,topic_map
+L03S04,STRM,3,Torsion Of Shafts,4,Polar Moment of Inertia Solid shaft: J = pi c^4 / 2 = pi d^4 / 32 Hollow shaft: J = pi (co^4 - ci^4) / 2 Hollow shafts are more efficient per unit weight Units: mm^4 Note: Drive shafts in vehicles are often hollow tubes.,"Polar Moment of Inertia
+Solid shaft: J = pi c^4 / 2 = pi d^4 / 32
+Hollow shaft: J = pi (co^4 - ci^4) / 2
+Hollow shafts are more efficient per unit weight
+Units: mm^4
+Note:
+Drive shafts in vehicles are often hollow tubes.",lec3,topic_map
+L03S05,STRM,3,Torsion Of Shafts,5,"Power Transmission P = T omega omega = 2 pi f = 2 pi n / 60 Higher speed transmits the same power at lower torque Shaft size depends on torque, not power alone Note: Gearboxes trade speed for torque.","Power Transmission
+P = T omega
+omega = 2 pi f = 2 pi n / 60
+Higher speed transmits the same power at lower
+torque
+Shaft size depends on torque, not power alone
+Note:
+Gearboxes trade speed for torque.",lec3,topic_map
+L03S06,STRM,3,Torsion Of Shafts,6,Shaft Design for Strength Required J / c = T / tau_allow Solid shaft: d = (16 T / (pi tau_allow))^(1/3) Include stress concentration at key ways Check combined bending and torsion later Note: Diameter grows only with the cube root of torque.,"Shaft Design for Strength
+Required J / c = T / tau_allow
+Solid shaft: d = (16 T / (pi tau_allow))^(1/3)
+Include stress concentration at key ways
+Check combined bending and torsion later
+Note:
+Diameter grows only with the cube root of torque.",lec3,topic_map
+L03S07,STRM,3,Torsion Of Shafts,7,Angle of Twist phi = T L / (J G) Sum over segments: phi = sum T_i L_i / (J_i G_i) Torsional stiffness k_t = J G / L Stiffness often governs servo drive shafts Note: Twist limits matter for positioning accuracy.,"Angle of Twist
+phi = T L / (J G)
+Sum over segments: phi = sum T_i L_i / (J_i G_i)
+Torsional stiffness k_t = J G / L
+Stiffness often governs servo drive shafts
+Note:
+Twist limits matter for positioning accuracy.",lec3,topic_map
+L03S08,STRM,3,Torsion Of Shafts,8,Sign Convention and Torque Diagrams Right-hand rule: thumb outward from section = positive Internal torque varies along shaft with applied torques Torque diagram shows T(x) Angle of twist adds algebraically Note: Draw torque diagrams before computing stresses.,"Sign Convention and Torque Diagrams
+Right-hand rule: thumb outward from section =
+positive
+Internal torque varies along shaft with applied
+torques
+Torque diagram shows T(x)
+Angle of twist adds algebraically
+Note:
+Draw torque diagrams before computing stresses.",lec3,topic_map
+L03S09,STRM,3,Torsion Of Shafts,9,Statically Indeterminate Torsion Shaft fixed at both ends with applied torque Equilibrium: T_A + T_B = T Compatibility: total twist = 0 Solve for reaction torques Note: Same method as axial indeterminate problems.,"Statically Indeterminate Torsion
+Shaft fixed at both ends with applied torque
+Equilibrium: T_A + T_B = T
+Compatibility: total twist = 0
+Solve for reaction torques
+Note:
+Same method as axial indeterminate problems.",lec3,topic_map
+L03S10,STRM,3,Torsion Of Shafts,10,Hollow vs Solid Shafts Same outer diameter: hollow loses little strength Weight saving can be large Ratio d_i / d_o = 0.6 loses about 13% of J Risk of local buckling in thin walls Note: Hollow shafts give high strength-to-weight ratio.,"Hollow vs Solid Shafts
+Same outer diameter: hollow loses little strength
+Weight saving can be large
+Ratio d_i / d_o = 0.6 loses about 13% of J
+Risk of local buckling in thin walls
+Note:
+Hollow shafts give high strength-to-weight ratio.",lec3,topic_map
+L03S11,STRM,3,Torsion Of Shafts,11,Non-Circular Shafts Sections warp; plane sections do not remain plane Rectangular bar: tau_max at middle of long side Thin-walled tubes: tau = T / (2 t A_m) Open sections are weak in torsion Note: Closed tubes are much stiffer in torsion than open channels.,"Non-Circular Shafts
+Sections warp; plane sections do not remain plane
+Rectangular bar: tau_max at middle of long side
+Thin-walled tubes: tau = T / (2 t A_m)
+Open sections are weak in torsion
+Note:
+Closed tubes are much stiffer in torsion than open channels.",lec3,topic_map
+L03S12,STRM,3,Torsion Of Shafts,12,"Keys, Couplings and Stress Concentration Key ways reduce effective shaft strength Shoulder fillets raise local torsional stress Couplings transmit torque and absorb misalignment Flexible couplings add torsional compliance Note: Fatigue failures often start at key ways and fillets.","Keys, Couplings and Stress Concentration
+Key ways reduce effective shaft strength
+Shoulder fillets raise local torsional stress
+Couplings transmit torque and absorb misalignment
+Flexible couplings add torsional compliance
+Note:
+Fatigue failures often start at key ways and fillets.",lec3,topic_map
+L03S13,STRM,3,Torsion Of Shafts,13,Worked Example: Motor Shaft Motor 5 kW at 1450 rpm T = 5000 × 60 / (2 pi × 1450) ≈ 32.9 N·m tau_allow = 40 MPa: d = (16 × 32900 / (pi × 40))^(1/3) ≈ 16.1 mm Choose 18 mm standard shaft (key way allowance) Note: Standard sizes and key ways push the choice upward.,"Worked Example: Motor Shaft
+Motor 5 kW at 1450 rpm
+T = 5000 × 60 / (2 pi × 1450) ≈ 32.9 N·m
+tau_allow = 40 MPa: d = (16 × 32900 / (pi × 40))^(1/3) ≈ 16.1 mm
+Choose 18 mm standard shaft (key way allowance)
+Note:
+Standard sizes and key ways push the choice upward.",lec3,topic_map
+L03S14,STRM,3,Torsion Of Shafts,14,Applications in Mechatronics Motor and gearbox shafts Couplings and torsional stiffness in servo loops Torque sensors based on shaft twist Lead screws and ball screws carry torque Note: Torsional compliance creates resonances in servo drives.,"Applications in Mechatronics
+Motor and gearbox shafts
+Couplings and torsional stiffness in servo loops
+Torque sensors based on shaft twist
+Lead screws and ball screws carry torque
+Note:
+Torsional compliance creates resonances in servo drives.",lec3,topic_map
+L03S15,STRM,3,Torsion Of Shafts,15,"Summary and Review Questions tau = T rho / J; phi = T L / (J G) P = T omega Hollow shafts are efficient Q: Why does doubling shaft diameter reduce stress by a factor of eight? References: [1] Hi b be ler, R.C. Mechanics of Materials, 10th Ed. Pearson, 2017. [2] Gere, J.M., Good no, B.J. Mechanics of Materials, 9th Ed. C engage, 2018. [3] Beer, F.P., Johnston, E.R., De Wolf, J.T., Mazurek, D.F. Mechanics of Materials, 8th Ed. Mc Graw-Hill, 2020. [4] Budy nas, R.G., N is be tt, J.K. S higley's Mechanical Engineering Design, 11th Ed. Mc Graw-Hill, 2020. Note: Next: shear force and bending moment diagrams.","Summary and Review Questions
+tau = T rho / J; phi = T L / (J G)
+P = T omega
+Hollow shafts are efficient
+Q: Why does doubling shaft diameter reduce stress by a factor of eight?
+References:
+[1] Hi b be ler, R.C. Mechanics of Materials, 10th Ed. Pearson, 2017.
+[2] Gere, J.M., Good no, B.J. Mechanics of Materials, 9th Ed. C engage, 2018.
+[3] Beer, F.P., Johnston, E.R., De Wolf, J.T., Mazurek, D.F. Mechanics of Materials, 8th Ed. Mc Graw-Hill, 2020.
+[4] Budy nas, R.G., N is be tt, J.K. S higley's Mechanical Engineering Design, 11th Ed. Mc Graw-Hill, 2020.
+Note:
+Next: shear force and bending moment diagrams.",lec3,topic_map
+L04S01,STRM,4,Shear Force And Bending Moment Diagrams,1,STRENGTH OF MATERIALS | OF 7 Shear Force and Bending Moment Diagrams Lecture Overview and Objectives Classify beams and supports Compute internal shear and moment Draw shear and bending moment diagrams Use load-shear-moment relationships Note: Diagrams show where a beam is most highly loaded.,"STRENGTH OF MATERIALS | LECTURE 4 OF 7
+Shear Force and Bending Moment Diagrams
+Lecture Overview and Objectives
+Classify beams and supports
+Compute internal shear and moment
+Draw shear and bending moment diagrams
+Use load-shear-moment relationships
+Note:
+Diagrams show where a beam is most highly loaded.",lec4,topic_map
+L04S02,STRM,4,Shear Force And Bending Moment Diagrams,2,Beam Types and Supports Simply supported: pin and roller Cantilever: fixed at one end Overhanging beams extend past supports Statically indeterminate: continuous or propped beams Note: Support type determines reactions.,"Beam Types and Supports
+Simply supported: pin and roller
+Cantilever: fixed at one end
+Overhanging beams extend past supports
+Statically indeterminate: continuous or propped
+beams
+Note:
+Support type determines reactions.",lec4,topic_map
+L04S03,STRM,4,Shear Force And Bending Moment Diagrams,3,Sign Convention Positive shear: rotates segment clockwise Positive moment: causes sagging (concave up) Consistent convention prevents errors Diagrams plotted above axis when positive Note: Different textbooks may use different conventions; be consistent.,"Sign Convention
+Positive shear: rotates segment clockwise
+Positive moment: causes sagging (concave up)
+Consistent convention prevents errors
+Diagrams plotted above axis when positive
+Note:
+Different textbooks may use different conventions; be consistent.",lec4,topic_map
+L04S04,STRM,4,Shear Force And Bending Moment Diagrams,4,"Method of Sections for V and M Cut beam at position x Equilibrium of left segment gives V(x), M(x) Write separate functions between load points Plot the functions along the beam Note: Each load or support change starts a new interval.","Method of Sections for V and M
+Cut beam at position x
+Equilibrium of left segment gives V(x), M(x)
+Write separate functions between load points
+Plot the functions along the beam
+Note:
+Each load or support change starts a new interval.",lec4,topic_map
+L04S05,STRM,4,Shear Force And Bending Moment Diagrams,5,Load-Shear-Moment Relations dV/dx = -w(x) dM/dx = V Change in V = -(area under load curve) Change in M = area under shear diagram Note: Maximum moment occurs where shear crosses zero.,"Load-Shear-Moment Relations
+dV/dx = -w(x)
+dM/dx = V
+Change in V = -(area under load curve)
+Change in M = area under shear diagram
+Note:
+Maximum moment occurs where shear crosses zero.",lec4,topic_map
+L04S06,STRM,4,Shear Force And Bending Moment Diagrams,6,"Concentrated Loads and Couples Point load causes a jump in shear diagram Couple moment causes a jump in moment diagram Uniform load gives linear shear, parabolic moment Triangular load gives parabolic shear, cubic moment Note: Jumps in diagrams equal the applied concentrated actions.","Concentrated Loads and Couples
+Point load causes a jump in shear diagram
+Couple moment causes a jump in moment diagram
+Uniform load gives linear shear, parabolic moment
+Triangular load gives parabolic shear, cubic moment
+Note:
+Jumps in diagrams equal the applied concentrated actions.",lec4,topic_map
+L04S07,STRM,4,Shear Force And Bending Moment Diagrams,7,"Simply Supported Beam with Central Load Reactions P/2 each Shear: +P/2 then -P/2 Moment triangle, maximum P L / 4 at center Common reference case Note: Maximum moment under the load.","Simply Supported Beam with Central Load
+Reactions P/2 each
+Shear: +P/2 then -P/2
+Moment triangle, maximum P L / 4 at center
+Common reference case
+Note:
+Maximum moment under the load.",lec4,topic_map
+L04S08,STRM,4,Shear Force And Bending Moment Diagrams,8,"Simply Supported Beam with Uniform Load Reactions w L / 2 each Shear linear from +wL/2 to -wL/2 Moment parabolic, maximum w L^2 / 8 at mid span Zero shear at mid span Note: Parabolic moment peaks where shear is zero.","Simply Supported Beam with Uniform Load
+Reactions w L / 2 each
+Shear linear from +wL/2 to -wL/2
+Moment parabolic, maximum w L^2 / 8 at mid span
+Zero shear at mid span
+Note:
+Parabolic moment peaks where shear is zero.",lec4,topic_map
+L04S09,STRM,4,Shear Force And Bending Moment Diagrams,9,Cantilever Beams Fixed support carries force and moment Tip load P: M_max = -P L at the support Uniform load: M_max = -w L^2 / 2 at the support Hogging (negative) moment Note: The root of a cantilever is the critical section.,"Cantilever Beams
+Fixed support carries force and moment
+Tip load P: M_max = -P L at the support
+Uniform load: M_max = -w L^2 / 2 at the support
+Hogging (negative) moment
+Note:
+The root of a cantilever is the critical section.",lec4,topic_map
+L04S10,STRM,4,Shear Force And Bending Moment Diagrams,10,Overhanging Beams Negative moment over supports Positive moment between supports Points of contra flex ure where M = 0 Optimizing overhang balances positive and negative moments Note: Overhangs can reduce maximum moment.,"Overhanging Beams
+Negative moment over supports
+Positive moment between supports
+Points of contra flex ure where M = 0
+Optimizing overhang balances positive and negative moments
+Note:
+Overhangs can reduce maximum moment.",lec4,topic_map
+L04S11,STRM,4,Shear Force And Bending Moment Diagrams,11,Graphical Construction Method Find reactions first Build V diagram from left using loads Build M diagram from V areas Check that M returns to zero at free ends Note: Closure checks catch arithmetic errors.,"Graphical Construction Method
+Find reactions first
+Build V diagram from left using loads
+Build M diagram from V areas
+Check that M returns to zero at free ends
+Note:
+Closure checks catch arithmetic errors.",lec4,topic_map
+L04S12,STRM,4,Shear Force And Bending Moment Diagrams,12,"Worked Example: Point Load Off-Center Span 6 m, 12 kN at 2 m from left support R_A = 12 × 4 / 6 = 8 kN, R_B = 4 kN M_max = 8 × 2 = 16 kN·m under the load Shear jumps from +8 to -4 kN Note: Pab/L is a useful standard result.","Worked Example: Point Load Off-Center
+Span 6 m, 12 kN at 2 m from left support
+R_A = 12 × 4 / 6 = 8 kN, R_B = 4 kN
+M_max = 8 × 2 = 16 kN·m under the load
+Shear jumps from +8 to -4 kN
+Note:
+Pab/L is a useful standard result.",lec4,topic_map
+L04S13,STRM,4,Shear Force And Bending Moment Diagrams,13,Common Mistakes in Diagrams Forgetting support reactions or moment at fixed end Wrong sign of distributed load area Missing jump at a couple moment Moment not closing to zero at a free or pinned end Note: Always check closure conditions.,"Common Mistakes in Diagrams
+Forgetting support reactions or moment at fixed end
+Wrong sign of distributed load area
+Missing jump at a couple moment
+Moment not closing to zero at a free or pinned end
+Note:
+Always check closure conditions.",lec4,topic_map
+L04S14,STRM,4,Shear Force And Bending Moment Diagrams,14,Applications in Mechatronics Gantry beams and linear axes Robot links under payload Machine frames and brackets PCB and enclosure stiffening Note: Moment diagrams locate the most critical sections.,"Applications in Mechatronics
+Gantry beams and linear axes
+Robot links under payload
+Machine frames and brackets
+PCB and enclosure stiffening
+Note:
+Moment diagrams locate the most critical sections.",lec4,topic_map
+L04S15,STRM,4,Shear Force And Bending Moment Diagrams,15,"Summary and Review Questions dV/dx = -w, dM/dx = V Max moment where shear is zero PL/4 and wL^2/8 are key results Q: What happens to the shear diagram at a point load? References: [1] Hi b be ler, R.C. Mechanics of Materials, 10th Ed. Pearson, 2017. [2] Gere, J.M., Good no, B.J. Mechanics of Materials, 9th Ed. C engage, 2018. [3] Beer, F.P., Johnston, E.R., De Wolf, J.T., Mazurek, D.F. Mechanics of Materials, 8th Ed. Mc Graw-Hill, 2020. [4] Budy nas, R.G., N is be tt, J.K. S higley's Mechanical Engineering Design, 11th Ed. Mc Graw-Hill, 2020. Note: Next: stresses caused by bending.","Summary and Review Questions
+dV/dx = -w, dM/dx = V
+Max moment where shear is zero
+PL/4 and wL^2/8 are key results
+Q: What happens to the shear diagram at a point load?
+References:
+[1] Hi b be ler, R.C. Mechanics of Materials, 10th Ed. Pearson, 2017.
+[2] Gere, J.M., Good no, B.J. Mechanics of Materials, 9th Ed. C engage, 2018.
+[3] Beer, F.P., Johnston, E.R., De Wolf, J.T., Mazurek, D.F. Mechanics of Materials, 8th Ed. Mc Graw-Hill, 2020.
+[4] Budy nas, R.G., N is be tt, J.K. S higley's Mechanical Engineering Design, 11th Ed. Mc Graw-Hill, 2020.
+Note:
+Next: stresses caused by bending.",lec4,topic_map
+L05S01,STRM,5,Bending And Shear Stresses In Beams,1,STRENGTH OF MATERIALS | OF 7 Bending and Shear Stresses in Beams Lecture Overview and Objectives Derive the flex ure formula Compute section properties Determine transverse shear stresses Design beams for bending and shear Note: Beams carry load mainly by bending.,"STRENGTH OF MATERIALS | LECTURE 5 OF 7
+Bending and Shear Stresses in Beams
+Lecture Overview and Objectives
+Derive the flex ure formula
+Compute section properties
+Determine transverse shear stresses
+Design beams for bending and shear
+Note:
+Beams carry load mainly by bending.",lec5,topic_map
+L05S02,STRM,5,Bending And Shear Stresses In Beams,2,"Bending Deformation Plane sections remain plane and perpendicular to the axis Strain varies linearly from the neutral axis Top fibers in compression, bottom in tension (sagging) Neutral axis passes through the centro id Note: The neutral axis carries no bending stress.","Bending Deformation
+Plane sections remain plane and perpendicular to the axis
+Strain varies linearly from the neutral axis
+Top fibers in compression, bottom in tension (sagging)
+Neutral axis passes through the centro id
+Note:
+The neutral axis carries no bending stress.",lec5,topic_map
+L05S03,STRM,5,Bending And Shear Stresses In Beams,3,Flex ure Formula sigma = -M y / I Maximum at the extreme fiber: sigma_max = M c / I Section modulus S = I / c sigma_max = M / S Note: Material far from the neutral axis does most of the work.,"Flex ure Formula
+sigma = -M y / I
+Maximum at the extreme fiber: sigma_max = M c / I
+Section modulus S = I / c
+sigma_max = M / S
+Note:
+Material far from the neutral axis does most of the work.",lec5,topic_map
+L05S04,STRM,5,Bending And Shear Stresses In Beams,4,"Area Moment of Inertia I = integral of y^2 dA about the neutral axis Rectangle: b h^3 / 12 Circle: pi d^4 / 64 Parallel-axis theorem for built-up sections Note: Depth h enters cubed, so deep sections are efficient.","Area Moment of Inertia
+I = integral of y^2 dA about the neutral axis
+Rectangle: b h^3 / 12
+Circle: pi d^4 / 64
+Parallel-axis theorem for built-up sections
+Note:
+Depth h enters cubed, so deep sections are efficient.",lec5,topic_map
+L05S05,STRM,5,Bending And Shear Stresses In Beams,5,Efficient Beam Sections I-beams place material in flanges Section modulus per unit weight is high Tubes resist bending in all directions Thin webs carry shear Note: Turning a plank on edge greatly increases stiffness.,"Efficient Beam Sections
+I-beams place material in flanges
+Section modulus per unit weight is high
+Tubes resist bending in all directions
+Thin webs carry shear
+Note:
+Turning a plank on edge greatly increases stiffness.",lec5,topic_map
+L05S06,STRM,5,Bending And Shear Stresses In Beams,6,"Composite and Un symmetric Sections Locate the centro id first Transform section for different materials (n = E2/E1) Reinforced concrete and bi metal strips Un symmetric bending needs I_y, I_z, I_yz Note: Transformed sections convert composite beams to one material.","Composite and Un symmetric Sections
+Locate the centro id first
+Transform section for different materials (n = E2/E1)
+Reinforced concrete and bi metal strips
+Un symmetric bending needs I_y, I_z, I_yz
+Note:
+Transformed sections convert composite beams to one material.",lec5,topic_map
+L05S07,STRM,5,Bending And Shear Stresses In Beams,7,Transverse Shear Stress tau = V Q / (I t) Q: first moment of area above the point Maximum at the neutral axis Zero at top and bottom surfaces Note: Shear stress is usually secondary in long slender beams.,"Transverse Shear Stress
+tau = V Q / (I t)
+Q: first moment of area above the point
+Maximum at the neutral axis
+Zero at top and bottom surfaces
+Note:
+Shear stress is usually secondary in long slender beams.",lec5,topic_map
+L05S08,STRM,5,Bending And Shear Stresses In Beams,8,Shear Stress in Rectangular Sections Parabolic distribution through depth tau_max = 1.5 V / A at neutral axis Average V / A underestimates the maximum I-beams: web carries most shear Note: Short deep beams can fail in shear.,"Shear Stress in Rectangular Sections
+Parabolic distribution through depth
+tau_max = 1.5 V / A at neutral axis
+Average V / A underestimates the maximum
+I-beams: web carries most shear
+Note:
+Short deep beams can fail in shear.",lec5,topic_map
+L05S09,STRM,5,Bending And Shear Stresses In Beams,9,"Shear Flow in Built-Up Members q = V Q / I (force per unit length) Determines nail, bolt or weld spacing Spacing s = F_allow / q Thin-walled sections: shear flow around profile Note: Fasteners must carry the shear flow between parts.","Shear Flow in Built-Up Members
+q = V Q / I (force per unit length)
+Determines nail, bolt or weld spacing
+Spacing s = F_allow / q
+Thin-walled sections: shear flow around profile
+Note:
+Fasteners must carry the shear flow between parts.",lec5,topic_map
+L05S10,STRM,5,Bending And Shear Stresses In Beams,10,Beam Design Procedure Find maximum moment and shear Required S = M_max / sigma_allow Select lightest section with S >= required Check shear and deflection Note: Deflection often governs before strength.,"Beam Design Procedure
+Find maximum moment and shear
+Required S = M_max / sigma_allow
+Select lightest section with S >= required
+Check shear and deflection
+Note:
+Deflection often governs before strength.",lec5,topic_map
+L05S11,STRM,5,Bending And Shear Stresses In Beams,11,Inelastic Bending (Preview) Yielding begins at extreme fibers Fully plastic moment M_p = sigma_y Z Shape factor = M_p / M_y (1.5 for rectangle) Basis of plastic design Note: Ductile beams have reserve strength after first yield.,"Inelastic Bending (Preview)
+Yielding begins at extreme fibers
+Fully plastic moment M_p = sigma_y Z
+Shape factor = M_p / M_y (1.5 for rectangle)
+Basis of plastic design
+Note:
+Ductile beams have reserve strength after first yield.",lec5,topic_map
+L05S12,STRM,5,Bending And Shear Stresses In Beams,12,"Worked Example: Rectangular Beam Beam 50 × 150 mm, M = 8 kN·m I = 50 × 150^3 / 12 = 14.06 × 10^6 mm^4 sigma_max = 8 × 10^6 × 75 / 14.06 × 10^6 ≈ 42.7 MPa V = 10 kN: tau_max = 1.5 × 10000 / 7500 = 2 MPa Note: Bending stress is far larger than shear stress here.","Worked Example: Rectangular Beam
+Beam 50 × 150 mm, M = 8 kN·m
+I = 50 × 150^3 / 12 = 14.06 × 10^6 mm^4
+sigma_max = 8 × 10^6 × 75 / 14.06 × 10^6 ≈ 42.7 MPa
+V = 10 kN: tau_max = 1.5 × 10000 / 7500 = 2 MPa
+Note:
+Bending stress is far larger than shear stress here.",lec5,topic_map
+L05S13,STRM,5,Bending And Shear Stresses In Beams,13,Shear Center (Preview) Point where a transverse load causes no twisting Coincides with centro id for doubly symmetric sections Channels have shear center outside the web Loads off the shear center cause bending plus torsion Note: Open thin-walled sections must be loaded through the shear center.,"Shear Center (Preview)
+Point where a transverse load causes no twisting
+Coincides with centro id for doubly symmetric sections
+Channels have shear center outside the web
+Loads off the shear center cause bending plus torsion
+Note:
+Open thin-walled sections must be loaded through the shear center.",lec5,topic_map
+L05S14,STRM,5,Bending And Shear Stresses In Beams,14,Applications in Mechatronics Aluminum extrusion profiles for machine frames Robot arm tube sizing Bi metallic thermal actuators MEMS cantilever sensors Note: Section geometry is a powerful design variable.,"Applications in Mechatronics
+Aluminum extrusion profiles for machine frames
+Robot arm tube sizing
+Bi metallic thermal actuators
+MEMS cantilever sensors
+Note:
+Section geometry is a powerful design variable.",lec5,topic_map
+L05S15,STRM,5,Bending And Shear Stresses In Beams,15,"Summary and Review Questions sigma = M y / I; tau = V Q / (I t) Deep sections increase I efficiently Design: S_req = M_max / sigma_allow Q: Why is shear stress maximum at the neutral axis? References: [1] Hi b be ler, R.C. Mechanics of Materials, 10th Ed. Pearson, 2017. [2] Gere, J.M., Good no, B.J. Mechanics of Materials, 9th Ed. C engage, 2018. [3] Beer, F.P., Johnston, E.R., De Wolf, J.T., Mazurek, D.F. Mechanics of Materials, 8th Ed. Mc Graw-Hill, 2020. [4] Budy nas, R.G., N is be tt, J.K. S higley's Mechanical Engineering Design, 11th Ed. Mc Graw-Hill, 2020. Note: Next: stress transformation and combined loading.","Summary and Review Questions
+sigma = M y / I; tau = V Q / (I t)
+Deep sections increase I efficiently
+Design: S_req = M_max / sigma_allow
+Q: Why is shear stress maximum at the neutral axis?
+References:
+[1] Hi b be ler, R.C. Mechanics of Materials, 10th Ed. Pearson, 2017.
+[2] Gere, J.M., Good no, B.J. Mechanics of Materials, 9th Ed. C engage, 2018.
+[3] Beer, F.P., Johnston, E.R., De Wolf, J.T., Mazurek, D.F. Mechanics of Materials, 8th Ed. Mc Graw-Hill, 2020.
+[4] Budy nas, R.G., N is be tt, J.K. S higley's Mechanical Engineering Design, 11th Ed. Mc Graw-Hill, 2020.
+Note:
+Next: stress transformation and combined loading.",lec5,topic_map
+L06S01,STRM,6,Stress Transformation Mohr S Circle And Combined Loading,1,"STRENGTH OF MATERIALS | OF 7 Stress Transformation, Mohr's Circle and Combined Loading Lecture Overview and Objectives Transform plane stress to rotated axes Find principal stresses and maximum shear Use Mohr's circle Analyze combined loading and failure theories Note: Failure depends on the most critical orientation.","STRENGTH OF MATERIALS | LECTURE 6 OF 7
+Stress Transformation, Mohr's Circle and Combined
+Loading
+Lecture Overview and Objectives
+Transform plane stress to rotated axes
+Find principal stresses and maximum shear
+Use Mohr's circle
+Analyze combined loading and failure theories
+Note:
+Failure depends on the most critical orientation.",lec6,topic_map
+L06S02,STRM,6,Stress Transformation Mohr S Circle And Combined Loading,2,Plane Stress Transformation Stresses depend on the orientation of the element sigma_x' and tau_x'y' as functions of angle theta Derived from equilibrium of a wedge element Invariant: sigma_x + sigma_y = sigma_x' + sigma_y' Note: The same state of stress looks different on different planes.,"Plane Stress Transformation
+Stresses depend on the orientation of the element
+sigma_x' and tau_x'y' as functions of angle theta
+Derived from equilibrium of a wedge element
+Invariant: sigma_x + sigma_y = sigma_x' + sigma_y'
+Note:
+The same state of stress looks different on different planes.",lec6,topic_map
+L06S03,STRM,6,Stress Transformation Mohr S Circle And Combined Loading,3,"Principal Stresses Planes with zero shear stress sigma_1,2 = (sigma_x + sigma_y)/2 ± R R = sqrt(((sigma_x - sigma_y)/2)^2 + tau_xy^2) Principal angle tan(2 theta_p) = 2 tau_xy / (sigma_x - sigma_y) Note: Brittle materials fail on principal planes.","Principal Stresses
+Planes with zero shear stress
+sigma_1,2 = (sigma_x + sigma_y)/2 ± R
+R = sqrt(((sigma_x - sigma_y)/2)^2 + tau_xy^2)
+Principal angle tan(2 theta_p) = 2 tau_xy / (sigma_x - sigma_y)
+Note:
+Brittle materials fail on principal planes.",lec6,topic_map
+L06S04,STRM,6,Stress Transformation Mohr S Circle And Combined Loading,4,Maximum In-Plane Shear Stress tau_max = R Occurs at 45 degrees from principal planes Normal stress on these planes = average stress Ductile materials yield by shear Note: Ductile failure surfaces often appear at 45 degrees.,"Maximum In-Plane Shear Stress
+tau_max = R
+Occurs at 45 degrees from principal planes
+Normal stress on these planes = average stress
+Ductile materials yield by shear
+Note:
+Ductile failure surfaces often appear at 45 degrees.",lec6,topic_map
+L06S05,STRM,6,Stress Transformation Mohr S Circle And Combined Loading,5,"Mohr's Circle Center C = (sigma_avg, 0), radius R Each point on the circle is a plane Rotation 2 theta on circle = theta on element Graphical view of all transformations Note: Mohr's circle makes principal values easy to see.","Mohr's Circle
+Center C = (sigma_avg, 0), radius R
+Each point on the circle is a plane
+Rotation 2 theta on circle = theta on element
+Graphical view of all transformations
+Note:
+Mohr's circle makes principal values easy to see.",lec6,topic_map
+L06S06,STRM,6,Stress Transformation Mohr S Circle And Combined Loading,6,Thin-Walled Pressure Vessels Hoop stress sigma_h = p r / t Longitudinal stress sigma_l = p r / (2t) (cylinder) Sphere: sigma = p r / (2t) Valid when r / t > 10 Note: Cylinders split lengthwise because hoop stress is double.,"Thin-Walled Pressure Vessels
+Hoop stress sigma_h = p r / t
+Longitudinal stress sigma_l = p r / (2t) (cylinder)
+Sphere: sigma = p r / (2t)
+Valid when r / t > 10
+Note:
+Cylinders split lengthwise because hoop stress is double.",lec6,topic_map
+L06S07,STRM,6,Stress Transformation Mohr S Circle And Combined Loading,7,"Combined Loading Super pose axial, bending, torsion and shear stresses Find critical points on the cross-section Build the stress element at each point Compute principal stresses Note: Shafts with gears see bending plus torsion.","Combined Loading
+Super pose axial, bending, torsion and shear stresses
+Find critical points on the cross-section
+Build the stress element at each point
+Compute principal stresses
+Note:
+Shafts with gears see bending plus torsion.",lec6,topic_map
+L06S08,STRM,6,Stress Transformation Mohr S Circle And Combined Loading,8,Failure Theory: Tresca Maximum shear stress theory for ductile materials Yield when tau_max = sigma_y / 2 Plane stress: |sigma_1 - sigma_2| <= sigma_y Conservative and simple Note: Tresca predicts yield slightly earlier than von Mises.,"Failure Theory: Tresca
+Maximum shear stress theory for ductile materials
+Yield when tau_max = sigma_y / 2
+Plane stress: |sigma_1 - sigma_2| <= sigma_y
+Conservative and simple
+Note:
+Tresca predicts yield slightly earlier than von Mises.",lec6,topic_map
+L06S09,STRM,6,Stress Transformation Mohr S Circle And Combined Loading,9,Failure Theory: von Mises Distortion energy theory for ductile materials sigma_vm = sqrt(sigma_1^2 - sigma_1 sigma_2 + sigma_2^2) Yield when sigma_vm = sigma_y Most widely used in FEA Note: FEA results are usually displayed as von Mises stress.,"Failure Theory: von Mises
+Distortion energy theory for ductile materials
+sigma_vm = sqrt(sigma_1^2 - sigma_1 sigma_2 +
+sigma_2^2)
+Yield when sigma_vm = sigma_y
+Most widely used in FEA
+Note:
+FEA results are usually displayed as von Mises stress.",lec6,topic_map
+L06S10,STRM,6,Stress Transformation Mohr S Circle And Combined Loading,10,"Brittle Failure Theories Maximum normal stress (Rankine) theory Mohr-Coulomb for different tension and compression strengths Cast iron, ceramics, concrete Fracture on principal planes Note: Brittle materials are weak in tension.","Brittle Failure Theories
+Maximum normal stress (Rankine) theory
+Mohr-Coulomb for different tension and compression strengths
+Cast iron, ceramics, concrete
+Fracture on principal planes
+Note:
+Brittle materials are weak in tension.",lec6,topic_map
+L06S11,STRM,6,Stress Transformation Mohr S Circle And Combined Loading,11,"Shaft Under Bending and Torsion Equivalent: sigma_vm = sqrt(sigma^2 + 3 tau^2) sigma = 32 M / (pi d^3), tau = 16 T / (pi d^3) Design diameter from von Mises Basis of shaft design codes Note: This formula is widely used for transmission shafts.","Shaft Under Bending and Torsion
+Equivalent: sigma_vm = sqrt(sigma^2 + 3 tau^2)
+sigma = 32 M / (pi d^3), tau = 16 T / (pi d^3)
+Design diameter from von Mises
+Basis of shaft design codes
+Note:
+This formula is widely used for transmission shafts.",lec6,topic_map
+L06S12,STRM,6,Stress Transformation Mohr S Circle And Combined Loading,12,"Worked Example: Principal Stresses sigma_x = 80 MPa, sigma_y = -20 MPa, tau_xy = 40 MPa Center 30 MPa, R = sqrt(50^2 + 40^2) = 64 MPa sigma_1 = 94 MPa, sigma_2 = -34 MPa, tau_max = 64 MPa von Mises ≈ 115 MPa Note: Compare von Mises stress with yield strength.","Worked Example: Principal Stresses
+sigma_x = 80 MPa, sigma_y = -20 MPa, tau_xy = 40 MPa
+Center 30 MPa, R = sqrt(50^2 + 40^2) = 64 MPa
+sigma_1 = 94 MPa, sigma_2 = -34 MPa, tau_max = 64 MPa
+von Mises ≈ 115 MPa
+Note:
+Compare von Mises stress with yield strength.",lec6,topic_map
+L06S13,STRM,6,Stress Transformation Mohr S Circle And Combined Loading,13,"Strain Rosettes Three gauges at 0, 45 and 90 degrees Measure strain in three directions Compute principal strains and directions Convert to stresses with Hooke's law for plane stress Note: Rosettes are used for experimental stress analysis.","Strain Rosettes
+Three gauges at 0, 45 and 90 degrees
+Measure strain in three directions
+Compute principal strains and directions
+Convert to stresses with Hooke's law for plane stress
+Note:
+Rosettes are used for experimental stress analysis.",lec6,topic_map
+L06S14,STRM,6,Stress Transformation Mohr S Circle And Combined Loading,14,Applications in Mechatronics Pneumatic and hydraulic cylinder walls Gearbox shafts under combined load Interpreting FEA stress plots Strain gauge rosettes measure principal strains Note: Rosettes resolve the full plane strain state.,"Applications in Mechatronics
+Pneumatic and hydraulic cylinder walls
+Gearbox shafts under combined load
+Interpreting FEA stress plots
+Strain gauge rosettes measure principal strains
+Note:
+Rosettes resolve the full plane strain state.",lec6,topic_map
+L06S15,STRM,6,Stress Transformation Mohr S Circle And Combined Loading,15,"Summary and Review Questions Principal stresses from formula or Mohr's circle Hoop stress pr/t is twice longitudinal stress von Mises for ductile, Rankine for brittle Q: Why do pressurized pipes split along their length? References: [1] Hi b be ler, R.C. Mechanics of Materials, 10th Ed. Pearson, 2017. [2] Gere, J.M., Good no, B.J. Mechanics of Materials, 9th Ed. C engage, 2018. [3] Beer, F.P., Johnston, E.R., De Wolf, J.T., Mazurek, D.F. Mechanics of Materials, 8th Ed. Mc Graw-Hill, 2020. [4] Budy nas, R.G., N is be tt, J.K. S higley's Mechanical Engineering Design, 11th Ed. Mc Graw-Hill, 2020. Note: Next: beam deflection and buckling.","Summary and Review Questions
+Principal stresses from formula or Mohr's circle
+Hoop stress pr/t is twice longitudinal stress
+von Mises for ductile, Rankine for brittle
+Q: Why do pressurized pipes split along their length?
+References:
+[1] Hi b be ler, R.C. Mechanics of Materials, 10th Ed. Pearson, 2017.
+[2] Gere, J.M., Good no, B.J. Mechanics of Materials, 9th Ed. C engage, 2018.
+[3] Beer, F.P., Johnston, E.R., De Wolf, J.T., Mazurek, D.F. Mechanics of Materials, 8th Ed. Mc Graw-Hill, 2020.
+[4] Budy nas, R.G., N is be tt, J.K. S higley's Mechanical Engineering Design, 11th Ed. Mc Graw-Hill, 2020.
+Note:
+Next: beam deflection and buckling.",lec6,topic_map
+L07S01,STRM,7,Beam Deflection And Column Buckling,1,STRENGTH OF MATERIALS | OF 7 Beam Deflection and Column Buckling Lecture Overview and Objectives Derive the elastic curve equation Compute deflections by integration and tables Use superposition for deflections Analyze column buckling Note: Stiffness and stability often govern design.,"STRENGTH OF MATERIALS | LECTURE 7 OF 7
+Beam Deflection and Column Buckling
+Lecture Overview and Objectives
+Derive the elastic curve equation
+Compute deflections by integration and tables
+Use superposition for deflections
+Analyze column buckling
+Note:
+Stiffness and stability often govern design.",lec7,topic_map
+L07S02,STRM,7,Beam Deflection And Column Buckling,2,Elastic Curve Curvature 1/rho = M / (E I) Small slopes: E I v'' = M(x) Boundary conditions from supports E I is the flex ural rigidity Note: Integrate twice to get slope and deflection.,"Elastic Curve
+Curvature 1/rho = M / (E I)
+Small slopes: E I v'' = M(x)
+Boundary conditions from supports
+E I is the flex ural rigidity
+Note:
+Integrate twice to get slope and deflection.",lec7,topic_map
+L07S03,STRM,7,Beam Deflection And Column Buckling,3,Integration Method Integrate M(x) to get slope E I v' Integrate again for deflection E I v Constants from boundary conditions Continuity conditions between segments Note: Discontinuity functions simplify multi-load beams.,"Integration Method
+Integrate M(x) to get slope E I v'
+Integrate again for deflection E I v
+Constants from boundary conditions
+Continuity conditions between segments
+Note:
+Discontinuity functions simplify multi-load beams.",lec7,topic_map
+L07S04,STRM,7,Beam Deflection And Column Buckling,4,Standard Deflection Formulas Cantilever tip load: P L^3 / (3 E I) Cantilever uniform load: w L^4 / (8 E I) Simply supported center load: P L^3 / (48 E I) Simply supported uniform load: 5 w L^4 / (384 E I) Note: Deflection grows with the cube of span.,"Standard Deflection Formulas
+Cantilever tip load: P L^3 / (3 E I)
+Cantilever uniform load: w L^4 / (8 E I)
+Simply supported center load: P L^3 / (48 E I)
+Simply supported uniform load: 5 w L^4 / (384 E I)
+Note:
+Deflection grows with the cube of span.",lec7,topic_map
+L07S05,STRM,7,Beam Deflection And Column Buckling,5,Deflection Shape Cantilever: maximum at free end Simply supported symmetric: maximum at mid span Slope zero at fixed supports Deflection zero at all supports Note: Deflection limits like L/360 are common in structures.,"Deflection Shape
+Cantilever: maximum at free end
+Simply supported symmetric: maximum at mid span
+Slope zero at fixed supports
+Deflection zero at all supports
+Note:
+Deflection limits like L/360 are common in structures.",lec7,topic_map
+L07S06,STRM,7,Beam Deflection And Column Buckling,6,Superposition of Deflections Total deflection = sum from each load Use tables for standard cases Valid for linear elastic small deflection Fast for design checks Note: Most deflection checks are done by superposition.,"Superposition of Deflections
+Total deflection = sum from each load
+Use tables for standard cases
+Valid for linear elastic small deflection
+Fast for design checks
+Note:
+Most deflection checks are done by superposition.",lec7,topic_map
+L07S07,STRM,7,Beam Deflection And Column Buckling,7,Statically Indeterminate Beams Propped cantilever and fixed-fixed beams Use deflection compatibility to find redundant reactions Fixed ends reduce deflection by a factor of 5 for central load Thermal effects matter in fixed beams Note: End fixity greatly increases stiffness.,"Statically Indeterminate Beams
+Propped cantilever and fixed-fixed beams
+Use deflection compatibility to find redundant reactions
+Fixed ends reduce deflection by a factor of 5 for central load
+Thermal effects matter in fixed beams
+Note:
+End fixity greatly increases stiffness.",lec7,topic_map
+L07S08,STRM,7,Beam Deflection And Column Buckling,8,Deflection in Precision Machines Gantry sag limits accuracy Stiffness k = P / δ Increase I or shorten span to improve stiffness Materials with high E/rho reduce sag Note: Doubling span multiplies deflection by eight.,"Deflection in Precision Machines
+Gantry sag limits accuracy
+Stiffness k = P / δ
+Increase I or shorten span to improve stiffness
+Materials with high E/rho reduce sag
+Note:
+Doubling span multiplies deflection by eight.",lec7,topic_map
+L07S09,STRM,7,Beam Deflection And Column Buckling,9,Column Buckling Slender compression members fail by instability Euler critical load P_cr = pi^2 E I / (K L)^2 K: effective length factor Buckling occurs about the axis of minimum I Note: Buckling can occur well below the yield stress.,"Column Buckling
+Slender compression members fail by instability
+Euler critical load P_cr = pi^2 E I / (K L)^2
+K: effective length factor
+Buckling occurs about the axis of minimum I
+Note:
+Buckling can occur well below the yield stress.",lec7,topic_map
+L07S10,STRM,7,Beam Deflection And Column Buckling,10,Effective Length Factors Pinned-pinned: K = 1 Fixed-free: K = 2 Fixed-pinned: K ≈ 0.7 Fixed-fixed: K = 0.5 Note: Better end restraint increases buckling load.,"Effective Length Factors
+Pinned-pinned: K = 1
+Fixed-free: K = 2
+Fixed-pinned: K ≈ 0.7
+Fixed-fixed: K = 0.5
+Note:
+Better end restraint increases buckling load.",lec7,topic_map
+L07S11,STRM,7,Beam Deflection And Column Buckling,11,Slenderness Ratio and Critical Stress Slenderness KL / r with r = sqrt(I / A) Critical stress sigma_cr = pi^2 E / (KL/r)^2 Short columns fail by yielding Johnson parabola for intermediate columns Note: Transition slenderness is about 126 for this steel.,"Slenderness Ratio and Critical Stress
+Slenderness KL / r with r = sqrt(I / A)
+Critical stress sigma_cr = pi^2 E / (KL/r)^2
+Short columns fail by yielding
+Johnson parabola for intermediate columns
+Note:
+Transition slenderness is about 126 for this steel.",lec7,topic_map
+L07S12,STRM,7,Beam Deflection And Column Buckling,12,"Worked Example: Pinned Strut Steel rod d = 20 mm, L = 1 m, pinned ends I = pi × 20^4 / 64 = 7854 mm^4 P_cr = pi^2 × 200000 × 7854 / 1000^2 ≈ 15.5 kN Yield load = 250 × 314 = 78.5 kN, so buckling governs Note: Slender members must be checked for buckling first.","Worked Example: Pinned Strut
+Steel rod d = 20 mm, L = 1 m, pinned ends
+I = pi × 20^4 / 64 = 7854 mm^4
+P_cr = pi^2 × 200000 × 7854 / 1000^2 ≈ 15.5 kN
+Yield load = 250 × 314 = 78.5 kN, so buckling governs
+Note:
+Slender members must be checked for buckling first.",lec7,topic_map
+L07S13,STRM,7,Beam Deflection And Column Buckling,13,Imperfections and Design Codes Real columns have initial crookedness and eccentric loads Secant formula accounts for eccentricity Codes apply safety factors to buckling loads Bracing reduces effective length Note: Bracing is the cheapest way to raise buckling capacity.,"Imperfections and Design Codes
+Real columns have initial crookedness and eccentric loads
+Secant formula accounts for eccentricity
+Codes apply safety factors to buckling loads
+Bracing reduces effective length
+Note:
+Bracing is the cheapest way to raise buckling capacity.",lec7,topic_map
+L07S14,STRM,7,Beam Deflection And Column Buckling,14,Applications in Mechatronics Linear axis and gantry stiffness Lead screws under compression can buckle Hydraulic cylinder rods in extension Cantilever sensors and MEMS Note: Ball screws have buckling and critical-speed limits.,"Applications in Mechatronics
+Linear axis and gantry stiffness
+Lead screws under compression can buckle
+Hydraulic cylinder rods in extension
+Cantilever sensors and MEMS
+Note:
+Ball screws have buckling and critical-speed limits.",lec7,topic_map
+L07S15,STRM,7,Beam Deflection And Column Buckling,15,"Summary and Review Questions E I v'' = M; use tables and superposition Deflection scales with L^3 / (E I) P_cr = pi^2 E I / (K L)^2 Q: Why does a fixed-free column have the lowest buckling load? References: [1] Hi b be ler, R.C. Mechanics of Materials, 10th Ed. Pearson, 2017. [2] Gere, J.M., Good no, B.J. Mechanics of Materials, 9th Ed. C engage, 2018. [3] Beer, F.P., Johnston, E.R., De Wolf, J.T., Mazurek, D.F. Mechanics of Materials, 8th Ed. Mc Graw-Hill, 2020. [4] Budy nas, R.G., N is be tt, J.K. S higley's Mechanical Engineering Design, 11th Ed. Mc Graw-Hill, 2020. Note: Stiffness and stability complete the strength picture.","Summary and Review Questions
+E I v'' = M; use tables and superposition
+Deflection scales with L^3 / (E I)
+P_cr = pi^2 E I / (K L)^2
+Q: Why does a fixed-free column have the lowest buckling load?
+References:
+[1] Hi b be ler, R.C. Mechanics of Materials, 10th Ed. Pearson, 2017.
+[2] Gere, J.M., Good no, B.J. Mechanics of Materials, 9th Ed. C engage, 2018.
+[3] Beer, F.P., Johnston, E.R., De Wolf, J.T., Mazurek, D.F. Mechanics of Materials, 8th Ed. Mc Graw-Hill, 2020.
+[4] Budy nas, R.G., N is be tt, J.K. S higley's Mechanical Engineering Design, 11th Ed. Mc Graw-Hill, 2020.
+Note:
+Stiffness and stability complete the strength picture.",lec7,topic_map

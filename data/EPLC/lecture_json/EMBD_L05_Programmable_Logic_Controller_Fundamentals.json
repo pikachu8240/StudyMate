@@ -1,0 +1,211 @@
+{
+  "subject": "Embedded Systems and PLC Automation",
+  "lecture_number": 5,
+  "lecture_title": "Programmable Logic Controller Fundamentals",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Describe PLC history and role in industrial automation",
+        "Explain PLC hardware architecture",
+        "Understand the scan cycle and I/O addressing",
+        "Compare PLCs with microcontrollers and PCs"
+      ],
+      "note": "PLCs are the workhorses of factory automation.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "History of PLCs",
+      "bullets": [
+        "Developed in late 1960s to replace relay logic panels",
+        "General Motors specified requirements in 1968",
+        "Modicon 084, associated with Dick Morley, is considered the first commercial PLC",
+        "Ladder logic chosen to resemble relay diagrams familiar to electricians"
+      ],
+      "note": "Reprogramming replaced costly rewiring of relay panels.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Why PLCs?",
+      "bullets": [
+        "Rugged design for industrial environments (temperature, vibration, noise)",
+        "Reliable deterministic operation",
+        "Easy modification of logic",
+        "Standard I/O modules and diagnostics"
+      ],
+      "note": "PLC hardware typically operates for many years in harsh conditions.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "PLC Hardware Architecture",
+      "bullets": [
+        "CPU module with processor and memory",
+        "Power supply module (commonly 24 V DC systems)",
+        "Input and output modules (digital and analog)",
+        "Communication modules and rack/backplane"
+      ],
+      "note": "Modular PLCs allow I/O expansion as machine requirements grow.",
+      "equations": [],
+      "figure": "chain | Power supply > CPU + memory > Input modules > Output modules > Comms / programming port"
+    },
+    {
+      "slide_number": 5,
+      "title": "PLC Form Factors",
+      "bullets": [
+        "Compact (fixed I/O) PLCs for small machines",
+        "Modular PLCs for medium and large systems",
+        "Rack-based systems with remote I/O",
+        "Soft PLCs running on industrial PCs"
+      ],
+      "note": "Examples include Siemens S7-1200/1500, Allen-Bradley CompactLogix/ControlLogix.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Digital Input Modules",
+      "bullets": [
+        "Accept signals from switches, push buttons, proximity sensors",
+        "Sinking vs sourcing (NPN vs PNP sensor compatibility)",
+        "Optical isolation protects the CPU",
+        "Input filtering delays to reject noise"
+      ],
+      "note": "In Europe PNP (sourcing) sensors are more common; in Asia NPN is more common.",
+      "equations": [],
+      "figure": "chain | Field sensor (24 VDC) > Optocoupler isolation > Input filter > Input image table"
+    },
+    {
+      "slide_number": 7,
+      "title": "Digital Output Modules",
+      "bullets": [
+        "Relay outputs: AC or DC loads, slower, limited life",
+        "Transistor outputs: fast DC switching",
+        "Triac outputs for AC loads",
+        "Fuses and current ratings per channel"
+      ],
+      "note": "Relay outputs are versatile but wear out after many switching cycles.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Analog I/O Modules",
+      "bullets": [
+        "Standard signals: 4-20 mA, 0-10 V, thermocouple and RTD inputs",
+        "Resolution commonly 12-16 bits",
+        "Scaling raw counts to engineering units",
+        "Analog outputs drive valves and variable speed drives"
+      ],
+      "note": "Scaling: value = (raw - raw_min) * (EU_max - EU_min) / (raw_max - raw_min) + EU_min.",
+      "equations": [
+        "\\mathrm{Value}=\\mathrm{Raw}_{min}+\\frac{(I-4\\,\\mathrm{mA})}{16\\,\\mathrm{mA}}(\\mathrm{Raw}_{max}-\\mathrm{Raw}_{min})"
+      ],
+      "figure": "plot | 4-20 mA scaling to engineering units | loop current (mA) | pressure (bar) | 0,22 | where(x<4,nan,(x-4)/16*10) ; 0-10 bar transmitter | vline:3.6 ; below 3.8 mA = wire break fault"
+    },
+    {
+      "slide_number": 9,
+      "title": "The PLC Scan Cycle",
+      "bullets": [
+        "Read inputs into input image table",
+        "Execute user program",
+        "Write output image table to outputs",
+        "Housekeeping: communication and diagnostics"
+      ],
+      "note": "Typical scan times range from about 1 ms to tens of ms depending on program size.",
+      "equations": [],
+      "figure": "vchain | Read inputs to input image > Execute program (top to bottom) > Write output image to outputs > Housekeeping + comms"
+    },
+    {
+      "slide_number": 10,
+      "title": "Implications of the Scan Cycle",
+      "bullets": [
+        "Inputs shorter than the scan time may be missed",
+        "Output changes take effect at end of scan",
+        "Program order matters for logic results",
+        "Fast events need interrupts or high-speed counters"
+      ],
+      "note": "High-speed counter modules capture encoder pulses independent of the scan.",
+      "equations": [
+        "t_{response,max}\\approx2\\,t_{scan}+t_{in}+t_{out}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "I/O Addressing",
+      "bullets": [
+        "IEC 61131-3 direct addresses: %I (input), %Q (output), %M (memory)",
+        "Examples: %IX0.0 input bit, %QW2 output word",
+        "Vendor-specific notation (e.g., I0.0, Q0.0 in Siemens; tags in Rockwell)",
+        "Symbolic tags improve readability"
+      ],
+      "note": "Modern PLC programming emphasizes symbolic tags over raw addresses.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Memory and Data Types",
+      "bullets": [
+        "BOOL, INT, DINT, REAL, TIME, STRING",
+        "Retentive memory keeps values after power loss",
+        "Data blocks or structures for organizing data",
+        "IEC 61131-3 defines standard elementary data types"
+      ],
+      "note": "Standard data types improve portability between compliant systems.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "PLC Programming Software and Diagnostics",
+      "bullets": [
+        "Vendor environments: Siemens TIA Portal, Rockwell Studio 5000, CODESYS-based tools",
+        "Online monitoring shows live contact states and values during operation",
+        "Forcing I/O for testing must be used with great care",
+        "Diagnostic buffers and status LEDs locate hardware and program faults"
+      ],
+      "note": "CODESYS is a vendor-independent IEC 61131-3 environment used by many hardware manufacturers.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "PLC vs Microcontroller vs PC",
+      "bullets": [
+        "PLC: rugged, certified, easy maintenance, higher cost per I/O",
+        "Microcontroller: low cost, custom hardware, requires electronics design",
+        "Industrial PC: high computing power, less deterministic unless real-time OS",
+        "Selection based on volume, environment and maintainability"
+      ],
+      "note": "Machine builders favor PLCs because technicians can maintain them in the field.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "PLCs replaced relays with programmable, rugged controllers",
+        "The scan cycle governs how inputs and outputs are processed",
+        "Q1: Explain the steps of the PLC scan cycle",
+        "Q2: Scale a 4-20 mA signal to a 0-10 bar pressure value"
+      ],
+      "note": "Next lecture covers PLC programming languages.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Mazidi, M.A., Mazidi, J.G., McKinlay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006.",
+    "Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014."
+  ]
+}

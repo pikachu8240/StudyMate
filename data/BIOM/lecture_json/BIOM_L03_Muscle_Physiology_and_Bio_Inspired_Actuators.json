@@ -1,0 +1,212 @@
+{
+  "subject": "Biomechatronics",
+  "lecture_number": 3,
+  "lecture_title": "Muscle Physiology and Bio-Inspired Actuators",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Describe skeletal muscle structure and contraction",
+        "Present the Hill muscle model and force-length/velocity relationships",
+        "Compare engineering actuators with muscle",
+        "Introduce series elastic actuators and artificial muscles"
+      ],
+      "note": "Understanding muscle properties guides the selection and design of actuators.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Skeletal Muscle Structure",
+      "bullets": [
+        "Muscle composed of fibers, which contain myofibrils",
+        "Sarcomeres are the contractile units with actin and myosin filaments",
+        "Motor unit: one motor neuron and the fibers it innervates",
+        "Force increases by recruiting more motor units and increasing firing rate"
+      ],
+      "note": "Sliding filament theory explains contraction through cross-bridge cycling.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Force-Length Relationship",
+      "bullets": [
+        "Active force peaks at optimal fiber length",
+        "Force decreases at shorter and longer lengths due to filament overlap",
+        "Passive force rises when stretched beyond optimal length",
+        "Total force = active + passive"
+      ],
+      "note": "This relationship influences the optimal joint angle range for force production.",
+      "equations": [],
+      "figure": "plot | Muscle force-length relationship | normalized fiber length l/l0 | normalized force | 0.4,1.8 | exp(-((x-1)/0.45)**2) ; active | where(x>1,0.6*(exp(4*(x-1))-1)/(exp(4*0.8)-1),0) ; passive"
+    },
+    {
+      "slide_number": 4,
+      "title": "Force-Velocity Relationship",
+      "bullets": [
+        "Concentric shortening: force decreases with shortening velocity (Hill hyperbola)",
+        "Eccentric lengthening: force can exceed isometric maximum",
+        "Hill equation: (F + a)(v + b) = (F0 + a) b",
+        "Maximum power occurs at roughly one third of maximum shortening velocity"
+      ],
+      "note": "Hill's 1938 equation remains a cornerstone of muscle modeling.",
+      "equations": [
+        "(F+a)(v+b)=(F_0+a)\\,b"
+      ],
+      "figure": "plot | Hill force-velocity curve | shortening velocity v/vmax | force F/F0 | 0,1 | (1-x)/(1+x/0.25) ; concentric"
+    },
+    {
+      "slide_number": 5,
+      "title": "Hill-Type Muscle Model",
+      "bullets": [
+        "Contractile element (CE) with force-length-velocity properties",
+        "Parallel elastic element (PEE) for passive tissue",
+        "Series elastic element (SEE) representing tendon",
+        "Activation dynamics convert neural excitation to activation"
+      ],
+      "note": "Tendon elasticity stores and returns energy, improving efficiency in walking and running.",
+      "equations": [],
+      "figure": "chain | Contractile element (CE) > Series elastic element (SEE) > Tendon to bone (PEE in parallel)"
+    },
+    {
+      "slide_number": 6,
+      "title": "Muscle Performance Metrics",
+      "bullets": [
+        "Maximum isometric stress about 0.2-0.35 MPa (often quoted near 0.3 MPa)",
+        "Strain typically around 20-40%",
+        "Peak power density on the order of 50-250 W/kg depending on muscle type",
+        "Efficiency roughly 20-25% from metabolic to mechanical energy"
+      ],
+      "note": "These figures provide benchmarks for evaluating artificial muscle technologies.",
+      "equations": [
+        "P=F\\,v,\\qquad \\sigma=\\frac{F}{A_{PCSA}}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Electric Motors for Biomechatronics",
+      "bullets": [
+        "Brushless DC motors with gearheads dominate wearable devices",
+        "High-speed motor plus high-ratio gearbox gives torque but low backdrivability",
+        "Harmonic drives offer high ratio in compact form",
+        "Quasi-direct drive: low gear ratios for transparency and impact tolerance"
+      ],
+      "note": "Quasi-direct drive approaches originated in legged robotics, e.g., MIT Cheetah.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Series Elastic Actuators (SEA)",
+      "bullets": [
+        "Spring placed between gear motor and load",
+        "Force measured by spring deflection: F = k * x",
+        "Benefits: shock tolerance, low output impedance, accurate force control, energy storage",
+        "Trade-off: reduced force bandwidth with softer springs"
+      ],
+      "note": "SEAs were introduced by Pratt and Williamson in 1995 and are widely used in exoskeletons.",
+      "equations": [
+        "F=k_s\\,(\\theta_m-\\theta_l)"
+      ],
+      "figure": "chain | Motor > Gearbox > Spring (k_s) > Load joint (deflection = force)"
+    },
+    {
+      "slide_number": 9,
+      "title": "Variable Stiffness Actuators",
+      "bullets": [
+        "Adjust joint stiffness mechanically independent of position",
+        "Mimic human ability to co-contract muscles",
+        "Improve safety and energy efficiency in cyclic tasks",
+        "Increased mechanical complexity and mass"
+      ],
+      "note": "Antagonistic designs mimic biological muscle pairs.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Pneumatic Artificial Muscles",
+      "bullets": [
+        "McKibben muscles: inflatable bladder in braided sleeve contracts when pressurized",
+        "High force-to-weight ratio and inherent compliance",
+        "Nonlinear behavior and need for compressed air supply",
+        "Used in soft exosuits and rehabilitation devices"
+      ],
+      "note": "McKibben actuators contract typically up to about 25-35% of their length.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Soft and Smart Material Actuators",
+      "bullets": [
+        "Shape memory alloys (Ni-Ti): large stress, slow and inefficient",
+        "Dielectric elastomers: large strain, require kilovolt voltages",
+        "Twisted and coiled polymer actuators: low cost, thermally driven",
+        "Hydraulically amplified self-healing electrostatic (HASEL) actuators"
+      ],
+      "note": "No artificial muscle yet matches biological muscle across all metrics simultaneously.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Cable-Driven and Bowden Systems",
+      "bullets": [
+        "Actuators mounted proximally, forces transmitted by cables",
+        "Reduce distal mass on limbs",
+        "Friction and cable compliance complicate control",
+        "Used in soft exosuits developed at Harvard Wyss Institute"
+      ],
+      "note": "Moving mass away from the feet reduces the metabolic penalty of wearing a device.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Actuator Selection Criteria",
+      "bullets": [
+        "Torque and speed requirements from biomechanical data",
+        "Power density and energy efficiency",
+        "Backdrivability and safety",
+        "Noise, cost and reliability"
+      ],
+      "note": "Peak ankle torque in walking is roughly 1.5 Nm/kg body mass, guiding prosthesis sizing.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Energy Storage and Supply",
+      "bullets": [
+        "Lithium-ion batteries dominate portable devices",
+        "Regenerative actuation can recover negative work",
+        "Passive springs can provide much of the required work in cyclic gait",
+        "Energy harvesting from motion is an active research area"
+      ],
+      "note": "Combining springs with motors reduces motor peak power requirements.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Muscle force depends on activation, length and velocity",
+        "SEAs, pneumatic muscles and smart materials attempt to emulate muscle",
+        "Q1: Use the Hill equation to compute force at a given velocity",
+        "Q2: Explain why SEAs improve force control and safety"
+      ],
+      "note": "Next lecture covers biosignals and sensors.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Popovic, M.B. (Ed.) Biomechatronics, 2nd Ed. Academic Press (Elsevier), 2024."
+  ]
+}

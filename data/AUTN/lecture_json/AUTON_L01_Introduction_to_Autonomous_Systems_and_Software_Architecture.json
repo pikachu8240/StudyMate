@@ -1,0 +1,213 @@
+{
+  "subject": "Autonomous Systems Engineering",
+  "lecture_number": 1,
+  "lecture_title": "Introduction to Autonomous Systems and Software Architecture",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Define autonomy and distinguish it from automation",
+        "Classify autonomous systems: ground vehicles, drones, marine, mobile robots",
+        "Present the sense-plan-act pipeline and modern software stacks",
+        "Introduce SAE levels and operational design domains"
+      ],
+      "note": "This course follows the processing chain of an autonomous vehicle from sensors to actuators.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Automation vs Autonomy",
+      "bullets": [
+        "Automation executes predefined sequences in structured environments",
+        "Autonomy makes decisions under uncertainty in unstructured environments",
+        "Autonomous systems must perceive, reason and act without continuous human input",
+        "Degree of autonomy can vary with task and environment"
+      ],
+      "note": "An industrial robot cell is automated; a delivery robot on sidewalks needs autonomy.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Examples of Autonomous Systems",
+      "bullets": [
+        "Self-driving cars and robotaxis",
+        "Unmanned aerial vehicles (UAVs) for inspection and delivery",
+        "Autonomous mobile robots (AMRs) in warehouses",
+        "Autonomous underwater and surface vessels, planetary rovers"
+      ],
+      "note": "Planetary rovers operate with long communication delays, so on-board autonomy is essential.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Sense-Plan-Act Paradigm",
+      "bullets": [
+        "Sense: acquire data about the environment and own state",
+        "Plan: build a world model and decide future actions",
+        "Act: execute commands through actuators",
+        "Loop runs continuously at different rates for different modules"
+      ],
+      "note": "Classic deliberative architectures follow this loop; reactive architectures couple sensing and acting directly.",
+      "equations": [],
+      "figure": "chain | Sense (sensors) > Plan (decision) > Act (actuators) > Environment"
+    },
+    {
+      "slide_number": 5,
+      "title": "Self-Driving Software Stack",
+      "bullets": [
+        "Perception: detect and classify objects, lanes, free space",
+        "Localization: estimate vehicle pose in a map",
+        "Prediction: forecast motion of other agents",
+        "Planning: mission, behavior and local motion planning",
+        "Control: track the planned trajectory with steering, throttle and brake"
+      ],
+      "note": "The University of Toronto specialization organizes its four courses around these modules.",
+      "equations": [],
+      "figure": "chain | Perception > Localization > Prediction > Planning > Control"
+    },
+    {
+      "slide_number": 6,
+      "title": "Hardware Architecture",
+      "bullets": [
+        "Sensor suite: cameras, radar, lidar, GNSS/IMU, ultrasonics",
+        "Compute platform: CPUs, GPUs or dedicated AI accelerators",
+        "Drive-by-wire actuation for steering, braking and propulsion",
+        "Redundant power and communication for safety"
+      ],
+      "note": "Compute platforms for automated driving often consume hundreds of watts.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "SAE J3016 Levels Recap",
+      "bullets": [
+        "Level 0: no driving automation",
+        "Levels 1-2: driver support; human driver supervises at all times",
+        "Level 3: conditional automation with a fallback-ready user",
+        "Level 4: high automation within an ODD; Level 5: full automation everywhere"
+      ],
+      "note": "In J3016 terminology, only Levels 3-5 are Automated Driving Systems (ADS).",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Operational Design Domain (ODD)",
+      "bullets": [
+        "Conditions under which a system is designed to operate",
+        "Includes road types, speed range, weather, lighting, geography",
+        "Level 4 systems must achieve a minimal risk condition if the ODD is exited",
+        "Clear ODD definition is central to safety assessment"
+      ],
+      "note": "Most deployed robotaxis operate as Level 4 within geofenced urban ODDs.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Middleware: ROS and ROS 2",
+      "bullets": [
+        "Robot Operating System provides nodes, topics, services and tools",
+        "ROS 2 uses DDS for real-time, distributed communication",
+        "Tools: RViz visualization, rosbag recording, tf transform tree",
+        "Widely used in research and increasingly in products"
+      ],
+      "note": "Autoware is an open-source autonomous driving stack built on ROS 2.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Coordinate Frames and Transforms",
+      "bullets": [
+        "World/map frame, vehicle (base_link) frame, sensor frames",
+        "Homogeneous transform T = [R t; 0 1] maps points between frames",
+        "Extrinsic calibration provides sensor-to-vehicle transforms",
+        "Consistent frame handling prevents many integration bugs"
+      ],
+      "note": "The ROS tf system tracks time-stamped transforms between all frames.",
+      "equations": [
+        "{}^{A}\\mathbf{p}={}^{A}\\mathbf{R}_{B}\\,{}^{B}\\mathbf{p}+{}^{A}\\mathbf{t}_{B}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Uncertainty in Autonomy",
+      "bullets": [
+        "Sensor noise and limited resolution",
+        "Imperfect motion models and actuation",
+        "Partial observability: occlusions, unknown intentions of others",
+        "Probabilistic methods represent uncertainty explicitly"
+      ],
+      "note": "Representing belief as probability distributions is the core idea of probabilistic robotics.",
+      "equations": [
+        "bel(x_t)=p(x_t\\mid z_{1:t},u_{1:t})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Simulation for Development",
+      "bullets": [
+        "Simulators: CARLA, Gazebo, LGSVL-like tools, Isaac Sim",
+        "Generate rare and dangerous scenarios safely",
+        "Software-in-the-loop and hardware-in-the-loop testing",
+        "Sim-to-real gap must be considered"
+      ],
+      "note": "CARLA is open-source and built on Unreal Engine, widely used for research.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Ethical and Legal Considerations",
+      "bullets": [
+        "Responsibility and liability for automated decisions",
+        "Data privacy for cameras and recorded driving data",
+        "Transparency and explainability of AI decisions",
+        "Regulations such as UNECE R157 for automated lane keeping systems"
+      ],
+      "note": "UNECE R157 was the first binding international regulation for a Level 3 system.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Key Challenges",
+      "bullets": [
+        "Long-tail rare events (edge cases)",
+        "Adverse weather and sensor degradation",
+        "Interaction with human drivers and pedestrians",
+        "Safety validation requiring very large mileage or scenario coverage"
+      ],
+      "note": "Proving safety statistically by driving alone would require an impractically large number of miles.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Autonomy requires perception, estimation, planning and control under uncertainty",
+        "SAE levels and ODD describe what a system can do and where",
+        "Q1: Map each module of the self-driving stack to its inputs and outputs",
+        "Q2: Give an example ODD for a Level 4 shuttle"
+      ],
+      "note": "Next lecture studies the sensors that feed the autonomy stack.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Siegwart, R., Nourbakhsh, I.R., Scaramuzza, D. Introduction to Autonomous Mobile Robots, 2nd Ed. MIT Press, 2011.",
+    "University of Toronto, Self-Driving Cars Specialization (Waslander, Kelly). Coursera. https://www.coursera.org/specializations/self-driving-cars",
+    "SAE J3016_202104 Taxonomy and Definitions for Terms Related to Driving Automation Systems. https://www.sae.org/standards/content/j3016_202104/"
+  ]
+}

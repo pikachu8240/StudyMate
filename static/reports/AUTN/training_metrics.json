@@ -3,7 +3,7 @@
  "train_questions": 336,
  "test_questions": 84,
  "slides": 105,
- "slide_texts_added_to_training": 105,
+ "slide_texts_added_to_training": 631,
  "topics": {
   "lec1": "Introduction to Autonomous Systems and Software Architecture",
   "lec2": "Sensors for Autonomous Systems and Calibration",
@@ -15,12 +15,350 @@
  },
  "classifier": {
   "nb": {
+   "accuracy": 0.881,
+   "macro_f1": 0.8774,
+   "macro_precision": 0.8817,
+   "macro_recall": 0.881,
+   "cv5_accuracy": 0.8988,
+   "cv5_std": 0.0345,
+   "per_topic": {
+    "lec1": {
+     "precision": 0.8,
+     "recall": 0.667,
+     "f1": 0.727,
+     "n": 12
+    },
+    "lec2": {
+     "precision": 0.857,
+     "recall": 1.0,
+     "f1": 0.923,
+     "n": 12
+    },
+    "lec3": {
+     "precision": 0.917,
+     "recall": 0.917,
+     "f1": 0.917,
+     "n": 12
+    },
+    "lec4": {
+     "precision": 1.0,
+     "recall": 0.833,
+     "f1": 0.909,
+     "n": 12
+    },
+    "lec5": {
+     "precision": 0.857,
+     "recall": 1.0,
+     "f1": 0.923,
+     "n": 12
+    },
+    "lec6": {
+     "precision": 0.923,
+     "recall": 1.0,
+     "f1": 0.96,
+     "n": 12
+    },
+    "lec7": {
+     "precision": 0.818,
+     "recall": 0.75,
+     "f1": 0.783,
+     "n": 12
+    }
+   },
+   "confusion": [
+    [
+     8,
+     1,
+     0,
+     0,
+     1,
+     0,
+     2
+    ],
+    [
+     0,
+     12,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     11,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     10,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     12,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     2,
+     0,
+     1,
+     0,
+     0,
+     0,
+     9
+    ]
+   ],
+   "errors": [
+    {
+     "question": "Inertial navigation alone provides drift-free long-term position. ( ) True ( ) False ✔",
+     "true": "lec4",
+     "pred": "lec2"
+    },
+    {
+     "question": "Mode confusion occurs when:",
+     "true": "lec7",
+     "pred": "lec3"
+    },
+    {
+     "question": "Shadow mode runs software in parallel without controlling the vehicle. ( ) True ✔ ( ) False",
+     "true": "lec7",
+     "pred": "lec1"
+    },
+    {
+     "question": "The DARPA Grand Challenge (2004–2005) focused on:",
+     "true": "lec1",
+     "pred": "lec7"
+    },
+    {
+     "question": "Semantic maps add object or class information to geometric maps. ( ) True ✔ ( ) False",
+     "true": "lec4",
+     "pred": "lec5"
+    },
+    {
+     "question": "The Mahalanobis distance accounts for:",
+     "true": "lec3",
+     "pred": "lec6"
+    },
+    {
+     "question": "Modular autonomy stacks make it easier to debug individual components. ( ) True ✔ ( ) False",
+     "true": "lec1",
+     "pred": "lec5"
+    },
+    {
+     "question": "Regression testing ensures new software changes do not break existing functionality. ( ) True ✔ ( ) False",
+     "true": "lec7",
+     "pred": "lec1"
+    },
+    {
+     "question": "An end-to-end learned driving system maps sensor inputs directly to control commands. ( ) True ✔ ( ) False",
+     "true": "lec1",
+     "pred": "lec7"
+    },
+    {
+     "question": "Message timestamps are needed to align data from different sensors. ( ) True ✔ ( ) False",
+     "true": "lec1",
+     "pred": "lec2"
+    }
+   ]
+  },
+  "logreg": {
+   "accuracy": 0.881,
+   "macro_f1": 0.8793,
+   "macro_precision": 0.8863,
+   "macro_recall": 0.881,
+   "cv5_accuracy": 0.8482,
+   "cv5_std": 0.0359,
+   "per_topic": {
+    "lec1": {
+     "precision": 0.818,
+     "recall": 0.75,
+     "f1": 0.783,
+     "n": 12
+    },
+    "lec2": {
+     "precision": 0.8,
+     "recall": 1.0,
+     "f1": 0.889,
+     "n": 12
+    },
+    "lec3": {
+     "precision": 0.917,
+     "recall": 0.917,
+     "f1": 0.917,
+     "n": 12
+    },
+    "lec4": {
+     "precision": 1.0,
+     "recall": 0.833,
+     "f1": 0.909,
+     "n": 12
+    },
+    "lec5": {
+     "precision": 0.846,
+     "recall": 0.917,
+     "f1": 0.88,
+     "n": 12
+    },
+    "lec6": {
+     "precision": 0.923,
+     "recall": 1.0,
+     "f1": 0.96,
+     "n": 12
+    },
+    "lec7": {
+     "precision": 0.9,
+     "recall": 0.75,
+     "f1": 0.818,
+     "n": 12
+    }
+   },
+   "confusion": [
+    [
+     9,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     12,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     11,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     10,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     11,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     2,
+     0,
+     0,
+     0,
+     1,
+     0,
+     9
+    ]
+   ],
+   "errors": [
+    {
+     "question": "Inertial navigation alone provides drift-free long-term position. ( ) True ( ) False ✔",
+     "true": "lec4",
+     "pred": "lec2"
+    },
+    {
+     "question": "Mode confusion occurs when:",
+     "true": "lec7",
+     "pred": "lec5"
+    },
+    {
+     "question": "Shadow mode runs software in parallel without controlling the vehicle. ( ) True ✔ ( ) False",
+     "true": "lec7",
+     "pred": "lec1"
+    },
+    {
+     "question": "Semantic maps add object or class information to geometric maps. ( ) True ✔ ( ) False",
+     "true": "lec4",
+     "pred": "lec5"
+    },
+    {
+     "question": "The Mahalanobis distance accounts for:",
+     "true": "lec3",
+     "pred": "lec6"
+    },
+    {
+     "question": "Regression testing ensures new software changes do not break existing functionality. ( ) True ✔ ( ) False",
+     "true": "lec7",
+     "pred": "lec1"
+    },
+    {
+     "question": "Cross-sensor projection of lidar points into images requires:",
+     "true": "lec5",
+     "pred": "lec2"
+    },
+    {
+     "question": "An end-to-end learned driving system maps sensor inputs directly to control commands. ( ) True ✔ ( ) False",
+     "true": "lec1",
+     "pred": "lec7"
+    },
+    {
+     "question": "RViz is used to:",
+     "true": "lec1",
+     "pred": "lec3"
+    },
+    {
+     "question": "Message timestamps are needed to align data from different sensors. ( ) True ✔ ( ) False",
+     "true": "lec1",
+     "pred": "lec2"
+    }
+   ]
+  },
+  "ens": {
    "accuracy": 0.8929,
    "macro_f1": 0.8906,
    "macro_precision": 0.8938,
    "macro_recall": 0.8929,
-   "cv5_accuracy": 0.7667,
-   "cv5_std": 0.0403,
+   "cv5_accuracy": 0.8869,
+   "cv5_std": 0.0322,
    "per_topic": {
     "lec1": {
      "precision": 0.818,
@@ -177,184 +515,25 @@
      "pred": "lec2"
     }
    ]
-  },
-  "logreg": {
-   "accuracy": 0.9048,
-   "macro_f1": 0.9012,
-   "macro_precision": 0.9038,
-   "macro_recall": 0.9048,
-   "cv5_accuracy": 0.7762,
-   "cv5_std": 0.0379,
-   "per_topic": {
-    "lec1": {
-     "precision": 0.8,
-     "recall": 0.667,
-     "f1": 0.727,
-     "n": 12
-    },
-    "lec2": {
-     "precision": 0.923,
-     "recall": 1.0,
-     "f1": 0.96,
-     "n": 12
-    },
-    "lec3": {
-     "precision": 0.846,
-     "recall": 0.917,
-     "f1": 0.88,
-     "n": 12
-    },
-    "lec4": {
-     "precision": 1.0,
-     "recall": 1.0,
-     "f1": 1.0,
-     "n": 12
-    },
-    "lec5": {
-     "precision": 1.0,
-     "recall": 1.0,
-     "f1": 1.0,
-     "n": 12
-    },
-    "lec6": {
-     "precision": 0.857,
-     "recall": 1.0,
-     "f1": 0.923,
-     "n": 12
-    },
-    "lec7": {
-     "precision": 0.9,
-     "recall": 0.75,
-     "f1": 0.818,
-     "n": 12
-    }
-   },
-   "confusion": [
-    [
-     8,
-     1,
-     1,
-     0,
-     0,
-     1,
-     1
-    ],
-    [
-     0,
-     12,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    [
-     0,
-     0,
-     11,
-     0,
-     0,
-     1,
-     0
-    ],
-    [
-     0,
-     0,
-     0,
-     12,
-     0,
-     0,
-     0
-    ],
-    [
-     0,
-     0,
-     0,
-     0,
-     12,
-     0,
-     0
-    ],
-    [
-     0,
-     0,
-     0,
-     0,
-     0,
-     12,
-     0
-    ],
-    [
-     2,
-     0,
-     1,
-     0,
-     0,
-     0,
-     9
-    ]
-   ],
-   "errors": [
-    {
-     "question": "Mode confusion occurs when:",
-     "true": "lec7",
-     "pred": "lec3"
-    },
-    {
-     "question": "Shadow mode runs software in parallel without controlling the vehicle. ( ) True ✔ ( ) False",
-     "true": "lec7",
-     "pred": "lec1"
-    },
-    {
-     "question": "The Mahalanobis distance accounts for:",
-     "true": "lec3",
-     "pred": "lec6"
-    },
-    {
-     "question": "Regression testing ensures new software changes do not break existing functionality. ( ) True ✔ ( ) False",
-     "true": "lec7",
-     "pred": "lec1"
-    },
-    {
-     "question": "An end-to-end learned driving system maps sensor inputs directly to control commands. ( ) True ✔ ( ) False",
-     "true": "lec1",
-     "pred": "lec7"
-    },
-    {
-     "question": "A deliberative architecture reacts to stimuli without any world model or planning. ( ) True ( ) False ✔",
-     "true": "lec1",
-     "pred": "lec6"
-    },
-    {
-     "question": "RViz is used to:",
-     "true": "lec1",
-     "pred": "lec3"
-    },
-    {
-     "question": "Message timestamps are needed to align data from different sensors. ( ) True ✔ ( ) False",
-     "true": "lec1",
-     "pred": "lec2"
-    }
-   ]
   }
  },
- "best_model": "logreg",
+ "best_model": "nb",
  "search": {
   "questions": 420,
-  "lecture_top1": 0.8167,
-  "lecture_top3": 0.8976,
-  "refused_course_questions": 24,
+  "lecture_top1": 0.9571,
+  "lecture_top3": 0.981,
+  "refused_course_questions": 7,
   "test_questions": 84,
-  "test_top1": 0.8333,
+  "test_top1": 0.7857,
   "test_top3": 0.9048,
-  "test_refused": 4,
+  "test_refused": 7,
   "threshold": {
-   "similarity": 0.09,
-   "coverage": 0.4,
+   "similarity": 0.02,
+   "coverage": 0.7,
    "tuned_on": "336 training questions + 20 off-topic"
   },
   "offtopic_total": 20,
-  "offtopic_refused": 18
+  "offtopic_refused": 20
  },
  "bank": {
   "total": 420,

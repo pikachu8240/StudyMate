@@ -1,0 +1,211 @@
+{
+  "subject": "Embedded Systems and PLC Automation",
+  "lecture_number": 7,
+  "lecture_title": "Industrial Networks, SCADA, Safety and Industry 4.0",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Describe the automation pyramid",
+        "Compare fieldbuses and industrial Ethernet protocols",
+        "Explain HMI and SCADA systems",
+        "Introduce machine safety, IIoT and Industry 4.0"
+      ],
+      "note": "Modern automation connects machines from sensors up to enterprise systems.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Automation Pyramid",
+      "bullets": [
+        "Level 0: field devices (sensors, actuators)",
+        "Level 1: control (PLCs, drives)",
+        "Level 2: supervisory (HMI, SCADA)",
+        "Level 3-4: MES (manufacturing execution) and ERP (enterprise)"
+      ],
+      "note": "ISA-95 defines models for integrating enterprise and control systems.",
+      "equations": [],
+      "figure": "vchain | Level 4: ERP > Level 3: MES > Level 2: SCADA / HMI > Level 1: PLC / controllers > Level 0: sensors and actuators"
+    },
+    {
+      "slide_number": 3,
+      "title": "Fieldbus Systems",
+      "bullets": [
+        "PROFIBUS DP: fast cyclic I/O exchange over RS-485",
+        "DeviceNet and CANopen based on CAN",
+        "Modbus RTU over serial lines",
+        "AS-Interface for simple binary sensors and actuators"
+      ],
+      "note": "Fieldbuses replaced point-to-point wiring of every sensor to the controller.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Industrial Ethernet",
+      "bullets": [
+        "PROFINET (Siemens and PI organization)",
+        "EtherNet/IP (ODVA, used by Rockwell)",
+        "EtherCAT (Beckhoff): processing on the fly, very fast cycles",
+        "Modbus TCP and POWERLINK"
+      ],
+      "note": "EtherCAT achieves cycle times well below 1 ms for distributed I/O.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Real-Time Requirements",
+      "bullets": [
+        "Process control: 10-100 ms cycles often sufficient",
+        "Factory automation: about 1-10 ms",
+        "Motion control: below 1 ms with low jitter",
+        "Time-Sensitive Networking (TSN) brings determinism to standard Ethernet"
+      ],
+      "note": "TSN aims to converge IT and OT traffic on one network.",
+      "equations": [
+        "\\mathrm{jitter}=\\max(t_i)-\\min(t_i)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Human-Machine Interface (HMI)",
+      "bullets": [
+        "Touch panels display machine status and accept operator commands",
+        "Alarms, trends and recipes",
+        "Good design follows ISA-101 HMI guidelines",
+        "Connected to PLC via industrial protocols"
+      ],
+      "note": "High-performance HMI design uses grey backgrounds with color reserved for abnormal conditions.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "SCADA Systems",
+      "bullets": [
+        "Supervisory Control and Data Acquisition for large distributed processes",
+        "Components: HMI, servers, historians, RTUs and PLCs, communications",
+        "Applications: power grids, water networks, oil and gas",
+        "Historian databases store time-series process data"
+      ],
+      "note": "SCADA usually supervises rather than performing fast closed-loop control.",
+      "equations": [],
+      "figure": "chain | Field devices > PLCs / RTUs > Comms network > SCADA server + historian > Operator HMI"
+    },
+    {
+      "slide_number": 8,
+      "title": "OPC UA",
+      "bullets": [
+        "Platform-independent, service-oriented communication standard (IEC 62541)",
+        "Information modeling with rich semantics",
+        "Built-in security: authentication, encryption, signing",
+        "Enables vendor-neutral data exchange from field to cloud"
+      ],
+      "note": "OPC UA is a key interoperability standard for Industry 4.0.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Machine Safety Fundamentals",
+      "bullets": [
+        "Risk assessment per ISO 12100",
+        "Safety functions: emergency stop, guard interlocking, light curtains",
+        "ISO 13849-1 performance levels (PL a-e)",
+        "IEC 62061 safety integrity levels (SIL) for machinery"
+      ],
+      "note": "Emergency stop is a complementary measure and not a substitute for proper safeguarding.",
+      "equations": [
+        "S=K\\cdot T+C"
+      ],
+      "figure": "vchain | Risk assessment (ISO 12100) > Required PL / SIL > Safety function design > Verification (ISO 13849)"
+    },
+    {
+      "slide_number": 10,
+      "title": "Safety PLCs and Safety Networks",
+      "bullets": [
+        "Redundant processors with cross-checking",
+        "Certified safety function blocks",
+        "Safety protocols: PROFIsafe, CIP Safety, FSoE (Safety over EtherCAT)",
+        "Black channel principle: safety layer independent of the transport network"
+      ],
+      "note": "Safety PLCs allow integrating safety and standard logic in one system.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Industrial Cybersecurity",
+      "bullets": [
+        "OT networks increasingly connected to IT and internet",
+        "Incidents such as Stuxnet targeted PLCs",
+        "IEC 62443 series defines security for industrial automation",
+        "Defense in depth: segmentation, firewalls, patching, access control"
+      ],
+      "note": "Stuxnet, discovered in 2010, manipulated Siemens PLCs controlling centrifuges.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Motion Control Integration",
+      "bullets": [
+        "Servo drives connected to PLCs over industrial Ethernet",
+        "PLCopen Motion Control function blocks (e.g., MC_Power, MC_MoveAbsolute)",
+        "Electronic gearing and camming replace mechanical linkages",
+        "Coordinated multi-axis motion in packaging and assembly machines"
+      ],
+      "note": "PLCopen motion blocks provide a standardized motion programming interface across vendors.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Industry 4.0 and IIoT",
+      "bullets": [
+        "Cyber-physical systems and connected machines",
+        "Edge computing near machines; cloud analytics",
+        "Digital twins for simulation and optimization",
+        "Predictive maintenance using sensor data and machine learning"
+      ],
+      "note": "Industry 4.0 originated as a German government high-tech strategy initiative around 2011.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Digital Twins and Virtual Commissioning",
+      "bullets": [
+        "Virtual model of the machine connected to real PLC code",
+        "Test logic before physical machine exists",
+        "Reduce commissioning time and errors",
+        "Tools integrate PLC simulation with 3D mechanical models"
+      ],
+      "note": "Virtual commissioning catches logic errors that would otherwise appear on site.",
+      "equations": [],
+      "figure": "chain | Physical asset > Sensor data > Digital twin model > Simulation / analytics > Control decisions"
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Automation spans field, control, supervisory and enterprise levels",
+        "Industrial Ethernet, OPC UA and safety standards enable connected safe systems",
+        "Q1: Compare PROFINET, EtherNet/IP and EtherCAT",
+        "Q2: Explain the difference between ISO 13849 PL and IEC 62061 SIL"
+      ],
+      "note": "This completes the embedded systems and PLC automation course.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Mazidi, M.A., Mazidi, J.G., McKinlay, R.D. The 8051 Microcontroller and Embedded Systems, 2nd Ed. Pearson, 2006.",
+    "Yiu, J. The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors, 3rd Ed. Newnes, 2014."
+  ]
+}

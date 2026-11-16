@@ -1,38 +1,38 @@
 {
  "course": "BIOM",
- "when": "2026-11-15 19:58",
+ "when": "2026-11-16 14:58",
  "slides": 105,
  "lectures": 7,
- "n_queries": 5,
+ "n_queries": 99,
  "methods": {
   "tfidf": {
    "name": "TF-IDF",
-   "top1": 0.0,
-   "top3": 0.0,
-   "mrr": 0.024
+   "top1": 0.192,
+   "top3": 0.333,
+   "mrr": 0.294
   },
   "bm25": {
    "name": "BM25",
-   "top1": 0.0,
-   "top3": 0.0,
-   "mrr": 0.025
+   "top1": 0.172,
+   "top3": 0.354,
+   "mrr": 0.282
   },
   "hybrid": {
    "name": "Hybrid (TF-IDF + semantic)",
-   "top1": 0.0,
-   "top3": 0.2,
-   "mrr": 0.132
+   "top1": 0.192,
+   "top3": 0.333,
+   "mrr": 0.297
   },
   "lsa": {
    "name": "Semantic (LSA)",
-   "top1": 0.0,
-   "top3": 0.2,
-   "mrr": 0.132
+   "top1": 0.182,
+   "top3": 0.333,
+   "mrr": 0.292
   }
  },
  "offtopic": {
   "total": 40,
-  "rejected": 25
+  "rejected": 27
  },
  "topic": {
   "labels": [
@@ -76,8 +76,8 @@
     0,
     1,
     0,
-    9,
-    2,
+    10,
+    1,
     1,
     2
    ],
@@ -91,12 +91,12 @@
     2
    ],
    [
-    1,
+    2,
     0,
     0,
     0,
     1,
-    11,
+    10,
     2
    ],
    [
@@ -114,9 +114,9 @@
   "per_class": [
    {
     "topic": "lec1",
-    "precision": 0.58,
+    "precision": 0.54,
     "recall": 0.47,
-    "f1": 0.52,
+    "f1": 0.5,
     "n": 15
    },
    {
@@ -135,23 +135,23 @@
    },
    {
     "topic": "lec4",
-    "precision": 0.69,
-    "recall": 0.6,
-    "f1": 0.64,
+    "precision": 0.71,
+    "recall": 0.67,
+    "f1": 0.69,
     "n": 15
    },
    {
     "topic": "lec5",
-    "precision": 0.62,
+    "precision": 0.67,
     "recall": 0.53,
-    "f1": 0.57,
+    "f1": 0.59,
     "n": 15
    },
    {
     "topic": "lec6",
-    "precision": 0.61,
-    "recall": 0.73,
-    "f1": 0.67,
+    "precision": 0.59,
+    "recall": 0.67,
+    "f1": 0.62,
     "n": 15
    },
    {
@@ -165,12 +165,20 @@
  },
  "history": [
   {
-   "when": "2026-11-15 19:58",
+   "when": "2026-11-16 14:23",
    "slides": 105,
    "tfidf": 0.0,
    "bm25": 0.0,
    "hybrid": 0.0,
    "lsa": 0.0
+  },
+  {
+   "when": "2026-11-16 14:58",
+   "slides": 105,
+   "tfidf": 0.192,
+   "bm25": 0.172,
+   "hybrid": 0.192,
+   "lsa": 0.182
   }
  ]
 }

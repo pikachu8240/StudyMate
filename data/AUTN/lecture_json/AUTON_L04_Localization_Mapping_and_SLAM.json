@@ -1,0 +1,216 @@
+{
+  "subject": "Autonomous Systems Engineering",
+  "lecture_number": 4,
+  "lecture_title": "Localization, Mapping and SLAM",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Distinguish position tracking, global localization and kidnapped robot problems",
+        "Describe map representations: occupancy grids, feature maps, HD maps",
+        "Explain scan matching (ICP, NDT)",
+        "Introduce SLAM formulations: EKF-SLAM, particle SLAM and graph SLAM"
+      ],
+      "note": "Localization answers the question \"where am I?\" relative to a map.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Localization Problems",
+      "bullets": [
+        "Position tracking: initial pose known, small incremental errors",
+        "Global localization: initial pose unknown",
+        "Kidnapped robot: robot moved without being told; must detect and recover",
+        "Difficulty increases from tracking to kidnapped robot"
+      ],
+      "note": "Particle filters can solve global localization because they represent multiple hypotheses.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 3,
+      "title": "Map Representations",
+      "bullets": [
+        "Occupancy grid: cells store probability of being occupied",
+        "Feature (landmark) maps: positions of distinctive features",
+        "Point cloud maps for lidar matching",
+        "HD maps: lane geometry, traffic signs, semantic attributes with centimeter accuracy"
+      ],
+      "note": "HD maps provide prior knowledge that simplifies perception and planning.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 4,
+      "title": "Occupancy Grid Mapping",
+      "bullets": [
+        "Each cell updated independently using an inverse sensor model",
+        "Log-odds representation: l = log(p / (1 - p))",
+        "Update by adding log-odds of new evidence",
+        "Assumes known robot poses"
+      ],
+      "note": "Log-odds addition avoids numerical problems near probabilities 0 and 1.",
+      "equations": [
+        "l_t=l_{t-1}+\\log\\frac{p(m\\mid z_t)}{1-p(m\\mid z_t)}-l_0"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Monte Carlo Localization (MCL)",
+      "bullets": [
+        "Particles represent candidate poses",
+        "Motion update samples from the odometry motion model",
+        "Measurement update weights particles by scan-to-map likelihood",
+        "Adaptive MCL (AMCL) adjusts number of particles (KLD sampling)"
+      ],
+      "note": "AMCL is the default 2D localization package in the ROS navigation stack.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Scan Matching: ICP",
+      "bullets": [
+        "Iterative Closest Point aligns two point clouds",
+        "Steps: find closest point correspondences, compute best rigid transform, iterate",
+        "Closed-form transform via SVD for point-to-point ICP",
+        "Requires good initial guess; can converge to local minima"
+      ],
+      "note": "Point-to-plane ICP usually converges faster on structured scenes.",
+      "equations": [
+        "\\min_{R,t}\\ \\sum_i\\left\\|R\\,p_i+t-q_i\\right\\|^2"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Normal Distributions Transform (NDT)",
+      "bullets": [
+        "Represents the map as Gaussian distributions in voxels",
+        "Optimizes pose to maximize likelihood of the scan",
+        "Smooth cost function, robust to small changes",
+        "Used in Autoware for lidar localization"
+      ],
+      "note": "NDT avoids explicit point correspondences, which can speed up matching.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "The SLAM Problem",
+      "bullets": [
+        "Simultaneous Localization and Mapping: estimate trajectory and map together",
+        "Chicken-and-egg: map needed for localization, poses needed for mapping",
+        "Online SLAM estimates current pose; full SLAM estimates whole trajectory",
+        "Loop closure recognizes previously visited places to correct drift"
+      ],
+      "note": "Loop closure is what turns drifting odometry into a globally consistent map.",
+      "equations": [
+        "p(x_{1:t},m\\mid z_{1:t},u_{1:t})"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "EKF-SLAM",
+      "bullets": [
+        "State vector includes robot pose and all landmark positions",
+        "Covariance captures correlations between pose and landmarks",
+        "Complexity grows quadratically with number of landmarks",
+        "Requires known data association"
+      ],
+      "note": "Correlations allow observing one landmark to improve estimates of others.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "FastSLAM and Particle-Based SLAM",
+      "bullets": [
+        "Rao-Blackwellized particle filter: particles for trajectory, EKFs per landmark",
+        "Each particle carries its own map",
+        "GMapping applies this idea to occupancy grids",
+        "Handles multiple data association hypotheses"
+      ],
+      "note": "GMapping was one of the most widely used 2D lidar SLAM packages in ROS 1.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Graph-Based SLAM",
+      "bullets": [
+        "Nodes represent poses (and landmarks); edges represent constraints",
+        "Constraints from odometry, scan matching and loop closures",
+        "Solve nonlinear least squares: minimize sum of e^T Omega e",
+        "Solvers: g2o, GTSAM, Ceres; sparse structure enables efficiency"
+      ],
+      "note": "Omega is the information matrix (inverse covariance) of each constraint.",
+      "equations": [
+        "x^*=\\arg\\min_x\\sum_{ij}e_{ij}^T\\,\\Omega_{ij}\\,e_{ij}"
+      ],
+      "figure": "chain | Odometry edges > Pose graph > Loop closure edge > Optimized trajectory"
+    },
+    {
+      "slide_number": 12,
+      "title": "Visual SLAM and Visual Odometry",
+      "bullets": [
+        "Feature-based methods track keypoints (e.g., ORB) across frames",
+        "Direct methods use pixel intensities",
+        "ORB-SLAM supports monocular, stereo and RGB-D cameras",
+        "Monocular SLAM has scale ambiguity unless fused with IMU or other sensors"
+      ],
+      "note": "Visual-inertial odometry recovers metric scale using IMU measurements.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Lidar SLAM",
+      "bullets": [
+        "LOAM extracts edge and planar features for odometry and mapping",
+        "Cartographer uses submaps and loop closure with branch-and-bound search",
+        "Lidar-inertial methods (e.g., LIO-SAM) fuse IMU to handle fast motion",
+        "Produces dense, accurate maps for HD map creation"
+      ],
+      "note": "Lidar SLAM tends to be more accurate in geometry, visual SLAM cheaper in hardware.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Practical Localization for Vehicles",
+      "bullets": [
+        "Fuse GNSS/RTK, IMU, wheel odometry and map matching",
+        "Lane-level accuracy typically requires errors of around 10-20 cm or less",
+        "Integrity monitoring detects when localization is unreliable",
+        "Fallback to reduced functionality if localization degrades"
+      ],
+      "note": "Integrity means bounding the error with high confidence, not just giving a good average.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "Localization estimates pose in a map; SLAM builds the map simultaneously",
+        "Graph optimization with loop closures is the modern standard",
+        "Q1: Explain why EKF-SLAM scales poorly with map size",
+        "Q2: Describe the role of loop closure in graph SLAM"
+      ],
+      "note": "Next lecture covers perception of objects and scene understanding.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Siegwart, R., Nourbakhsh, I.R., Scaramuzza, D. Introduction to Autonomous Mobile Robots, 2nd Ed. MIT Press, 2011.",
+    "University of Toronto, Self-Driving Cars Specialization (Waslander, Kelly). Coursera. https://www.coursera.org/specializations/self-driving-cars",
+    "SAE J3016_202104 Taxonomy and Definitions for Terms Related to Driving Automation Systems. https://www.sae.org/standards/content/j3016_202104/"
+  ]
+}

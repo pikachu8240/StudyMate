@@ -1,0 +1,337 @@
+﻿passage_id,question
+L03S08,Breakaway points on the real axis occur between two adjacent poles on the locus. ( ) True ✔ ( ) False
+L07S01,The z-transform plays the same role for discrete-time systems as the Laplace transform for continuous systems. ( ) True ✔ ( ) False
+L01S08,Differentiation in time corresponds in the Laplace domain (zero initial conditions) to:
+L07S11,Sampling faster always eliminates all numerical issues in fixed-point implementations. ( ) True ( ) False ✔
+L05S05,Increasing derivative gain can improve damping but amplifies noise. ( ) True ✔ ( ) False
+L02S03,A first-order system reaches 63.2% of its final value at:
+L02S12,Disturbance rejection is unaffected by controller gain. ( ) True ( ) False ✔
+L06S09,The reference gain N in u = −Kx + Nr is chosen to:
+L02S13,The sensitivity of the closed loop to plant variations is:
+L05S01,Ratio control is used to:
+L04S11,Pure time delay changes the magnitude of the frequency response. ( ) True ( ) False ✔
+L03S02,A marginally stable system has a bounded response to every bounded input. ( ) True ( ) False ✔
+L07S02,Saturation of the DAC output must be considered in the control algorithm. ( ) True ✔ ( ) False
+L02S04,An overdamped second-order system has:
+L05S04,Integral action eliminates steady-state error to step inputs. ( ) True ✔ ( ) False
+L01S14,The order of a transfer function is:
+L05S07,Ziegler-Nichols ultimate-gain tuning typically gives:
+L06S12,The algebraic Riccati equation appears in:
+L03S02,An LTI system is stable if all closed-loop poles have negative real parts. ( ) True ✔ ( ) False
+L06S11,Observer gain L is chosen to place eigenvalues of A − LC. ( ) True ✔ ( ) False
+L02S03,The time constant of G(s) = 5/(0.5s + 1) is:
+L05S12,"In cascade control of a motor drive, the innermost loop usually controls:"
+L02S10,Type 2 systems track ramp inputs with zero steady-state error. ( ) True ✔ ( ) False
+L06S12,LQR guarantees at least 60° phase margin for full-state feedback (single input). ( ) True ✔ ( ) False
+L04S13,Ms (peak of |S|) is commonly required to be below about:
+L03S10,Adding a zero to the open-loop transfer function generally:
+L05S12,Cascade loops should have the inner loop faster than the outer loop. ( ) True ✔ ( ) False
+L02S04,Increasing the damping ratio (with wn fixed) generally:
+L02S07,Settling time depends on the real part of the dominant poles. ( ) True ✔ ( ) False
+L06S10,Observer poles are typically placed:
+L07S13,Digital filters added in a control loop:
+L03S08,Angles of departure are computed for:
+L03S03,The Routh-Hurwitz criterion requires computing the actual roots of the characteristic equation. ( ) True ( ) False ✔
+L03S14,Relative stability can be measured by:
+L02S11,"For unity feedback, the position error constant Kp is defined as:"
+L04S09,Phase margin is measured at the:
+L02S07,Second-order approximation is valid when other poles are far from the dominant ones. ( ) True ✔ ( ) False
+L04S04,Asymptotic Bode plots are approximations with largest error at break frequencies. ( ) True ✔ ( ) False
+L03S06,Root locus branches start at open-loop poles when K = 0. ( ) True ✔ ( ) False
+L07S01,The Tustin (bilinear) transformation substitutes:
+L03S06,The root locus starts (K = 0) at:
+L05S05,Derivative action responds to the rate of change of the error. ( ) True ✔ ( ) False
+L01S05,A mass-spring-damper system is a first-order system. ( ) True ( ) False ✔
+L06S03,Every transfer function has a unique state-space realization. ( ) True ( ) False ✔
+L05S10,A lead compensator transfer function has:
+L02S05,Percent overshoot depends on both ζ and ωn. ( ) True ( ) False ✔
+L07S13,A digital FIR filter has:
+L01S04,Feedback can increase the bandwidth of a system. ( ) True ✔ ( ) False
+L05S01,Smith predictor is designed to handle:
+L05S04,P-only control of a process with an integrator can have zero steady-state error to setpoint steps. ( ) True ✔ ( ) False
+L03S04,"In Routh's array, the number of sign changes in the first column equals:"
+L04S08,The Nyquist criterion Z = N + P relates closed-loop unstable poles to encirclements of −1. ( ) True ✔ ( ) False
+L06S05,Eigenvalues with positive real parts in A indicate an unstable system. ( ) True ✔ ( ) False
+L07S05,The bilinear transform substitutes s with:
+L02S06,Increasing ζ above 1 introduces oscillation. ( ) True ( ) False ✔
+L05S03,Proportional gain that is too high can cause oscillation or instability. ( ) True ✔ ( ) False
+L02S10,Adding an integrator to the controller:
+L05S11,Lag compensator corner frequencies should be placed:
+L06S02,The state vector of an n-th order system has:
+L05S02,The standard (ISA) PID form is:
+L01S09,Poles of a transfer function are the roots of its numerator. ( ) True ( ) False ✔
+L04S11,"For PM = 50° at ω_gc = 10 rad/s, the maximum tolerable time delay is about:"
+L04S02,"Frequency response can only be measured, not computed from a model. ( ) True ( ) False ✔"
+L06S13,The combination of LQR and a Kalman filter is called:
+L04S03,The Bode magnitude plot of a constant gain is a horizontal line. ( ) True ✔ ( ) False
+L05S09,Internal Model Control (IMC) tuning is based on:
+L03S06,The magnitude condition of the root locus is:
+L06S04,The poles of G(s) = C(sI − A)^−1 B + D (without cancellations) are:
+L01S08,The inverse Laplace transform of 1/s² is t (for t ≥ 0). ( ) True ✔ ( ) False
+L01S07,"For a DC motor in SI units, the back-EMF constant Ke and torque constant Kt are:"
+L02S10,The steady-state error of a type 1 system to a unit parabolic input is:
+L06S07,Kalman decomposition separates a system into controllable/observable parts. ( ) True ✔ ( ) False
+L01S08,The derivative property of the Laplace transform is:
+L07S08,The ZOH equivalent of G(s) is computed as:
+L03S04,The Routh array can detect the number of right-half-plane roots. ( ) True ✔ ( ) False
+L07S03,The Nyquist-Shannon theorem requires sampling faster than:
+L05S03,Increasing integral gain always reduces overshoot. ( ) True ( ) False ✔
+L03S06,The root locus can start at open-loop zeros. ( ) True ( ) False ✔
+L04S09,Gain margin is measured at the phase crossover frequency. ( ) True ✔ ( ) False
+L06S11,The separation principle allows designing the controller and observer independently. ( ) True ✔ ( ) False
+L04S03,A gain K = 100 appears on a Bode magnitude plot as:
+L04S04,The Nichols chart plots:
+L01S05,"For a rotational system J·θ'' + b·θ' + k·θ = T, b represents:"
+L07S08,Forward Euler discretization always preserves stability. ( ) True ( ) False ✔
+L05S06,Back-calculation anti-windup uses:
+L07S07,Poles near z = 1 correspond to:
+L01S15,Partial fraction expansion helps compute inverse Laplace transforms. ( ) True ✔ ( ) False
+L01S10,"For two blocks in cascade, the equivalent transfer function is their sum. ( ) True ( ) False ✔"
+L05S07,Ziegler and Nichols published their tuning rules in:
+L02S05,"For a second-order system, ζ = 0.7 typically gives overshoot of about:"
+L04S05,A second-order factor's phase at ω = wn is:
+L07S12,"Many modern MCUs include a single-precision FPU, which:"
+L07S05,Discrete-time systems can have poles on the negative real axis inside the unit circle. ( ) True ✔ ( ) False
+L04S04,A first-order pole's asymptotic Bode magnitude error at the break frequency is about:
+L02S09,Steady-state error with unity feedback is:
+L01S02,The superposition principle applies to:
+L06S12,LQR with full state feedback (single input) guarantees a phase margin of at least:
+L05S07,The Ziegler-Nichols step-response method requires bringing the loop to sustained oscillation. ( ) True ( ) False ✔
+L06S02,A state-space representation can only describe stable systems. ( ) True ( ) False ✔
+L02S03,The time constant of a first-order system is the time to reach about 63% of the final value. ( ) True ✔ ( ) False
+L03S04,A first-column zero in the Routh array (with nonzero row) is handled by:
+L01S12,The pendulum approximation sin θ ≈ θ is an example of:
+L05S09,The FOPDT model used in tuning is:
+L07S02,A signal at 900 Hz sampled at 1 kHz appears as:
+L06S02,State-space representation of a system is:
+L07S08,Backward Euler discretization substitutes:
+L06S05,The eigenvalues of matrix A equal the poles of the system. ( ) True ✔ ( ) False
+L05S13,Ideal feedforward approximates:
+L07S10,Clamping anti-windup:
+L05S05,Derivative action is usually applied to the setpoint rather than the measurement. ( ) True ( ) False ✔
+L03S13,Time delay improves the stability margin of a feedback loop. ( ) True ( ) False ✔
+L02S14,Simulating step responses for different ζ helps students:
+L04S06,Bandwidth is commonly defined as the frequency where the closed-loop magnitude drops 3 dB below its low-frequency value. ( ) True ✔ ( ) False
+L07S09,The velocity form of a digital PID computes the change in control output at each step. ( ) True ✔ ( ) False
+L07S04,Encoder resolution in a position loop limits:
+L02S06,Lines of constant damping ratio in the s-plane are:
+L04S06,Rise time is roughly inversely proportional to:
+L01S05,Lagrange's method derives equations of motion from:
+L02S10,A type 1 system has a finite steady-state error to a ramp input. ( ) True ✔ ( ) False
+L04S12,Loop shaping aims to:
+L06S08,Ackermann's formula is used for:
+L01S07,"In an armature-controlled DC motor model, back-EMF is proportional to angular speed. ( ) True ✔ ( ) False"
+L06S03,Good choices for physical state variables are:
+L02S09,The final value theorem is valid only if:
+L04S04,"Above the break frequency, a second-order pole has a magnitude slope of:"
+L03S13,Time delays are common in:
+L04S12,Low loop gain at high frequencies helps attenuate sensor noise. ( ) True ✔ ( ) False
+L07S14,Automatic code generation from Simulink models:
+L03S07,A point on the real axis lies on the root locus if the number of real poles and zeros to its right is even. ( ) True ( ) False ✔
+L04S12,The low-frequency slope of a type 1 open-loop Bode plot is:
+L05S10,A lead compensator adds positive phase near the crossover frequency. ( ) True ✔ ( ) False
+L07S05,The jω axis of the s-plane maps to:
+L04S12,Non-minimum-phase systems have:
+L01S04,A potential drawback of feedback is:
+L01S06,A thermal system's resistance relates:
+L06S06,"With full state feedback, the closed-loop poles of a controllable system can be placed arbitrarily. ( ) True ✔ ( ) False"
+L06S04,Controllable canonical form is useful because:
+L05S12,Cascade control uses an inner fast loop nested inside an outer loop. ( ) True ✔ ( ) False
+L05S01,PID-type controllers in industry:
+L03S06,The root locus shows how closed-loop poles move as a gain K varies. ( ) True ✔ ( ) False
+L07S11,The impulse-invariant method preserves the impulse response at sampling instants. ( ) True ✔ ( ) False
+L01S08,The Laplace transform of a unit step is:
+L03S10,Adding a pole at the origin tends to reduce relative stability. ( ) True ✔ ( ) False
+L06S12,Increasing Q in LQR (with R fixed) generally:
+L02S04,The natural frequency of s² + 4s + 13 is:
+L05S11,Lag compensation increases steady-state accuracy with small effect on transient response. ( ) True ✔ ( ) False
+L07S12,Q15 fixed-point format represents numbers in the range:
+L03S01,Number of root locus branches equals:
+L01S14,A disturbance in a control loop is:
+L05S04,Feedforward alone can correct unmeasured disturbances. ( ) True ( ) False ✔
+L04S04,The phase of a first-order pole at its break frequency is:
+L07S13,Noise filtering in digital control has no effect on phase. ( ) True ( ) False ✔
+L07S07,Deadbeat control places all discrete closed-loop poles at:
+L07S03,"Tustin's method distorts frequencies (frequency warping), which can be corrected by:"
+L03S01,The root locus is symmetric about the real axis. ( ) True ✔ ( ) False
+L02S04,An underdamped second-order system has 0 < ζ < 1. ( ) True ✔ ( ) False
+L02S09,The final value theorem applies only if the system is stable. ( ) True ✔ ( ) False
+L07S04,Quantization in ADCs has no effect on control performance. ( ) True ( ) False ✔
+L01S08,The initial value theorem gives f(0⁺) as:
+L01S11,Mason's gain formula is used to:
+L06S04,The diagonal canonical form has eigenvalues on the diagonal of A. ( ) True ✔ ( ) False
+L06S05,The observability matrix is:
+L05S05,The derivative filter time constant is typically chosen as:
+L06S12,LQR minimizes a quadratic cost combining state error and control effort. ( ) True ✔ ( ) False
+L01S08,The Laplace transform of a unit step is 1/s. ( ) True ✔ ( ) False
+L05S06,Setpoint weighting on the proportional term is used to:
+L06S11,The separation principle states that:
+L03S08,The departure angle from a complex pole is found using:
+L05S07,Gain scheduling changes controller parameters according to operating conditions. ( ) True ✔ ( ) False
+L02S08,A boiler drum level response may initially move opposite to the final direction because of:
+L05S04,Integrator windup occurs when the actuator saturates while the integral term keeps growing. ( ) True ✔ ( ) False
+L01S15,Poles of a transfer function are:
+L01S14,Integration in time corresponds to:
+L05S10,A lead compensator C(s) = K(Ts+1)/(αTs+1) with α < 1 provides maximum phase lead given by:
+L06S04,A minimal realization has:
+L06S11,Doyle's 1978 result showed that LQG controllers:
+L01S04,A feedback system's characteristic equation is:
+L03S07,Real-axis root-locus segments lie to the left of:
+L05S04,Integral action in a PID controller mainly:
+L01S12,A thermostat with on/off switching is a linear controller. ( ) True ( ) False ✔
+L04S07,The Nyquist criterion is based on:
+L04S05,A resonant peak appears in a second-order system when:
+L06S08,Ackermann's formula is used for pole placement in single-input systems. ( ) True ✔ ( ) False
+L01S06,"For a liquid tank, the fluid capacitance relates:"
+L03S09,Root locus design can choose gain to meet a damping-ratio specification. ( ) True ✔ ( ) False
+L04S02,Experimental frequency response is often obtained using:
+L05S02,Derivative time Td in PID represents:
+L05S10,A lead compensator's maximum phase occurs at:
+L06S01,State-space models can include initial conditions naturally. ( ) True ✔ ( ) False
+L06S12,"In LQR, increasing the weight R (on control input) generally:"
+L01S11,Mason's gain formula is used to find the transfer function from a signal-flow graph. ( ) True ✔ ( ) False
+L04S09,Phase margin is measured where the magnitude equals 0 dB. ( ) True ✔ ( ) False
+L07S04,A 12-bit ADC over 0–3.3 V has an LSB of about:
+L04S08,An open-loop Nyquist plot passing through −1 indicates marginal stability. ( ) True ✔ ( ) False
+L02S12,Measured disturbances can be compensated before they affect the output using:
+L03S07,"For n poles and m zeros, the number of asymptotes is:"
+L07S05,A discrete-time system is stable if all poles lie inside the unit circle in the z-plane. ( ) True ✔ ( ) False
+L07S01,A practical rule of thumb for sampling rate in digital control is:
+L03S02,BIBO stability means:
+L03S14,"For s³ + 6s² + 11s + 6 + K = 0, the system is stable for:"
+L03S15,Lyapunov methods can analyze stability of nonlinear systems. ( ) True ✔ ( ) False
+L04S08,"For an open-loop stable system, the closed loop is stable if the Nyquist plot:"
+L05S11,Lag compensation is the frequency-domain counterpart of:
+L05S03,Pure proportional control on a type 0 plant results in:
+L06S07,"By duality, (A, C) is observable if and only if:"
+L02S05,The DC gain of G(s) = 5/(0.5s + 1) is:
+L01S03,Feedback can reduce the effect of disturbances on the output. ( ) True ✔ ( ) False
+L02S11,Acceleration error constant Ka is:
+L02S07,Approximate pole-zero cancellation is fragile because:
+L01S14,"In the cruise-control model m·v' + b·v = u, the time constant is:"
+L03S02,"Poles on the imaginary axis (simple, non-repeated) give a marginally stable system. ( ) True ✔ ( ) False"
+L01S08,The transfer function is the ratio of the Laplace transforms of output and input with zero initial conditions. ( ) True ✔ ( ) False
+L02S04,Peak time depends on the damped natural frequency. ( ) True ✔ ( ) False
+L05S02,Integral time Ti in PID represents:
+L03S10,PI control adds to the open loop:
+L01S10,Two blocks G1 and G2 in parallel (outputs summed) combine to:
+L01S06,"In the force-voltage analogy, mass corresponds to:"
+L01S10,Moving a pickoff point ahead of a block G requires:
+L02S10,A type 0 system has zero steady-state error to a step input. ( ) True ( ) False ✔
+L04S06,The magnitude of e^(−jωT) is:
+L07S05,The z-transform of a unit step sequence is:
+L02S07,A pole far to the left compared with the dominant poles:
+L02S10,Steady-state error to a step is zero for any stable type 0 system. ( ) True ( ) False ✔
+L01S05,A time-invariant system's parameters do not change with time. ( ) True ✔ ( ) False
+L07S05,Discrete-time stability requires all poles to lie:
+L04S13,The sensitivity S and complementary sensitivity T satisfy:
+L04S11,The delay e^(−0.1s) adds phase lag at ω = 10 rad/s of:
+L06S01,Stabilizability means:
+L04S12,"A system with negative phase margin (minimum phase, open-loop stable) is:"
+L01S07,The DC motor electrical time constant is:
+L07S01,A microcontroller timer interrupt is used in digital control to:
+L04S03,Gain in decibels is computed as 20·log10(|G|). ( ) True ✔ ( ) False
+L04S03,A Bode plot shows magnitude in decibels and phase versus logarithmic frequency. ( ) True ✔ ( ) False
+L03S04,A row of zeros in Routh's array indicates:
+L04S15,The magnitude of a pole factor 1/(s/10 + 1) at ω = 100 rad/s is about:
+L02S02,A step input is a good test of a system's transient response. ( ) True ✔ ( ) False
+L05S01,The PID controller is the most common feedback controller in industry. ( ) True ✔ ( ) False
+L04S08,A Nyquist plot for a system with an integrator requires an indentation around s = 0. ( ) True ✔ ( ) False
+L03S10,Pole-zero cancellation of an unstable pole is a robust design practice. ( ) True ( ) False ✔
+L06S01,State feedback changes the zeros of the system. ( ) True ( ) False ✔
+L01S08,The Laplace transform of e^(−at) is:
+L02S04,Damped natural frequency is:
+L01S15,A transfer function can describe nonlinear systems exactly. ( ) True ( ) False ✔
+L01S06,"For a capacitor, the current-voltage relation is:"
+L01S12,Linearization approximates a nonlinear system using a Taylor series around an operating point. ( ) True ✔ ( ) False
+L06S06,A system is controllable if the controllability matrix has full rank. ( ) True ✔ ( ) False
+L07S01,An RTOS helps digital control mainly by:
+L07S14,Hardware-in-the-loop testing runs the real controller with a simulated plant. ( ) True ✔ ( ) False
+L07S02,A zero-order hold introduces an effective delay of about:
+L07S08,Jury's test is used to:
+L07S03,A common rule of thumb is to sample 10–30 times faster than the closed-loop bandwidth. ( ) True ✔ ( ) False
+L06S06,Uncontrollable modes are acceptable only if they are:
+L03S02,An LTI system is stable if all closed-loop poles:
+L05S07,Ziegler-Nichols ultimate-gain PID settings use:
+L07S13,A digital controller cannot implement integral action. ( ) True ( ) False ✔
+L01S15,"In a resistive-capacitive circuit, the time constant is R/C. ( ) True ( ) False ✔"
+L07S04,Quantization in a feedback loop can cause:
+L06S01,The transfer function from a state-space model is G(s) = C(sI − A)⁻¹B + D. ( ) True ✔ ( ) False
+L01S04,Simulink is a graphical environment for modeling dynamic systems. ( ) True ✔ ( ) False
+L06S01,Detectability means:
+L01S01,Gear trains in mechanical models transform:
+L05S08,Lambda tuning sets:
+L06S11,The duality principle relates:
+L03S08,Complex poles always appear in conjugate pairs for real-coefficient polynomials. ( ) True ✔ ( ) False
+L01S03,A closed-loop control system uses feedback of the output to compute the control action. ( ) True ✔ ( ) False
+L05S13,Feedforward control can compensate measured disturbances before they affect the output. ( ) True ✔ ( ) False
+L05S12,"In cascade control, the inner loop should be:"
+L05S04,Integral action can cause overshoot in the step response. ( ) True ✔ ( ) False
+L02S07,A zero close to the dominant poles can increase overshoot. ( ) True ✔ ( ) False
+L07S11,Sampling jitter in a control loop:
+L06S02,Observability concerns whether the inputs can be determined from the states. ( ) True ( ) False ✔
+L05S06,A practical derivative term is usually filtered to limit high-frequency noise. ( ) True ✔ ( ) False
+L04S06,Bandwidth is the frequency where the closed-loop magnitude drops by:
+L02S07,The poles of s² + 4s + 13 are:
+L07S05,A delay of one sample in the z-domain is:
+L04S04,An integrator 1/s has a constant phase of −90°. ( ) True ✔ ( ) False
+L02S11,Velocity error constant Kv is defined as:
+L06S03,Similarity transformation x̃ = Tx preserves:
+L06S10,Observer error dynamics are governed by:
+L02S05,"For a second-order system, %OS = 16% corresponds to ζ ≈:"
+L04S09,Gain margin of 6 dB means the gain can increase by a factor of about:
+L04S12,High loop gain at low frequencies improves disturbance rejection and tracking. ( ) True ✔ ( ) False
+L06S08,A state-feedback control law is:
+L05S06,Anti-windup is unnecessary when actuators can saturate. ( ) True ( ) False ✔
+L02S07,Poles further to the left in the s-plane give:
+L01S12,Linear models obtained by linearization are valid:
+L03S07,"With 3 open-loop poles and no zeros, the root locus asymptote angles are:"
+L03S07,Asymptote angles for n − m = 2 are:
+L02S04,A second-order system with ζ = 1 is:
+L07S04,Quantization noise RMS of an ADC is:
+L05S12,Motor drives typically use which cascade loops?
+L01S03,The closed-loop transfer function of a negative feedback system with forward path G and feedback H is:
+L03S01,Root locus branches end at:
+L07S03,Anti-aliasing filters are placed after the ADC. ( ) True ( ) False ✔
+L03S10,A system with a pole at s = +2 is stable. ( ) True ( ) False ✔
+L03S03,"A missing coefficient in the characteristic polynomial (e.g., no s term) implies:"
+L06S02,"In x' = Ax + Bu, y = Cx + Du, the matrix D represents:"
+L03S14,Conditionally stable systems are:
+L05S07,"Using Ziegler-Nichols ultimate-gain rules with Ku = 8 and Pu = 2 s, the PID gain Kp is:"
+L07S11,Jitter in the sampling period improves digital control accuracy. ( ) True ( ) False ✔
+L02S05,10%–90% rise time of a first-order system is about:
+L06S07,A system is observable if the observability matrix [C; CA; …; CA^(n−1)] has rank:
+L03S06,Evans developed the root locus method in:
+L04S02,The frequency response of G(s) is obtained by substituting:
+L04S12,Bode's gain-phase relationship states that for minimum-phase systems:
+L04S10,"For PM below ~70°, a second-order system's damping ratio is approximately:"
+L03S04,A necessary (not sufficient) condition for stability of a polynomial is:
+L03S11,A lag compensator mainly improves:
+L06S09,Integral action in state-space is added by:
+L03S06,"An unstable open-loop plant (e.g., inverted pendulum) can be:"
+L07S03,Aliasing occurs when a signal is sampled at more than twice its highest frequency. ( ) True ( ) False ✔
+L07S05,The z-transform maps the s-plane left half to:
+L01S02,A system whose output depends only on the current input is:
+L06S05,The state transition matrix of x' = Ax is:
+L05S12,A lag compensator is mainly used to increase bandwidth and speed of response. ( ) True ( ) False ✔
+L03S01,MATLAB's sisotool is used for:
+L01S02,"In a control system, the plant is:"
+L03S14,Increasing loop gain can make a stable system unstable. ( ) True ✔ ( ) False
+L02S03,The 2% settling time of a second-order system is approximately:
+L02S08,A right-half-plane zero causes:
+L06S05,Modal decomposition uses:
+L03S10,Adding a zero in the left half-plane tends to pull the root locus to the left and improve stability. ( ) True ✔ ( ) False
+L02S03,Settling time (2%) is approximately 4/(ζωn). ( ) True ✔ ( ) False
+L06S06,"A system (A, B) is controllable if the controllability matrix [B AB … A^(n−1)B] has rank:"
+L04S09,Phase margin is measured at the frequency where the phase equals −180°. ( ) True ( ) False ✔
+L04S09,Gain margin in dB is computed as:
+L07S02,A zero-order hold keeps the DAC output constant between sampling instants. ( ) True ✔ ( ) False
+L02S04,Peak time decreases as the damped frequency ωd increases. ( ) True ✔ ( ) False
+L07S09,The velocity (incremental) form of discrete PID computes:
+L04S05,A resonant peak in the closed-loop frequency response indicates low damping. ( ) True ✔ ( ) False
+L03S02,A negative gain in a negative feedback loop is equivalent to positive feedback. ( ) True ✔ ( ) False
+L04S08,"In the Nyquist criterion Z = N + P, the closed loop is stable when:"
+L02S04,Overdamped systems respond more slowly than critically damped ones (same ωn). ( ) True ✔ ( ) False
+L04S01,Bode plots can only be drawn for unstable systems. ( ) True ( ) False ✔
+L04S09,A larger phase margin generally means more overshoot in the step response. ( ) True ( ) False ✔
+L02S10,Increasing proportional gain in a type 0 system always eliminates steady-state error completely. ( ) True ( ) False ✔

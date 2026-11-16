@@ -1,0 +1,224 @@
+{
+  "subject": "Machine Design",
+  "lecture_number": 4,
+  "lecture_title": "Rolling-Element and Journal Bearings",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Classify rolling-element bearings",
+        "Compute bearing life and select from catalogs",
+        "Handle combined radial and axial loads",
+        "Introduce journal bearings and lubrication"
+      ],
+      "note": "Bearings allow relative motion with low friction.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Rolling-Element Bearing Types",
+      "bullets": [
+        "Deep-groove ball: radial plus moderate axial",
+        "Angular contact: combined loads, used in pairs",
+        "Cylindrical roller: high radial load",
+        "Tapered roller: high radial and axial (wheel hubs)"
+      ],
+      "note": "Selection depends on load direction, speed and precision.",
+      "equations": [],
+      "figure": "chain | Deep-groove ball > Angular contact ball > Cylindrical roller > Tapered roller > Thrust bearing"
+    },
+    {
+      "slide_number": 3,
+      "title": "Bearing Life",
+      "bullets": [
+        "Rating life L10: 90% of bearings survive",
+        "L10 = (C / P)^a million revolutions",
+        "a = 3 for ball, 10/3 for roller bearings",
+        "C: basic dynamic load rating from catalog"
+      ],
+      "note": "Halving the load increases ball bearing life eight times.",
+      "equations": [
+        "L_{10}=\\left(\\frac{C}{P}\\right)^a\\times10^6\\ \\mathrm{rev},\\quad a=3\\ (\\mathrm{ball}),\\ \\frac{10}{3}\\ (\\mathrm{roller})"
+      ],
+      "figure": "plot | Ball bearing life vs load ratio | load ratio C/P | L10 life (million rev) | 1,15,logy | x**3 ; ball bearing (a = 3) | x**(10/3) ; roller bearing (a = 10/3)"
+    },
+    {
+      "slide_number": 4,
+      "title": "Life in Hours",
+      "bullets": [
+        "L10h = L10 / (60 n)",
+        "Typical design lives: 20000-50000 h for industrial machines",
+        "Required C = P (60 n L10h / 10^6)^(1/a)",
+        "Reliability factor for >90% reliability"
+      ],
+      "note": "Required life depends on application class.",
+      "equations": [
+        "L_{10h}=\\frac{10^6}{60n}\\left(\\frac{C}{P}\\right)^a"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Equivalent Dynamic Load",
+      "bullets": [
+        "Combined radial F_r and axial F_a loads",
+        "P = X F_r + Y F_a",
+        "X and Y from catalog tables",
+        "Use P = F_r when F_a / F_r is small"
+      ],
+      "note": "Axial loads significantly reduce ball bearing life.",
+      "equations": [
+        "P=XF_r+YF_a"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 6,
+      "title": "Static Load Rating",
+      "bullets": [
+        "C0: load causing permanent deformation limit",
+        "Check s0 = C0 / P0 for slow or stationary bearings",
+        "Shock loads require higher s0",
+        "Important for oscillating motions"
+      ],
+      "note": "Static rating governs slowly rotating heavy loads.",
+      "equations": [
+        "s_0=\\frac{C_0}{P_0}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Bearing Arrangements",
+      "bullets": [
+        "Locating (fixed) bearing takes axial load both ways",
+        "Non-locating (floating) bearing allows thermal expansion",
+        "Back-to-back angular contact pairs for stiffness",
+        "Preload removes clearance and increases stiffness"
+      ],
+      "note": "Floating bearings prevent thermal binding.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 8,
+      "title": "Lubrication and Seals",
+      "bullets": [
+        "Grease for most moderate-speed applications",
+        "Oil for high speed or high temperature",
+        "Seals keep lubricant in and contaminants out",
+        "Speed limit given by n dm factor"
+      ],
+      "note": "Contamination is a leading cause of bearing failure.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Bearing Failure Modes",
+      "bullets": [
+        "Rolling contact fatigue (spalling)",
+        "Wear from contamination",
+        "Brinelling from impact",
+        "Overheating and lubricant breakdown"
+      ],
+      "note": "Vibration monitoring detects bearing defects early.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 10,
+      "title": "Bearing Fault Frequencies",
+      "bullets": [
+        "Ball pass frequency outer race (BPFO)",
+        "Ball pass frequency inner race (BPFI)",
+        "Ball spin and cage frequencies",
+        "Spectrum peaks reveal defect location"
+      ],
+      "note": "Envelope analysis detects early bearing damage.",
+      "equations": [
+        "BPFO=\\frac{N_bf_r}{2}\\left(1-\\frac{d}{D}\\cos\\phi\\right)"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 11,
+      "title": "Journal (Plain) Bearings",
+      "bullets": [
+        "Shaft rotates in a lubricated sleeve",
+        "Hydrodynamic film separates surfaces",
+        "Sommerfeld number characterizes operating condition",
+        "High load capacity and damping, quiet operation"
+      ],
+      "note": "Turbines and engines use hydrodynamic journal bearings.",
+      "equations": [
+        "S=\\left(\\frac{r}{c}\\right)^2\\frac{\\mu N}{P}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Stribeck Curve",
+      "bullets": [
+        "Friction vs bearing characteristic mu N / P",
+        "Boundary lubrication: high friction at low speed",
+        "Mixed lubrication region",
+        "Hydrodynamic: friction rises slowly with speed"
+      ],
+      "note": "Minimum friction occurs at the onset of full film lubrication.",
+      "equations": [],
+      "figure": "plot | Stribeck curve | bearing parameter μN/P (relative) | friction coefficient | 0.01,10,logx | 0.12/(1+(x/0.08)**2)+0.004*x+0.002 ; boundary → mixed → hydrodynamic"
+    },
+    {
+      "slide_number": 13,
+      "title": "Linear Guides",
+      "bullets": [
+        "Profile rail guides with recirculating balls",
+        "Load ratings and life similar to rotary bearings",
+        "Preload classes for stiffness",
+        "Essential in CNC and 3D printers"
+      ],
+      "note": "Linear guide life is often specified in km of travel.",
+      "equations": [
+        "L=\\left(\\frac{f_HC}{f_WP}\\right)^3\\times50\\ \\mathrm{km}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Worked Example: Bearing Selection",
+      "bullets": [
+        "Shaft 1500 rpm, radial load P = 2 kN, required L10h = 20000 h",
+        "L10 = 60 × 1500 × 20000 = 1.8 × 10^9 rev",
+        "C = 2 × (1800)^(1/3) ≈ 24.3 kN",
+        "Select deep-groove ball bearing with C ≥ 25 kN (e.g. 6206)"
+      ],
+      "note": "Check bore size and speed limit in the catalog.",
+      "equations": [
+        "C=P\\left(\\frac{L_{10}}{10^6}\\right)^{1/3}=2(1800)^{1/3}\\approx24.3\\ \\mathrm{kN}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "L10 = (C/P)^a million revolutions",
+        "P = X F_r + Y F_a for combined loads",
+        "Journal bearings rely on hydrodynamic films",
+        "Q: Why must one bearing on a shaft be floating?"
+      ],
+      "note": "Next: gears.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Budynas, R.G., Nisbett, J.K. Shigley's Mechanical Engineering Design, 11th Ed. McGraw-Hill, 2020.",
+    "Norton, R.L. Machine Design: An Integrated Approach, 6th Ed. Pearson, 2019.",
+    "Juvinall, R.C., Marshek, K.M. Fundamentals of Machine Component Design, 6th Ed. Wiley, 2017."
+  ]
+}

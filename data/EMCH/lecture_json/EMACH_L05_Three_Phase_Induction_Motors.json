@@ -1,0 +1,222 @@
+{
+  "subject": "Electrical Machines",
+  "lecture_number": 5,
+  "lecture_title": "Three-Phase Induction Motors",
+  "num_slides": 15,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "Lecture Overview and Objectives",
+      "bullets": [
+        "Explain the rotating magnetic field",
+        "Define slip and rotor frequency",
+        "Build the per-phase equivalent circuit",
+        "Analyze torque-speed characteristics and starting"
+      ],
+      "note": "Induction motors are the workhorses of industry.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 2,
+      "title": "Rotating Magnetic Field",
+      "bullets": [
+        "Three-phase currents in spatially displaced windings",
+        "Produce a field rotating at synchronous speed",
+        "n_s = 120 f / P (rpm)",
+        "Reverse two phases to reverse rotation"
+      ],
+      "note": "A 4-pole 50 Hz motor has synchronous speed 1500 rpm.",
+      "equations": [
+        "n_s=\\frac{120f}{P}"
+      ],
+      "figure": "plot | Synchronous speed vs number of poles (50 Hz) | number of poles P | synchronous speed (rpm) | 2,12 | 120*50/x ; n_s = 120 f / P"
+    },
+    {
+      "slide_number": 3,
+      "title": "Construction",
+      "bullets": [
+        "Stator: laminated core with three-phase winding",
+        "Squirrel-cage rotor: bars shorted by end rings",
+        "Wound rotor with slip rings",
+        "Small air gap for low magnetizing current"
+      ],
+      "note": "Squirrel-cage motors are rugged and cheap.",
+      "equations": [],
+      "figure": "chain | Three-phase stator winding > Rotating field > Induced rotor currents > Rotor torque"
+    },
+    {
+      "slide_number": 4,
+      "title": "Slip",
+      "bullets": [
+        "s = (n_s − n) / n_s",
+        "Rotor must slip behind the field to induce current",
+        "Typical full-load slip 2-5%",
+        "Rotor frequency f_r = s f"
+      ],
+      "note": "At synchronous speed no torque is produced.",
+      "equations": [
+        "s=\\frac{n_s-n}{n_s},\\qquad f_r=sf"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 5,
+      "title": "Equivalent Circuit",
+      "bullets": [
+        "Similar to a transformer with variable load R2/s",
+        "Stator R1, X1; magnetizing X_m",
+        "Rotor R2, X2 referred to stator",
+        "R2/s splits into R2 (copper loss) and R2(1−s)/s (mechanical)"
+      ],
+      "note": "Mechanical power appears as a resistance.",
+      "equations": [
+        "\\frac{R_2}{s}=R_2+R_2\\frac{1-s}{s}"
+      ],
+      "figure": "chain | V_ph > R₁ + jX₁ > jX_m (shunt) > jX₂ > R₂/s (air-gap power)"
+    },
+    {
+      "slide_number": 6,
+      "title": "Power Flow",
+      "bullets": [
+        "Air-gap power P_AG = 3 I2^2 R2 / s",
+        "Rotor copper loss P_RCL = s P_AG",
+        "Converted power P_conv = (1 − s) P_AG",
+        "Output = P_conv − rotational losses"
+      ],
+      "note": "High slip means high rotor losses.",
+      "equations": [
+        "P_{RCL}=sP_{AG},\\qquad P_{conv}=(1-s)P_{AG},\\qquad T_{ind}=\\frac{P_{AG}}{\\omega_s}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 7,
+      "title": "Torque-Speed Characteristic",
+      "bullets": [
+        "Starting torque at s = 1",
+        "Maximum (breakdown) torque at s_max = R2 / X_th approx",
+        "Normal operation at small slip, nearly linear",
+        "Pull-out if load exceeds breakdown torque"
+      ],
+      "note": "Higher rotor resistance moves peak torque toward standstill.",
+      "equations": [
+        "s_{max}\\approx\\frac{R_2}{\\sqrt{R_{th}^2+(X_{th}+X_2)^2}},\\qquad T_{max}\\propto\\frac{V^2}{X}"
+      ],
+      "figure": "plot | Induction motor torque-speed curve (4-pole, 50 Hz) | speed (rpm) | torque (% rated) | 0,1499 | 2*250/((1-x/1500)/0.18+0.18/(1-x/1500)) ; R2 normal | 2*250/((1-x/1500)/0.45+0.45/(1-x/1500)) ; higher R2 (more starting torque)"
+    },
+    {
+      "slide_number": 8,
+      "title": "Effect of Rotor Resistance",
+      "bullets": [
+        "Higher R2: higher starting torque, higher slip, lower efficiency",
+        "Breakdown torque magnitude unchanged",
+        "NEMA design classes A, B, C, D",
+        "Wound rotor motors adjust R2 externally"
+      ],
+      "note": "Design D motors suit high-inertia loads.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 9,
+      "title": "Starting Methods",
+      "bullets": [
+        "Direct-on-line: starting current 5-8 × rated",
+        "Star-delta: reduces current and torque to one third",
+        "Autotransformer and soft starters",
+        "VFDs provide smooth controlled starts"
+      ],
+      "note": "Large motors require reduced-voltage starting.",
+      "equations": [],
+      "figure": "chain | Direct-on-line (simple, high current) > Star-delta (1/3 current) > Soft starter (ramped voltage) > VFD (full control)"
+    },
+    {
+      "slide_number": 10,
+      "title": "Speed Control with VFDs",
+      "bullets": [
+        "Vary frequency to change synchronous speed",
+        "Keep V/f constant for constant flux",
+        "Field weakening above base frequency",
+        "Vector control for servo-like performance"
+      ],
+      "note": "VFDs dominate modern industrial motor control.",
+      "equations": [
+        "\\frac{V}{f}=\\mathrm{const}\\quad(f\\le f_{base})"
+      ],
+      "figure": "plot | Torque-speed curves under V/f control | speed (rpm) | torque (% rated) | 0,1800 | where(x<500,2*250/((1-x/500)/0.18*1+0.18/(1-x/500)),nan) ; 16.7 Hz | where(x<1000,2*250/((1-x/1000)/0.18+0.18/(1-x/1000)),nan) ; 33.3 Hz | where(x<1500,2*250/((1-x/1500)/0.18+0.18/(1-x/1500)),nan) ; 50 Hz"
+    },
+    {
+      "slide_number": 11,
+      "title": "Efficiency Classes",
+      "bullets": [
+        "IEC 60034-30-1: IE1 to IE4 (IE5 emerging)",
+        "Higher class: lower losses, higher cost",
+        "Regulations require minimum efficiency",
+        "Motors consume about 45% of global electricity"
+      ],
+      "note": "Efficient motors reduce energy cost dramatically over life.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 12,
+      "title": "Single-Phase Induction Motors",
+      "bullets": [
+        "Single winding produces pulsating, not rotating, field",
+        "No starting torque without auxiliary winding",
+        "Split-phase, capacitor-start and capacitor-run types",
+        "Used in household appliances"
+      ],
+      "note": "The start capacitor creates the needed phase shift.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 13,
+      "title": "Worked Example: Slip and Rotor Loss",
+      "bullets": [
+        "4-pole, 50 Hz motor at 1440 rpm; P_AG = 10 kW",
+        "n_s = 1500 rpm; s = 60/1500 = 0.04",
+        "P_RCL = 0.04 × 10 = 0.4 kW; P_conv = 9.6 kW",
+        "f_r = 0.04 × 50 = 2 Hz"
+      ],
+      "note": "Slip directly gives rotor copper loss.",
+      "equations": [
+        "s=\\frac{1500-1440}{1500}=0.04,\\qquad P_{conv}=(1-0.04)(10)=9.6\\ \\mathrm{kW}"
+      ],
+      "figure": ""
+    },
+    {
+      "slide_number": 14,
+      "title": "Applications in Mechatronics",
+      "bullets": [
+        "Conveyors, pumps and fans with VFDs",
+        "CNC spindles driven by induction motors",
+        "Motor condition monitoring (current signature analysis)",
+        "Energy savings by speed control of fans and pumps"
+      ],
+      "note": "Fan power falls with the cube of speed, so VFDs save energy.",
+      "equations": [],
+      "figure": ""
+    },
+    {
+      "slide_number": 15,
+      "title": "Summary and Review Questions",
+      "bullets": [
+        "n_s = 120 f / P; s = (n_s − n)/n_s",
+        "P_RCL = s P_AG; P_conv = (1 − s) P_AG",
+        "V/f control with VFDs",
+        "Q: Why can an induction motor not run at synchronous speed?"
+      ],
+      "note": "Next: synchronous machines.",
+      "equations": [],
+      "figure": ""
+    }
+  ],
+  "references": [
+    "Chapman, S.J. Electric Machinery Fundamentals, 5th Ed. McGraw-Hill, 2012.",
+    "Umans, S.D. Fitzgerald & Kingsley's Electric Machinery, 7th Ed. McGraw-Hill, 2014.",
+    "Hughes, A., Drury, B. Electric Motors and Drives, 5th Ed. Newnes, 2019."
+  ]
+}
