@@ -314,6 +314,7 @@ a licence per faculty.
 ## 13. Documents delivered with the project
 | Document | |
 |---|---|
+| [MAIN.md](MAIN.md) · [docs/StudyMate_MAIN_AR.pdf](docs/StudyMate_MAIN_AR.pdf) | the master file of the whole project (every feature, evolution, problems, open items, full change log) and its Arabic illustrated version (42 pages, 68 figures) |
 | [docs/TRAINING_RESULTS.md](docs/TRAINING_RESULTS.md) | data, training method, results and every confusion matrix of the seven courses |
 | `docs/StudyMate_Final_Report.pdf` | the academic report (AI course) |
 | [docs/defense/StudyMate_Report_EN.pdf](docs/defense/StudyMate_Report_EN.pdf) · [StudyMate_Report_AR.pdf](docs/defense/StudyMate_Report_AR.pdf) | the defense reports (English / Arabic, 15 Nov 2026): every feature, workflows, models, evolution, references |
@@ -324,7 +325,13 @@ a licence per faculty.
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 107 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 108 changes in total.
+
+### Monday 16 November 2026
+
+| Time | Change |
+|---|---|
+| 12:47 | MAIN.md: master file of the whole project, with its Arabic illustrated PDF (docs/StudyMate_MAIN_AR.pdf) |
 
 ### Sunday 15 November 2026
 
