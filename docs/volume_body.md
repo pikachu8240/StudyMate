@@ -1,4 +1,4 @@
-# 1E Course Study Assistant project — Volume 1 and Volume 2
+# 1E Course Study Assistant project (Masar, formerly StudyMate) — Volume 1 and Volume 2
 
 **StudyMate · AI Lab Project 1E · Benha University, Faculty of Engineering, Mechatronics**
 **Owner:** Ahmed Esam Yahia (Ahmed Hallawa) · GitHub `pikachu8240` · © 2026, all rights reserved (see `LICENSE`)
@@ -92,7 +92,7 @@ README rewritten with a dated change log; the rule *every change → GitHub + RE
   used on the site after "Ask with a photo".
 * Rafiq conversations page for the main admin; visitors 10 per page with numbered pages; new course cards; Read / Remove buttons for uploads;
   dark-mode and header-link fixes; `LICENSE` (view and grading only), `AUTHORS.md`, `CITATION.cff`; commits under the owner's GitHub account.
-* Five name / logo / colour-palette proposals for the new brand (choice pending).
+* Five name / logo / colour-palette proposals; the owner chose **Masar · مسار** with the *Indigo Route* palette → the site was renamed (logo, colours, texts, e-mails), and a licence-key gate was added.
 
 ### 2.8 What is still open
 See `MAIN.md` §17: the brand choice and rebrand (site, presentation, second PDF, demo video), CSRF tokens and secret rotation, Rafiq layer 2,

@@ -1,0 +1,31 @@
+/* Masar (مسار) brand — "Indigo Route" palette. Loaded last: these colours win over the older theme files. */
+:root, html[data-theme] {
+  --teal: #3B4BC8; --teal-dark: #26318F; --teal-soft: #EEF0FF;
+  --orange: #3B4BC8; --orange-dark: #26318F;
+  --ink: #151A3D; --muted: #5B6285; --line: #E2E5F3; --bg: #F4F5FB; --card: #FFFFFF; --mark: #DCE0FF; --chip: #F1F2FA;
+  --accent: #FF7A59; --brand: #3B4BC8; --brand-dark: #26318F;
+}
+html[data-mode="dark"], html[data-mode="dark"][data-theme] {
+  --teal: #8B96FF; --teal-dark: #C9CEFF; --teal-soft: #22264A;
+  --orange: #8B96FF; --orange-dark: #C9CEFF;
+  --ink: #E9EBF8; --muted: #A3A8CC; --line: #2C3157; --bg: #0F1124; --card: #181B36; --mark: #3B4199; --chip: #1F2342;
+  --accent: #FF8E70; --brand: #8B96FF; --brand-dark: #C9CEFF;
+}
+html[data-mode="dark"] header.top { background: color-mix(in srgb, var(--bg) 85%, transparent); }
+/* the logo in the header and on the sign-in page */
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--teal-dark) !important; font-weight: 800; letter-spacing: -.2px; text-decoration: none; }
+.brand .brand-ic { width: 34px; height: 34px; flex: none; }
+.brand .brand-ar { font-family: Cairo, sans-serif; font-weight: 700; }
+html[data-mode="dark"] .brand { color: #fff !important; }
+.auth-logo { display: inline-flex; align-items: center; gap: 10px; }
+.auth-logo img { width: 40px; height: 40px; }
+/* the accent colour (coral) marks the things that move you forward */
+.cd-big b { color: var(--accent); }
+.pill.accent, .badge { background: var(--accent); }
+nav a.active { box-shadow: 0 6px 16px color-mix(in srgb, var(--teal) 35%, transparent); }
+.btn.teal, .btn.green { background: var(--teal); border-color: var(--teal); }
+.btn.teal:hover, .btn.green:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+.auth-brand { background: linear-gradient(155deg, #26318F, #3B4BC8 60%, #5865E0) !important; position: relative; overflow: hidden; }
+.auth-brand::after { content: ""; position: absolute; inset-inline-end: -40px; bottom: -40px; width: 160px; height: 160px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 122, 89, .55), rgba(255, 122, 89, 0) 70%); }
+.auth-logo img { background: #fff; border-radius: 12px; padding: 2px; }

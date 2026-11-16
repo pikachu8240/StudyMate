@@ -1,11 +1,11 @@
-# StudyMate — MAIN (master file of the whole project)
+# Masar · مسار (formerly StudyMate) — MAIN (master file of the whole project)
 
 > **Course Study Assistant — AI Lab Project 1E** · Benha University, Faculty of Engineering, Mechatronics · Ahmed Hallawa (Ahmed Esam Yahia) — owner, © 2026 all rights reserved (LICENSE)
 > Live site: https://ahmedhallawa.pythonanywhere.com · Code: https://github.com/pikachu8240/StudyMate (private, branch `main`)
 > Defended on 15 Nov 2026. This file is the single overview of everything in the project: idea, data, models, every feature, how it evolved from the first plain Flask page to the last change, problems, open items and the full change log.
 > The Arabic illustrated version of this file is `docs/StudyMate_MAIN_AR.pdf`.
 
-**Last updated:** 2026-11-16 15:07 (Africa/Cairo)
+**Last updated:** 2026-11-16 15:17 (Africa/Cairo)
 
 ---
 
@@ -50,6 +50,8 @@
 | Repository private; accounts/logs/uploads git-ignored | privacy of students' data |
 | Seven Mechatronics courses replace the AI + MAM336 data (15 Nov), then twenty (16 Nov, material v7) | the lecturer's real program material; AI course kept hidden for tests |
 | Model chosen by 5-fold CV on training questions, never on the test set (16 Nov) | honest numbers |
+| New name **Masar · مسار**, palette *Indigo Route* (#3B4BC8 / #26318F / #FF7A59), path-to-flag logo (16 Nov) | the owner chose it from five proposals; see docs/BRAND.md |
+| Licence-key gate (16 Nov) | the site starts only with the owner's key (env `MASAR_LICENSE_KEY` or `secrets/licence.key`); only a hash is in the code |
 | Image model = CNN + OCR fusion (16 Nov) | slides share one template: pixels alone cannot separate 140 lectures |
 
 **Numbers today:** 20 visible courses · 140 lectures · 2,100 slides · 8,400 bank questions · topic model 87.7 % · search Top-3 90.1 % · image model 90.0 % (140 lectures) · 112 automatic tests · 110+ commits · 4 Colab notebooks.
@@ -60,7 +62,7 @@
 
 | Chat File | Title | Created | Last Updated | Status | One-line Summary |
 |---|---|---|---|---|---|
-| `chats/2026-11-09_studymate-build.md` | StudyMate — build, deploy, defense (volumes 1–2) | 2026-11-09 | 2026-11-16 15:07 | In Progress | the whole project, from the first Flask page to the Mechatronics courses, Rafiq, My files and this MAIN file |
+| `chats/2026-11-09_studymate-build.md` | StudyMate — build, deploy, defense (volumes 1–2) | 2026-11-09 | 2026-11-16 15:17 | In Progress | the whole project, from the first Flask page to the Mechatronics courses, Rafiq, My files and this MAIN file |
 
 (Earlier work on the same project before 9 Nov — prototypes, design study, dataset preparation — is summarised in §12.)
 
@@ -301,6 +303,7 @@ Browser (Jinja2 pages, kit.css, small JS)  ──►  Flask app.py (routes, role
 | **MAIN** | 16 Nov | this master file + the Arabic illustrated PDF |
 | **V9** | 16 Nov | exam countdown + plan spread to the exam, exams close by themselves at time-up (+ running-exam bar), studio quiz topped up from the bank, daily backups for the site and every person (archive icon, backup page per role, restore for the main admin) |
 | **V10** | 16 Nov | 20 courses (material v7), stronger models (87.7 % / Top-3 90.1 %), image model CNN + OCR (26 % → 90.0 %), Rafiq conversations page, visitors paging, new course cards, upload Read/Remove buttons, dark-mode and header-link fixes, LICENSE / AUTHORS / CITATION, commits under the owner's account |
+| **V11 — Masar** | 16 Nov | renamed to **Masar · مسار**: logo in the header, sign-in page and browser tab, Indigo Route palette (light + dark), e-mails and texts renamed; licence-key gate with an “Unlicensed copy” page |
 
 ## 13. Problems met and how they were solved
 | Problem | Solution |
@@ -369,7 +372,8 @@ docs/                       MAIN AR PDF, TRAINING_RESULTS.md, defense/, DEPLOY.m
 
 ## 17. Open items and ideas (not done yet)
 **Pending**
-- Choose the new name, logo and colour palette (5 proposals sent on 16 Nov) → then rebrand the site, the presentation, the second PDF and the video.
+- Presentation, second PDF and demo video in the Masar brand (in progress on 16 Nov).
+- PythonAnywhere: put the licence key in `~/StudyMate/secrets/licence.key` before reloading, or the site shows “Unlicensed copy”.
 - PythonAnywhere: `pip install --user geoip2fast` (visitors show "Unknown" country without it).
 - PythonAnywhere: move aside old courses with the same codes (e.g. AUTO, BIOM) before the first pull of the new courses; install `python-pptx` for PowerPoint uploads; Tesseract for OCR.
 - Security: CSRF tokens, rotate `SECRET_KEY` and admin password.
@@ -384,12 +388,13 @@ docs/                       MAIN AR PDF, TRAINING_RESULTS.md, defense/, DEPLOY.m
 
 ## 18. Global change log (every commit, newest first, Cairo time)
 
-111 changes in total.
+112 changes in total.
 
 ### Monday 16 November 2026
 
 | Time | Change |
 |---|---|
+| 15:17 | Masar (مسار): new name, logo and Indigo Route palette across the site; licence-key gate |
 | 15:07 | Twenty courses, stronger models (87.7 %), image model CNN + OCR (90 % of 140 lectures), Rafiq conversations page, visitors paging, UI fixes, licence and authorship |
 | 13:15 | Put back the AI-course files the test run had rewritten (passages, index, metrics) |
 | 13:15 | Exam countdown, exams close by themselves at time-up, studio quiz topped up from the question bank, daily backups for the site and every user |

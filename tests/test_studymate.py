@@ -2083,3 +2083,17 @@ def test_my_courses_cards_have_search_and_add_state():
     as_student(c, "Cards")
     page = c.get("/my-courses").get_data(as_text=True)
     assert 'id="ccFind"' in page and 'class="cc-state"' in page and page.count('class="ccard') >= 20
+
+
+def test_unlicensed_copy_shows_only_the_licence_page(monkeypatch):
+    import app as A
+    from core import licence
+    monkeypatch.setitem(A.app.config, "TESTING", False)
+    monkeypatch.setattr(licence, "key_text", lambda: "")
+    licence._ok.clear()
+    c = A.app.test_client()
+    r = c.get("/start")
+    assert r.status_code == 403 and "Unlicensed copy" in r.get_data(as_text=True)
+    assert c.get("/static/img/masar_icon.svg").status_code == 200
+    assert licence.valid("MASAR-WRONG-KEY") is False
+    monkeypatch.setattr(licence, "key_text", lambda: open(config.BASE_DIR / "secrets" / "licence.key").read().strip()) if (config.BASE_DIR / "secrets" / "licence.key").exists() else None

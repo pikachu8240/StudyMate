@@ -1,8 +1,8 @@
-# 1E Course Study Assistant project — Volume 1 and Volume 2
+# 1E Course Study Assistant project (Masar, formerly StudyMate) — Volume 1 and Volume 2
 
 **StudyMate · AI Lab Project 1E · Benha University, Faculty of Engineering, Mechatronics**
 **Owner:** Ahmed Esam Yahia (Ahmed Hallawa) · GitHub `pikachu8240` · © 2026, all rights reserved (see `LICENSE`)
-**Last updated:** 2026-11-16 15:07 (Africa/Cairo)
+**Last updated:** 2026-11-16 15:17 (Africa/Cairo)
 
 This file tells the whole story of the project, from the first prototype to today, in the order it happened.
 *Volume 1* is the first working chat ("1E Course Study Assistant project v1", 9–11 Nov 2026); *Volume 2* is the second one
@@ -92,7 +92,7 @@ README rewritten with a dated change log; the rule *every change → GitHub + RE
   used on the site after "Ask with a photo".
 * Rafiq conversations page for the main admin; visitors 10 per page with numbered pages; new course cards; Read / Remove buttons for uploads;
   dark-mode and header-link fixes; `LICENSE` (view and grading only), `AUTHORS.md`, `CITATION.cff`; commits under the owner's GitHub account.
-* Five name / logo / colour-palette proposals for the new brand (choice pending).
+* Five name / logo / colour-palette proposals; the owner chose **Masar · مسار** with the *Indigo Route* palette → the site was renamed (logo, colours, texts, e-mails), and a licence-key gate was added.
 
 ### 2.8 What is still open
 See `MAIN.md` §17: the brand choice and rebrand (site, presentation, second PDF, demo video), CSRF tokens and secret rotation, Rafiq layer 2,
@@ -120,7 +120,7 @@ the real five-student test, `geoip2fast` / `python-pptx` / Tesseract on PythonAn
 | 2026-11-09 | 19:45 | Data card: glossary count |
 | 2026-11-10 | 00:50 | Doctors: random password, own password change, private Google Sheet sync (admin only) |
 
-### Volume 2 — 97 changes
+### Volume 2 — 98 changes
 
 | Date | Time | Change |
 |---|---|---|
@@ -221,3 +221,4 @@ the real five-student test, `geoip2fast` / `python-pptx` / Tesseract on PythonAn
 | 2026-11-16 | 13:15 | Exam countdown, exams close by themselves at time-up, studio quiz topped up from the question bank, daily backups for the site and every user |
 | 2026-11-16 | 13:15 | Put back the AI-course files the test run had rewritten (passages, index, metrics) |
 | 2026-11-16 | 15:07 | Twenty courses, stronger models (87.7 %), image model CNN + OCR (90 % of 140 lectures), Rafiq conversations page, visitors paging, UI fixes, licence and authorship |
+| 2026-11-16 | 15:17 | Masar (مسار): new name, logo and Indigo Route palette across the site; licence-key gate |

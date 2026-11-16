@@ -279,6 +279,15 @@ WIPE_OPEN = {"static", "lecturer_login", "lecturer_logout", "start"}
 
 
 @app.before_request
+def _licence_guard():
+    """No owner's licence key here -> every page says "Unlicensed copy" (LICENSE: reading and grading only)."""
+    from core import licence
+    if app.config.get("TESTING") or request.endpoint == "static" or licence.valid():
+        return None
+    return render_template("unlicensed.html"), 403
+
+
+@app.before_request
 def _wipe_guard():
     """A scheduled deletion runs on the first request after its time; a closed site shows one page to everybody but the main admin."""
     if wipe.due():

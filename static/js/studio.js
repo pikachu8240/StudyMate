@@ -200,7 +200,7 @@
       });
     }
     y += 56; ctx.fillStyle = line; ctx.fillRect(60, y, W - 120, 2);
-    ctx.fillStyle = muted; ctx.font = '500 20px ' + FONT; ctx.fillText('StudyMate · ' + U.ig_footer, 60, y + 42);
+    ctx.fillStyle = muted; ctx.font = '500 20px ' + FONT; ctx.fillText('Masar · ' + U.ig_footer, 60, y + 42);
     return y + 42;
   }
 

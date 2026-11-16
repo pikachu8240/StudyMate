@@ -6,7 +6,7 @@ LANGS = ("en", "ar")
 
 T = {
     # ---- layout
-    "app_name": ("StudyMate", "ستادي ميت"),
+    "app_name": ("Masar", "مسار"), "app_tag": ("Your path to the exam", "طريقك لحد الامتحان"),
     "nav_ask": ("Ask", "اسأل"),
     "nav_practice": ("Practice", "تدرّب"),
     "nav_progress": ("My progress", "تقدّمي"),
@@ -18,8 +18,8 @@ T = {
     "lecturer_chip": ("Admin", "الأدمن"),
     "back_students": ("Exit", "خروج"),
     "exit": ("exit", "خروج"),
-    "footer": ("StudyMate answers only from the {course} lecture slides and always shows the lecture and slide number.",
-               "ستادي ميت بيجاوب من شرايح محاضرات {course} فقط، وبيوريك رقم المحاضرة والشريحة دايمًا."),
+    "footer": ("Masar answers only from the {course} lecture slides and always shows the lecture and slide number.",
+               "مسار بيجاوب من شرايح محاضرات {course} فقط، وبيوريك رقم المحاضرة والشريحة دايمًا."),
     "mode_light": ("Light", "فاتح"), "mode_dark": ("Dark", "داكن"), "mode_auto": ("Auto", "تلقائي"),
     "tip_nav_home": ("Your starting page with a quick overview.", "صفحتك الرئيسية بنظرة سريعة على كل حاجة."),
     "tip_nav_dashboard": ("Charts and numbers about how the site is used.", "رسوم وأرقام عن استخدام الموقع."),
@@ -79,8 +79,8 @@ T = {
     "as_c_dash": ("Dashboard", "لوحة المحاضر"), "as_c_exam": ("Create an exam", "اعمل امتحان"),
     "as_c_up": ("Upload a lecture", "ارفع محاضرة"), "as_c_stu": ("Students", "الطلاب"),
     "mf_title": ("My files", "ملفاتي"),
-    "mf_sub": ("Upload your own notes, summaries or slides: StudyMate reads them, summarises them, makes cards and a quiz, and tells you what is missing.",
-               "ارفع ملخصاتك أو كشكولك أو سلايدات من عندك: StudyMate بيقراها ويلخّصها ويعمل منها بطاقات وكويز، ويقولك إيه اللي ناقص."),
+    "mf_sub": ("Upload your own notes, summaries or slides: Masar reads them, summarises them, makes cards and a quiz, and tells you what is missing.",
+               "ارفع ملخصاتك أو كشكولك أو سلايدات من عندك: مسار بيقراها ويلخّصها ويعمل منها بطاقات وكويز، ويقولك إيه اللي ناقص."),
     "mf_tile": ("My files", "ملفاتي"), "mf_tile_sub": ("Upload your notes and study them", "ارفع ملخصاتك وذاكر منها"),
     "mf_upload": ("Upload files", "رفع ملفات"),
     "mf_choose": ("Choose files or drop them here", "اختار ملفات أو اسحبها هنا"),
@@ -105,10 +105,10 @@ T = {
     "mf_from_page": ("From page {n} of your file", "من صفحة {n} في ملفك"),
     "mf_how": ("How it works", "بيشتغل إزاي"),
     "mf_step1": ("Upload a PDF, Word, PowerPoint, text file or a photo of your notes.", "ارفع PDF أو Word أو PowerPoint أو ملف نصي أو صورة لكشكولك."),
-    "mf_step2": ("StudyMate reads every page (photos and scanned pages with OCR) and finds the course topic of each one.", "StudyMate بيقرا كل صفحة (الصور والصفحات المصوّرة بالـOCR) ويعرف كل صفحة بتتكلم في أنهي موضوع من المادة."),
+    "mf_step2": ("Masar reads every page (photos and scanned pages with OCR) and finds the course topic of each one.", "مسار بيقرا كل صفحة (الصور والصفحات المصوّرة بالـOCR) ويعرف كل صفحة بتتكلم في أنهي موضوع من المادة."),
     "mf_step3": ("You get a summary, key terms, flash cards, a quiz and a mind map of your own files.", "بيطلعلك ملخص ومصطلحات وبطاقات مراجعة وكويز وخريطة ذهنية من ملفاتك إنت."),
     "mf_step4": ("It compares your files with the course and your level: what is missing and what to revise first.", "وبيقارن ملفاتك بالمادة وبمستواك: إيه الناقص، وتراجع إيه الأول."),
-    "mf_types": ("Accepted: {x}. Nothing is sent outside StudyMate.", "الأنواع المقبولة: {x}. مفيش حاجة بتتبعت برّه StudyMate."),
+    "mf_types": ("Accepted: {x}. Nothing is sent outside Masar.", "الأنواع المقبولة: {x}. مفيش حاجة بتتبعت برّه مسار."),
     "mf_study": ("Study", "ذاكر من"), "mf_all": ("All my files", "كل ملفاتي"),
     "mf_t_report": ("Summary", "الملخص"), "mf_t_report_s": ("The key sentences and terms of your file", "أهم الجمل والمصطلحات في ملفك"),
     "mf_pages_n": ("Pages read", "صفحات اتقرت"), "mf_topics": ("Course topics in this file", "مواضيع المادة في الملف ده"),
@@ -469,10 +469,10 @@ T = {
     "adv_no_notebook": ('No Colab results imported yet. Run the two notebooks and import their results to compare.', 'لسه مفيش نتائج من Colab. شغّل النوتبوكين واستورد نتايجهم عشان تقارن.'),
     "adv_all_good": ('No weak point found in the current numbers.', 'مفيش نقطة ضعف ظاهرة في الأرقام الحالية.'),
     "nav_help": ('Help', 'مساعدة'),
-    "tip_nav_help": ('Questions and answers about how to use StudyMate', 'أسئلة وإجابات عن استخدام الموقع'),
+    "tip_nav_help": ('Questions and answers about how to use Masar', 'أسئلة وإجابات عن استخدام الموقع'),
     "tip_my_courses": ('Choose the courses you study', 'اختار المواد اللي بتدرسها'),
     "help_title": ('Help & questions', 'المساعدة والأسئلة'),
-    "help_sub": ('Quick answers about how StudyMate works.', 'إجابات سريعة عن طريقة شغل الموقع.'),
+    "help_sub": ('Quick answers about how Masar works.', 'إجابات سريعة عن طريقة شغل الموقع.'),
     "tile_progress": ('Your level in every topic', 'مستواك في كل موضوع'),
     "faq_title": ("Help & frequently asked questions", "المساعدة والأسئلة الشائعة"),
     "faq_need_both": ('Write a question and its answer (in English or Arabic).', 'اكتب السؤال وإجابته (بالإنجليزي أو العربي).'),
@@ -616,7 +616,7 @@ T = {
     "st_map_pick": ("Tap a node to see where it appears.", 'دوس على عقدة تعرف هي فين.'),
     "st_info_note": ("A one-page card made from a template. It is not an AI-generated picture.", 'كارت من صفحة واحدة متعمل من قالب. مش صورة مولّدة بالذكاء الاصطناعي.'),
     "st_ig_points": ("Key points", 'أهم النقاط'),
-    "st_ig_footer": ("Made with StudyMate from the lecture slides", 'اتعمل بـ StudyMate من سلايدات المحاضرة'),
+    "st_ig_footer": ("Made with Masar from the lecture slides", 'اتعمل بـ مسار من سلايدات المحاضرة'),
     "st_slides_note": ("A short PowerPoint built from the summary: a title slide, key ideas (three per slide) and key terms.", 'عرض PowerPoint قصير متبني من الملخص: سلايد عنوان وأفكار رئيسية (3 في السلايد) والمصطلحات.'),
     "st_pptx_missing": ("PowerPoint export is not installed on this server yet.", 'تصدير PowerPoint مش متثبّت على السيرفر لسه.'),
     "st_deck_preview": ("What the deck will contain", 'محتوى العرض'),
@@ -714,7 +714,7 @@ T = {
     "lecture": ("Lecture", "المحاضرة"), "slide": ("Slide", "الشريحة"),
     "yes": ("Yes", "نعم"), "no": ("No", "لا"),
     # ---- start
-    "welcome": ("Welcome to StudyMate", "أهلًا بيك في ستادي ميت"),
+    "welcome": ("Welcome to Masar", "أهلًا بيك في مسار"),
     "intro": ("A study assistant for the {course} course. It answers only from the lecture slides, gives practice "
               "questions with hints, and tracks your level per topic.",
               "مساعد مذاكرة لمادة {course}. بيجاوب من شرايح المحاضرات بس، وبيديك أسئلة تدريب مع تلميحات، "
@@ -744,9 +744,9 @@ T = {
     "right_decision": ("Was this the right decision?", "هل القرار ده صح؟"),
     "practise_topic": ("Practise {topic}", "تدرّب على {topic}"),
     "not_found": ("Not found in the course.", "مش موجود في المادة."),
-    "not_found_body": ("This question is not covered by the {course} lecture slides, so StudyMate will not invent an answer. "
+    "not_found_body": ("This question is not covered by the {course} lecture slides, so Masar will not invent an answer. "
                        "Try other words, or ask your lecturer.",
-                       "السؤال ده مش موجود في شرايح {course}، علشان كده ستادي ميت مش هيألّف إجابة. "
+                       "السؤال ده مش موجود في شرايح {course}، علشان كده مسار مش هيألّف إجابة. "
                        "جرّب كلمات تانية أو اسأل المحاضر."),
     "try_example": ("Try for example", "جرّب مثلًا"),
     "thanks": ("Thanks for the feedback!", "شكرًا على رأيك!"),
@@ -841,10 +841,10 @@ T = {
     "topic_model": ("Topic model", "نموذج المواضيع"), "question_bank": ("Question bank", "بنك الأسئلة"),
     "questions": ("questions", "سؤال"), "nf_threshold": ('"Not found" threshold', 'حد "غير موجود"'),
     "add_course": ("Add a new course", "أضف مادة جديدة"),
-    "add_course_note": ("Upload the lecture PDFs of another course (file names like “lecture 1 Intro.pdf”). StudyMate builds the slide "
+    "add_course_note": ("Upload the lecture PDFs of another course (file names like “lecture 1 Intro.pdf”). Masar builds the slide "
                         "index, one topic per lecture, a classifier and fill-in-the-blank practice questions automatically. "
                         "A course with its own question bank and labelled questions can be added later for a full evaluation.",
-                        "ارفع محاضرات PDF لمادة تانية (أسماء الملفات زي «lecture 1 Intro.pdf»). ستادي ميت بيبني لوحده فهرس الشرايح "
+                        "ارفع محاضرات PDF لمادة تانية (أسماء الملفات زي «lecture 1 Intro.pdf»). مسار بيبني لوحده فهرس الشرايح "
                         "وموضوع لكل محاضرة ومصنّف وأسئلة تدريب بالفراغات. وتقدر تضيف بنك أسئلة خاص بالمادة بعدين لتقييم كامل."),
     "course_code": ("Course code", "كود المادة"), "course_name_en": ("Course name (English)", "اسم المادة (إنجليزي)"),
     "course_name_ar": ("Course name (Arabic)", "اسم المادة (عربي)"), "pdf_files": ("Lecture PDFs (several allowed)", "ملفات المحاضرات (أكتر من ملف)"),
@@ -911,8 +911,8 @@ T = {
     "n_lectures_slides": ("{a} lectures · {b} slides", "{a} محاضرات · {b} شريحة"),
     # ---- how the admin data upload works
     "help_title": ("How data upload works (read this once)", "إزاي رفع البيانات بيشتغل (اقراها مرة واحدة)"),
-    "help_intro": ("When you upload a lecture, StudyMate turns the PDF into something it can search, test and track. Step by step:",
-                   "لما ترفع محاضرة، ستادي ميت بيحوّل الـ PDF لحاجة يقدر يبحث فيها ويختبر منها ويتابع تقدّم الطلاب. خطوة خطوة:"),
+    "help_intro": ("When you upload a lecture, Masar turns the PDF into something it can search, test and track. Step by step:",
+                   "لما ترفع محاضرة، مسار بيحوّل الـ PDF لحاجة يقدر يبحث فيها ويختبر منها ويتابع تقدّم الطلاب. خطوة خطوة:"),
     "help_1": ("Upload. Choose a lecture PDF. Name it like “lecture 3 Topic.pdf” or “… week 3.pdf” so the number is found; or type the number in the form. The file is saved in data/<course>/lectures/. A lecture with the same number is replaced.",
                "الرفع. اختار ملف PDF للمحاضرة. سمّيه زي «lecture 3 Topic.pdf» أو «… week 3.pdf» علشان الرقم يتلقط، أو اكتب الرقم في الفورم. الملف بيتحفظ في data/<المادة>/lectures/ ولو فيه محاضرة بنفس الرقم بتتستبدل."),
     "help_2": ("Reading. The text of every slide is extracted (pypdf). Slides that are only pictures can be read by OCR, but only if the server has the Tesseract program. The online server usually does not, so for image-only PDFs run the OCR on your laptop first (as was done for Automotive) or upload PDFs that contain real text.",
@@ -921,7 +921,7 @@ T = {
                "الفقرات. كل شريحة بتبقى فقرة واحدة معاها رقم المحاضرة ورقم الشريحة والموضوع. وده اللي الطالب بيشوفه «المحاضرة 3 · الشريحة 7»."),
     "help_4": ("Search index. Passages go into a TF-IDF index (and BM25). A question is compared with every passage (cosine similarity) and the 3 closest are shown. If the best score is below a tuned limit, or the question’s words are not in the slides, the answer is “Not found in the course”, so nothing is invented.",
                "فهرس البحث. الفقرات بتدخل فهرس TF-IDF (وBM25). السؤال بيتقارن بكل فقرة (cosine similarity) وبيظهر أقرب 3. ولو أعلى درجة أقل من حد مضبوط، أو كلمات السؤال مش موجودة في الشرايح، الإجابة «غير موجود في المادة»، فمفيش حاجة بتتألّف."),
-    "help_5": ("Topics and practice. In the first course the topics and questions are hand-made. For a course added here, StudyMate creates one topic per lecture and fill-in-the-blank questions from the slides, and trains a classifier so every student question gets a topic. For better questions, edit data/<course>/question_bank.csv (columns: q_id, topic, question, hint1, hint2, answer, keywords, lecture, slide) and press “Rebuild search index”.",
+    "help_5": ("Topics and practice. In the first course the topics and questions are hand-made. For a course added here, Masar creates one topic per lecture and fill-in-the-blank questions from the slides, and trains a classifier so every student question gets a topic. For better questions, edit data/<course>/question_bank.csv (columns: q_id, topic, question, hint1, hint2, answer, keywords, lecture, slide) and press “Rebuild search index”.",
                "المواضيع والتدريب. في المادة الأولى المواضيع والأسئلة مكتوبة يدوي. أما المادة اللي بتتضاف من هنا فبيعمل موضوع لكل محاضرة وأسئلة بالفراغات من الشرايح وبيدرّب مصنّف علشان كل سؤال طالب ياخد موضوع. لأسئلة أحسن، عدّل data/<المادة>/question_bank.csv (الأعمدة: q_id, topic, question, hint1, hint2, answer, keywords, lecture, slide) واضغط «أعد بناء فهرس البحث»."),
     "help_6": ("Progress. Every practice answer updates the student’s level in that topic (red / amber / green) and is saved in the log database. The Dashboard and “Study next” read from it.",
                "التقدّم. كل إجابة تدريب بتحدّث مستوى الطالب في الموضوع (أحمر / أصفر / أخضر) وبتتسجّل في قاعدة بيانات السجلات. ولوحة المحاضر و«ذاكر بعد كده» بيقروا منه."),
@@ -1048,7 +1048,7 @@ T = {
     "rl_missed_sub": ("These are the best ideas for what to teach Rafiq next.", "دي أحسن أفكار للحاجات اللي رفيق يتعلمها بعد كده."),
     "rl_no_missed": ("Rafiq understood every message.", "رفيق فهم كل الرسايل."),
     "as_kept_note": ("Conversations are kept to improve Rafiq.", "المحادثات بتتحفظ عشان نطوّر رفيق."),
-    "help_owner": ("StudyMate was designed and built by Ahmed Esam Yahia (Ahmed Hallawa), Mechatronics, Benha University. © 2026 — all rights reserved.", "ستادي ميت فكرة وتصميم وتنفيذ أحمد عصام يحيى (أحمد حلاوة)، قسم الميكاترونكس، جامعة بنها. © 2026 — كل الحقوق محفوظة."),
+    "help_owner": ("Masar was designed and built by Ahmed Esam Yahia (Ahmed Hallawa), Mechatronics, Benha University. © 2026 — all rights reserved.", "مسار فكرة وتصميم وتنفيذ أحمد عصام يحيى (أحمد حلاوة)، قسم الميكاترونكس، جامعة بنها. © 2026 — كل الحقوق محفوظة."),
     "evh_title": ("How the AI models work", "نماذج الذكاء الاصطناعي شغالة إزاي"),
     "evh_1t": ("Reading the slides", "قراءة السلايدات"), "evh_1": ("Every slide becomes a row of text (PDF text, the structured slide file, and OCR for pictures).", "كل سلايد بيتحول لصف نص (نص الـ PDF، وملف السلايد المنظّم، والـ OCR للصور)."),
     "evh_2t": ("Finding the answer (search)", "إيجاد الإجابة (البحث)"), "evh_2": ("The question and every slide are turned into TF-IDF word weights; cosine similarity ranks the slides (BM25, LSA and a hybrid are compared and the best is used). Training questions are attached to their best slide so student wording finds it.", "السؤال وكل سلايد بيتحولوا لأوزان كلمات TF-IDF، والتشابه (cosine) بيرتب السلايدات (وبنقارن BM25 وLSA والهجين ونستخدم الأحسن). أسئلة التدريب بتتربط بأقرب سلايد عشان صياغة الطالب تلاقيه."),
@@ -1326,7 +1326,7 @@ T = {
     "n_exam_title": ("New exam · {course}", "امتحان جديد · {course}"), "n_exam_body": ("{title} is scheduled on {when}.", "{title} معاده {when}."),
     "n_student_title": ("New student · {course}", "طالب جديد · {course}"), "n_student_body": ("{name} (@{user}) registered in this course.", "{name} (@{user}) سجّل في المادة دي."),
     "n_done_title": ("Exam finished · {course}", "امتحان خلّص · {course}"), "n_done_body": ("{name} scored {score}/{max} ({pct}%).", "{name} جاب {score}/{max} ({pct}%)."),
-    "n_welcome_title": ("Welcome to StudyMate", "أهلاً بيك في ستادي ميت"), "n_welcome_body": ("Add your photo in your profile and choose your courses to start.", "ضيف صورتك من صفحتك الشخصية واختار موادّك عشان تبدأ."),
+    "n_welcome_title": ("Welcome to Masar", "أهلاً بيك في مسار"), "n_welcome_body": ("Add your photo in your profile and choose your courses to start.", "ضيف صورتك من صفحتك الشخصية واختار موادّك عشان تبدأ."),
     "cal_bad_course": ("You cannot schedule an exam in this course.", "مينفعش تحدد امتحان في المادة دي."), "cal_bad_date": ("Choose a valid date and time.", "اختار تاريخ ووقت صح."),
     "cal_added": ("Exam scheduled. Students were notified.", "اتحدد الامتحان واتبعت إشعار للطلبة."), "cal_deleted": ("Scheduled exam removed.", "اتمسح الامتحان المحدد."),
     "cal_in_progress": ("In progress", "شغّال"), "cal_practice_exam": ("Exam attempt", "محاولة امتحان"),

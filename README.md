@@ -1,9 +1,11 @@
-# StudyMate — AI Course Study Assistant
+# Masar · مسار — AI Course Study Assistant (formerly StudyMate)
+
+<img src="static/img/masar_logo.svg" alt="Masar" width="300">
 
 **AI Laboratory · Project 1E (Course Study Assistant)** · Benha University, Faculty of Engineering — Mechatronics, Systems and AI Automation Program
 **Author and owner:** Ahmed Esam Yahia (Ahmed Hallawa, [pikachu8240](https://github.com/pikachu8240)) · © 2026, all rights reserved — see [LICENSE](LICENSE) · **Live site:** <https://ahmedhallawa.pythonanywhere.com> · **Code:** <https://github.com/pikachu8240/StudyMate> (private)
 
-StudyMate answers a student's question **only from the lecture slides of his course**, always shows the **lecture and slide** it used, and says
+**Masar** (*“path”* — *your path to the exam*; the project was called StudyMate until 16 Nov 2026) answers a student's question **only from the lecture slides of his course**, always shows the **lecture and slide** it used, and says
 **"Not found in the course"** instead of inventing an answer. Around that core it is a complete study site for three kinds of users — **students**,
 **doctors** and **administrators** — in **English and Arabic**, light and dark mode, on computers and phones.
 
@@ -342,6 +344,7 @@ python scripts/train_image_model.py                         # image model (CNN +
 ```
 | Environment variable | Purpose |
 |---|---|
+| `MASAR_LICENSE_KEY` | the owner's licence key (or the file `secrets/licence.key`); without it the site shows only the licence page |
 | `LECTURER_PASSWORD` | main administrator password (required online) |
 | `SECRET_KEY` | signs sessions (required online) |
 | `STUDYMATE_MODELS_PASSWORD` | AI-models page password (optional) |
@@ -389,6 +392,10 @@ a licence per faculty.
 
 ## Ownership and licence
 
+**Name and brand:** Masar (مسار), palette *Indigo Route* — see [docs/BRAND.md](docs/BRAND.md).
+**Licence key:** the site starts only where the owner's key is set (environment variable `MASAR_LICENSE_KEY` or the git-ignored file
+`secrets/licence.key`); the code holds only a one-way hash of it (`core/licence.py`). Without it every page shows *“Unlicensed copy”*.
+
 StudyMate is the work of **Ahmed Esam Yahia (Ahmed Hallawa)** — idea, design, development, data preparation, models and documents. All rights reserved.
 The repository may be **read and graded** by the people the author gives it to (the course teaching assistant and examiners). Running it as a site,
 copying, publishing, changing or developing it further needs the author's **written permission**, and any further development must offer him a part in it
@@ -399,12 +406,13 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 111 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 112 changes in total.
 
 ### Monday 16 November 2026
 
 | Time | Change |
 |---|---|
+| 15:17 | Masar (مسار): new name, logo and Indigo Route palette across the site; licence-key gate |
 | 15:07 | Twenty courses, stronger models (87.7 %), image model CNN + OCR (90 % of 140 lectures), Rafiq conversations page, visitors paging, UI fixes, licence and authorship |
 | 13:15 | Put back the AI-course files the test run had rewritten (passages, index, metrics) |
 | 13:15 | Exam countdown, exams close by themselves at time-up, studio quiz topped up from the question bank, daily backups for the site and every user |

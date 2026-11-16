@@ -192,8 +192,8 @@ SMALL = [
     dict(id="thanks", kw="thanks thank you thx great perfect شكرا شكرًا تسلم تسلمي ممتاز جميل متشكر",
          ans=("You're welcome! Ask me anything else.", "العفو! اسألني في أي حاجة تانية.")),
     dict(id="who", kw="who are you what can you do your name what are you rafiq rafik رفيق انت مين انت ايه بتعمل اسمك بتعمل ايه تقدر تعمل ايه",
-         ans=("I'm Rafiq, your StudyMate companion. I take you to the right page and send your course questions to the lecture search.",
-              "أنا رفيق، رفيقك في StudyMate. بوديك للصفحة المناسبة، وبوصّل أسئلة المادة لبحث المحاضرات.")),
+         ans=("I'm Rafiq, your Masar companion. I take you to the right page and send your course questions to the lecture search.",
+              "أنا رفيق، رفيقك في مسار. بوديك للصفحة المناسبة، وبوصّل أسئلة المادة لبحث المحاضرات.")),
 ]
 
 

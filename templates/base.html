@@ -9,7 +9,7 @@
   <meta name="author" content="Ahmed Esam Yahia (Ahmed Hallawa)">
   <meta name="copyright" content="© 2026 Ahmed Hallawa — all rights reserved">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}StudyMate{% endblock %} · StudyMate</title>
+  <title>{% block title %}Masar{% endblock %} · {{ t('app_name') }}</title>
   <script>
     // light / dark mode: remembered in this browser, first visit follows the device setting (no flash)
     (function () {
@@ -27,11 +27,14 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/dark.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/calm.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/kit.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/brand.css') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/masar_icon.svg') }}">
+  <meta name="theme-color" content="#3B4BC8">
 </head>
 <body>
 <header class="top">
   <div class="bar">
-    <a class="brand" href="{{ url_for('home') }}">{{ t('app_name') if lang == 'ar' else 'StudyMate' }}</a>
+    <a class="brand" href="{{ url_for('home') }}"><img class="brand-ic" src="{{ url_for('static', filename='img/masar_icon.svg') }}" alt=""><span class="{{ 'brand-ar' if lang == 'ar' }}">{{ t('app_name') }}</span></a>
     <nav>
       {% set path = request.path %}
       {% if is_lecturer %}

@@ -28,7 +28,7 @@ def enabled():
 
 def _post(url, headers, payload):
     req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), method="POST",
-                                 headers={"Content-Type": "application/json", "User-Agent": "StudyMate", **headers})
+                                 headers={"Content-Type": "application/json", "User-Agent": "Masar", **headers})
     urllib.request.urlopen(req, timeout=20).read()
 
 
@@ -39,12 +39,12 @@ def _send(to, subject, text, html):
         sender = os.environ.get("MAIL_FROM") or os.environ.get("SMTP_FROM") or os.environ.get("SMTP_USER")
         if p == "brevo":
             _post("https://api.brevo.com/v3/smtp/email", {"api-key": os.environ["BREVO_API_KEY"]},
-                  {"sender": {"name": "StudyMate", "email": sender}, "to": [{"email": to}], "subject": subject,
+                  {"sender": {"name": "Masar", "email": sender}, "to": [{"email": to}], "subject": subject,
                    "textContent": text, **({"htmlContent": html} if html else {})})
             return True
         elif p == "resend":
             _post("https://api.resend.com/emails", {"Authorization": "Bearer " + os.environ["RESEND_API_KEY"]},
-                  {"from": f"StudyMate <{sender}>", "to": [to], "subject": subject, "text": text, **({"html": html} if html else {})})
+                  {"from": f"Masar <{sender}>", "to": [to], "subject": subject, "text": text, **({"html": html} if html else {})})
             return True
         else:
             msg = EmailMessage()
