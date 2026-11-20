@@ -6,8 +6,11 @@
 img{width:64px;height:64px}h1{margin:12px 0 6px;font-size:24px}p{line-height:1.7;color:#5B6285}.ar{direction:rtl;font-family:Cairo,Arial,sans-serif}
 code{background:#EEF0FF;color:#26318F;padding:2px 6px;border-radius:6px}</style></head>
 <body><div class="box"><img src="{{ url_for('static', filename='img/masar_icon.svg') }}" alt="">
-<h1>Unlicensed copy of Masar</h1>
+{% if trial_over %}<h1>Trial finished</h1>
+<p>The trial key allows only a few launches and they are used up. Please contact the owner, Ahmed Hallawa, for the permanent key.</p>
+<p class="ar">انتهت مرات التجربة المسموحة. من فضلك كلّم أحمد حلاوة عشان يديك المفتاح الدائم.</p>
+{% else %}<h1>Unlicensed copy of Masar</h1>
 <p>Masar is the work of Ahmed Esam Yahia (Ahmed Hallawa). This copy may be read and graded, but it may not be run as a site without the owner's
 licence key and written permission. See the <code>LICENSE</code> file.</p>
 <p class="ar">دي نسخة غير مرخّصة من «مسار». المشروع ملك أحمد عصام يحيى (أحمد حلاوة): مسموح قراءته وتقييمه، ومش مسموح تشغيله كموقع من غير مفتاح الترخيص وإذن مكتوب من صاحبه.</p>
-</div></body></html>
+{% endif %}</div></body></html>

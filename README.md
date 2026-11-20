@@ -391,7 +391,7 @@ a licence per faculty.
 
 **Name and brand:** Masar (مسار), palette *Indigo Route* (indigo, violet and lilac; logo in `static/img/`).
 **Licence key:** the site starts only where the owner's key is set (environment variable `MASAR_LICENSE_KEY` or the git-ignored file
-`secrets/licence.key`); the code holds only a one-way hash of it (`core/licence.py`). Without it every page shows *“Unlicensed copy”*.
+`secrets/licence.key`); the code holds only a one-way hash of it (`core/licence.py`). Without it every page shows *“Unlicensed copy”*. A separate **trial key** (also stored only as a hash) lets the site start 3 times for the course teaching assistant; after the third launch it shows *“Trial finished”* until the owner gives the permanent key.
 
 StudyMate is the work of **Ahmed Esam Yahia (Ahmed Hallawa)** — idea, design, development, data preparation, models and documents. All rights reserved.
 The repository may be **read and graded** by the people the author gives it to (the course teaching assistant and examiners). Running it as a site,
@@ -403,12 +403,13 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 118 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 119 changes in total.
 
 ### Friday 20 November 2026
 
 | Time | Change |
 |---|---|
+| 19:35 | Licence: trial key for the teaching assistant (3 launches, then "Trial finished"); the owner's permanent key is unchanged |
 | 19:20 | Repository reduced to the final deliverables: Masar_Report.pdf (English technical report), Masar_Presentation (.pptx/.pdf) and Masar_Demo.mp4; older reports, master files and guides removed; README brought up to date (history StudyMate → Masar, documents, rights) |
 | 18:50 | Technical report: colour figures, coloured code and tables, conclusion, team names, logos on the cover |
 | 18:30 | Demo video without the intro/outro text lines; presentation first and last slide show only the word مسار |

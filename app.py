@@ -284,7 +284,7 @@ def _licence_guard():
     from core import licence
     if app.config.get("TESTING") or request.endpoint == "static" or licence.valid():
         return None
-    return render_template("unlicensed.html"), 403
+    return render_template("unlicensed.html", trial_over=licence.trial_expired()), 403
 
 
 @app.before_request
