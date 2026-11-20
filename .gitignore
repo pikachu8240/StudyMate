@@ -51,8 +51,3 @@ backups/
 data/exam_dates.json
 models/image_model/image_model.joblib
 data/assistant_archive/
-
-# Heavy deliverables kept outside the repo (laptop / Drive only) so the live site stays light
-docs/video/
-docs/defense/Masar_Presentation.*
-docs/Masar_MAIN_AR.pdf

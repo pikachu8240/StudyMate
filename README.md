@@ -387,9 +387,9 @@ a licence per faculty.
 | [docs/TRAINING_RESULTS.md](docs/TRAINING_RESULTS.md) | data, training method, results and every confusion matrix of the twenty courses and the image model |
 | `docs/StudyMate_Final_Report.pdf` | the academic report (AI course) |
 | [docs/defense/StudyMate_Report_EN.pdf](docs/defense/StudyMate_Report_EN.pdf) · [StudyMate_Report_AR.pdf](docs/defense/StudyMate_Report_AR.pdf) | the defense reports (English / Arabic, 15 Nov 2026): every feature, workflows, models, evolution, references |
-| `docs/defense/Masar_Presentation.pptx` (also `.pdf`; not in the repository) | **the Masar presentation**: 29 slides with speaker notes, Indigo Route theme (20 Nov) |
-| `docs/Masar_MAIN_AR.pdf` (not in the repository) | the second Arabic illustrated PDF, in the Masar brand (55 pages, 87 figures) |
-| `docs/video/Masar_Demo.mp4` (not in the repository) | demo video (4 min 53 s): student, doctor and admin workflows with title cards and captions |
+| [docs/defense/Masar_Presentation.pptx](docs/defense/Masar_Presentation.pptx) (also `.pdf`) | **the Masar presentation**: 36 slides with speaker notes — StudyMate → Masar, version history, the three workflows step by step, every model and algorithm, results (20 Nov) |
+| [docs/Masar_Report_AR.pdf](docs/Masar_Report_AR.pdf) | **the full Arabic report for the teaching assistant** (67 pages, 117 figures): name before / after, history, the three workflows step by step, every algorithm, results, delivery |
+| [docs/video/Masar_Demo.mp4](docs/video/Masar_Demo.mp4) | demo video (7 min 53 s): animated intro and story, the student, doctor and administrator workflows with captions, and animated cards explaining every algorithm |
 | [docs/defense/StudyMate_Presentation.pptx](docs/defense/StudyMate_Presentation.pptx) (also `.pdf`) | the first presentation (StudyMate, 28 slides) |
 | [docs/DEPLOY.md](docs/DEPLOY.md), [docs/HANDOVER.md](docs/HANDOVER.md), [docs/USER_TEST.md](docs/USER_TEST.md) | hosting, hand-over and the real-user test protocol |
 
@@ -409,13 +409,14 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 114 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 115 changes in total.
 
 ### Friday 20 November 2026
 
 | Time | Change |
 |---|---|
-| 17:47 | Take the Masar video, presentation and second Arabic PDF out of the repository (kept on laptop/Drive) so the live site pulls less |
+| 18:19 | Put the Masar presentation (36 slides), the animated demo video (Ahmed Hallawa) and the Arabic TA report (67 pages) back in the repository |
+| 17:47 | Take the Masar video, presentation and second Arabic PDF out of the repository |
 | 17:19 | Masar presentation, second Arabic PDF in the Masar brand and the demo video (student, doctor, admin) |
 
 ### Monday 16 November 2026

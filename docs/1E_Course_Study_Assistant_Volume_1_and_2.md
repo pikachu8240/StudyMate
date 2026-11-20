@@ -2,7 +2,7 @@
 
 **StudyMate · AI Lab Project 1E · Benha University, Faculty of Engineering, Mechatronics**
 **Owner:** Ahmed Esam Yahia (Ahmed Hallawa) · GitHub `pikachu8240` · © 2026, all rights reserved (see `LICENSE`)
-**Last updated:** 2026-11-20 17:47 (Africa/Cairo)
+**Last updated:** 2026-11-20 18:19 (Africa/Cairo)
 
 This file tells the whole story of the project, from the first prototype to today, in the order it happened.
 *Volume 1* is the first working chat ("1E Course Study Assistant project v1", 9–11 Nov 2026); *Volume 2* is the second one
@@ -95,9 +95,9 @@ README rewritten with a dated change log; the rule *every change → GitHub + RE
 * Five name / logo / colour-palette proposals; the owner chose **Masar · مسار** with the *Indigo Route* palette → the site was renamed (logo, colours, texts, e-mails), and a licence-key gate was added.
 
 ### 2.8 20 Nov — the Masar deliverables
-* `docs/defense/Masar_Presentation.pptx` (+ `.pdf`; kept outside the repository, laptop/Drive only): 29 slides in the Masar theme with speaker notes — name and palette, workflows, twenty courses, topic model 87.7 %, search, "Not found" 386 / 400, image model 26 % → 90 %, backups, licence.
-* `docs/Masar_MAIN_AR.pdf` (outside the repository): the second illustrated Arabic PDF (55 pages, 87 figures) — the first one with the new name, logo, palette and Masar screenshots.
-* `docs/video/Masar_Demo.mp4` (outside the repository): a 4 min 53 s demo recorded on the site — intro card, then the student, doctor and admin workflows, each opened by a title card, with captions on every step.
+* `docs/defense/Masar_Presentation.pptx` (+ `.pdf`, in the repository): 36 slides in the Masar theme with speaker notes — StudyMate → Masar, version history, the three workflows, topic model 87.7 %, search, "Not found" 386 / 400, image model 26 % → 90 %, mastery, plan, exams, backups, licence.
+* `docs/Masar_Report_AR.pdf`: the full Arabic report for the teaching assistant (67 pages, 117 figures) — old vs new name, the three workflows, every algorithm; replaces Masar_MAIN_AR.pdf.
+* `docs/video/Masar_Demo.mp4`: a 7 min 53 s demo recorded on the site — animated intro and story, then the student (Ahmed Hallawa), doctor and admin workflows with captions and animated cards explaining every algorithm.
 
 ### 2.9 What is still open
 See `MAIN.md` §17: CSRF tokens and secret rotation, Rafiq layer 2,
@@ -125,7 +125,7 @@ the real five-student test, `geoip2fast` / `python-pptx` / Tesseract on PythonAn
 | 2026-11-09 | 19:45 | Data card: glossary count |
 | 2026-11-10 | 00:50 | Doctors: random password, own password change, private Google Sheet sync (admin only) |
 
-### Volume 2 — 100 changes
+### Volume 2 — 101 changes
 
 | Date | Time | Change |
 |---|---|---|
@@ -228,4 +228,5 @@ the real five-student test, `geoip2fast` / `python-pptx` / Tesseract on PythonAn
 | 2026-11-16 | 15:07 | Twenty courses, stronger models (87.7 %), image model CNN + OCR (90 % of 140 lectures), Rafiq conversations page, visitors paging, UI fixes, licence and authorship |
 | 2026-11-16 | 15:17 | Masar (مسار): new name, logo and Indigo Route palette across the site; licence-key gate |
 | 2026-11-20 | 17:19 | Masar presentation, second Arabic PDF in the Masar brand and the demo video (student, doctor, admin) |
-| 2026-11-20 | 17:47 | Take the Masar video, presentation and second Arabic PDF out of the repository (kept on laptop/Drive) so the live site pulls less |
+| 2026-11-20 | 17:47 | Take the Masar video, presentation and second Arabic PDF out of the repository |
+| 2026-11-20 | 18:19 | Put the Masar presentation (36 slides), the animated demo video (Ahmed Hallawa) and the Arabic TA report (67 pages) back in the repository |

@@ -366,9 +366,9 @@ docs/                       MAIN AR PDF, TRAINING_RESULTS.md, defense/, DEPLOY.m
 | `README.md` | the repository's front page with the dated change log |
 | `docs/TRAINING_RESULTS.md` | data, training, results, every confusion matrix |
 | `docs/defense/StudyMate_Report_AR.pdf`, `_EN.pdf` | defense reports (15 Nov) |
-| `docs/defense/Masar_Presentation.pptx` / `.pdf` (not in the repository) | **Masar** presentation: 29 slides with speaker notes, Indigo Route theme, 20 courses, new models (20 Nov) |
-| `docs/Masar_MAIN_AR.pdf` (not in the repository) | second Arabic illustrated PDF in the Masar brand (55 pages, 87 figures) |
-| `docs/video/Masar_Demo.mp4` (not in the repository) | demo video, 4 min 53 s, 1280×720: intro, student, doctor and admin workflows with title cards and captions |
+| `docs/defense/Masar_Presentation.pptx` / `.pdf` | **Masar** presentation: 36 slides with speaker notes — StudyMate → Masar, version history, the three workflows, every model and algorithm, results (20 Nov) |
+| `docs/Masar_Report_AR.pdf` | full Arabic report for the teaching assistant (67 pages, 117 figures): old vs new name, the three workflows, every algorithm (replaces Masar_MAIN_AR.pdf) |
+| `docs/video/Masar_Demo.mp4` | demo video, 7 min 53 s, 1280×720: animated intro and story, student (Ahmed Hallawa), doctor and admin workflows with captions and animated algorithm cards |
 | `docs/defense/StudyMate_Presentation.pptx` / `.pdf` | first presentation (StudyMate, 15 Nov) |
 | `docs/StudyMate_Final_Report.pdf` | academic report (AI course) |
 | `docs/DEPLOY.md`, `HANDOVER.md`, `USER_TEST.md` | hosting, hand-over, real-user test protocol |
