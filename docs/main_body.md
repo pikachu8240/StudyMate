@@ -366,13 +366,15 @@ docs/                       MAIN AR PDF, TRAINING_RESULTS.md, defense/, DEPLOY.m
 | `README.md` | the repository's front page with the dated change log |
 | `docs/TRAINING_RESULTS.md` | data, training, results, every confusion matrix |
 | `docs/defense/StudyMate_Report_AR.pdf`, `_EN.pdf` | defense reports (15 Nov) |
-| `docs/defense/StudyMate_Presentation.pptx` / `.pdf` | 28-slide presentation with notes |
+| `docs/defense/Masar_Presentation.pptx` / `.pdf` | **Masar** presentation: 29 slides with speaker notes, Indigo Route theme, 20 courses, new models (20 Nov) |
+| `docs/Masar_MAIN_AR.pdf` | second Arabic illustrated PDF in the Masar brand (55 pages, 87 figures) |
+| `docs/video/Masar_Demo.mp4` | demo video, 4 min 53 s, 1280×720: intro, student, doctor and admin workflows with title cards and captions |
+| `docs/defense/StudyMate_Presentation.pptx` / `.pdf` | first presentation (StudyMate, 15 Nov) |
 | `docs/StudyMate_Final_Report.pdf` | academic report (AI course) |
 | `docs/DEPLOY.md`, `HANDOVER.md`, `USER_TEST.md` | hosting, hand-over, real-user test protocol |
 
 ## 17. Open items and ideas (not done yet)
 **Pending**
-- Presentation, second PDF and demo video in the Masar brand (in progress on 16 Nov).
 - PythonAnywhere: put the licence key in `~/StudyMate/secrets/licence.key` before reloading, or the site shows “Unlicensed copy”.
 - PythonAnywhere: `pip install --user geoip2fast` (visitors show "Unknown" country without it).
 - PythonAnywhere: move aside old courses with the same codes (e.g. AUTO, BIOM) before the first pull of the new courses; install `python-pptx` for PowerPoint uploads; Tesseract for OCR.

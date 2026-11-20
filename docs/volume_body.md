@@ -94,8 +94,13 @@ README rewritten with a dated change log; the rule *every change → GitHub + RE
   dark-mode and header-link fixes; `LICENSE` (view and grading only), `AUTHORS.md`, `CITATION.cff`; commits under the owner's GitHub account.
 * Five name / logo / colour-palette proposals; the owner chose **Masar · مسار** with the *Indigo Route* palette → the site was renamed (logo, colours, texts, e-mails), and a licence-key gate was added.
 
-### 2.8 What is still open
-See `MAIN.md` §17: the brand choice and rebrand (site, presentation, second PDF, demo video), CSRF tokens and secret rotation, Rafiq layer 2,
+### 2.8 20 Nov — the Masar deliverables
+* `docs/defense/Masar_Presentation.pptx` (+ `.pdf`): 29 slides in the Masar theme with speaker notes — name and palette, workflows, twenty courses, topic model 87.7 %, search, "Not found" 386 / 400, image model 26 % → 90 %, backups, licence.
+* `docs/Masar_MAIN_AR.pdf`: the second illustrated Arabic PDF (55 pages, 87 figures) — the first one with the new name, logo, palette and Masar screenshots.
+* `docs/video/Masar_Demo.mp4`: a 4 min 53 s demo recorded on the site — intro card, then the student, doctor and admin workflows, each opened by a title card, with captions on every step.
+
+### 2.9 What is still open
+See `MAIN.md` §17: CSRF tokens and secret rotation, Rafiq layer 2,
 the real five-student test, `geoip2fast` / `python-pptx` / Tesseract on PythonAnywhere.
 
 ---
