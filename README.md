@@ -75,7 +75,7 @@ with the correct answer and a short explanation.
 | MCNC | Manufacturing Processes and CNC | عمليات التصنيع والتحكم الرقمي CNC | 7 | 105 | 420 |
 | | **Total** | | **140** | **2,100** | **8,400** |
 
-The official course-code list (`course_codes.xlsx`, also in `docs/`) was updated with the 20 codes, names and results.
+The official course-code list was updated with the 20 codes, names and results.
 
 Everything the models were trained and tested on is in the repository:
 
@@ -94,7 +94,7 @@ Everything the models were trained and tested on is in the repository:
 | `models/<CODE>/` | trained topic classifier, search index, tuned "Not found" threshold |
 | `static/reports/<CODE>/` | metrics (JSON), confusion matrices, F1 per lecture |
 
-The whole build is one script: `python scripts/build_mechatronics.py "<Course Material folder>"` → [docs/TRAINING_RESULTS.md](docs/TRAINING_RESULTS.md).
+The whole build is one script: `python scripts/build_mechatronics.py "<Course Material folder>"`: it writes the metrics and confusion matrices into `static/reports/<CODE>/`.
 
 > **The original course.** The project was first built and evaluated on the *Artificial Intelligence* course (7 lectures, 200 slide passages,
 > 466 hand-written labelled questions). That course is kept in `data/AI` for the automatic tests and the November report, and hidden from the site.
@@ -117,7 +117,7 @@ The whole build is one script: `python scripts/build_mechatronics.py "<Course Ma
 | My files | per-student index over his own notes + topic tagging with the course classifier | `core/myfiles.py` |
 
 ### 3.1 Results on the twenty Mechatronics courses
-84 held-out bank questions per course (20 %, never used in training, tuning or model choice). Full tables and every confusion matrix: [docs/TRAINING_RESULTS.md](docs/TRAINING_RESULTS.md).
+84 held-out bank questions per course (20 %, never used in training, tuning or model choice). Full tables and every confusion matrix are in the technical report ([docs/Masar_Report.pdf](docs/Masar_Report.pdf), Chapters 6–9 and Appendix A) and in `static/reports/`.
 
 **What changed in this round (16 Nov):** the structured slide files are added to the training text (one row per slide and per bullet), a soft-vote **ensemble** of NB + LR joins
 the candidates, the kept model is chosen by **5-fold CV on the training questions only**, and the search index is **expanded with the training questions**
@@ -351,7 +351,7 @@ python scripts/train_image_model.py                         # image model (CNN +
 | `STUDYMATE_TZ` | time zone, default `Africa/Cairo` |
 | `BREVO_API_KEY` / `RESEND_API_KEY` / `SMTP_*` + `MAIL_FROM` | e-mail (optional) |
 
-**Update the live site (PythonAnywhere):** `cd ~/StudyMate && git pull` → Web tab → **Reload**. Guides: [docs/DEPLOY.md](docs/DEPLOY.md) · [docs/HANDOVER.md](docs/HANDOVER.md).
+**Update the live site (PythonAnywhere):** `cd ~/StudyMate && git pull` → Web tab → **Reload**..
 
 ## 11. Project layout
 ```
@@ -363,10 +363,10 @@ templates/ static/    pages, CSS design kit, JavaScript
 data/<CODE>/          lectures, question-bank sources, passages, topics, labelled questions, exam bank, tests
 models/<CODE>/        trained classifier, search index, threshold
 static/reports/       metrics, confusion matrices, charts
-scripts/              build_mechatronics.py, write_training_report.py, build_passages.py, train.py, evaluate.py
+scripts/              build_mechatronics.py, build_passages.py, train.py, train_image_model.py, evaluate.py
 notebooks/            Colab notebooks (search models, image CNN, site test)
 tests/                112 pytest tests
-docs/                 TRAINING_RESULTS.md, reports, deployment guides, screenshots, workflow diagrams
+docs/                 Masar_Report.pdf, Masar_Presentation.pptx/.pdf, Masar_Demo.mp4, screenshots (README figures)
 ```
 
 ## 12. Limitations and future work
@@ -380,22 +380,16 @@ university single sign-on · PostgreSQL, own domain and a phone app (PWA) · neu
 a licence per faculty.
 
 ## 13. Documents delivered with the project
-| Document | |
+
+| Document | Contents |
 |---|---|
-| [docs/1E_Course_Study_Assistant_Volume_1_and_2.md](docs/1E_Course_Study_Assistant_Volume_1_and_2.md) | the full story of the project from the first day, volume 1 and volume 2 |
-| [MAIN.md](MAIN.md) · [docs/StudyMate_MAIN_AR.pdf](docs/StudyMate_MAIN_AR.pdf) | the master file of the whole project (every feature, evolution, problems, open items, full change log) and its Arabic illustrated version (46 pages, 75 figures) |
-| [docs/TRAINING_RESULTS.md](docs/TRAINING_RESULTS.md) | data, training method, results and every confusion matrix of the twenty courses and the image model |
-| `docs/StudyMate_Final_Report.pdf` | the academic report (AI course) |
-| [docs/defense/StudyMate_Report_EN.pdf](docs/defense/StudyMate_Report_EN.pdf) · [StudyMate_Report_AR.pdf](docs/defense/StudyMate_Report_AR.pdf) | the defense reports (English / Arabic, 15 Nov 2026): every feature, workflows, models, evolution, references |
-| [docs/defense/Masar_Presentation.pptx](docs/defense/Masar_Presentation.pptx) (also `.pdf`) | **the Masar presentation**: 36 slides with speaker notes — StudyMate → Masar, version history, the three workflows step by step, every model and algorithm, results (20 Nov) |
-| [docs/Masar_Report_AR.pdf](docs/Masar_Report_AR.pdf) | **the full Arabic report for the teaching assistant** (67 pages, 117 figures): name before / after, history, the three workflows step by step, every algorithm, results, delivery |
-| [docs/video/Masar_Demo.mp4](docs/video/Masar_Demo.mp4) | demo video (7 min 53 s): animated intro and story, the student, doctor and administrator workflows with captions, and animated cards explaining every algorithm |
-| [docs/defense/StudyMate_Presentation.pptx](docs/defense/StudyMate_Presentation.pptx) (also `.pdf`) | the first presentation (StudyMate, 28 slides) |
-| [docs/DEPLOY.md](docs/DEPLOY.md), [docs/HANDOVER.md](docs/HANDOVER.md), [docs/USER_TEST.md](docs/USER_TEST.md) | hosting, hand-over and the real-user test protocol |
+| [docs/Masar_Report.pdf](docs/Masar_Report.pdf) | the technical report in English (131 pages): problems and solutions, the history from the Flask StudyMate prototype to Masar, every function and why it was added, the three workflows and their access rights, the CNN, OCR and text models with the real code explained, results, screenshots, references |
+| [docs/Masar_Presentation.pptx](docs/Masar_Presentation.pptx) · [.pdf](docs/Masar_Presentation.pdf) | the Masar presentation: 36 slides with speaker notes — StudyMate → Masar, version history, the three workflows, every model and algorithm, results |
+| [docs/Masar_Demo.mp4](docs/Masar_Demo.mp4) | demo video (7 min 53 s): the student, doctor and administrator workflows with captions, and animated cards explaining every algorithm |
 
 ## Ownership and licence
 
-**Name and brand:** Masar (مسار), palette *Indigo Route* — see [docs/BRAND.md](docs/BRAND.md).
+**Name and brand:** Masar (مسار), palette *Indigo Route* (indigo, violet and lilac; logo in `static/img/`).
 **Licence key:** the site starts only where the owner's key is set (environment variable `MASAR_LICENSE_KEY` or the git-ignored file
 `secrets/licence.key`); the code holds only a one-way hash of it (`core/licence.py`). Without it every page shows *“Unlicensed copy”*.
 
@@ -409,12 +403,15 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 115 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 118 changes in total.
 
 ### Friday 20 November 2026
 
 | Time | Change |
 |---|---|
+| 19:20 | Repository reduced to the final deliverables: Masar_Report.pdf (English technical report), Masar_Presentation (.pptx/.pdf) and Masar_Demo.mp4; older reports, master files and guides removed; README brought up to date (history StudyMate → Masar, documents, rights) |
+| 18:50 | Technical report: colour figures, coloured code and tables, conclusion, team names, logos on the cover |
+| 18:30 | Demo video without the intro/outro text lines; presentation first and last slide show only the word مسار |
 | 18:19 | Put the Masar presentation (36 slides), the animated demo video (Ahmed Hallawa) and the Arabic TA report (67 pages) back in the repository |
 | 17:47 | Take the Masar video, presentation and second Arabic PDF out of the repository |
 | 17:19 | Masar presentation, second Arabic PDF in the Masar brand and the demo video (student, doctor, admin) |

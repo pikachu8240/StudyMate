@@ -16,7 +16,7 @@ Output, for every course <CODE>:
     data/<CODE>/exams/bank.json           the exam bank (MCQ + true/false with the correct answers)
     models/<CODE>/                        topic classifier + search index + threshold
     static/reports/<CODE>/                metrics.json, confusion matrices, per-topic F1, search hit rates
-    static/reports/mechatronics_summary.png and docs/TRAINING_RESULTS.md
+    static/reports/mechatronics_summary.png
 
 Run:  python scripts/build_mechatronics.py "<path to Course Material>"
 """
