@@ -1,8 +1,8 @@
-Masar (formerly StudyMate) — Proprietary Licence (view and evaluation only)
+Masar — Licence (view and evaluation only)
 
-Copyright (c) 2026 Ahmed Esam Yahia (Ahmed Hallawa). All rights reserved.
-Author and owner: Ahmed Hallawa — GitHub: pikachu8240
-Project: Masar (مسار, formerly StudyMate), Course Study Assistant (AI Lab Project 1E), Faculty of Engineering, Benha University.
+Copyright (c) 2026 Ahmed Esam Yahia Hallawa (Ahmed Hallawa). All rights reserved.
+Author and owner: Ahmed Esam Yahia Hallawa — GitHub: ahmedhallawa82
+Project: Masar (مسار), AI Lab Project 1E, Faculty of Engineering, Benha University.
 
 1. Ownership. The idea, design, source code, models, data preparation, documents, logos and every other
    part of this repository ("the Work") belong to the author above.
@@ -16,7 +16,7 @@ Project: Masar (مسار, formerly StudyMate), Course Study Assistant (AI Lab Pr
    b) copy, publish, sell, licence, or give the Work to anyone else;
    c) change the Work, build on it, or use it in another project, product, thesis or course;
    d) remove or change this licence, the copyright lines, or the author's name anywhere in the Work;
-   e) use the names "Masar", "مسار", "StudyMate", "Rafiq" or the project's logos for another product.
+   e) use the names "Masar", "مسار", "Rafiq" or the project's logos for another product.
    The site starts only with the author's licence key (core/licence.py); removing or bypassing that check is a
    breach of this licence.
 
@@ -29,4 +29,4 @@ Project: Masar (مسار, formerly StudyMate), Course Study Assistant (AI Lab Pr
 
 6. No warranty. The Work is provided "as is", without warranty of any kind.
 
-Permission requests: contact the author through GitHub (pikachu8240).
+Permission requests: contact the author through GitHub (ahmedhallawa82).
