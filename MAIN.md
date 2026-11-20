@@ -5,7 +5,7 @@
 > Defended on 15 Nov 2026. This file is the single overview of everything in the project: idea, data, models, every feature, how it evolved from the first plain Flask page to the last change, problems, open items and the full change log.
 > The Arabic illustrated version of this file is `docs/StudyMate_MAIN_AR.pdf`.
 
-**Last updated:** 2026-11-20 17:19 (Africa/Cairo)
+**Last updated:** 2026-11-20 17:47 (Africa/Cairo)
 
 ---
 
@@ -62,7 +62,7 @@
 
 | Chat File | Title | Created | Last Updated | Status | One-line Summary |
 |---|---|---|---|---|---|
-| `chats/2026-11-09_studymate-build.md` | StudyMate — build, deploy, defense (volumes 1–2) | 2026-11-09 | 2026-11-20 17:19 | In Progress | the whole project, from the first Flask page to the Mechatronics courses, Rafiq, My files and this MAIN file |
+| `chats/2026-11-09_studymate-build.md` | StudyMate — build, deploy, defense (volumes 1–2) | 2026-11-09 | 2026-11-20 17:47 | In Progress | the whole project, from the first Flask page to the Mechatronics courses, Rafiq, My files and this MAIN file |
 
 (Earlier work on the same project before 9 Nov — prototypes, design study, dataset preparation — is summarised in §12.)
 
@@ -366,9 +366,9 @@ docs/                       MAIN AR PDF, TRAINING_RESULTS.md, defense/, DEPLOY.m
 | `README.md` | the repository's front page with the dated change log |
 | `docs/TRAINING_RESULTS.md` | data, training, results, every confusion matrix |
 | `docs/defense/StudyMate_Report_AR.pdf`, `_EN.pdf` | defense reports (15 Nov) |
-| `docs/defense/Masar_Presentation.pptx` / `.pdf` | **Masar** presentation: 29 slides with speaker notes, Indigo Route theme, 20 courses, new models (20 Nov) |
-| `docs/Masar_MAIN_AR.pdf` | second Arabic illustrated PDF in the Masar brand (55 pages, 87 figures) |
-| `docs/video/Masar_Demo.mp4` | demo video, 4 min 53 s, 1280×720: intro, student, doctor and admin workflows with title cards and captions |
+| `docs/defense/Masar_Presentation.pptx` / `.pdf` (not in the repository) | **Masar** presentation: 29 slides with speaker notes, Indigo Route theme, 20 courses, new models (20 Nov) |
+| `docs/Masar_MAIN_AR.pdf` (not in the repository) | second Arabic illustrated PDF in the Masar brand (55 pages, 87 figures) |
+| `docs/video/Masar_Demo.mp4` (not in the repository) | demo video, 4 min 53 s, 1280×720: intro, student, doctor and admin workflows with title cards and captions |
 | `docs/defense/StudyMate_Presentation.pptx` / `.pdf` | first presentation (StudyMate, 15 Nov) |
 | `docs/StudyMate_Final_Report.pdf` | academic report (AI course) |
 | `docs/DEPLOY.md`, `HANDOVER.md`, `USER_TEST.md` | hosting, hand-over, real-user test protocol |
@@ -390,12 +390,13 @@ docs/                       MAIN AR PDF, TRAINING_RESULTS.md, defense/, DEPLOY.m
 
 ## 18. Global change log (every commit, newest first, Cairo time)
 
-113 changes in total.
+114 changes in total.
 
 ### Friday 20 November 2026
 
 | Time | Change |
 |---|---|
+| 17:47 | Take the Masar video, presentation and second Arabic PDF out of the repository (kept on laptop/Drive) so the live site pulls less |
 | 17:19 | Masar presentation, second Arabic PDF in the Masar brand and the demo video (student, doctor, admin) |
 
 ### Monday 16 November 2026
