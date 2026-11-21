@@ -117,7 +117,7 @@ The whole build is one script: `python scripts/build_mechatronics.py "<Course Ma
 | My files | per-student index over his own notes + topic tagging with the course classifier | `core/myfiles.py` |
 
 ### 3.1 Results on the twenty Mechatronics courses
-84 held-out bank questions per course (20 %, never used in training, tuning or model choice). Full tables and every confusion matrix are in the technical report ([docs/Masar_Report.pdf](docs/Masar_Report.pdf), Chapters 6–9 and Appendix A) and in `static/reports/`.
+84 held-out bank questions per course (20 %, never used in training, tuning or model choice). Full tables and every confusion matrix are in the technical report ([docs/Masar_Report_V2.pdf](docs/Masar_Report_V2.pdf), Chapters 6–9 and Appendix A) and in `static/reports/`.
 
 **What changed in this round (16 Nov):** the structured slide files are added to the training text (one row per slide and per bullet), a soft-vote **ensemble** of NB + LR joins
 the candidates, the kept model is chosen by **5-fold CV on the training questions only**, and the search index is **expanded with the training questions**
@@ -366,7 +366,7 @@ static/reports/       metrics, confusion matrices, charts
 scripts/              build_mechatronics.py, build_passages.py, train.py, train_image_model.py, evaluate.py
 notebooks/            Colab notebooks (search models, image CNN, site test)
 tests/                112 pytest tests
-docs/                 Masar_Report.pdf, Masar_Presentation.pptx/.pdf, Masar_Demo.mp4, screenshots (README figures)
+docs/                 Masar_Report_V2.pdf/.docx, Masar_Presentation_V2.pptx/.pdf, Masar_Demo_V2.mp4, screenshots (README figures)
 ```
 
 ## 12. Limitations and future work
@@ -383,9 +383,9 @@ a licence per faculty.
 
 | Document | Contents |
 |---|---|
-| [docs/Masar_Report.pdf](docs/Masar_Report.pdf) | the technical report in English (157 pages): problems and solutions, the history from the Flask StudyMate prototype to Masar, every function of the website explained with the responsibility of each role, the three workflows and their access rights, Rafiq, the CNN, OCR and text models with the real code explained, project organization, deployment step by step, results, screenshots, references, link to the demo video |
-| [docs/Masar_Presentation.pptx](docs/Masar_Presentation.pptx) · [.pdf](docs/Masar_Presentation.pdf) | the Masar presentation: 70 slides in 9 chapters with speaker notes and animations — the idea, workflows, Rafiq, data and AI models (technical details), the application, every website function, the embedded demo video, deployment, the journey and next steps |
-| [docs/Masar_Demo.mp4](docs/Masar_Demo.mp4) | demo video (7 min 53 s): the student, doctor and administrator workflows with captions, and animated cards explaining every algorithm |
+| [docs/Masar_Report_V2.pdf](docs/Masar_Report_V2.pdf) · [.docx](docs/Masar_Report_V2.docx) | the technical report in English (V2, 140 pages): a full Project Organization chapter (team, what each member did, phases, working rules, who presents what), problems and solutions, the history from the Flask StudyMate prototype to Masar, every function of the website explained with the responsibility of each role, the three workflows and their access rights, Rafiq, the CNN, OCR and text models with the real code explained, project organization, deployment step by step, results, screenshots, references, link to the demo video |
+| [docs/Masar_Presentation_V2.pptx](docs/Masar_Presentation_V2.pptx) · [.pdf](docs/Masar_Presentation_V2.pdf) | the Masar presentation (V2): 77 slides in 10 chapters with speaker notes, animations and the presenter's name on every chapter divider — the organization of the team, the idea, workflows, Rafiq, data and AI models (technical details), the application, every website function, the embedded demo video, deployment, the journey and next steps |
+| [docs/Masar_Demo_V2.mp4](docs/Masar_Demo_V2.mp4) | demo video (V2, 10 min 5 s): Part 1 on a computer — the student, doctor and administrator workflows with captions and animated cards explaining every algorithm; Part 2 on a phone — the student in 13 steps |
 
 ## Ownership and licence
 
@@ -403,12 +403,13 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 120 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 121 changes in total.
 
 ### Saturday 21 November 2026
 
 | Time | Change |
 |---|---|
+| 20:20 | Version 2 of the deliverables: Masar_Presentation_V2 (77 slides, Organization chapter, presenters on the dividers, new demo video), Masar_Report_V2 (.pdf/.docx, 140 pages, expanded Project Organization chapter, smaller explained figures) and Masar_Demo_V2.mp4 (computer + phone, 10:05); added next to the previous versions |
 | 16:40 | Final presentation (70 slides, 9 chapters, embedded demo video, animations; Rafiq, website functions, deployment) and technical report (157 pages: every function, Rafiq, organization, deployment, video link) |
 
 ### Friday 20 November 2026
