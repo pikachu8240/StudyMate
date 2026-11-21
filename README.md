@@ -383,8 +383,8 @@ a licence per faculty.
 
 | Document | Contents |
 |---|---|
-| [docs/Masar_Report_V2.pdf](docs/Masar_Report_V2.pdf) · [.docx](docs/Masar_Report_V2.docx) | the technical report in English (V2, 140 pages): a full Project Organization chapter (team, what each member did, phases, working rules, who presents what), problems and solutions, the history from the Flask StudyMate prototype to Masar, every function of the website explained with the responsibility of each role, the three workflows and their access rights, Rafiq, the CNN, OCR and text models with the real code explained, project organization, deployment step by step, results, screenshots, references, link to the demo video |
-| [docs/Masar_Presentation_V2.pptx](docs/Masar_Presentation_V2.pptx) · [.pdf](docs/Masar_Presentation_V2.pdf) | the Masar presentation (V2): 77 slides in 10 chapters with speaker notes, animations and the presenter's name on every chapter divider — the organization of the team, the idea, workflows, Rafiq, data and AI models (technical details), the application, every website function, the embedded demo video, deployment, the journey and next steps |
+| [docs/Masar_Report_V2.pdf](docs/Masar_Report_V2.pdf) · [.docx](docs/Masar_Report_V2.docx) | the technical report in English (V2, 145 pages): a full Project Organization chapter (team, what each member did, phases, working rules, who presents what), problems and solutions, the history from the Flask StudyMate prototype to Masar, every function of the website explained with the responsibility of each role, the three workflows and their access rights, Rafiq, the CNN, OCR and text models with the real code explained, project organization, deployment step by step, a live security assessment (penetration test) of the deployed site, results, screenshots, references, link to the demo video |
+| [docs/Masar_Presentation_V2.pptx](docs/Masar_Presentation_V2.pptx) · [.pdf](docs/Masar_Presentation_V2.pdf) | the Masar presentation (V2): 77 slides in 11 chapters with speaker notes, animations and the presenter's name on every chapter divider — the organization of the team, the idea, workflows, Rafiq, data and AI models (technical details), the application, every website function, the embedded demo video, deployment, a live security assessment of the site, the journey and next steps |
 | [docs/Masar_Demo_V2.mp4](docs/Masar_Demo_V2.mp4) | demo video (V2, 10 min 5 s): Part 1 on a computer — the student, doctor and administrator workflows with captions and animated cards explaining every algorithm; Part 2 on a phone — the student in 13 steps |
 
 ## Ownership and licence
@@ -403,12 +403,13 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 121 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 122 changes in total.
 
 ### Saturday 21 November 2026
 
 | Time | Change |
 |---|---|
+| 21:32 | Added a **Security Assessment** chapter to Masar_Report_V2 (now Chapter 21; report grows to 145 pages) and a matching **Security** section to Masar_Presentation_V2 (now 77 slides): a live, non-destructive penetration test of the deployed site. Result — valid TLS 1.3, every protected page and sensitive file blocked for an anonymous visitor (breach not achieved, 0 of 16 attempts), with the missing security headers, forced-HTTPS and CSRF items flagged for hardening. Screenshots are redacted of any personal data |
 | 20:20 | Version 2 of the deliverables: Masar_Presentation_V2 (77 slides, Organization chapter, presenters on the dividers, new demo video), Masar_Report_V2 (.pdf/.docx, 140 pages, expanded Project Organization chapter, smaller explained figures) and Masar_Demo_V2.mp4 (computer + phone, 10:05); added next to the previous versions |
 | 16:40 | Final presentation (70 slides, 9 chapters, embedded demo video, animations; Rafiq, website functions, deployment) and technical report (157 pages: every function, Rafiq, organization, deployment, video link) |
 
