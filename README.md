@@ -383,8 +383,8 @@ a licence per faculty.
 
 | Document | Contents |
 |---|---|
-| [docs/Masar_Report.pdf](docs/Masar_Report.pdf) | the technical report in English (131 pages): problems and solutions, the history from the Flask StudyMate prototype to Masar, every function and why it was added, the three workflows and their access rights, the CNN, OCR and text models with the real code explained, results, screenshots, references |
-| [docs/Masar_Presentation.pptx](docs/Masar_Presentation.pptx) · [.pdf](docs/Masar_Presentation.pdf) | the Masar presentation: 36 slides with speaker notes — StudyMate → Masar, version history, the three workflows, every model and algorithm, results |
+| [docs/Masar_Report.pdf](docs/Masar_Report.pdf) | the technical report in English (157 pages): problems and solutions, the history from the Flask StudyMate prototype to Masar, every function of the website explained with the responsibility of each role, the three workflows and their access rights, Rafiq, the CNN, OCR and text models with the real code explained, project organization, deployment step by step, results, screenshots, references, link to the demo video |
+| [docs/Masar_Presentation.pptx](docs/Masar_Presentation.pptx) · [.pdf](docs/Masar_Presentation.pdf) | the Masar presentation: 70 slides in 9 chapters with speaker notes and animations — the idea, workflows, Rafiq, data and AI models (technical details), the application, every website function, the embedded demo video, deployment, the journey and next steps |
 | [docs/Masar_Demo.mp4](docs/Masar_Demo.mp4) | demo video (7 min 53 s): the student, doctor and administrator workflows with captions, and animated cards explaining every algorithm |
 
 ## Ownership and licence
@@ -403,7 +403,13 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 119 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 120 changes in total.
+
+### Saturday 21 November 2026
+
+| Time | Change |
+|---|---|
+| 16:40 | Final presentation (70 slides, 9 chapters, embedded demo video, animations; Rafiq, website functions, deployment) and technical report (157 pages: every function, Rafiq, organization, deployment, video link) |
 
 ### Friday 20 November 2026
 
