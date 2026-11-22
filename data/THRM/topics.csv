@@ -1,8 +1,0 @@
-topic,name,name_ar,prerequisites,why
-lec1,"L1: Basic Concepts, Properties and Energy",م1: المفاهيم الأساسية والخواص والطاقة,,the introduction of the course
-lec2,L2: Properties of Pure Substances,م2: خواص المواد النقية,lec1,lecture 2 builds on lecture 1
-lec3,L3: First Law for Closed Systems,م3: القانون الأول للأنظمة المغلقة,lec2,lecture 3 builds on lecture 2
-lec4,L4: First Law for Control Volumes,م4: القانون الأول لأحجام التحكم,lec3,lecture 4 builds on lecture 3
-lec5,L5: The Second Law and Heat Engines,م5: القانون الثاني والآلات الحرارية,lec4,lecture 5 builds on lecture 4
-lec6,L6: Entropy and Isentropic Efficiency,م6: الإنتروبي والكفاءة الأيزنتروبية,lec5,lecture 6 builds on lecture 5
-lec7,L7: Power and Refrigeration Cycles,م7: دورات القدرة والتبريد,lec6,lecture 7 builds on lecture 6

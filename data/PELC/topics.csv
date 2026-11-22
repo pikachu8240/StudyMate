@@ -1,8 +1,0 @@
-topic,name,name_ar,prerequisites,why
-lec1,L1: Introduction to Power Electronics and Power Semiconductor Devices,م1: مقدمة في إلكترونيات القدرة وأشباه موصلات القدرة,,the introduction of the course
-lec2,L2: Diode Rectifiers,م2: مقومات الدايود,lec1,lecture 2 builds on lecture 1
-lec3,L3: Phase-Controlled Rectifiers,م3: المقومات المتحكم في زاوية إطلاقها,lec2,lecture 3 builds on lecture 2
-lec4,"L4: DC-DC Converters: Buck, Boost and Buck-Boost",م4: محولات DC-DC: الخافض والرافع والخافض-الرافع,lec3,lecture 4 builds on lecture 3
-lec5,L5: Isolated DC-DC Converters and Switch-Mode Power Supplies,م5: محولات DC-DC المعزولة ومصادر القدرة ذات التبديل,lec4,lecture 5 builds on lecture 4
-lec6,L6: DC-AC Inverters and PWM Techniques,م6: العواكس DC-AC وتقنيات PWM,lec5,lecture 6 builds on lecture 5
-lec7,"L7: Motor Drives, Gate Drivers, Thermal Design and Applications",م7: مشغلات المحركات ومشغلات البوابات والتصميم الحراري والتطبيقات,lec6,lecture 7 builds on lecture 6

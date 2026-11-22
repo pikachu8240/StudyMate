@@ -1,8 +1,0 @@
-topic,name,name_ar,prerequisites,why
-lec1,L1: Kinematics of Particles,م1: كينماتيكا الجسيمات,,the introduction of the course
-lec2,L2: Kinetics of Particles: Newton's Second Law,م2: كيناتيكا الجسيمات: قانون نيوتن الثاني,lec1,lecture 2 builds on lecture 1
-lec3,L3: Work-Energy and Impulse-Momentum for Particles,م3: الشغل والطاقة والدفع وكمية الحركة للجسيمات,lec2,lecture 3 builds on lecture 2
-lec4,L4: Planar Kinematics of Rigid Bodies,م4: الكينماتيكا المستوية للأجسام الجاسئة,lec3,lecture 4 builds on lecture 3
-lec5,L5: Planar Kinetics of Rigid Bodies,م5: الكيناتيكا المستوية للأجسام الجاسئة,lec4,lecture 5 builds on lecture 4
-lec6,L6: Energy and Momentum Methods for Rigid Bodies,م6: طرق الطاقة وكمية الحركة للأجسام الجاسئة,lec5,lecture 6 builds on lecture 5
-lec7,L7: Mechanical Vibrations,م7: الاهتزازات الميكانيكية,lec6,lecture 7 builds on lecture 6

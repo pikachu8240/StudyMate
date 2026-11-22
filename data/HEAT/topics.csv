@@ -1,8 +1,0 @@
-topic,name,name_ar,prerequisites,why
-lec1,L1: Introduction and Modes of Heat Transfer,م1: مقدمة وأنماط انتقال الحرارة,,the introduction of the course
-lec2,L2: Steady One-Dimensional Conduction and Thermal Resistance,م2: التوصيل المستقر أحادي البعد والمقاومة الحرارية,lec1,lecture 2 builds on lecture 1
-lec3,L3: Extended Surfaces: Fins and Heat Sinks,م3: الأسطح الممتدة: الزعانف ومشتتات الحرارة,lec2,lecture 3 builds on lecture 2
-lec4,L4: Transient Conduction,م4: التوصيل العابر,lec3,lecture 4 builds on lecture 3
-lec5,L5: Convection Fundamentals and External Flow,م5: أساسيات الحمل والسريان الخارجي,lec4,lecture 5 builds on lecture 4
-lec6,L6: Internal Flow and Natural Convection,م6: السريان الداخلي والحمل الطبيعي,lec5,lecture 6 builds on lecture 5
-lec7,L7: Radiation and Heat Exchangers,م7: الإشعاع والمبادلات الحرارية,lec6,lecture 7 builds on lecture 6

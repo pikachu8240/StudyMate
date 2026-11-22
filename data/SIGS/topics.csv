@@ -1,8 +1,0 @@
-topic,name,name_ar,prerequisites,why
-lec1,L1: Signals: Classification and Operations,م1: الإشارات: التصنيف والعمليات,,the introduction of the course
-lec2,L2: LTI Systems and Convolution,م2: النظم الخطية الثابتة زمنيًا والالتفاف,lec1,lecture 2 builds on lecture 1
-lec3,L3: Fourier Series,م3: متسلسلة فورييه,lec2,lecture 3 builds on lecture 2
-lec4,L4: Fourier Transform,م4: تحويل فورييه,lec3,lecture 4 builds on lecture 3
-lec5,L5: Laplace Transform and System Analysis,م5: تحويل لابلاس وتحليل النظم,lec4,lecture 5 builds on lecture 4
-lec6,L6: Sampling and Discrete-Time Systems,م6: أخذ العينات والنظم المتقطعة,lec5,lecture 6 builds on lecture 5
-lec7,L7: Digital Filters and the Discrete Fourier Transform,م7: المرشحات الرقمية وتحويل فورييه المتقطع,lec6,lecture 7 builds on lecture 6

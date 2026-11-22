@@ -1,8 +1,0 @@
-topic,name,name_ar,prerequisites,why
-lec1,"L1: Introduction to Statics, Units and Force Vectors",م1: مقدمة في الاستاتيكا والوحدات ومتجهات القوة,,the introduction of the course
-lec2,L2: Equilibrium of a Particle,م2: اتزان الجسيم,lec1,lecture 2 builds on lecture 1
-lec3,L3: Moments and Equivalent Force Systems,م3: العزوم وأنظمة القوى المكافئة,lec2,lecture 3 builds on lecture 2
-lec4,L4: Equilibrium of Rigid Bodies,م4: اتزان الأجسام الجاسئة,lec3,lecture 4 builds on lecture 3
-lec5,"L5: Structural Analysis: Trusses, Frames and Machines",م5: التحليل الإنشائي: الجمالونات والإطارات والآلات,lec4,lecture 5 builds on lecture 4
-lec6,"L6: Distributed Loads, Centroids and Centers of Gravity",م6: الأحمال الموزعة والمراكز الهندسية ومراكز الثقل,lec5,lecture 6 builds on lecture 5
-lec7,L7: Friction and Area Moments of Inertia,م7: الاحتكاك وعزوم القصور الذاتي للمساحات,lec6,lecture 7 builds on lecture 6

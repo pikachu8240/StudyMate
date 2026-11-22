@@ -1,8 +1,0 @@
-topic,name,name_ar,prerequisites,why
-lec1,"L1: Design Process, Materials and Factor of Safety",م1: عملية التصميم والمواد ومعامل الأمان,,the introduction of the course
-lec2,L2: Fatigue Failure and Endurance Limit,م2: الفشل بالكلال وحد التحمل,lec1,lecture 2 builds on lecture 1
-lec3,"L3: Shafts, Keys and Couplings",م3: الأعمدة والخوابير والوصلات,lec2,lecture 3 builds on lecture 2
-lec4,L4: Rolling-Element and Journal Bearings,م4: رولمان البلي والكراسي الانزلاقية,lec3,lecture 4 builds on lecture 3
-lec5,L5: Gears,م5: التروس,lec4,lecture 5 builds on lecture 4
-lec6,"L6: Fasteners, Power Screws and Springs",م6: وسائل الربط وأعمدة القدرة اللولبية والياي,lec5,lecture 6 builds on lecture 5
-lec7,"L7: Belts, Chains, Clutches and Brakes",م7: السيور والجنازير والقوابض والفرامل,lec6,lecture 7 builds on lecture 6

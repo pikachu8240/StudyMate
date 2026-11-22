@@ -17,7 +17,7 @@
 
 ## Contents
 1. [The problem and the idea](#1-the-problem-and-the-idea)
-2. [The data: twenty Mechatronics courses](#2-the-data-twenty-mechatronics-courses)
+2. [The data: five Mechatronics courses](#2-the-data-five-mechatronics-courses)
 3. [AI models and results](#3-ai-models-and-results)
 4. [Features — student, doctor, administrator](#4-features)
 5. [Workflows](#5-workflows)
@@ -45,37 +45,22 @@ The project sheet (Project 1E) asks for a tutor that **answers only from the sli
 gives **practice with hints**, **tracks the level per topic**, **suggests what to study next**, and **says "Not found"** instead of inventing.
 StudyMate does all of that with small, explainable models that run on free hosting, and adds everything a real course needs around it.
 
-## 2. The data: twenty Mechatronics courses
+## 2. The data: five Mechatronics courses
 
-The site runs on **20 courses** of the Mechatronics program (material version v7, 16 Nov 2026). Each course has 7 lectures (15 slides each, as PDF **and** as a
+The site runs on **5 courses** of the Mechatronics program (material version v7, 16 Nov 2026; trimmed from 20 on 22 Nov 2026 to keep the site light and leave room for improvements). Each course has 7 lectures (15 slides each, as PDF **and** as a
 structured file with every slide's title, bullets, note and equations) and a question bank of **420 questions** (37 multiple-choice + 23 true/false per lecture)
 with the correct answer and a short explanation.
 
 | Code | Course | العربية | Lectures | Slides | Bank questions |
 |---|---|---|---|---|---|
-| AUTO | Automotive Engineering | هندسة السيارات | 7 | 105 | 420 |
-| AUTN | Autonomous Systems Engineering | هندسة الأنظمة الذاتية | 7 | 105 | 420 |
-| BIOM | Biomechatronics | الميكاترونكس الحيوية | 7 | 105 | 420 |
 | CTRL | Control Systems Engineering | هندسة نظم التحكم | 7 | 105 | 420 |
 | ROBO | Robotics Engineering | هندسة الروبوتات | 7 | 105 | 420 |
-| SENA | Sensors and Actuators | الحساسات والمشغلات | 7 | 105 | 420 |
 | EPLC | Embedded Systems and PLC Automation | النظم المدمجة وأتمتة المتحكمات المنطقية المبرمجة | 7 | 105 | 420 |
-| FLUD | Fluid Mechanics | ميكانيكا الموائع | 7 | 105 | 420 |
-| PELC | Power Electronics | إلكترونيات القدرة | 7 | 105 | 420 |
-| STAT | Statics | الاستاتيكا | 7 | 105 | 420 |
-| DYNA | Engineering Dynamics | الديناميكا الهندسية | 7 | 105 | 420 |
-| STRM | Strength of Materials | مقاومة المواد | 7 | 105 | 420 |
-| THRM | Engineering Thermodynamics | الديناميكا الحرارية | 7 | 105 | 420 |
-| HEAT | Heat Transfer | انتقال الحرارة | 7 | 105 | 420 |
-| MDSN | Machine Design | تصميم الآلات | 7 | 105 | 420 |
 | CIRC | Electric Circuits | الدوائر الكهربية | 7 | 105 | 420 |
-| EMCH | Electrical Machines | الآلات الكهربية | 7 | 105 | 420 |
 | DLOG | Digital Logic Design | التصميم المنطقي الرقمي | 7 | 105 | 420 |
-| SIGS | Signals and Systems | الإشارات والنظم | 7 | 105 | 420 |
-| MCNC | Manufacturing Processes and CNC | عمليات التصنيع والتحكم الرقمي CNC | 7 | 105 | 420 |
-| | **Total** | | **140** | **2,100** | **8,400** |
+| | **Total** | | **35** | **525** | **2,100** |
 
-The official course-code list was updated with the 20 codes, names and results.
+The official course-code list holds these 5 codes, names and results. The 15 other courses were removed from the site on 22 Nov 2026 (they stay in the git history before that commit).
 
 Everything the models were trained and tested on is in the repository:
 
@@ -116,7 +101,7 @@ The whole build is one script: `python scripts/build_mechatronics.py "<Course Ma
 | Chat assistant **Rafiq** | intent router (English / Arabic / Franco), permission filter, falls back to slide search | `core/assistant.py` |
 | My files | per-student index over his own notes + topic tagging with the course classifier | `core/myfiles.py` |
 
-### 3.1 Results on the twenty Mechatronics courses
+### 3.1 Results on the five Mechatronics courses
 84 held-out bank questions per course (20 %, never used in training, tuning or model choice). Full tables and every confusion matrix are in the technical report ([docs/Masar_Report_V2.pdf](docs/Masar_Report_V2.pdf), Chapters 6–9 and Appendix A) and in `static/reports/`.
 
 **What changed in this round (16 Nov):** the structured slide files are added to the training text (one row per slide and per bullet), a soft-vote **ensemble** of NB + LR joins
@@ -126,36 +111,21 @@ search Top-1 **79.9%**, Top-3 **90.1%**, off-topic refused **386 / 400**.
 
 | Course | NB acc. | LR acc. | Ensemble acc. | Kept model (chosen on train CV) | Search Top-1 / Top-3 | Off-topic refused |
 |---|---|---|---|---|---|---|
-| AUTO | 85.7% | 83.3% | 85.7% | **85.7%** (Ensemble) | 73.8% / 81.0% | 19 / 20 |
-| AUTN | 88.1% | 88.1% | 89.3% | **88.1%** (NB) | 78.6% / 90.5% | 20 / 20 |
-| BIOM | 91.7% | 89.3% | 91.7% | **91.7%** (Ensemble) | 81.0% / 90.5% | 19 / 20 |
 | CTRL | 88.1% | 86.9% | 86.9% | **86.9%** (Ensemble) | 77.4% / 88.1% | 16 / 20 |
 | ROBO | 77.4% | 78.6% | 77.4% | **78.6%** (LR) | 71.4% / 85.7% | 20 / 20 |
-| SENA | 94.0% | 89.3% | 92.9% | **89.3%** (LR) | 86.9% / 94.0% | 19 / 20 |
 | EPLC | 89.3% | 83.3% | 89.3% | **83.3%** (LR) | 77.4% / 86.9% | 18 / 20 |
-| FLUD | 89.3% | 84.5% | 86.9% | **86.9%** (Ensemble) | 82.1% / 92.9% | 19 / 20 |
-| PELC | 78.6% | 79.8% | 79.8% | **78.6%** (NB) | 75.0% / 91.7% | 20 / 20 |
-| STAT | 84.5% | 86.9% | 86.9% | **86.9%** (Ensemble) | 79.8% / 90.5% | 20 / 20 |
-| DYNA | 83.3% | 77.4% | 82.1% | **82.1%** (Ensemble) | 84.5% / 92.9% | 20 / 20 |
-| STRM | 94.0% | 94.0% | 94.0% | **94.0%** (LR) | 82.1% / 90.5% | 20 / 20 |
-| THRM | 81.0% | 78.6% | 81.0% | **81.0%** (Ensemble) | 71.4% / 84.5% | 19 / 20 |
-| HEAT | 89.3% | 85.7% | 90.5% | **89.3%** (NB) | 75.0% / 86.9% | 19 / 20 |
-| MDSN | 89.3% | 90.5% | 89.3% | **89.3%** (Ensemble) | 88.1% / 94.0% | 20 / 20 |
 | CIRC | 96.4% | 92.9% | 96.4% | **96.4%** (Ensemble) | 83.3% / 91.7% | 20 / 20 |
-| EMCH | 91.7% | 86.9% | 90.5% | **91.7%** (NB) | 82.1% / 97.6% | 19 / 20 |
 | DLOG | 96.4% | 92.9% | 92.9% | **92.9%** (Ensemble) | 79.8% / 92.9% | 19 / 20 |
-| SIGS | 88.1% | 84.5% | 85.7% | **88.1%** (NB) | 78.6% / 89.3% | 20 / 20 |
-| MCNC | 91.7% | 88.1% | 92.9% | **92.9%** (Ensemble) | 89.3% / 89.3% | 20 / 20 |
-| **Mean** | 88.4% | 86.1% | 88.1% | **87.7%** | 79.9% / 90.1% | |
+| **Mean** | 89.5% | 86.9% | 88.6% | **87.6%** | 77.9% / 89.1% | |
 
 ![summary](static/reports/mechatronics_summary.png)
 
-| CTRL · kept model | SENA | CIRC |
+| CTRL · kept model | ROBO | CIRC |
 |---|---|---|
-| ![](static/reports/CTRL/confusion_matrix_ens.png) | ![](static/reports/SENA/confusion_matrix_logreg.png) | ![](static/reports/CIRC/confusion_matrix_ens.png) |
+| ![](static/reports/CTRL/confusion_matrix_ens.png) | ![](static/reports/ROBO/confusion_matrix_logreg.png) | ![](static/reports/CIRC/confusion_matrix_ens.png) |
 
 Chance level with 7 lectures is 14.3 %. Search counts a question as correct when the slide shown comes from the question's lecture; refused course
-questions count as wrong. Choosing the model on training CV is stricter than before (it sometimes keeps a model that is not the best on the test set, e.g. SENA) but it is the honest choice.
+questions count as wrong. Choosing the model on training CV is stricter than before (it sometimes keeps a model that is not the best on the test set, e.g. ROBO) but it is the honest choice.
 
 ### 3.1b Image model — which course and lecture is a slide photo from? (CNN + OCR)
 2,100 slides rendered as images; 1,478 train · 202 validation · **420 test slides as phone-like photos** (tilt, crop, light, blur, JPEG).
@@ -213,7 +183,7 @@ The AI-models page of the site (main administrator, second password) shows the a
 | **My files** | upload own notes / summaries / slides (PDF, Word, PowerPoint, text, photos) — after choosing, the files are listed with **Read** and **Remove** buttons → summary, terms, cards, quiz, mind map, search inside them, and notes: topics not covered, weak topics present in the files with pages to read, which lecture each file follows |
 | **Exams** | choose the number of questions → random questions, timer = sum of their minutes, autosave and resume, automatic grading, result with mistakes; **when the time is over the exam closes by itself** (the page locks, saves and hands in; the clock counts to a fixed moment so a hidden tab cannot slow it; on any other page a bar shows the time left and hands the exam in at zero; reopening an expired exam grades what was saved) |
 | **Backups** (every person) | archive icon in the top bar → backup page: a copy of his own data made every day he visits (last 7 kept), "make a copy now", download any copy, and a full copy with his uploaded files |
-| **My courses** | 20 course cards with a search box, a clear Add / Added control and a count of the chosen courses |
+| **My courses** | 5 course cards with a search box, a clear Add / Added control and a count of the chosen courses |
 | **Rafiq** (assistant) | round button on every page: "I need exams" / «عايز امتحانات» / "3ayez emtehan" → answer + button to the page; course questions go to the search; conversation saved |
 | Motivation | 25 automatic badges + badges made by the doctor, day streak, notifications, calendar |
 | Communication | chat (after the other side accepts), announcements, support button |
@@ -403,12 +373,13 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 122 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 123 changes in total.
 
 ### Saturday 21 November 2026
 
 | Time | Change |
 |---|---|
+| 14:20 | Site trimmed from 20 to **5 courses** (CTRL, ROBO, EPLC, DLOG, CIRC) to make it lighter and leave room for improvements: the other 15 courses (their lectures, question banks, models and reports) and the test course MUL9 were removed; README, summary chart and one test count updated; all 113 tests pass |
 | 21:32 | Added a **Security Assessment** chapter to Masar_Report_V2 (now Chapter 21; report grows to 145 pages) and a matching **Security** section to Masar_Presentation_V2 (now 77 slides): a live, non-destructive penetration test of the deployed site. Result — valid TLS 1.3, every protected page and sensitive file blocked for an anonymous visitor (breach not achieved, 0 of 16 attempts), with the missing security headers, forced-HTTPS and CSRF items flagged for hardening. Screenshots are redacted of any personal data |
 | 20:20 | Version 2 of the deliverables: Masar_Presentation_V2 (77 slides, Organization chapter, presenters on the dividers, new demo video), Masar_Report_V2 (.pdf/.docx, 140 pages, expanded Project Organization chapter, smaller explained figures) and Masar_Demo_V2.mp4 (computer + phone, 10:05); added next to the previous versions |
 | 16:40 | Final presentation (70 slides, 9 chapters, embedded demo video, animations; Rafiq, website functions, deployment) and technical report (157 pages: every function, Rafiq, organization, deployment, video link) |

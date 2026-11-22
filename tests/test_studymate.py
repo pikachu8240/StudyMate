@@ -2082,7 +2082,7 @@ def test_my_courses_cards_have_search_and_add_state():
     c = A.app.test_client()
     as_student(c, "Cards")
     page = c.get("/my-courses").get_data(as_text=True)
-    assert 'id="ccFind"' in page and 'class="cc-state"' in page and page.count('class="ccard') >= 20
+    assert 'id="ccFind"' in page and 'class="cc-state"' in page and page.count('class="ccard') >= 5
 
 
 def test_unlicensed_copy_shows_only_the_licence_page(monkeypatch):
