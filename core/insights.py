@@ -74,7 +74,7 @@ def reviews(answers, mastery, qid_topic, today=None):
 
 
 # ------------------------------------------------------------------ 3. students who need attention
-def at_risk(code, students, questions, answers, visits, replay, qid_topic, n_topics, today=None, inactive_days=INACTIVE_DAYS):
+def at_risk(code, students, questions, answers, visits, replay, qid_topic, n_topics, today=None, inactive_days=INACTIVE_DAYS, low_level=None):
     """students: registered students of the course ({code, first, last, created}). Returns [{code, name, level, last, reasons}]."""
     today = today or date.today()
     last_seen = {}
@@ -94,7 +94,7 @@ def at_risk(code, students, questions, answers, visits, replay, qid_topic, n_top
         level = sum(m.values()) / len(m) if (m and len(rows) >= MIN_ANSWERS) else None   # mean over practised topics
         last = last_seen.get(c) or _day(s.get("created"))
         reasons = []
-        if level is not None and level < LOW_LEVEL:
+        if level is not None and level < (LOW_LEVEL if low_level is None else low_level):
             reasons.append("low")
         if last and (today - last).days >= inactive_days:
             reasons.append("inactive")

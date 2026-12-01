@@ -75,6 +75,8 @@ def _compact(res, limit=3500):
 def run(text, ctx):
     d = settings.load()
     lang = guard.lang_of(text)
+    pf = getattr(ctx, "prefs", None) or {}
+    lang = {"egy": "ar", "msa": "ar", "en": "en"}.get(pf.get("reply_lang"), lang)       # the person's own language setting wins
     ar = lang == "ar"
     out = {"ok": False, "answer": "", "agent": "", "steps": [], "actions": [], "proposals": [], "fallback": True, "lang": lang}
     if not settings.ready(d):
@@ -92,7 +94,8 @@ def run(text, ctx):
     if guard.private_request(text, ctx.role):
         trace.step(ctx.user, turn, "guard", 0, "", {"q": text[:200]}, "refused: other student's data", 0, ctx.course)
         out.update(ok=True, fallback=False, agent="guard", answer=guard.msg("privacy", lang))
-        memory.remember_turn(ctx.user, text, out["answer"])
+        if pf.get("remember", True):
+            memory.remember_turn(ctx.user, text, out["answer"])
         return out
 
     agent = agents.choose(text, ctx.role, ctx.memory, ctx.image is not None)
@@ -101,7 +104,8 @@ def run(text, ctx):
     names = agents.AGENTS[agent]["tools"]
     schemas = tools.schemas(names, ctx.role)
     msgs = [{"role": "system", "content": agents.system_prompt(agent, ctx, d, lang)}]
-    msgs += [m for m in ctx.memory.get("history", []) if m.get("role") in ("user", "assistant")]
+    if pf.get("remember", True):
+        msgs += [m for m in ctx.memory.get("history", []) if m.get("role") in ("user", "assistant")]
     msgs.append({"role": "user", "content": text})
 
     steps_max = max(1, min(int(d.get("max_steps") or 6), 6))
@@ -139,7 +143,8 @@ def run(text, ctx):
     if not final.strip():
         final = guard.msg("not_found", lang) if agent == "tutor" else ("تمام." if ar else "Done.")
     memory.save(ctx.user, ctx.memory)
-    memory.remember_turn(ctx.user, text, final)
+    if pf.get("remember", True):
+        memory.remember_turn(ctx.user, text, final)
     out.update(ok=True, fallback=False, answer=final, actions=ctx.actions, proposals=ctx.proposals, sources=ctx.sources)
     return out
 

@@ -37,7 +37,8 @@ def run(ctx, code, today=None, limit=MAX_STUDENTS):
     """Returns {"course", "found", "items": [{"id","student","name","level","weak","plan","message"}]}; drafts are saved as pending."""
     today = today or ctx.today or _d.date.today()
     lang = "ar" if ctx.lang == "ar" else "en"
-    risk = list(ctx.course_risk(code))
+    pf = getattr(ctx, "prefs", None) or {}
+    risk = list(ctx.course_risk(code, low=pf.get("warn_level"), days=pf.get("warn_days")) if pf else ctx.course_risk(code))
     out = {"course": code, "found": len(risk), "items": []}
     if not risk:
         return out

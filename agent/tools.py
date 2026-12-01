@@ -160,8 +160,10 @@ def build_plan(ctx, course=None, days=None, focus=None):
             ex = today + _d.timedelta(days=max(1, min(int(days), 90)))
         except (TypeError, ValueError):
             pass
-    p = planlib.study_plan(m, topics, ex if ex and ex > today else None, today=today, max_days=int(days or 7) if not ex else 14)
-    plan = {"course": code, "exam": p["exam"], "days_left": p["days_left"],
+    dm = int((getattr(ctx, "prefs", None) or {}).get("daily_min") or 0)
+    per_day = max(1, min(dm // 30, 4)) if dm else 2                  # the daily goal sets how many topics a day (about 30 min each)
+    p = planlib.study_plan(m, topics, ex if ex and ex > today else None, today=today, per_day=per_day, max_days=int(days or 7) if not ex else 14)
+    plan = {"course": code, "exam": p["exam"], "days_left": p["days_left"], "minutes_per_day": dm or None,
             "days": [{"date": d["date"], "review": d["review"], "topics": [f"{t['name']} ({t['pct']}%)" for t in d["topics"]]} for d in p["days"]]}
     ctx.memory["plan"] = plan
     ctx.memory["goal"] = ctx.memory.get("goal") or f"exam {code} {p['exam']}"
@@ -173,6 +175,9 @@ def add_calendar_event(ctx, date=None, title=None, course=None, note="", from_pl
     or every block of the all-courses semester plan (from_semester=true)."""
     _need(ctx, "student")
     added = []
+    pf = getattr(ctx, "prefs", None) or {}
+    at = {"morning": "09:00", "evening": "19:00"}.get(pf.get("study_time"), "")
+    mins = f" · ~{pf['daily_min']} min/day" if pf.get("daily_min") else ""
     if from_semester:
         sp = ctx.memory.get("semester")
         if not sp:
@@ -180,7 +185,7 @@ def add_calendar_event(ctx, date=None, title=None, course=None, note="", from_pl
         for d in sp["days"]:
             for b in d["blocks"]:
                 added.append(events.add(ctx.user, d["date"], ("Review: " if b.get("review") else "Study: ") + b["name"], course=b["course"],
-                                        note="Masar semester plan"))
+                                        time=at, note="Masar semester plan" + mins))
         return {"added": len(added), "courses": sorted({b["course"] for d in sp["days"] for b in d["blocks"]})}
     if from_plan:
         p = ctx.memory.get("plan")
@@ -188,7 +193,7 @@ def add_calendar_event(ctx, date=None, title=None, course=None, note="", from_pl
             raise ToolError("no plan yet: call build_plan first")
         for d in p["days"]:
             t = ("Review: " if d["review"] else "Study: ") + ", ".join(x.rsplit(" (", 1)[0] for x in d["topics"][:3])
-            added.append(events.add(ctx.user, d["date"], t, course=p["course"], note="Masar study plan"))
+            added.append(events.add(ctx.user, d["date"], t, course=p["course"], time=at, note="Masar study plan" + mins))
         return {"added": len(added), "dates": [e["date"] for e in added]}
     try:
         day = _d.date.fromisoformat(str(date))
@@ -197,7 +202,7 @@ def add_calendar_event(ctx, date=None, title=None, course=None, note="", from_pl
     if not title:
         raise ToolError("title is empty")
     code = resolve_course(ctx, course) if course else ctx.course
-    e = events.add(ctx.user, day.isoformat(), str(title), course=code, note=str(note or ""))
+    e = events.add(ctx.user, day.isoformat(), str(title), course=code, time=at, note=str(note or ""))
     return {"added": 1, "event": {"date": e["date"], "title": e["title"]}}
 
 
@@ -216,7 +221,7 @@ def get_courses_overview(ctx):
     return {"today": (ctx.today or _d.date.today()).isoformat(), "courses": rows}
 
 
-def build_semester_plan(ctx, days=7, blocks_per_day=2):
+def build_semester_plan(ctx, days=7, blocks_per_day=None):
     """ONE plan across ALL registered courses: near exams and weak courses get more blocks (agent/semester.py). Saved in memory."""
     _need(ctx, "student")
     from agent import semester
@@ -235,11 +240,14 @@ def build_semester_plan(ctx, days=7, blocks_per_day=2):
                         "topics": [{"topic": t, "name": n, "pct": round(100 * m.get(t, 0.0))} for t, n in ranked]})
     if not courses:
         raise ToolError("no courses to plan")
+    dm = int((getattr(ctx, "prefs", None) or {}).get("daily_min") or 0)
     try:
-        nd, nb = max(1, min(int(days), 14)), max(1, min(int(blocks_per_day), 4))
+        nd = max(1, min(int(days), 14))
+        nb = max(1, min(int(blocks_per_day), 4)) if blocks_per_day not in (None, "") else (max(1, min(dm // 45, 4)) if dm else 2)
     except (TypeError, ValueError):
         nd, nb = 7, 2
     plan = semester.allocate(courses, today=today, days=nd, blocks_per_day=nb)
+    plan["minutes_per_day"] = dm or None
     ctx.memory["semester"] = plan
     ctx.memory["goal"] = ctx.memory.get("goal") or "balance study across all courses"
     return {"days": [{"date": d["date"], "blocks": [f"{b['course']}: {b['name']} ({b['pct']}%)" + (" [review]" if b["review"] else "") for b in d["blocks"]]}
@@ -463,8 +471,9 @@ def get_class_mastery(ctx, course=None):
     _need(ctx, "doctor", "admin")
     code = resolve_course(ctx, course)
     studs = ctx.course_students(code)
-    risk = ctx.course_risk(code)
-    return {"course": code, "students": len(studs),
+    pf = getattr(ctx, "prefs", None) or {}
+    risk = ctx.course_risk(code, low=pf.get("warn_level"), days=pf.get("warn_days")) if pf else ctx.course_risk(code)
+    return {"course": code, "students": len(studs), "thresholds": {"level_below": pf.get("warn_level", 40), "inactive_days": pf.get("warn_days", 7)},
             "falling_behind": [{"student_id": r["code"], "name": r["name"], "level": r["level"], "days_inactive": r["days"],
                                 "reasons": r["reasons"]} for r in risk[:30]]}
 

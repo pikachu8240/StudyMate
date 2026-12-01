@@ -32,6 +32,24 @@
         <div class="pf-seg" data-pref="{{ key }}">{% for v, l in opts %}<button type="button" data-v="{{ v }}" aria-pressed="false">{{ t(l) }}</button>{% endfor %}</div></div>
       {% endfor %}
     </div>
+    <div class="card fade" style="--i:1" id="rafiqprefs">
+      <h2>{{ t('rp_title') }}</h2>
+      <p class="muted small">{{ t('rp_note') }}</p>
+      <div class="pf-row"><div><b>{{ t('rp_lang') }}</b></div><select data-rp="reply_lang"><option value="auto" {% if rp.reply_lang == "auto" %}selected{% endif %}>{{ t('rp_auto') }}</option><option value="egy" {% if rp.reply_lang == "egy" %}selected{% endif %}>{{ t('rp_egy') }}</option><option value="msa" {% if rp.reply_lang == "msa" %}selected{% endif %}>{{ t('rp_msa') }}</option><option value="en" {% if rp.reply_lang == "en" %}selected{% endif %}>{{ t('rp_en') }}</option></select></div>
+      <div class="pf-row"><div><b>{{ t('rp_detail') }}</b></div><select data-rp="detail"><option value="short" {% if rp.detail == "short" %}selected{% endif %}>{{ t('rp_short') }}</option><option value="normal" {% if rp.detail == "normal" %}selected{% endif %}>{{ t('rp_normal') }}</option><option value="detailed" {% if rp.detail == "detailed" %}selected{% endif %}>{{ t('rp_detailed') }}</option></select></div>
+      {% if not is_staff %}
+      <div class="pf-row"><div><b>{{ t('rp_time') }}</b></div><select data-rp="study_time"><option value="any" {% if rp.study_time == "any" %}selected{% endif %}>{{ t('rp_any') }}</option><option value="morning" {% if rp.study_time == "morning" %}selected{% endif %}>{{ t('rp_morning') }}</option><option value="evening" {% if rp.study_time == "evening" %}selected{% endif %}>{{ t('rp_evening') }}</option></select></div>
+      <div class="pf-row"><div><b>{{ t('rp_daily') }}</b><small>{{ t('rp_daily_h') }}</small></div><input type="number" data-rp="daily_min" min="0" max="240" step="15" value="{{ rp.daily_min }}" style="width:90px"></div>
+      <div class="pf-row"><div><b>{{ t('rp_quiet') }}</b><small>{{ t('rp_quiet_h') }}</small></div><div>{{ t('rp_from') }} <select data-rp="quiet_from"><option value="-1" {% if rp.quiet_from < 0 %}selected{% endif %}>{{ t('rp_off') }}</option><option value="0" {% if rp.quiet_from == 0 %}selected{% endif %}>00:00</option><option value="1" {% if rp.quiet_from == 1 %}selected{% endif %}>01:00</option><option value="2" {% if rp.quiet_from == 2 %}selected{% endif %}>02:00</option><option value="3" {% if rp.quiet_from == 3 %}selected{% endif %}>03:00</option><option value="4" {% if rp.quiet_from == 4 %}selected{% endif %}>04:00</option><option value="5" {% if rp.quiet_from == 5 %}selected{% endif %}>05:00</option><option value="6" {% if rp.quiet_from == 6 %}selected{% endif %}>06:00</option><option value="7" {% if rp.quiet_from == 7 %}selected{% endif %}>07:00</option><option value="8" {% if rp.quiet_from == 8 %}selected{% endif %}>08:00</option><option value="9" {% if rp.quiet_from == 9 %}selected{% endif %}>09:00</option><option value="10" {% if rp.quiet_from == 10 %}selected{% endif %}>10:00</option><option value="11" {% if rp.quiet_from == 11 %}selected{% endif %}>11:00</option><option value="12" {% if rp.quiet_from == 12 %}selected{% endif %}>12:00</option><option value="13" {% if rp.quiet_from == 13 %}selected{% endif %}>13:00</option><option value="14" {% if rp.quiet_from == 14 %}selected{% endif %}>14:00</option><option value="15" {% if rp.quiet_from == 15 %}selected{% endif %}>15:00</option><option value="16" {% if rp.quiet_from == 16 %}selected{% endif %}>16:00</option><option value="17" {% if rp.quiet_from == 17 %}selected{% endif %}>17:00</option><option value="18" {% if rp.quiet_from == 18 %}selected{% endif %}>18:00</option><option value="19" {% if rp.quiet_from == 19 %}selected{% endif %}>19:00</option><option value="20" {% if rp.quiet_from == 20 %}selected{% endif %}>20:00</option><option value="21" {% if rp.quiet_from == 21 %}selected{% endif %}>21:00</option><option value="22" {% if rp.quiet_from == 22 %}selected{% endif %}>22:00</option><option value="23" {% if rp.quiet_from == 23 %}selected{% endif %}>23:00</option></select> {{ t('rp_to') }} <select data-rp="quiet_to"><option value="-1" {% if rp.quiet_to < 0 %}selected{% endif %}>{{ t('rp_off') }}</option><option value="0" {% if rp.quiet_to == 0 %}selected{% endif %}>00:00</option><option value="1" {% if rp.quiet_to == 1 %}selected{% endif %}>01:00</option><option value="2" {% if rp.quiet_to == 2 %}selected{% endif %}>02:00</option><option value="3" {% if rp.quiet_to == 3 %}selected{% endif %}>03:00</option><option value="4" {% if rp.quiet_to == 4 %}selected{% endif %}>04:00</option><option value="5" {% if rp.quiet_to == 5 %}selected{% endif %}>05:00</option><option value="6" {% if rp.quiet_to == 6 %}selected{% endif %}>06:00</option><option value="7" {% if rp.quiet_to == 7 %}selected{% endif %}>07:00</option><option value="8" {% if rp.quiet_to == 8 %}selected{% endif %}>08:00</option><option value="9" {% if rp.quiet_to == 9 %}selected{% endif %}>09:00</option><option value="10" {% if rp.quiet_to == 10 %}selected{% endif %}>10:00</option><option value="11" {% if rp.quiet_to == 11 %}selected{% endif %}>11:00</option><option value="12" {% if rp.quiet_to == 12 %}selected{% endif %}>12:00</option><option value="13" {% if rp.quiet_to == 13 %}selected{% endif %}>13:00</option><option value="14" {% if rp.quiet_to == 14 %}selected{% endif %}>14:00</option><option value="15" {% if rp.quiet_to == 15 %}selected{% endif %}>15:00</option><option value="16" {% if rp.quiet_to == 16 %}selected{% endif %}>16:00</option><option value="17" {% if rp.quiet_to == 17 %}selected{% endif %}>17:00</option><option value="18" {% if rp.quiet_to == 18 %}selected{% endif %}>18:00</option><option value="19" {% if rp.quiet_to == 19 %}selected{% endif %}>19:00</option><option value="20" {% if rp.quiet_to == 20 %}selected{% endif %}>20:00</option><option value="21" {% if rp.quiet_to == 21 %}selected{% endif %}>21:00</option><option value="22" {% if rp.quiet_to == 22 %}selected{% endif %}>22:00</option><option value="23" {% if rp.quiet_to == 23 %}selected{% endif %}>23:00</option></select></div></div>
+      {% else %}
+      <div class="pf-row"><div><b>{{ t('rp_warn') }}</b><small>{{ t('rp_warn_h') }}</small></div>
+        <div>{{ t('rp_level') }} <input type="number" data-rp="warn_level" min="10" max="90" value="{{ rp.warn_level }}" style="width:70px">
+        {{ t('rp_days') }} <input type="number" data-rp="warn_days" min="2" max="60" value="{{ rp.warn_days }}" style="width:70px"></div></div>
+      {% endif %}
+      <div class="pf-row"><div><b>{{ t('rp_remember') }}</b><small>{{ t('rp_remember_h') }}</small></div><input type="checkbox" data-rp="remember" {% if rp.remember %}checked{% endif %}></div>
+      <div class="pf-row"><div><b>{{ t('rp_forget') }}</b><small>{{ t('rp_forget_h') }}</small></div><button class="btn red" type="button" id="rpForget">{{ t('rp_forget') }}</button></div>
+      <p class="muted small" id="rpMsg" aria-live="polite"></p>
+    </div>
     <div class="card fade" style="--i:2">
       <h2>{{ t('prof_info') }}</h2>
       <form method="post">
@@ -118,6 +136,20 @@
     b.addEventListener('click', function () { P[b.parentNode.dataset.pref] = b.dataset.v; save(P); paint(); });
   });
   paint();
+})();
+</script>
+<script>
+(function () {
+  var msg = document.getElementById('rpMsg');
+  function post(url, data) { return fetch(url, {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data || {})}).then(function (r) { return r.json(); }); }
+  document.querySelectorAll('[data-rp]').forEach(function (el) {
+    el.addEventListener('change', function () {
+      var o = {}; o[el.dataset.rp] = el.type === 'checkbox' ? el.checked : el.value;
+      post('/rafiq/prefs', o).then(function (j) { if (msg) msg.textContent = j && j.ok ? {{ t('rp_saved')|tojson }} : ''; });
+    });
+  });
+  var f = document.getElementById('rpForget');
+  if (f) f.addEventListener('click', function () { if (confirm({{ t('rp_forget_q')|tojson }})) post('/rafiq/forget').then(function (j) { if (msg) msg.textContent = (j && j.answer) || ''; }); });
 })();
 </script>
 {% endblock %}

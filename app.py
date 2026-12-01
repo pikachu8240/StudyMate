@@ -21,7 +21,7 @@ from core import studio as STU
 from core import accountdel
 from core import examdate, backup
 from core import faq, modelspw, autoeval, followup, videos, neural, insights, nbresults
-from core import slideview
+from core import slideview, rafiq_prefs
 from core.passages import lecture_number
 from core import schedule as SCH
 from core import visitors
@@ -1765,7 +1765,7 @@ def profile():
     else:
         st = students.get(key[2:]) or {}
         info = {"first": st.get("first", ""), "last": st.get("last", ""), "email": st.get("email", ""), "username": st.get("username", ""), "code": st.get("code", "")}
-    return render_template("profile.html", info=info, is_staff=is_staff, is_master_user=key == "d:" + doctors.MASTER)
+    return render_template("profile.html", rp=rafiq_prefs.get(key), info=info, is_staff=is_staff, is_master_user=key == "d:" + doctors.MASTER)
 
 
 # ------------------------------------------------------------------ notifications
@@ -1999,12 +1999,13 @@ def course_students(code):
     return [s for s in students.list_students() if code in (s.get("courses") or [])]
 
 
-def course_risk(code, qs=None, ans=None, visits=None):
+def course_risk(code, qs=None, ans=None, visits=None, low=None, days=None):
     """Registered students of a course who need attention (low level or inactive)."""
     if qs is None:
         qs, ans, visits = [[r for r in read_sheet(s) if r.get("course") == code] for s in ("Questions", "Answers", "Visits")]
     st = STATE.get(code) or load_state(code)
-    return insights.at_risk(code, course_students(code), qs, ans, visits, M.replay, st.get("mastery_map") or st["qid_topic"], len(st["topics"]))
+    return insights.at_risk(code, course_students(code), qs, ans, visits, M.replay, st.get("mastery_map") or st["qid_topic"], len(st["topics"]),
+                            inactive_days=int(days) if days else insights.INACTIVE_DAYS, low_level=(int(low) / 100.0 if low else None))
 
 
 def check_risk(code):
@@ -3392,7 +3393,8 @@ def _agent_ctx(staff):
                            state=lambda code: STATE.get(code) or load_state(code), method=best_method,
                            course_title=lambda code, l=None: course_title(code, l), course_students=course_students,
                            course_risk=course_risk, image=None, today=None, allowed=allowed, memory={}, sources=[], actions=[],
-                           proposals=[], cache={}, image_conf=None, used_other_tools=False)
+                           proposals=[], cache={}, image_conf=None, used_other_tools=False,
+                           prefs=rafiq_prefs.get(user_key() or ""))
 
 
 @app.route("/assistant", methods=["POST"])
@@ -3488,11 +3490,58 @@ def assistant_approve(pid):
         return jsonify(ok=True, answer=tr("ag_dropped", lang()))
     mine = {s["code"] for s in course_students(p["course"])}
     to = ["s:" + c for c in p["students"] if c in mine]
+    held = 0
     if to:
-        notify.push(to, "announce", tr("ag_n_title", lang(), course=course_title(p["course"])), p["message"], url_for("home"))
+        title = tr("ag_n_title", lang(), course=course_title(p["course"]))
+        now_to = []
+        for k in to:                                           # a student's quiet hours: the reminder waits, it is not lost
+            if rafiq_prefs.in_quiet(rafiq_prefs.get(k)):
+                rafiq_prefs.defer({"to": k, "kind": "announce", "title": title, "body": p["message"], "link": url_for("home")})
+                held += 1
+            else:
+                now_to.append(k)
+        if now_to:
+            notify.push(now_to, "announce", title, p["message"], url_for("home"))
     audit.record(actor(), "rafiq_reminder_sent", f"{p['course']} -> {len(to)}")
     agent_trace.step(key, pid, "monitor", 99, "notify", {"course": p["course"], "students": len(to)}, "approved and sent", 0, p["course"])
-    return jsonify(ok=True, answer=tr("ag_sent", lang(), n=len(to)))
+    return jsonify(ok=True, answer=tr("ag_sent", lang(), n=len(to) - held) + (" " + tr("ag_held", lang(), n=held) if held else ""))
+
+
+_FLUSH = [0.0]
+
+
+@app.before_request
+def _flush_quiet_reminders():
+    """Once a minute: send reminders that were held for a student's quiet hours and are now allowed."""
+    import time as _t
+    if _t.time() - _FLUSH[0] > 60 and not request.path.startswith("/static"):
+        _FLUSH[0] = _t.time()
+        try:
+            rafiq_prefs.flush(notify.push)
+        except Exception as e:                                 # noqa: BLE001 - never break a page
+            print("quiet flush skipped:", type(e).__name__, e)
+
+
+@app.route("/rafiq/prefs", methods=["POST"])
+def rafiq_prefs_save():
+    key = user_key()
+    if not key:
+        return jsonify(ok=False), 401
+    data = request.get_json(silent=True) or {}
+    if not key.startswith("d:"):                               # doctor-only sensitivity is ignored for students
+        data = {k: v for k, v in data.items() if k not in ("warn_level", "warn_days")}
+    return jsonify(ok=True, prefs=rafiq_prefs.set_(key, data))
+
+
+@app.route("/rafiq/forget", methods=["POST"])
+def rafiq_forget():
+    """\"Forget everything\": the agent's memory of this person (goal, plan, quiz, chat context, pending drafts). Settings stay."""
+    key = user_key()
+    if not key:
+        return jsonify(ok=False), 401
+    from agent import memory as agent_memory
+    agent_memory.forget(key)
+    return jsonify(ok=True, answer=tr("pf_forgot", lang()))
 
 
 # ------------------------------------------------------------------ Rafiq conversations (main admin)

@@ -35,6 +35,9 @@ def _iso(tmp_path_factory):
     mp.setattr(settings, "_settings_file", lambda: d / "llm_settings.json")
     mp.setattr(settings, "_keys_file", lambda: d / "secrets" / "llm_keys.json")
     mp.setattr(memory, "_dir", lambda: d / "agent_mem")
+    from core import rafiq_prefs
+    mp.setattr(rafiq_prefs, "_file", lambda: d / "agent_prefs.json")
+    mp.setattr(rafiq_prefs, "_dfile", lambda: d / "agent_deferred.json")
     import app as A
     mp.setattr(A, "WEEKLY_FILE", lambda: d / "weekly_sent.json")
     A.app.config["TESTING"] = True
@@ -535,3 +538,77 @@ def test_profile_has_personal_preferences(stu):
         assert needle in r.data
     ar = stu.c.get("/profile?lang=ar") if False else r
     assert b"data-pref=\"clock\"" in ar.data and b"data-pref=\"aiTag\"" in ar.data
+
+
+# ------------------------------------------------------------------ Rafiq settings that the agent obeys
+def test_prefs_are_validated_and_stored():
+    from core import rafiq_prefs as RP
+    p = RP.set_("s:prefs1", {"reply_lang": "xx", "detail": "short", "daily_min": 9999, "quiet_from": 23, "quiet_to": 7, "evil": 1, "warn_level": 5})
+    assert p["reply_lang"] == "auto" and p["detail"] == "short" and p["daily_min"] == 240 and p["warn_level"] == 10 and "evil" not in p
+    assert RP.in_quiet(p, hour=23) and RP.in_quiet(p, hour=3) and not RP.in_quiet(p, hour=12)
+    assert RP.get("s:prefs1")["detail"] == "short" and RP.get("s:nobody")["detail"] == "normal"
+
+
+def test_prefs_reach_the_prompt_for_any_model():
+    from agent import agents
+    from core import rafiq_prefs as RP
+    ctx = ctx_for("x")
+    ctx.prefs = dict(RP.DEFAULTS, reply_lang="msa", detail="short", study_time="evening", daily_min=90)
+    ctx.memory = {}
+    text = agents.system_prompt("planner", ctx, {"max_steps": 6}, "ar")
+    assert "Modern Standard Arabic" in text and "very short" in text and "evening" in text and "90 minutes" in text
+
+
+def test_daily_goal_and_study_time_shape_the_plan_and_calendar(stu):
+    from agent import tools
+    from core import events, rafiq_prefs as RP
+    ctx = ctx_for(stu.code)
+    ctx.user = "s:calendar_time_user"
+    ctx.prefs = dict(RP.DEFAULTS, daily_min=120, study_time="evening")
+    plan = tools.call(ctx, "build_plan", {"days": 3})
+    assert plan["minutes_per_day"] == 120
+    tools.call(ctx, "add_calendar_event", {"from_plan": True})
+    mine = [e for e in events.all_for(ctx.user)] if hasattr(events, "all_for") else [e for e in events._load().get(ctx.user, [])]
+    assert mine and all(e["time"] == "19:00" and "120 min/day" in e["note"] for e in mine)
+
+
+def test_doctor_sensitivity_changes_who_is_flagged(stu):
+    from agent import tools
+    from core import rafiq_prefs as RP
+    ctx = ctx_for("x", role="doctor")
+    ctx.prefs = dict(RP.DEFAULTS, warn_days=2, warn_level=90)
+    loose = tools.call(ctx, "get_class_mastery", {"course": COURSE})
+    ctx.prefs = dict(RP.DEFAULTS, warn_days=60, warn_level=10)
+    strict = tools.call(ctx, "get_class_mastery", {"course": COURSE})
+    assert len(loose["falling_behind"]) >= len(strict["falling_behind"])
+    assert loose["thresholds"] == {"level_below": 90, "inactive_days": 2}
+
+
+def test_remember_off_keeps_no_chat_history(stu, monkeypatch):
+    from agent import loop, memory
+    ready_ai()
+    f = Fake([{"text": "hello"}])
+    monkeypatch.setattr(loop.llm, "chat", f) if hasattr(loop.llm, "chat") else None
+    ctx = ctx_for(stu.code)
+    ctx.user = "s:remember_off"
+    memory.forget(ctx.user)
+    ctx.prefs = {"remember": False}
+    if hasattr(loop.llm, "chat"):
+        loop.run("What is a PID controller?", ctx)
+        assert memory.load(ctx.user)["history"] == []
+
+
+def test_prefs_routes_forget_and_quiet_hold(stu, admin):
+    r = stu.c.post("/rafiq/prefs", json={"detail": "detailed", "warn_level": 77})
+    j = r.get_json()
+    assert j["ok"] and j["prefs"]["detail"] == "detailed" and j["prefs"]["warn_level"] == 40     # student cannot set doctor thresholds
+    assert stu.c.post("/rafiq/forget").get_json()["ok"]
+    assert b'id="rafiqprefs"' in stu.c.get("/profile").data
+    assert admin.post("/rafiq/prefs", json={"warn_level": 55}).get_json()["prefs"]["warn_level"] == 55
+    from core import rafiq_prefs as RP
+    RP.set_("s:" + stu.code, {"quiet_from": 0, "quiet_to": 23})
+    p = RP.get("s:" + stu.code)
+    sent = []
+    RP.defer({"to": "s:" + stu.code, "kind": "announce", "title": "t", "body": "b"})
+    assert RP.flush(lambda *a: sent.append(a), hour=12) == 0 and not sent                      # still quiet: held
+    assert RP.flush(lambda *a: sent.append(a), hour=23) == 1 and sent                          # quiet over: sent

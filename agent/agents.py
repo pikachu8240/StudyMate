@@ -85,7 +85,15 @@ def system_prompt(agent, ctx, settings_d, lang):
         mem.append(f"Open quiz {m['quiz']['id']} ({len(m['quiz']['items'])} questions, course {m['quiz']['course']}) waiting for answers.")
     if ctx.image is not None:
         mem.append("The user attached a PHOTO to this message.")
+    pf = getattr(ctx, "prefs", None)
+    if pf:
+        from core import rafiq_prefs
+        line = rafiq_prefs.prompt_lines(pf, ctx.role)
+        if line:
+            mem.append("Person's settings: " + line)
+        if pf.get("reply_lang") == "msa":
+            lang = "msa"
     courses = ", ".join(f"{c} ({ctx.course_title(c, 'en')})" for c in (ctx.courses or [])) or "none"
     return AGENTS[agent]["prompt"].format(today=(ctx.today.isoformat() if ctx.today else ""), role=ctx.role, courses=courses,
                                           course=ctx.course, memory=" ".join(mem), steps=settings_d.get("max_steps", 6),
-                                          lang_rule=LANG_RULE[lang])
+                                          lang_rule=LANG_RULE.get(lang) or "Modern Standard Arabic (Fusha).")
