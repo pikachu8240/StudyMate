@@ -3598,6 +3598,36 @@ def ai_models():
                            lim=d["limits"].get(d.get("provider", ""), {}), T=T)
 
 
+@app.route("/early-warning", methods=["GET", "POST"])
+@lecturer_required
+def early_warning():
+    """Early-warning loop (agent/pipeline.py): Run now drafts one message per falling-behind student; nothing is sent until Approve."""
+    from agent import memory as agent_memory, pipeline
+    key = user_key()
+    mine = [c["code"] for c in config.list_courses() if can_manage(c["code"])]
+    if request.method == "POST":
+        code = request.form.get("course", "")
+        if code in mine:
+            ctx = _agent_ctx(True)
+            ctx.memory = agent_memory.load(key)
+            run = pipeline.run(ctx, code)
+            agent_memory.save(key, ctx.memory)
+            flash_t("ew_done", n=len(run["items"]))
+        return redirect(url_for("early_warning"))
+    m = agent_memory.load(key)
+    names = {}
+    items = []
+    for pid, p in m["pending"].items():
+        if p.get("course") not in mine:
+            continue
+        if p["course"] not in names:
+            names[p["course"]] = {s["code"]: (s.get("name") or (str(s.get("first", "")) + " " + str(s.get("last", ""))).strip() or s["code"]) for s in course_students(p["course"])}
+        items.append({"id": pid, "course": p["course"], "title": course_title(p["course"]), "made": p.get("made", ""),
+                      "who": ", ".join(names[p["course"]].get(c, c) for c in p["students"]), "message": p["message"]})
+    items.sort(key=lambda i: i["made"], reverse=True)
+    return render_template("early_warning.html", items=items, courses=[{"code": c, "title": course_title(c)} for c in mine])
+
+
 @app.route("/rafiq-log")
 @lecturer_required
 def rafiq_log():

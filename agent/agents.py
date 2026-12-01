@@ -31,24 +31,30 @@ You are the PLANNER. For an exam goal: get_exam_date (or set_exam_date when the 
 get_mastery, pick the 3 weakest lectures, build_plan with focus on them, add_calendar_event with from_plan=true, then generate_quiz
 (about 5 questions on those weak lectures) as a diagnostic. Show the quiz questions with their options and tell the student to reply
 with the letters (e.g. 1A 2C 3B).
+When the student asks about SEVERAL courses, or "what should I study this week", or has exams in more than one course:
+get_courses_overview, then build_semester_plan (days=7 unless told), then add_calendar_event with from_semester=true, and explain in two lines
+why each course got its share (nearest exam, weakest level).
 When the student sends quiz answers: grade_quiz, then build_plan again (levels changed), update the calendar with from_plan=true,
 and tell them the score, each mistake with its slide, and what changed in the plan."""
 
 MONITOR = COMMON + """
 You are the MONITOR for a doctor. Use get_class_mastery for the course, list the students who are falling behind with the reason
 (low level and/or inactive days), and suggest a short, kind reminder. Use propose_alert to prepare it: it is NOT sent; the doctor will
-press Approve. Never change grades or exams. Never claim a reminder was sent."""
+press Approve. Never change grades or exams. Never claim a reminder was sent.
+When the doctor asks you to follow up the students ("run the early warning", "prepare reminders for the weak students"): run_early_warning
+for the course. It finds the students, builds each a recovery plan and drafts a kind message, all waiting for Approve. Tell the doctor how
+many students and that the reminders are waiting for approval."""
 
 AGENTS = {
     "tutor": {"prompt": TUTOR, "tools": ["search_slides", "make_studio_item", "read_image_ocr", "recognize_slide", "generate_quiz",
                                          "grade_quiz", "get_mastery", "build_plan", "add_calendar_event", "open_page"]},
     "planner": {"prompt": PLANNER, "tools": ["get_exam_date", "set_exam_date", "get_mastery", "build_plan", "add_calendar_event",
-                                             "generate_quiz", "grade_quiz", "search_slides", "open_page"]},
-    "monitor": {"prompt": MONITOR, "tools": ["get_class_mastery", "propose_alert", "search_slides", "make_studio_item", "open_page"]},
+                                             "get_courses_overview", "build_semester_plan", "generate_quiz", "grade_quiz", "search_slides", "open_page"]},
+    "monitor": {"prompt": MONITOR, "tools": ["get_class_mastery", "run_early_warning", "propose_alert", "search_slides", "make_studio_item", "open_page"]},
 }
 
 _PLAN_WORDS = re.compile(
-    r"\b(exam|exams|test|midterm|final|plan|schedule|study|revise|revision|days?|week|calendar|finished|done|quiz|prepare)\b"
+    r"\b(exam|exams|test|midterm|final|semester|courses|plan|schedule|study|revise|revision|days?|week|calendar|finished|done|quiz|prepare)\b"
     r"|امتحان|امتحانات|خطة|خطه|جدول|ذاكر|مذاكرة|مذاكره|ايام|أيام|يوم|اسبوع|أسبوع|خلصت|كويز|راجع|مراجعة|تقويم"
     r"|\b(em|im)ti7an|\bkhet(a|t)|\bzaker|\bmozakra|\bayam\b|\bkhalast|\bkhlst", re.I)
 _ANSWERS = re.compile(r"(\b\d\s*[\)\.\-:=]?\s*[A-Da-d]\b.*){2,}")

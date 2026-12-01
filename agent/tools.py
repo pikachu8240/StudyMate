@@ -168,10 +168,20 @@ def build_plan(ctx, course=None, days=None, focus=None):
     return plan
 
 
-def add_calendar_event(ctx, date=None, title=None, course=None, note="", from_plan=False):
-    """Add study sessions to the student's own calendar: one event, or every day of the current plan (from_plan=true)."""
+def add_calendar_event(ctx, date=None, title=None, course=None, note="", from_plan=False, from_semester=False):
+    """Add study sessions to the student's own calendar: one event, every day of the current plan (from_plan=true),
+    or every block of the all-courses semester plan (from_semester=true)."""
     _need(ctx, "student")
     added = []
+    if from_semester:
+        sp = ctx.memory.get("semester")
+        if not sp:
+            raise ToolError("no semester plan yet: call build_semester_plan first")
+        for d in sp["days"]:
+            for b in d["blocks"]:
+                added.append(events.add(ctx.user, d["date"], ("Review: " if b.get("review") else "Study: ") + b["name"], course=b["course"],
+                                        note="Masar semester plan"))
+        return {"added": len(added), "courses": sorted({b["course"] for d in sp["days"] for b in d["blocks"]})}
     if from_plan:
         p = ctx.memory.get("plan")
         if not p:
@@ -189,6 +199,51 @@ def add_calendar_event(ctx, date=None, title=None, course=None, note="", from_pl
     code = resolve_course(ctx, course) if course else ctx.course
     e = events.add(ctx.user, day.isoformat(), str(title), course=code, note=str(note or ""))
     return {"added": 1, "event": {"date": e["date"], "title": e["title"]}}
+
+
+def get_courses_overview(ctx):
+    """One line per registered course: overall level, exam date and days left, weakest topics. Read only."""
+    _need(ctx, "student")
+    rows = []
+    for code in ctx.courses or []:
+        m, n = _mastery(ctx, code)
+        tp = _topics(ctx, code)
+        lv = [m.get(t, 0.0) for t, _ in tp]
+        ex = get_exam_date(ctx, code)
+        weak = sorted(tp, key=lambda t: m.get(t[0], 0.0))[:3]
+        rows.append({"course": code, "title": ctx.course_title(code, "en"), "level": round(100 * sum(lv) / len(lv)) if lv else 0,
+                     "answers": n, "exam_date": ex.get("date"), "days_left": ex.get("days_left"), "weakest": [name for _, name in weak]})
+    return {"today": (ctx.today or _d.date.today()).isoformat(), "courses": rows}
+
+
+def build_semester_plan(ctx, days=7, blocks_per_day=2):
+    """ONE plan across ALL registered courses: near exams and weak courses get more blocks (agent/semester.py). Saved in memory."""
+    _need(ctx, "student")
+    from agent import semester
+    today = ctx.today or _d.date.today()
+    courses = []
+    for code in ctx.courses or []:
+        m, _ = _mastery(ctx, code)
+        tp = _topics(ctx, code)
+        if not tp:
+            continue
+        ranked = sorted(tp, key=lambda t: m.get(t[0], 0.0))
+        ranked = [t for t in ranked if m.get(t[0], 0.0) < 0.8] or ranked[:1]
+        ex = get_exam_date(ctx, code)
+        courses.append({"code": code, "title": ctx.course_title(code, "en"), "level": sum(m.get(t, 0.0) for t, _ in tp) / len(tp),
+                        "exam": _d.date.fromisoformat(ex["date"]) if ex.get("date") else None,
+                        "topics": [{"topic": t, "name": n, "pct": round(100 * m.get(t, 0.0))} for t, n in ranked]})
+    if not courses:
+        raise ToolError("no courses to plan")
+    try:
+        nd, nb = max(1, min(int(days), 14)), max(1, min(int(blocks_per_day), 4))
+    except (TypeError, ValueError):
+        nd, nb = 7, 2
+    plan = semester.allocate(courses, today=today, days=nd, blocks_per_day=nb)
+    ctx.memory["semester"] = plan
+    ctx.memory["goal"] = ctx.memory.get("goal") or "balance study across all courses"
+    return {"days": [{"date": d["date"], "blocks": [f"{b['course']}: {b['name']} ({b['pct']}%)" + (" [review]" if b["review"] else "") for b in d["blocks"]]}
+                     for d in plan["days"]], "share": plan["share"]}
 
 
 def _bank_items(code, lectures):
@@ -431,6 +486,17 @@ def propose_alert(ctx, course=None, student_ids=None, message=""):
     return {"proposal_id": sid, "students": len(ids), "status": "waiting for the doctor's approval — not sent"}
 
 
+def run_early_warning(ctx, course=None):
+    """Early-warning loop for a course now: Monitor finds students falling behind, Planner builds each a recovery plan, a writer drafts a
+    kind message. Everything waits for the doctor's Approve; nothing is sent."""
+    _need(ctx, "doctor", "admin")
+    from agent import pipeline
+    code = resolve_course(ctx, course)
+    run = pipeline.run(ctx, code)
+    return {"course": code, "students_found": run["found"], "reminders_ready": len(run["items"]),
+            "students": [{"name": i["name"], "weak": i["weak"], "message": i["message"]} for i in run["items"]]}
+
+
 def open_page(ctx, name=""):
     """Open a Masar page (Rafiq layer 1 understands page names in English, Arabic and Franco)."""
     from core import assistant
@@ -463,9 +529,12 @@ TOOLS = {
     "build_plan": (build_plan, ("student",), "Build a day-by-day study plan to the exam from the weakest topics. focus = topics/lectures to put first.",
                    _p({"course": COURSE, "days": {"type": "integer"}, "focus": {"type": "array", "items": {"type": "string"}}})),
     "add_calendar_event": (add_calendar_event, ("student",), "Add study sessions to the student's calendar: from_plan=true adds every day of the plan; "
-                           "or one event with date + title.",
-                           _p({"from_plan": {"type": "boolean"}, "date": {"type": "string"}, "title": {"type": "string"}, "course": COURSE,
-                               "note": {"type": "string"}})),
+                           "from_semester=true adds every block of the all-courses semester plan; or one event with date + title.",
+                           _p({"from_plan": {"type": "boolean"}, "from_semester": {"type": "boolean"}, "date": {"type": "string"},
+                               "title": {"type": "string"}, "course": COURSE, "note": {"type": "string"}})),
+    "get_courses_overview": (get_courses_overview, ("student",), "All the student's courses at once: level, exam date, days left, weakest topics.", _p({})),
+    "build_semester_plan": (build_semester_plan, ("student",), "ONE study plan across all registered courses, balancing exam dates and weak "
+                            "courses. days (1-14), blocks_per_day (1-4).", _p({"days": {"type": "integer"}, "blocks_per_day": {"type": "integer"}})),
     "generate_quiz": (generate_quiz, ("student",), "Make a short multiple-choice quiz from the question bank for chosen lectures (e.g. [2,5,6]).",
                       _p({"course": COURSE, "lectures": {"type": "array", "items": {"type": "integer"}}, "n": {"type": "integer"}})),
     "grade_quiz": (grade_quiz, ("student",), "Grade the open quiz from the student's letters (e.g. '1A 2C 3B'); updates levels; gives the slide of each mistake.",
@@ -476,6 +545,8 @@ TOOLS = {
     "recognize_slide": (recognize_slide, ("student",), "Find the course and lecture of the photo, with a confidence. Below 0.70: ask for a clearer photo.", _p({})),
     "get_class_mastery": (get_class_mastery, ("doctor", "admin"), "Students of the doctor's course who are falling behind (low level or inactive).",
                           _p({"course": COURSE})),
+    "run_early_warning": (run_early_warning, ("doctor", "admin"), "Run the early-warning loop for a course now: finds students falling behind, "
+                          "builds each a recovery plan and drafts a message. Nothing is sent before the doctor approves.", _p({"course": COURSE})),
     "propose_alert": (propose_alert, ("doctor", "admin"), "Propose a reminder to chosen students. NOT sent until the doctor approves.",
                       _p({"course": COURSE, "student_ids": {"type": "array", "items": {"type": "string"}}, "message": {"type": "string"}},
                          ["student_ids", "message"])),

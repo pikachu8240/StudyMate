@@ -380,12 +380,13 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 125 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 126 changes in total.
 
 ### Tuesday 01 December 2026
 
 | Time | Change |
 |---|---|
+| 20:35 | **Rafiq agents work together**: the Planner now plans across ALL a student's courses (`agent/semester.py`: weakness × exam urgency, tools `get_courses_overview` / `build_semester_plan`, calendar sessions from the semester plan) and the doctor's **early-warning loop** (`agent/pipeline.py`, page `/early-warning`, tool `run_early_warning`): Monitor finds students falling behind, Planner builds each a recovery plan, a writer drafts a message, the doctor approves before anything is sent. 51 agent tests. |
 | 19:40 | **My courses dashboard** (`/courses`, nav item "Courses"): every registered course on one page with level ring, strong topics, questions, accuracy, exams, weakest topics, exam countdown, last activity, a "Start here" card and an upcoming-exams list; **new Rafiq face** (button and header, blinking eyes, online dot); **glass look** switch (layers button in the header, remembered); home clock now **AM/PM**; the "smart answer · Rafiq layer 2" tag under answers removed. |
 | 18:15 | **Rafiq layer 2 — AI agent** (`agent/`): Tutor / Planner / Monitor agents that plan, call Masar's own functions as 14 permission-checked tools (slide search, levels, exam date, study plan, calendar, quiz + grading, Study Studio, photo OCR + lecture recognition, class levels, reminder proposals, open page), observe and re-plan (max 6 steps); guard (slide sources, "Not found", privacy refusal, photo confidence < 70 %); step cards and photo button in the Rafiq window; doctor approves reminders before anything is sent; students' own study sessions on the calendar. New **AI models** page for the main admin: 21 providers / any OpenAI-compatible model, key saved outside git, Save and verify, on/off, limits, and a full usage dashboard (tokens, time, cost, budget and provider limits left). `scripts/test_llm_hosting.py`, `scripts/evaluate_agent.py`; 44 new tests (157 in total, all pass) |
 

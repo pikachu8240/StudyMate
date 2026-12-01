@@ -10,6 +10,7 @@
   <div class="edu-actions">
     {% if 'announce' in perms %}<a class="btn ghost" href="{{ url_for('announcements_page') }}">{{ icon('mega') }}{{ t('ann_title') }}</a>{% endif %}
     {% if 'data' in perms %}<a class="btn ghost" href="{{ url_for('report_page') }}">{{ icon('cal') }}{{ t('rep_link') }}</a>{% endif %}
+    {% if 'data' in perms %}<a class="btn ghost" href="{{ url_for('early_warning') }}">{{ icon('alert') }}{{ t('ew_link') }}</a>{% endif %}
     {% if admin_role == 'master' %}<a class="btn ghost" href="{{ url_for('audit_page') }}">{{ icon('receipt') }}{{ t('aud_link') }}</a>
     <a class="btn ghost" href="{{ url_for('rafiq_log') }}">{{ icon('chat') }}{{ t('rl_link') }}</a>
     <a class="btn ghost" href="{{ url_for('ai_models') }}">{{ icon('sparkle') }}{{ t('ai_link') }}</a>{% endif %}

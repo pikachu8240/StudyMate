@@ -24,6 +24,9 @@ LABELS = {
     "recognize_slide": ("Finding the lecture of the photo…", "بحدد محاضرة الصورة…"),
     "get_class_mastery": ("Checking the class levels…", "بشوف مستوى الطلاب…"),
     "propose_alert": ("Preparing a reminder (needs your approval)", "بجهز تذكير (محتاج موافقتك)"),
+    "get_courses_overview": ("Looking at all your courses…", "بشوف كل موادك…"),
+    "build_semester_plan": ("Balancing a plan across your courses…", "بوزّع خطة على كل موادك…"),
+    "run_early_warning": ("Running the early-warning loop…", "بشغّل حلقة الإنذار المبكر…"),
     "open_page": ("Finding the page…", "بدوّر على الصفحة…"),
 }
 CONTENT_TOOLS = {"search_slides", "read_image_ocr", "recognize_slide", "open_page"}
@@ -53,6 +56,12 @@ def _detail(name, res, ar):
                 else f"{round(100 * (res.get('confidence') or 0))}% — " + ("مش واضحة" if ar else "not clear"))
     if name == "get_class_mastery":
         return f"{len(res.get('falling_behind', []))} " + ("محتاجين متابعة" if ar else "need attention")
+    if name == "get_courses_overview":
+        return ", ".join(f"{c['course']} {c['level']}%" for c in res.get("courses", []))
+    if name == "build_semester_plan":
+        return ", ".join(f"{k} ×{v}" for k, v in res.get("share", {}).items())
+    if name == "run_early_warning":
+        return f"{res.get('reminders_ready', 0)} " + ("تذكير مستني موافقتك" if ar else "reminders waiting for approval")
     if name == "propose_alert":
         return f"{res.get('students')} " + ("طالب · مستني موافقتك" if ar else "students · waiting for approval")
     return ""

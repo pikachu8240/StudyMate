@@ -449,3 +449,80 @@ def test_every_provider_has_an_address():
     for p in providers.PROVIDERS:
         assert p["kind"] in ("openai", "anthropic")
         assert p.get("custom") or p["base"].startswith("http")
+
+
+# ------------------------------------------------------------------ semester planner + early-warning loop
+def test_semester_allocation_favours_near_exam_and_weak_course():
+    import datetime as dt
+    from agent import semester
+    today = dt.date(2026, 12, 1)
+    courses = [
+        {"code": "A", "title": "A", "level": 0.2, "exam": today + dt.timedelta(days=3),
+         "topics": [{"topic": f"t{i}", "name": f"A{i}", "pct": 10} for i in range(4)]},
+        {"code": "B", "title": "B", "level": 0.7, "exam": None,
+         "topics": [{"topic": f"t{i}", "name": f"B{i}", "pct": 60} for i in range(4)]},
+    ]
+    plan = semester.allocate(courses, today=today, days=7, blocks_per_day=2)
+    assert all(d["blocks"][0]["course"] == "A" for d in plan["days"][:4])      # the near exam is served first every day until it
+    assert plan["days"][2]["blocks"][0]["review"]                              # the day before the exam is a full review
+    last_a = max(d["date"] for d in plan["days"] if any(b["course"] == "A" for b in d["blocks"]))
+    assert last_a <= (today + dt.timedelta(days=3)).isoformat()          # nothing after the exam
+    assert semester.priority(courses[0], today) > semester.priority(courses[1], today)
+
+
+def test_semester_tools_save_plan_and_calendar(stu):
+    from agent import tools
+    ctx = ctx_for(stu.code)
+    ov = tools.call(ctx, "get_courses_overview", {})
+    assert ov["courses"] and ov["courses"][0]["course"] == COURSE
+    plan = tools.call(ctx, "build_semester_plan", {"days": 3, "blocks_per_day": 1})
+    assert "error" not in plan and len(plan["days"]) == 3 and ctx.memory["semester"]
+    added = tools.call(ctx, "add_calendar_event", {"from_semester": True})
+    assert added["added"] == 3
+    fresh = ctx_for(stu.code)
+    assert "error" in tools.call(fresh, "add_calendar_event", {"from_semester": True})     # no plan yet
+
+
+def test_semester_tools_are_student_only(admin):
+    from agent import tools
+    ctx = ctx_for("x", role="doctor")
+    assert "error" in tools.call(ctx, "build_semester_plan", {})
+    assert "run_early_warning" not in [s["name"] for s in tools.schemas(["run_early_warning"], "student")]
+
+
+def test_early_warning_creates_pending_drafts_and_sends_nothing(stu, admin):
+    from agent import tools
+    from core import notify
+    ctx = ctx_for("x", role="doctor")
+    before = len(notify.for_user("s:" + stu.code)) if hasattr(notify, "for_user") else 0
+    res = tools.call(ctx, "run_early_warning", {"course": COURSE})
+    assert "error" not in res and res["course"] == COURSE
+    assert res["reminders_ready"] == len(ctx.memory["pending"]) == len(ctx.proposals)
+    for p in ctx.memory["pending"].values():
+        assert p["course"] == COURSE and len(p["students"]) == 1 and p["message"]
+    after = len(notify.for_user("s:" + stu.code)) if hasattr(notify, "for_user") else 0
+    assert before == after                                                  # nothing is sent before Approve
+
+
+def test_early_warning_message_language(stu):
+    from agent import pipeline
+    ctx = ctx_for("x", role="doctor")
+    ctx.lang = "ar"
+    out = pipeline.run(ctx, COURSE)
+    for it in out["items"]:
+        assert "أهلاً" in it["message"]
+
+
+def test_early_warning_page_run_and_approve(stu, admin):
+    r = admin.get("/early-warning")
+    assert r.status_code == 200 and b"Early-warning" in r.data
+    admin.post("/early-warning", data={"course": COURSE})
+    from agent import memory as agent_memory
+    import app as A
+    with admin.session_transaction() as s:
+        pass
+    r = admin.get("/early-warning")
+    assert r.status_code == 200
+    pend = agent_memory.load("d:master")["pending"]
+    for pid in list(pend)[:1]:
+        assert admin.post(f"/assistant/approve/{pid}?drop=1").get_json()["ok"]
