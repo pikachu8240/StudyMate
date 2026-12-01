@@ -218,8 +218,8 @@
 <script>
 (function () {
   var tip = document.createElement('div'); tip.className = 'tip'; tip.setAttribute('role', 'status'); document.body.appendChild(tip);
-  var timer, cur;
-  function hide() { tip.classList.remove('on'); if (cur) cur.classList.remove('bump'); cur = null; }
+  var timer, cur, touch = false;
+  function hide() { clearTimeout(timer); tip.classList.remove('on'); if (cur) cur.classList.remove('bump'); cur = null; }
   function show(el) {
     clearTimeout(timer); if (cur) cur.classList.remove('bump');
     var name = el.getAttribute('data-name') || el.getAttribute('aria-label') || '';
@@ -231,22 +231,24 @@
     tip.style.left = x + 'px'; tip.style.top = (r.bottom + 12) + 'px';
     tip.style.setProperty('--ax', (r.left + r.width / 2 - x) + 'px');
     tip.classList.add('on'); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); cur = el;
-    timer = setTimeout(hide, 6000);
+    /* no timer: the tip stays exactly as long as the pointer is on the icon or the finger is held on it */
   }
   document.querySelectorAll('header [data-tip]').forEach(function (el) {
     var t = el.getAttribute('title'); if (t) { el.setAttribute('data-name', t); el.removeAttribute('title'); }
+    el.addEventListener('contextmenu', function (e) { if (touch) e.preventDefault(); });
+    el.addEventListener('pointerdown', function (e) { touch = e.pointerType === 'touch'; if (touch) show(el); });
+    ['pointerup', 'pointercancel'].forEach(function (n) { el.addEventListener(n, function (e) { if (e.pointerType === 'touch') hide(); }); });
+    el.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') { touch = false; show(el); } });
+    el.addEventListener('pointerleave', function () { hide(); });                       /* mouse or finger leaves: gone at once */
+    el.addEventListener('focus', function () { if (!touch && el.matches(':focus-visible')) show(el); });
+    el.addEventListener('blur', hide);
     el.addEventListener('click', function (e) {
+      if (touch) return;                                                              /* a tap: just do what the icon does */
       show(el);
       if (el.tagName === 'A' && el.href && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0 && el.target !== '_blank' && !el.matches(':hover')) {
         e.preventDefault(); var h = el.href; setTimeout(function () { location.href = h; }, 850);
       }
     });
-  });
-  document.querySelectorAll('header [data-tip]').forEach(function (el) {
-    el.addEventListener('mouseenter', function () { show(el); });
-    el.addEventListener('mouseleave', function () { timer = setTimeout(hide, 150); });
-    el.addEventListener('focus', function () { show(el); });
-    el.addEventListener('blur', hide);
   });
   document.addEventListener('click', function (e) { if (!e.target.closest('[data-tip]')) hide(); });
   window.addEventListener('scroll', hide, { passive: true });
