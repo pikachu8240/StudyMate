@@ -46,10 +46,36 @@ def month_tokens(provider=None):
                if str(r.get("time", "")).startswith(m) and (provider is None or r.get("provider") == provider))
 
 
-def summary(days=14):
-    """Everything the dashboard shows."""
+def filtered(days=0, provider=""):
+    """Usage rows for the chosen period (0 = everything, ever) and provider ("" = all). Rows are never deleted, so adding or
+    removing an API key keeps the whole history."""
+    out = rows()
+    if provider:
+        out = [r for r in out if r.get("provider") == provider]
+    if days:
+        since = (_d.date.today() - _d.timedelta(days=days - 1)).isoformat()
+        out = [r for r in out if str(r.get("time", ""))[:10] >= since]
+    return out
+
+
+def health(provider):
+    """What the last real calls say about a provider: ok / quota (key out of credit or rate-limited) / key (wrong or expired) / error."""
+    last = [r for r in rows() if r.get("provider") == provider and r.get("kind") in ("agent", "verify", "chat")][-5:]
+    if not last:
+        return {"state": "", "error": ""}
+    r = last[-1]
+    if r.get("ok"):
+        return {"state": "ok", "error": "", "time": str(r.get("time", ""))[:16]}
+    err = str(r.get("error") or "")
+    state = "quota" if ("rate_limit" in err or "402" in err or "quota" in err.lower() or "credit" in err.lower()) else ("key" if "bad_key" in err or "forbidden" in err else "error")
+    return {"state": state, "error": err[:160], "time": str(r.get("time", ""))[:16]}
+
+
+def summary(days=14, period=0, provider=""):
+    """Everything the dashboard shows. `period` limits the totals to the last N days (0 = all time); `provider` to one provider."""
     d = settings.load()
-    all_rows = rows()
+    all_rows = filtered(period, provider)
+    days = max(1, min(period or days, 90)) if period else days
     tot = {"calls": len(all_rows), "ok": 0, "errors": 0, "tokens_in": 0, "tokens_out": 0, "ms": 0, "cost": 0.0,
            "agent": 0, "verify": 0}
     by_day = defaultdict(lambda: {"calls": 0, "tokens": 0, "cost": 0.0})

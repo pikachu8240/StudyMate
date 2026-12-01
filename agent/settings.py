@@ -88,6 +88,14 @@ def set_provider(pid, **kw):
     return c
 
 
+def reset_provider(pid):
+    """Forget everything saved for one provider (model, status, model list, limits). Its past usage rows stay in the log."""
+    d = load()
+    d["providers"].pop(pid, None)
+    d.get("limits", {}).pop(pid, None)
+    save(d)
+
+
 # ------------------------------------------------------------------ keys
 def _read_keys():
     try:

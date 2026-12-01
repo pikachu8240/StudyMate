@@ -147,19 +147,41 @@
   show(location.hash.slice(1), true);
 })();
 
-/* ---- themed dropdown: replaces the browser's own select list with one that matches the site ---- */
+/* ---- themed dropdown: replaces the browser's own select list with one that matches the site.
+   data-search adds a search box (long lists); data-add="LABEL" adds a last item with value "__add__";
+   dispatch 'fsel:refresh' on the select after changing its options. ---- */
 (function () {
+  var CH = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   document.querySelectorAll('select[data-fancy], .st-wrap select').forEach(function (sel) {
     if (sel.dataset.done) return; sel.dataset.done = '1';
     var w = document.createElement('div'); w.className = 'fsel';
     var b = document.createElement('button'); b.type = 'button'; b.className = 'fsel-b'; b.setAttribute('aria-haspopup', 'listbox');
     var ul = document.createElement('ul'); ul.className = 'fsel-p'; ul.setAttribute('role', 'listbox'); ul.hidden = true;
     sel.parentNode.insertBefore(w, sel); w.appendChild(sel); w.appendChild(b); w.appendChild(ul); sel.classList.add('fsel-native'); sel.tabIndex = -1;
-    function paint() { var o = sel.options[sel.selectedIndex]; b.innerHTML = '<span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'; b.firstChild.textContent = o ? o.text : ''; [].forEach.call(ul.children, function (li, i) { li.classList.toggle('on', i === sel.selectedIndex); }); }
-    [].forEach.call(sel.options, function (o, i) { var li = document.createElement('li'); li.setAttribute('role', 'option'); li.textContent = o.text; li.addEventListener('click', function () { sel.selectedIndex = i; sel.dispatchEvent(new Event('change', {bubbles: true})); ul.hidden = true; paint(); }); ul.appendChild(li); });
-    b.addEventListener('click', function (e) { e.stopPropagation(); var open = ul.hidden; document.querySelectorAll('.fsel-p').forEach(function (x) { x.hidden = true; }); ul.hidden = !open; });
+    var q = null;
+    function paint() {
+      var o = sel.options[sel.selectedIndex]; b.innerHTML = '<span></span>' + CH; b.firstChild.textContent = o ? o.text : '';
+      [].forEach.call(ul.querySelectorAll('li[data-i]'), function (li) { li.classList.toggle('on', +li.dataset.i === sel.selectedIndex); });
+    }
+    function build() {
+      ul.innerHTML = ''; q = null;
+      if (sel.dataset.search && sel.options.length > 8) {
+        var qi = document.createElement('li'); qi.className = 'fsel-q'; q = document.createElement('input'); q.type = 'search'; q.placeholder = sel.dataset.search; q.setAttribute('aria-label', sel.dataset.search);
+        qi.appendChild(q); ul.appendChild(qi);
+        q.addEventListener('click', function (e) { e.stopPropagation(); });
+        q.addEventListener('input', function () { var v = q.value.trim().toLowerCase(); [].forEach.call(ul.querySelectorAll('li[data-i]'), function (li) { li.hidden = !!v && li.textContent.toLowerCase().indexOf(v) < 0 && !li.classList.contains('fsel-add'); }); });
+      }
+      [].forEach.call(sel.options, function (o, i) {
+        var li = document.createElement('li'); li.setAttribute('role', 'option'); li.dataset.i = i; li.textContent = o.text; if (o.value === '__add__') li.className = 'fsel-add';
+        li.addEventListener('click', function () { sel.selectedIndex = i; sel.dispatchEvent(new Event('change', {bubbles: true})); ul.hidden = true; paint(); });
+        ul.appendChild(li);
+      });
+      paint();
+    }
+    b.addEventListener('click', function (e) { e.stopPropagation(); var open = ul.hidden; document.querySelectorAll('.fsel-p').forEach(function (x) { x.hidden = true; }); ul.hidden = !open; if (!ul.hidden && q) { q.value = ''; q.dispatchEvent(new Event('input')); setTimeout(function () { q.focus(); }, 30); } });
     document.addEventListener('click', function () { ul.hidden = true; });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ul.hidden = true; });
-    paint();
+    sel.addEventListener('fsel:refresh', build); sel.addEventListener('change', paint);
+    build();
   });
 })();

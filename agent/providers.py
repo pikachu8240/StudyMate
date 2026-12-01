@@ -9,7 +9,7 @@ The model names below are only suggestions: the page reads the real, current lis
 PROVIDERS = [
     # id, name, kind, base URL, where to get a key, suggested models (the live list replaces them), note
     {"id": "gemini", "name": "Google Gemini", "kind": "openai", "base": "https://generativelanguage.googleapis.com/v1beta/openai",
-     "keys": "https://aistudio.google.com/apikey", "models": ["gemini-2.0-flash", "gemini-1.5-flash"], "free": True},
+     "keys": "https://aistudio.google.com/apikey", "models": ["gemini-2.5-flash"], "free": True},
     {"id": "groq", "name": "Groq (Llama, Qwen, Mixtral…)", "kind": "openai", "base": "https://api.groq.com/openai/v1",
      "keys": "https://console.groq.com/keys", "models": ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"], "free": True},
     {"id": "openrouter", "name": "OpenRouter (hundreds of models)", "kind": "openai", "base": "https://openrouter.ai/api/v1",
@@ -51,6 +51,46 @@ PROVIDERS = [
     {"id": "custom", "name": "Other (any OpenAI-compatible address)", "kind": "openai", "base": "",
      "keys": "", "models": [], "custom": True},
 ]
+
+# More providers (all OpenAI-compatible) and a wider list of well-known model names per provider.
+# These are only suggestions to pick from: "Refresh the list" on the page reads the provider's real, current list with the key,
+# and "Add a model" accepts any name the provider offers.
+PROVIDERS[-1:-1] = [
+    {"id": "perplexity", "name": "Perplexity (Sonar, with web search)", "kind": "openai", "base": "https://api.perplexity.ai",
+     "keys": "https://www.perplexity.ai/settings/api", "models": ["sonar", "sonar-pro", "sonar-reasoning"]},
+    {"id": "deepinfra", "name": "DeepInfra", "kind": "openai", "base": "https://api.deepinfra.com/v1/openai",
+     "keys": "https://deepinfra.com/dash/api_keys", "models": ["meta-llama/Llama-3.3-70B-Instruct", "Qwen/Qwen2.5-72B-Instruct"]},
+    {"id": "hyperbolic", "name": "Hyperbolic", "kind": "openai", "base": "https://api.hyperbolic.xyz/v1",
+     "keys": "https://app.hyperbolic.xyz/settings", "models": ["meta-llama/Llama-3.3-70B-Instruct"]},
+    {"id": "lmstudio", "name": "LM Studio (own computer)", "kind": "openai", "base": "http://localhost:1234/v1",
+     "keys": "https://lmstudio.ai", "models": [], "nokey": True},
+]
+
+_MORE = {
+    "gemini": ["gemini-2.5-pro", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.8-flash"],
+    "groq": ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "meta-llama/llama-4-scout-17b-16e-instruct", "qwen/qwen3-32b", "moonshotai/kimi-k2-instruct"],
+    "openrouter": ["openrouter/free", "openrouter/auto", "openai/gpt-4o", "openai/gpt-4o-mini", "anthropic/claude-3.5-sonnet", "google/gemini-2.5-flash",
+                   "google/gemini-2.5-pro", "meta-llama/llama-3.3-70b-instruct", "deepseek/deepseek-r1", "qwen/qwen-2.5-72b-instruct",
+                   "mistralai/mistral-large", "x-ai/grok-3"],
+    "anthropic": ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5", "claude-sonnet-4-5", "claude-haiku-4-5", "claude-3-7-sonnet-latest"],
+    "openai": ["gpt-4.1", "gpt-4.1-mini", "gpt-4.1-nano", "o3-mini", "o4-mini", "gpt-5", "gpt-5-mini"],
+    "mistral": ["mistral-medium-latest", "codestral-latest", "open-mistral-nemo", "ministral-8b-latest"],
+    "xai": ["grok-3", "grok-3-mini", "grok-4"],
+    "cerebras": ["llama3.1-8b", "qwen-3-32b", "gpt-oss-120b"],
+    "together": ["meta-llama/Llama-3.1-8B-Instruct-Turbo", "Qwen/Qwen2.5-72B-Instruct-Turbo", "deepseek-ai/DeepSeek-V3"],
+    "fireworks": ["accounts/fireworks/models/deepseek-v3", "accounts/fireworks/models/qwen2p5-72b-instruct"],
+    "sambanova": ["Meta-Llama-3.1-8B-Instruct", "DeepSeek-V3-0324", "Qwen3-32B"],
+    "nvidia": ["meta/llama-3.1-8b-instruct", "nvidia/llama-3.1-nemotron-70b-instruct", "deepseek-ai/deepseek-r1"],
+    "huggingface": ["Qwen/Qwen2.5-72B-Instruct", "deepseek-ai/DeepSeek-V3"],
+    "github": ["openai/gpt-4o", "openai/gpt-4.1", "meta/Llama-3.3-70B-Instruct", "deepseek/DeepSeek-V3-0324"],
+    "cohere": ["command-r", "command-a-03-2025"],
+    "qwen": ["qwen-max", "qwen-long", "qwen3-235b-a22b"],
+    "moonshot": ["moonshot-v1-32k", "moonshot-v1-128k", "kimi-k2-0905-preview"],
+    "zhipu": ["glm-4-plus", "glm-4-air", "glm-4.5"],
+    "ollama": ["llama3.1", "llama3.2", "qwen2.5", "mistral", "gemma2", "deepseek-r1"],
+}
+for _p in PROVIDERS:
+    _p["models"] = list(dict.fromkeys(list(_p.get("models") or []) + _MORE.get(_p["id"], [])))
 
 BY_ID = {p["id"]: p for p in PROVIDERS}
 

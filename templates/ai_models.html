@@ -42,17 +42,21 @@
     <input type="hidden" name="action" value="save"><input type="hidden" name="back" value="add">
     <div class="ai-fields">
       <label>{{ t('ai_provider') }}
-        <select name="provider" id="aiProv" required>
+        <select name="provider" id="aiProv" required data-fancy data-search="{{ t('ai_search') }}">
           {% for p in cat %}<option value="{{ p.id }}" {{ 'selected' if d.provider == p.id }}>{{ p.name }}{{ ' · ' ~ t('ai_free_tier') if p.free }}{{ ' ✓' if p.has_key }}</option>{% endfor %}
         </select>
       </label>
       <label>{{ t('ai_model') }}
-        <input type="text" name="model" id="aiModel" list="aiModels" dir="ltr" maxlength="120" placeholder="{{ t('ai_model_ph') }}">
-        <datalist id="aiModels"></datalist>
+        <span class="ai-model-row">
+          <select id="aiModelSel" data-fancy data-search="{{ t('ai_search') }}"></select>
+          <button type="button" class="btn ghost" id="aiRefresh" title="{{ t('ai_refresh') }}" aria-label="{{ t('ai_refresh') }}">{{ icon('refresh', 16) }}</button>
+        </span>
+        <input type="text" name="model" id="aiModel" dir="ltr" maxlength="120" placeholder="{{ t('ai_model_ph') }}" hidden>
+        <small class="muted" id="aiModelNote"></small>
       </label>
       <label>{{ t('ai_key') }}
         <span class="pw-wrap"><input type="password" name="key" id="aiKey" dir="ltr" autocomplete="new-password" placeholder="{{ t('ai_key_ph') }}"></span>
-        <small class="muted" id="aiKeyHelp"></small>
+        <span class="ai-keyhelp" id="aiKeyHelp"></span>
       </label>
       <label id="aiBaseWrap">{{ t('ai_base') }}
         <input type="url" name="base" id="aiBase" dir="ltr" placeholder="https://…/v1">
@@ -79,12 +83,13 @@
     <div class="ai-row-t">
       <b>{{ r.name }}</b>{% if r.active %} <span class="pill ok">{{ t('ai_in_use') }}</span>{% endif %}
       <small class="muted" dir="ltr">{{ r.cfg.model }}{% if r.masked %} · {{ r.masked }}{% endif %}{% if r.src == 'env' %} · env{% endif %}</small>
+      {% if r.health.state == 'ok' %}<span class="ai-health ok">{{ icon('check', 12) }}{{ t('ai_h_ok') }} · {{ r.health.time }}</span>{% elif r.health.state == 'quota' %}<span class="ai-health warn">{{ icon('alert', 12) }}{{ t('ai_h_quota') }}</span>{% elif r.health.state == 'key' %}<span class="ai-health bad">{{ icon('alert', 12) }}{{ t('ai_h_key') }}</span>{% elif r.health.state == 'error' %}<span class="ai-health bad" title="{{ r.health.error }}">{{ icon('alert', 12) }}{{ t('ai_h_err') }}</span>{% endif %}
       <small>{% if r.cfg.verified %}<span class="ok-msg">{{ icon('check', 12) }}{{ t('ai_confirmed_short') }}</span>{% elif r.cfg.status %}<span class="err-msg">{{ icon('alert', 12) }}{{ r.cfg.status }}</span>{% else %}<span class="muted">{{ t('ai_not_checked') }}</span>{% endif %}{% if r.cfg.verified_at %} <span class="muted">· {{ r.cfg.verified_at }}</span>{% endif %}{% if r.cfg.models %} <span class="muted">· {{ r.cfg.models|length }} {{ t('ai_models_n') }}</span>{% endif %}</small>
     </div>
     <div class="ai-row-b">
       {% if r.cfg.verified and not r.active %}<form method="post" class="inline"><input type="hidden" name="action" value="use"><input type="hidden" name="provider" value="{{ r.id }}"><input type="hidden" name="back" value="keys"><button class="btn small" type="submit">{{ t('ai_use') }}</button></form>{% endif %}
       <form method="post" class="inline"><input type="hidden" name="action" value="verify"><input type="hidden" name="provider" value="{{ r.id }}"><input type="hidden" name="back" value="keys"><button class="btn small ghost" type="submit">{{ icon('refresh', 14) }}{{ t('ai_verify') }}</button></form>
-      {% if r.src != 'env' %}<form method="post" class="inline" onsubmit="return confirm({{ t('ai_remove_q')|tojson }})"><input type="hidden" name="action" value="remove"><input type="hidden" name="provider" value="{{ r.id }}"><input type="hidden" name="back" value="keys"><button class="btn small ghost" type="submit">{{ icon('trash', 14) }}</button></form>{% endif %}
+      {% if r.src != 'env' %}<form method="post" class="inline"><input type="hidden" name="action" value="remove"><input type="hidden" name="provider" value="{{ r.id }}"><input type="hidden" name="back" value="keys"><button class="btn small ghost" type="submit" title="{{ t('ai_remove') }}" aria-label="{{ t('ai_remove') }}">{{ icon('trash', 14) }}</button></form>{% endif %}
     </div>
   </div>
   {% else %}{{ empty(t('ai_no_keys'), 'key') }}{% endfor %}
@@ -94,7 +99,25 @@
 <div data-tabpanel="usage" hidden>
 {# ---------------- usage dashboard #}
 <h2 class="ai-h2" id="usage">{{ icon('chart') }}{{ t('ai_usage') }}</h2>
-<div class="stats ai-stats">
+<form method="get" class="ai-filter" action="#usage">
+  <label>{{ t('ai_period') }}
+    <select name="period" data-fancy onchange="this.form.submit()">
+      {% for v, k in [(7, 'ai_p7'), (14, 'ai_p14'), (30, 'ai_p30'), (90, 'ai_p90'), (0, 'ai_pall')] %}<option value="{{ v }}" {{ 'selected' if period == v }}>{{ t(k) }}</option>{% endfor %}
+    </select></label>
+  <label>{{ t('ai_provider') }}
+    <select name="prov" data-fancy onchange="this.form.submit()">
+      <option value="">{{ t('ai_all_prov') }}</option>
+      {% for p in cat if p.id in used %}<option value="{{ p.id }}" {{ 'selected' if fprov == p.id }}>{{ p.name }}</option>{% endfor %}
+    </select></label>
+  <a class="btn teal" href="{{ url_for('ai_models_export', period=period, prov=fprov) }}">{{ icon('download', 16) }}{{ t('ai_export') }}</a>
+</form>
+<details class="ai-custom"><summary>{{ icon('sliders', 16) }}{{ t('ai_customise') }}</summary>
+  <div class="ai-custom-b" id="aiCards">
+    {% for k, lab in [('totals', 'ai_c_totals'), ('left', 'ai_c_left'), ('days', 'ai_c_days'), ('models', 'ai_c_models'), ('users', 'ai_c_users')] %}<label class="chk"><input type="checkbox" data-card="{{ k }}" checked> {{ t(lab) }}</label>{% endfor %}
+  </div>
+</details>
+<p class="muted small">{{ icon('shield', 12) }}{{ t('ai_keep_note') }}</p>
+<div class="stats ai-stats" data-cardbox="totals">
   <div class="stat"><div class="ic">{{ icon('zap') }}</div><div><div class="v">{{ n(u.tot.calls) }}</div><div class="l">{{ t('ai_calls') }} · {{ u.tot.success }}% {{ t('ai_ok') }}</div></div></div>
   <div class="stat"><div class="ic">{{ icon('percent') }}</div><div><div class="v">{{ n(u.tot.tokens) }}</div><div class="l">{{ t('ai_tokens') }} ({{ n(u.tot.tokens_in) }} {{ t('ai_in') }} / {{ n(u.tot.tokens_out) }} {{ t('ai_out') }})</div></div></div>
   <div class="stat"><div class="ic">{{ icon('clock') }}</div><div><div class="v">{{ dur(u.tot.ms) }}</div><div class="l">{{ t('ai_time') }} · {{ t('ai_avg') }} {{ (u.tot.avg_ms / 1000)|round(1) }}{{ t('ai_s') }}</div></div></div>
@@ -102,7 +125,7 @@
 </div>
 
 <div class="ai-grid">
-  <section class="card">
+  <section class="card" data-cardbox="left">
     <div class="card-top"><h3>{{ icon('target') }}{{ t('ai_left') }}</h3>{% if active %}<form method="post" class="inline"><input type="hidden" name="action" value="balance"><input type="hidden" name="back" value="usage"><button class="btn small ghost" type="submit">{{ icon('refresh', 14) }}{{ t('ai_check_credit') }}</button></form>{% endif %}</div>
     <div class="ai-kv"><span>{{ t('ai_month_used') }}</span><b dir="ltr">{{ n(u.month_tokens) }} {{ t('ai_tokens_w') }}</b></div>
     {% if u.budget %}
@@ -120,7 +143,7 @@
     {% endif %}
     <div class="ai-kv"><span>{{ t('ai_paid_est') }}</span><b dir="ltr">{{ money(u.paid_estimate) }}</b></div>
   </section>
-  <section class="card">
+  <section class="card" data-cardbox="days">
     <div class="card-top"><h3>{{ icon('trend') }}{{ t('ai_days') }}</h3></div>
     <div class="vis-hours ai-days">
       {% for s in u.series %}<div title="{{ s.day }}: {{ s.tokens }} {{ t('ai_tokens_w') }}, {{ s.calls }} {{ t('ai_calls') }}"><i style="height:{{ (100 * s.tokens / u.max_day)|round|int }}%"></i><small>{{ s.day[8:] }}</small></div>{% endfor %}
@@ -129,7 +152,7 @@
 </div>
 
 <div class="ai-grid">
-  <section class="card">
+  <section class="card" data-cardbox="models">
     <div class="card-top"><h3>{{ icon('brain') }}{{ t('ai_by_model') }}</h3></div>
     <div class="table-wrap"><table class="tbl ai-tbl">
       <tr><th>{{ t('ai_model') }}</th><th>{{ t('ai_calls') }}</th><th>{{ t('ai_tokens') }}</th><th>{{ t('ai_avg') }}</th><th>{{ t('ai_cost') }}</th></tr>
@@ -137,7 +160,7 @@
       {% else %}<tr><td colspan="5" class="muted">{{ t('ai_no_use') }}</td></tr>{% endfor %}
     </table></div>
   </section>
-  <section class="card">
+  <section class="card" data-cardbox="users">
     <div class="card-top"><h3>{{ icon('users') }}{{ t('ai_by_user') }}</h3></div>
     {% set mx = (u.users[0].tokens if u.users else 1) or 1 %}
     {% for r in u.users %}<div class="rl-bar"><span dir="ltr"><code>{{ r.user }}</code></span><i style="width:{{ (100 * r.tokens / mx)|round|int }}%"></i><b>{{ n(r.tokens) }}</b></div>
@@ -169,20 +192,53 @@
 
 <script>
 (function () {
-  var CAT = {{ cat|tojson }}, sel = document.getElementById('aiProv'), model = document.getElementById('aiModel'), list = document.getElementById('aiModels'),
+  var CAT = {{ cat|tojson }}, sel = document.getElementById('aiProv'), msel = document.getElementById('aiModelSel'), model = document.getElementById('aiModel'),
       base = document.getElementById('aiBase'), baseWrap = document.getElementById('aiBaseWrap'), help = document.getElementById('aiKeyHelp'),
       key = document.getElementById('aiKey'), pin = document.getElementById('aiPin'), pout = document.getElementById('aiPout'),
-      L = {get: {{ t('ai_get_key')|tojson }}, saved: {{ t('ai_key_saved')|tojson }}, nokey: {{ t('ai_key_none_needed')|tojson }}};
-  function fill() {
-    var p = CAT.find(function (x) { return x.id === sel.value; }); if (!p) return;
-    list.innerHTML = ''; p.models.forEach(function (m) { var o = document.createElement('option'); o.value = m; list.appendChild(o); });
-    model.value = p.model || p.models[0] || ''; base.value = p.base || ''; pin.value = p.price_in || 0; pout.value = p.price_out || 0;
-    baseWrap.hidden = !(p.custom || p.id === 'ollama'); base.required = !!p.custom;
-    key.required = !p.has_key && !p.nokey;
-    help.textContent = ''; if (p.nokey) help.textContent = L.nokey; else if (p.has_key) help.textContent = L.saved;
-    if (p.keys) { var a = document.createElement('a'); a.href = p.keys; a.target = '_blank'; a.rel = 'noopener'; a.textContent = ' ' + L.get; help.appendChild(a); }
+      note = document.getElementById('aiModelNote'), refresh = document.getElementById('aiRefresh'),
+      L = {get: {{ t('ai_get_key')|tojson }}, saved: {{ t('ai_key_saved')|tojson }}, nokey: {{ t('ai_key_none_needed')|tojson }}, add: {{ t('ai_add_model')|tojson }},
+           n: {{ t('ai_models_n')|tojson }}, fail: {{ t('ai_list_fail')|tojson }}, load: {{ t('ai_list_loading')|tojson }}};
+  function cur() { return CAT.find(function (x) { return x.id === sel.value; }); }
+  function fillModels(p, keep) {
+    var want = keep || model.value || p.model || p.models[0] || '';
+    msel.innerHTML = '';
+    var list = p.models.slice(); if (want && list.indexOf(want) < 0) list.unshift(want);
+    list.forEach(function (m) { var o = document.createElement('option'); o.value = m; o.textContent = m; msel.appendChild(o); });
+    var a = document.createElement('option'); a.value = '__add__'; a.textContent = '➕ ' + L.add; msel.appendChild(a);
+    msel.value = want || (list[0] || '__add__'); msel.dispatchEvent(new Event('fsel:refresh')); pick();
+    note.textContent = p.models.length + ' ' + L.n;
   }
-  sel.addEventListener('change', fill); fill();
+  function pick() {
+    if (msel.value === '__add__') { model.hidden = false; model.value = ''; model.required = true; model.focus(); }
+    else { model.hidden = true; model.required = false; model.value = msel.value; }
+  }
+  function fill() {
+    var p = cur(); if (!p) return;
+    base.value = p.base || ''; pin.value = p.price_in || 0; pout.value = p.price_out || 0;
+    fillModels(p, p.model);
+    baseWrap.hidden = !(p.custom || p.id === 'ollama' || p.id === 'lmstudio'); base.required = !!p.custom;
+    key.required = !p.has_key && !p.nokey;
+    help.innerHTML = '';
+    var t = document.createElement('span'); t.className = 'muted small'; t.textContent = p.nokey ? L.nokey : (p.has_key ? L.saved : ''); if (t.textContent) help.appendChild(t);
+    if (p.keys) { var a = document.createElement('a'); a.className = 'chip-a'; a.href = p.keys; a.target = '_blank'; a.rel = 'noopener'; a.textContent = L.get; help.appendChild(a); }
+  }
+  msel.addEventListener('change', pick);
+  sel.addEventListener('change', fill);
+  refresh.addEventListener('click', function () {
+    var p = cur(); if (!p) return; note.textContent = L.load;
+    fetch('{{ url_for("ai_models_list") }}', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({provider: p.id, key: key.value, base: base.value})})
+      .then(function (r) { return r.json(); }).then(function (j) {
+        if (j.models && j.models.length) { p.models = j.models; fillModels(p, msel.value === '__add__' ? model.value : msel.value); }
+        note.textContent = j.ok ? (j.models.length + ' ' + L.n) : (L.fail + (j.message ? ': ' + j.message : ''));
+      }).catch(function () { note.textContent = L.fail; });
+  });
+  fill();
+  /* customise the usage cards (kept in this browser) */
+  var box = document.getElementById('aiCards'), KEY = 'rafiq-ai-cards', saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  function apply() { box.querySelectorAll('input').forEach(function (c) { var on = c.checked; document.querySelectorAll('[data-cardbox="' + c.dataset.card + '"]').forEach(function (el) { el.hidden = !on; }); }); }
+  box.querySelectorAll('input').forEach(function (c) { if (saved[c.dataset.card] === false) c.checked = false; c.addEventListener('change', function () { saved[c.dataset.card] = c.checked; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} apply(); }); });
+  apply();
 })();
 </script>
 {% endblock %}

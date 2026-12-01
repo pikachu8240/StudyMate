@@ -921,3 +921,24 @@ def test_assistant_reads_document_text(_iso, stu):
     assert j["ok"] and ("model" in j["answer"].lower() or "الموديل" in j["answer"] or j["layer"] == 2)      # no AI connected here: told clearly, not ignored
     bad = stu.c.post("/assistant", data={"q": "x", "image": (io.BytesIO(b"MZ"), "a.exe")}, content_type="multipart/form-data")
     assert bad.status_code == 400
+
+
+def test_ai_models_page_delete_filters_export(_iso, admin, monkeypatch):
+    from agent import settings, usage, llm
+    monkeypatch.setattr(settings, "get_key", lambda pid: "")
+    settings.set_provider("groq", verified=True, model="g", verified_at="2026-12-01 10:00", models=["a", "b"])
+    n0 = len(usage.filtered(0, "groq"))
+    usage.record("s:1", "groq", "g", "agent", 10, 5, 100, False, "rate_limit: HTTP 429")
+    assert usage.health("groq")["state"] == "quota"
+    r = admin.get("/ai-models?period=7&prov=groq")
+    assert r.status_code == 200 and b"aiModelSel" in r.data and b"data-cardbox" in r.data
+    csv_ = admin.get("/ai-models/export.csv?period=0&prov=groq")
+    assert csv_.status_code == 200 and b"rate_limit" in csv_.data and b"tokens_in" in csv_.data
+    # delete: gone from the saved list at once, history stays
+    admin.post("/ai-models", data={"action": "remove", "provider": "groq"})
+    assert not settings.provider_cfg("groq")["verified_at"] and len(usage.filtered(0, "groq")) == n0 + 1
+    # model list endpoint: real list when the provider answers, catalogue otherwise
+    monkeypatch.setattr(llm, "list_models", lambda pid, key=None, base=None: ["m1", "m2", "m3"])
+    j = admin.post("/ai-models/models", json={"provider": "openrouter"}).get_json()
+    assert j["ok"] and j["models"] == ["m1", "m2", "m3"]
+    assert admin.post("/ai-models/models", json={"provider": "nope"}).status_code == 400

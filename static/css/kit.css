@@ -745,3 +745,41 @@ html[data-glass="on"] .cmenu-item:hover, html[data-glass="on"] .cmenu-item.on { 
 .as-form textarea { flex: 1; min-width: 0; min-height: 42px; max-height: 160px; border-radius: 22px; border: 1px solid var(--line); padding: 10px 16px; background: var(--bg); color: var(--ink); font: inherit; line-height: 1.4; resize: none; overflow-y: auto; box-sizing: border-box; }
 .as-form textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal) 16%, transparent); }
 .as-attach { font-size: .78rem; padding: 4px 12px 0; display: flex; gap: 6px; align-items: center; color: var(--muted, #64748b); } .as-attach button { border: 0; background: none; color: inherit; cursor: pointer; padding: 0 4px; font-size: 1rem; }
+
+/* ---- round-2 polish (2 Dec): oval rows and arrows, care form, AI page ---- */
+.ui-list li { border-radius: 999px; padding: 6px 8px 6px 18px; } [dir="rtl"] .ui-list li { padding: 6px 18px 6px 8px; }
+.ui-list .ui-on input[type=checkbox] { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--teal, #3b4bc8); background: transparent; display: inline-grid; place-items: center; cursor: pointer; }
+.ui-list .ui-on input[type=checkbox]:checked { background: var(--teal, #3b4bc8); }
+.ui-list .ui-on input[type=checkbox]:checked::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+.ui-list .ui-on input[type=checkbox]:disabled { opacity: .45; cursor: default; }
+.ui-mv { display: inline-flex; gap: 6px; align-items: center; }
+.ui-mv .btn { width: 52px; height: 36px; min-width: 0; padding: 0; margin: 0; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+.ui-mv .btn svg { margin: 0 !important; display: block; flex: none; width: 16px; height: 16px; }
+.care-set input { height: 42px; border-radius: 999px; border: 1px solid var(--line); padding: 0 16px; background: var(--card); color: var(--ink); font: inherit; width: 100%; box-sizing: border-box; }
+.care-set input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal) 16%, transparent); }
+html[data-glass="on"] .care-set input { background: rgba(255,255,255,.6); border-color: rgba(255,255,255,.75); }
+html[data-glass="on"][data-mode="dark"] .care-set input { background: rgba(15,23,42,.55); border-color: rgba(255,255,255,.14); }
+.ai-fields input, .ai-settings input[type=number] { border-radius: 999px; padding: 0 16px; }
+.ai-keyhelp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 26px; }
+.ai-keyhelp .chip-a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--teal); color: var(--teal); text-decoration: none; font-size: .82rem; font-weight: 600; }
+.ai-keyhelp .chip-a:hover { background: color-mix(in srgb, var(--teal) 10%, transparent); }
+.fsel-q { position: sticky; top: -6px; background: inherit; padding: 4px 4px 8px; margin: -6px -6px 4px; z-index: 1; }
+.fsel-q input { width: 100%; height: 36px; border-radius: 999px; border: 1px solid var(--line); padding: 0 14px; background: var(--bg); color: var(--ink); font: inherit; box-sizing: border-box; }
+.fsel-p li.fsel-add { border-top: 1px dashed var(--line); margin-top: 4px; font-weight: 700; color: var(--teal); } .fsel-p li.fsel-add.on { color: #fff; }
+.fsel-p li.fsel-empty { cursor: default; color: var(--muted); }
+.fsel { display: block; } .ai-fields .fsel { min-width: 0; }
+.ai-model-row { display: flex; gap: 8px; align-items: center; } .ai-model-row .fsel { flex: 1; min-width: 0; }
+.ai-model-row .btn { flex: none; width: 42px; height: 42px; padding: 0; border-radius: 50%; display: inline-grid; place-items: center; }
+.ai-health { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+.ai-health.ok { background: color-mix(in srgb, #16a34a 14%, transparent); color: #15803d; }
+.ai-health.warn { background: color-mix(in srgb, #f59e0b 18%, transparent); color: #b45309; }
+.ai-health.bad { background: color-mix(in srgb, #dc2626 14%, transparent); color: #b91c1c; }
+.ai-filter { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 14px; } .ai-filter label { display: grid; gap: 4px; font-size: .85rem; color: var(--muted); }
+.ai-filter .fsel { min-width: 170px; } .ai-filter .btn { margin: 0; }
+.ai-custom { margin-bottom: 14px; } .ai-custom summary { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; font-weight: 600; list-style: none; }
+.ai-custom summary::-webkit-details-marker { display: none; } .ai-custom .ai-custom-b { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 12px 4px; }
+.ai-custom label.chk { margin: 0; }
+/* an open dropdown must sit above the cards that follow it (cards with the fade animation make their own stacking layer) */
+.card:has(.fsel-p:not([hidden])), section:has(.fsel-p:not([hidden])), .ai-filter:has(.fsel-p:not([hidden])) { position: relative; z-index: 60; }
+
+.ai-fields { align-items: start; } .ai-fields > label { align-content: start; }

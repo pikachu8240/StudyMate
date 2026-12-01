@@ -3862,7 +3862,7 @@ def ai_models():
                 flash_t("ai_now_active", name=prov["name"], model=model)
         elif action == "remove":
             AS.set_key(pid, "")
-            AS.set_provider(pid, verified=False, status="", code="")
+            AS.reset_provider(pid)                              # gone at once from the saved list (the usage history stays)
             d = AS.load()
             if d.get("provider") == pid:
                 AS.update(provider="", model="", enabled=False)
@@ -3889,17 +3889,74 @@ def ai_models():
     for p in AP.PROVIDERS:
         c = AS.provider_cfg(p["id"], d)
         if c.get("verified_at") or AS.get_key(p["id"]):
-            rows.append({**p, "cfg": c, "masked": AS.masked(p["id"]), "src": AS.key_source(p["id"]), "active": d.get("provider") == p["id"]})
+            rows.append({**p, "cfg": c, "masked": AS.masked(p["id"]), "src": AS.key_source(p["id"]), "active": d.get("provider") == p["id"],
+                         "health": AU.health(p["id"])})
     cat = [{"id": p["id"], "name": p["name"], "base": p.get("base", ""), "keys": p.get("keys", ""), "free": bool(p.get("free")),
             "nokey": bool(p.get("nokey")), "custom": bool(p.get("custom")), "kind": p["kind"],
             "models": (AS.provider_cfg(p["id"], d).get("models") or []) or p.get("models", []),
             "model": AS.provider_cfg(p["id"], d).get("model", ""), "price_in": AS.provider_cfg(p["id"], d).get("price_in", 0),
             "price_out": AS.provider_cfg(p["id"], d).get("price_out", 0), "has_key": bool(AS.get_key(p["id"]))} for p in AP.PROVIDERS]
-    u = AU.summary()
+    try:
+        period = max(0, min(int(request.args.get("period", 14)), 3650))
+    except ValueError:
+        period = 14
+    fprov = request.args.get("prov", "") if AP.get(request.args.get("prov", "")) else ""
+    u = AU.summary(period=period, provider=fprov)
     steps = AT.recent(25)
     active = AP.get(d.get("provider", ""))
     return render_template("ai_models.html", d=d, rows=rows, cat=cat, u=u, steps=steps, active=active, ready=AS.ready(d),
-                           lim=d["limits"].get(d.get("provider", ""), {}), T=T)
+                           lim=d["limits"].get(d.get("provider", ""), {}), T=T, period=period, fprov=fprov,
+                           used=sorted({r.get("provider") for r in AU.rows() if r.get("provider")} | {p["id"] for p in AP.PROVIDERS if AS.get_key(p["id"])}))
+
+
+@app.route("/ai-models/models", methods=["POST"])
+@lecturer_required
+def ai_models_list():
+    """The provider's real, current model list (read with the saved or typed key). The page fills the model menu from it."""
+    if not is_main():
+        return jsonify(ok=False), 403
+    from agent import providers as AP, settings as AS, llm as AL
+    j = request.get_json(silent=True) or {}
+    pid = j.get("provider", "")
+    prov = AP.get(pid)
+    if not prov:
+        return jsonify(ok=False, models=[]), 400
+    key = (j.get("key") or "").strip() or None
+    try:
+        got = AL.list_models(pid, key=key, base=(j.get("base") or "").strip() or None)
+    except AL.LLMError as e:
+        return jsonify(ok=False, models=prov.get("models", []), message=e.message[:160], code=e.code)
+    except Exception as e:                                       # noqa: BLE001
+        return jsonify(ok=False, models=prov.get("models", []), message=str(e)[:160], code="crash")
+    if got and not key:
+        AS.set_provider(pid, models=got[:600])
+    return jsonify(ok=bool(got), models=got or prov.get("models", []), n=len(got))
+
+
+@app.route("/ai-models/export.csv")
+@lecturer_required
+def ai_models_export():
+    """Download the usage log (every call: time, user, provider, model, tokens, time, cost, result) as CSV, for the chosen period/provider."""
+    if not is_main():
+        flash_t("master_only")
+        return redirect(url_for("staff_home"))
+    import csv, io
+    from flask import Response
+    from agent import providers as AP, usage as AU
+    try:
+        period = max(0, min(int(request.args.get("period", 0)), 3650))
+    except ValueError:
+        period = 0
+    prov = request.args.get("prov", "") if AP.get(request.args.get("prov", "")) else ""
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["time", "user", "provider", "model", "kind", "tokens_in", "tokens_out", "latency_ms", "ok", "error", "cost_usd"])
+    for r in AU.filtered(period, prov):
+        w.writerow([r.get("time", ""), r.get("user", ""), r.get("provider", ""), r.get("model", ""), r.get("kind", ""), r.get("tokens_in", 0),
+                    r.get("tokens_out", 0), r.get("latency_ms", 0), r.get("ok", 0), (r.get("error") or "").replace("\n", " "), r.get("cost_usd", 0)])
+    audit.record(actor(), "ai_usage_export", f"{period or 'all'} {prov or 'all'}")
+    name = "rafiq-ai-usage-" + datetime.now().strftime("%Y%m%d-%H%M") + ".csv"
+    return Response("\ufeff" + buf.getvalue(), mimetype="text/csv; charset=utf-8", headers={"Content-Disposition": f"attachment; filename={name}"})
 
 
 import datetime as _dtm
