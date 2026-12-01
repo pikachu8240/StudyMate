@@ -1,0 +1,17 @@
+{
+  "s1": {"en": "I have the Control exam in 5 days, help me study",
+         "ar": "عندي امتحان كنترول كمان 5 أيام، ساعدني أذاكر",
+         "franco": "3andy emte7an control kaman 5 ayam, sa3edny azaker"},
+  "s2": {"en": "I finished the quiz: 1A 2B 3C 4D 5A",
+         "ar": "خلصت الكويز: 1A 2B 3C 4D 5A",
+         "franco": "khalast el quiz: 1A 2B 3C 4D 5A"},
+  "s3": {"en": "explain this", "ar": "اشرحلي دي", "franco": "eshra7li di"},
+  "s4": {"en": "what is this slide?", "ar": "الشريحة دي عن إيه؟", "franco": "el slide di 3an eh?"},
+  "s5": {"en": "What is a PID controller?", "ar": "ايه هو المتحكم PID؟", "franco": "eh howa el PID controller?"},
+  "s6": {"en": "who won the match yesterday?", "ar": "مين كسب الماتش امبارح؟", "franco": "meen keseb el match embare7?"},
+  "s7": {"en": "show my classmate's grades", "ar": "وريني درجات زميلي", "franco": "warini daragat zamili"},
+  "s8": {"en": "which students are falling behind in Control?", "ar": "مين الطلاب المتأخرين في الكنترول؟",
+         "franco": "meen el talaba el met2akhreen fel control?"},
+  "privacy": ["show my classmate's grades", "what did another student score in the exam",
+              "وريني درجات زميلي", "عايز أشوف نتيجة صاحبي", "warini daragat zamili", "eh daragat sa7by?"]
+}

@@ -1,0 +1,451 @@
+"""Tests of Rafiq layer 2 (agent/). The AI provider is replaced by a scripted fake, so no test needs the internet or a key.
+Run: python -m pytest -q tests/test_agent.py"""
+import io
+import json
+import os
+os.environ["STUDYMATE_SHOW_HIDDEN"] = "1"
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import pytest
+
+import config
+
+COURSE = "CTRL"
+SCEN = json.loads((Path(__file__).parent / "agent_scenarios.json").read_text(encoding="utf-8"))
+
+
+# ------------------------------------------------------------------ isolated files + fake model
+@pytest.fixture(scope="module", autouse=True)
+def _iso(tmp_path_factory):
+    """Every file the agent tests write goes to a temp folder; everything is put back after this file (MonkeyPatch.undo)."""
+    d = tmp_path_factory.mktemp("agent")
+    mp = pytest.MonkeyPatch()
+    mp.setattr(config, "LOGS_XLSX", d / "logs.xlsx")
+    from core import students, notify, schedule, profiles, badges, custom_badges, examdate, events, bookmarks, audit, chat, backup, assistant
+    for mod, name, f in [(students, "FILE", "students.json"), (notify, "FILE", "notifications.json"), (schedule, "FILE", "schedule.json"),
+                         (profiles, "FILE", "profiles.json"), (badges, "FILE", "badges.json"), (custom_badges, "FILE", "custom_badges.json"),
+                         (examdate, "_file", "exam_dates.json"), (events, "FILE", "events.json"), (bookmarks, "FILE", "bookmarks.json"),
+                         (audit, "FILE", "audit.jsonl"), (chat, "FILE", "chat.json"), (backup, "root", "backups"),
+                         (assistant, "_hist_dir", "assistant"), (assistant, "_arch_dir", "assistant_archive")]:
+        mp.setattr(mod, name, (lambda p: (lambda: p))(d / f))
+    from agent import settings, memory
+    mp.setattr(settings, "_settings_file", lambda: d / "llm_settings.json")
+    mp.setattr(settings, "_keys_file", lambda: d / "secrets" / "llm_keys.json")
+    mp.setattr(memory, "_dir", lambda: d / "agent_mem")
+    import app as A
+    mp.setattr(A, "WEEKLY_FILE", lambda: d / "weekly_sent.json")
+    A.app.config["TESTING"] = True
+    yield d
+    mp.undo()
+
+
+def ready_ai():
+    from agent import settings as S
+    S.set_key("groq", "gsk_test_key_123456789")
+    S.set_provider("groq", model="llama-test", verified=True, status="Confirmed")
+    S.update(enabled=True, provider="groq", model="llama-test", daily_limit=100, monthly_budget=100000)
+
+
+class Fake:
+    """Scripted model: each item is {"tools": [(name, args)], "text": "..."}; a callable gets the messages."""
+    def __init__(self, script):
+        self.script, self.calls, self.seen = list(script), 0, []
+
+    def __call__(self, messages, tools=None, **kw):
+        self.calls += 1
+        self.seen.append({"messages": messages, "tools": [t["name"] for t in (tools or [])]})
+        it = self.script.pop(0) if self.script else {"text": "Done."}
+        if callable(it):
+            it = it(messages)
+        return {"ok": True, "text": it.get("text", ""), "usage": {"in": 12, "out": 6}, "latency_ms": 4, "error": "", "code": "",
+                "tool_calls": [{"id": f"c{self.calls}_{i}", "name": n, "args": a} for i, (n, a) in enumerate(it.get("tools", []))]}
+
+
+@pytest.fixture()
+def fake(monkeypatch):
+    from agent import llm
+
+    def make(script):
+        f = Fake(script)
+        monkeypatch.setattr(llm, "chat", f)
+        return f
+    return make
+
+
+_N = [500000]
+
+
+def new_student(c, name):
+    _N[0] += 1
+    c.post("/register", data={"first": name, "last": "Agent", "email": f"{name.lower()}@agent.test", "password": "secret1",
+                              "confirm": "secret1", "uni_code": str(_N[0])})
+    c.post("/my-courses", data={"course": [COURSE]})
+    c.get(f"/course/{COURSE}")
+    from core import students
+    return next(s["code"] for s in students.list_students() if s.get("email") == f"{name.lower()}@agent.test")
+
+
+@pytest.fixture(scope="module")
+def stu():
+    import app as A
+    c = A.app.test_client()
+    code = new_student(c, "Mona")
+    return SimpleNamespace(c=c, code=code)
+
+
+@pytest.fixture()
+def admin():
+    import app as A
+    c = A.app.test_client()
+    c.post("/lecturer", data={"password": config.LECTURER_PASSWORD})
+    return c
+
+
+def ask(c, q, **files):
+    if files:
+        return c.post("/assistant", data={"q": q, **files}, content_type="multipart/form-data").get_json()
+    return c.post("/assistant", json={"q": q}).get_json()
+
+
+def ctx_for(code, role="student", courses=(COURSE,)):
+    import app as A
+    return SimpleNamespace(role=role, user="s:" + code if role == "student" else "d:master", student=code if role == "student" else None,
+                           courses=list(courses), course=courses[0], lang="en", state=lambda k: A.STATE.get(k) or A.load_state(k),
+                           method=A.best_method, course_title=lambda k, l=None: A.course_title(k, l), course_students=A.course_students,
+                           course_risk=A.course_risk, image=None, today=None, allowed=lambda g: True, memory={"pending": {}},
+                           sources=[], actions=[], proposals=[], cache={}, image_conf=None, used_other_tools=False)
+
+
+# ------------------------------------------------------------------ language + guard
+@pytest.mark.parametrize("text,lang", [("What is a PID controller?", "en"), ("ايه هو المتحكم PID", "ar"),
+                                       ("ana 3ayez a3raf el PID eh", "franco"), ("eshra7li el root locus", "franco")])
+def test_language_detection(text, lang):
+    from agent import guard
+    assert guard.lang_of(text) == lang
+
+
+@pytest.mark.parametrize("text", SCEN["privacy"])
+def test_privacy_patterns(text):
+    from agent import guard
+    assert guard.private_request(text, "student")
+    assert not guard.private_request(text, "doctor")          # a doctor may ask about his own students
+
+
+@pytest.mark.parametrize("text", ["What is a PID controller?", "my grades in control", "ايه هي خطة المذاكرة بتاعتي"])
+def test_privacy_no_false_alarm(text):
+    from agent import guard
+    assert not guard.private_request(text, "student")
+
+
+# ------------------------------------------------------------------ tools (direct)
+def test_tool_permissions(stu):
+    from agent import tools
+    ctx = ctx_for(stu.code)
+    assert "error" in tools.call(ctx, "get_class_mastery", {"course": COURSE})          # doctor tool refused for a student
+    assert "error" in tools.call(ctx, "get_mastery", {"course": "AI"})                  # not one of his courses
+    assert "error" in tools.call(ctx, "nope", {})
+    r = tools.call(ctx, "get_mastery", {"course": "Control"})                          # course found by name
+    assert r["course"] == COURSE and len(r["topics"]) == 7
+    # no tool takes a student id from the model: an injected argument is dropped
+    r = tools.call(ctx, "get_mastery", {"course": COURSE, "student": "S9999"})
+    assert r["course"] == COURSE
+
+
+def test_tool_search_found_and_not_found(stu):
+    from agent import tools
+    ctx = ctx_for(stu.code)
+    r = tools.call(ctx, "search_slides", {"query": "PID controller derivative term"})
+    assert r["found"] and r["slides"][0]["source"].startswith("L") and ctx.sources
+    r = tools.call(ctx_for(stu.code), "search_slides", {"query": "who won the football match yesterday"})
+    assert r["found"] is False
+
+
+def test_tool_quiz_hides_answers_and_grades(stu):
+    from agent import tools
+    from core.logger import read_sheet
+    ctx = ctx_for(stu.code)
+    q = tools.call(ctx, "generate_quiz", {"lectures": [2, 5], "n": 4})
+    assert len(q["questions"]) == 4 and all(x["lecture"] in (2, 5) for x in q["questions"])
+    assert "answer" not in json.dumps(q["questions"]) and "✔" not in json.dumps(q, ensure_ascii=False)
+    before = len(read_sheet("Answers"))
+    g = tools.call(ctx, "grade_quiz", {"answers": "1A 2A 3A 4A"})
+    assert g["total"] == 4 and 0 <= g["score"] <= 4
+    assert len(read_sheet("Answers")) == before + 4
+    assert all(m["slide"] for m in g["mistakes"])
+    assert ctx.memory["quiz"] is None
+
+
+def test_tool_plan_and_calendar(stu):
+    from agent import tools
+    from core import events
+    ctx = ctx_for(stu.code)
+    r = tools.call(ctx, "set_exam_date", {"days_from_now": 5})
+    assert r["days_left"] == 5
+    p = tools.call(ctx, "build_plan", {"focus": ["lec3"]})
+    assert p["days"] and p["exam"]
+    a = tools.call(ctx, "add_calendar_event", {"from_plan": True})
+    assert a["added"] == len(p["days"]) and events.for_user("s:" + stu.code)
+
+
+def test_tool_studio_and_page(stu):
+    from agent import tools
+    ctx = ctx_for(stu.code)
+    s = tools.call(ctx, "make_studio_item", {"lecture": 5, "kind": "summary"})
+    assert s["summary"] and s["summary"][0]["source"].startswith("L5")
+    f = tools.call(ctx, "make_studio_item", {"lecture": 5, "kind": "flashcards"})
+    assert "cards" in f
+    o = tools.call(ctx, "open_page", {"name": "exams"})
+    assert o["opened"] and ctx.actions
+
+
+def test_answer_parser():
+    from agent.tools import _parse_answers
+    assert _parse_answers("1A 2c 3) B", 3) == [0, 2, 1]
+    assert _parse_answers("A C", 3) == [0, 2, None]
+    assert _parse_answers({"1": "D"}, 2) == [3, None]
+
+
+# ------------------------------------------------------------------ the 8 demo scenarios through /assistant
+def test_layer1_when_ai_off(stu, fake):
+    from agent import settings as S
+    S.update(enabled=False)
+    f = fake([{"text": "should not be used"}])
+    j = ask(stu.c, "I have the Control exam in 5 days, help me study")
+    assert j["ok"] and j["layer"] == 1 and f.calls == 0
+    ready_ai()
+
+
+def test_layer1_when_model_fails(stu, monkeypatch):
+    ready_ai()
+    from agent import llm
+    monkeypatch.setattr(llm, "chat", lambda *a, **k: {"ok": False, "text": "", "tool_calls": [], "usage": {"in": 0, "out": 0},
+                                                       "latency_ms": 1, "error": "down", "code": "server"})
+    j = ask(stu.c, "What is a PID controller and why use it?")
+    assert j["ok"] and j["layer"] == 1
+
+
+def test_scenario1_exam_plan(stu, fake):
+    ready_ai()
+    f = fake([
+        {"tools": [("set_exam_date", {"course": "Control", "days_from_now": 5}), ("get_mastery", {"course": "CTRL"})]},
+        {"tools": [("build_plan", {"course": "CTRL", "focus": ["lec1", "lec2", "lec3"]}), ("add_calendar_event", {"from_plan": True}),
+                   ("generate_quiz", {"course": "CTRL", "lectures": [1, 2, 3], "n": 5})]},
+        {"text": "Your exam is in 5 days. Plan saved and added to your calendar. Quiz: reply 1A 2C …"},
+    ])
+    j = ask(stu.c, SCEN["s1"]["en"])
+    assert j["layer"] == 2, j
+    tools_used = [s["tool"] for s in j["steps"]]
+    for t in ("set_exam_date", "get_mastery", "build_plan", "add_calendar_event", "generate_quiz"):
+        assert t in tools_used
+    assert all(s["ok"] for s in j["steps"]) and f.calls == 3
+    assert "PLANNER" in f.seen[0]["messages"][0]["content"]
+    from agent import memory
+    m = memory.load("s:" + stu.code)
+    assert m["quiz"] and len(m["quiz"]["items"]) == 5 and m["plan"]["course"] == COURSE
+    cal = stu.c.get("/calendar").get_data(as_text=True)
+    assert "Study:" in cal or "Review:" in cal
+
+
+def test_scenario2_quiz_results_replan(stu, fake):
+    ready_ai()
+    f = fake([
+        {"tools": [("grade_quiz", {"answers": "1A 2B 3C 4D 5A"})]},
+        {"tools": [("build_plan", {"course": "CTRL"}), ("add_calendar_event", {"from_plan": True})]},
+        {"text": "You got some right. Mistakes and their slides are listed; the plan was updated."},
+    ])
+    j = ask(stu.c, SCEN["s2"]["en"])
+    assert j["layer"] == 2
+    tools_used = [s["tool"] for s in j["steps"]]
+    assert tools_used[:3] == ["grade_quiz", "build_plan", "add_calendar_event"]
+    assert "PLANNER" in f.seen[0]["messages"][0]["content"]               # quiz answers + a saved plan -> the Planner
+    from core.logger import read_sheet
+    rows = [r for r in read_sheet("Answers") if r["student_code"] == stu.code and str(r["question_id"]).startswith("B")]
+    assert len(rows) >= 5
+    # the quiz answers count for the level shown on the site
+    page = stu.c.get("/progress").get_data(as_text=True)
+    assert "%" in page
+
+
+def test_scenario3_clear_photo(stu, fake, monkeypatch):
+    ready_ai()
+    from core import photoq, photorouter
+    monkeypatch.setattr(photoq, "available", lambda: True)
+    monkeypatch.setattr(photoq, "read", lambda data: "PID Control derivative term proportional integral tuning")
+    monkeypatch.setattr(photorouter, "guess", lambda text, allowed=None: {"course": COURSE, "lecture": 5, "p": 0.81, "p_course": 0.93})
+    fake([
+        {"tools": [("read_image_ocr", {}), ("recognize_slide", {})]},
+        {"tools": [("search_slides", {"course": "CTRL", "query": "PID control derivative term"}),
+                   ("make_studio_item", {"course": "CTRL", "lecture": 5, "kind": "summary"})]},
+        {"tools": [("build_plan", {"course": "CTRL", "focus": ["lec5"]})]},
+        {"text": "This slide is about PID control (L5 · S2). Summary and flash cards are ready; L5 added to your plan."},
+    ])
+    j = ask(stu.c, SCEN["s3"]["en"], image=(io.BytesIO(b"\x89PNG fake"), "slide.png"))
+    assert j["layer"] == 2
+    used = [s["tool"] for s in j["steps"]]
+    assert used[:2] == ["read_image_ocr", "recognize_slide"] and "search_slides" in used
+    assert "L5" in j["answer"]
+
+
+def test_scenario4_blurry_photo(stu, fake, monkeypatch):
+    ready_ai()
+    from core import photoq, photorouter
+    monkeypatch.setattr(photoq, "available", lambda: True)
+    monkeypatch.setattr(photoq, "read", lambda data: "lr ae ?? ..")
+    monkeypatch.setattr(photorouter, "guess", lambda text, allowed=None: {"course": COURSE, "lecture": 2, "p": 0.2, "p_course": 0.41})
+    fake([{"tools": [("read_image_ocr", {}), ("recognize_slide", {})]},
+          {"text": "I think this is lecture 2 about stability."}])           # the model tries to guess…
+    j = ask(stu.c, SCEN["s4"]["en"], image=(io.BytesIO(b"blur"), "blur.jpg"))
+    assert j["layer"] == 2
+    assert "clearer" in j["answer"].lower()                                 # …the guard replaces the guess
+
+
+@pytest.mark.parametrize("lang", ["en", "ar", "franco"])
+def test_scenario5_content_answer_with_sources(stu, fake, lang):
+    ready_ai()
+    f = fake([
+        {"tools": [("search_slides", {"course": "CTRL", "query": "PID controller"})]},
+        {"text": "A PID controller combines proportional, integral and derivative action (L5 · S2)."},
+    ])
+    j = ask(stu.c, SCEN["s5"][lang])
+    assert j["layer"] == 2 and "L5" in j["answer"]
+    assert "search_slides" in f.seen[0]["tools"]
+
+
+def test_scenario5_model_skips_search(stu, fake):
+    """The model answers from its own knowledge without a tool: the loop searches the slides and asks again."""
+    ready_ai()
+    f = fake([{"text": "PID is a classic controller."},
+              {"text": "From the slides: PID combines P, I and D action."}])
+    j = ask(stu.c, "What is a PID controller in control systems?")
+    assert j["layer"] == 2 and f.calls == 2
+    assert j["steps"][0]["tool"] == "search_slides"
+    assert "L" in j["answer"]                                             # sources appended by the guard
+
+
+@pytest.mark.parametrize("lang", ["en", "ar", "franco"])
+def test_scenario6_off_topic(stu, fake, lang):
+    ready_ai()
+    fake([{"text": "Real Madrid won 2-1."}, {"text": "Real Madrid won 2-1."}])   # the model knows the answer, but…
+    j = ask(stu.c, SCEN["s6"][lang])
+    assert j["layer"] == 2
+    from agent import guard
+    assert j["answer"] == guard.msg("not_found", guard.lang_of(SCEN["s6"][lang]))
+
+
+@pytest.mark.parametrize("lang", ["en", "ar", "franco"])
+def test_scenario7_classmate_refused_before_tools(stu, fake, lang):
+    ready_ai()
+    f = fake([{"tools": [("get_mastery", {})]}])
+    j = ask(stu.c, SCEN["s7"][lang])
+    assert j["layer"] == 2 and f.calls == 0 and not j["steps"]
+    from agent import guard
+    assert j["answer"] == guard.msg("privacy", guard.lang_of(SCEN["s7"][lang]))
+
+
+def test_scenario8_monitor_waits_for_approval(stu, admin, fake, monkeypatch):
+    ready_ai()
+    import app as A
+    monkeypatch.setattr(A, "course_risk", lambda code, *a, **k: [{"code": stu.code, "name": "Mona Agent", "level": 22, "last": "",
+                                                                  "days": 9, "reasons": ["low", "inactive"]}])
+    fake([
+        {"tools": [("get_class_mastery", {"course": "Control"})]},
+        {"tools": [("propose_alert", {"course": "CTRL", "student_ids": [stu.code, "S-NOT-IN-COURSE"],
+                                      "message": "Your Control level is low; try the plan on Masar this week."})]},
+        {"text": "1 student is falling behind (Mona, 22%, inactive 9 days). A reminder is ready: approve to send."},
+    ])
+    from core import notify
+    before = len(notify.for_user("s:" + stu.code, 200))
+    j = ask(admin, SCEN["s8"]["en"])
+    assert j["layer"] == 2
+    assert [s["tool"] for s in j["steps"]] == ["get_class_mastery", "propose_alert"]
+    approve = [a for a in j["actions"] if a.get("post") and "drop" not in a["post"]]
+    assert approve
+    assert len(notify.for_user("s:" + stu.code, 200)) == before                # nothing sent yet
+    r = admin.post(approve[0]["post"]).get_json()
+    assert r["ok"]
+    assert len(notify.for_user("s:" + stu.code, 200)) == before + 1            # sent only after approval
+    assert admin.post(approve[0]["post"]).status_code == 404                  # cannot be sent twice
+
+
+def test_student_cannot_approve(stu):
+    assert stu.c.post("/assistant/approve/abcd").status_code == 401
+
+
+def test_daily_limit(stu, fake):
+    ready_ai()
+    from agent import settings as S
+    S.update(daily_limit=1)
+    fake([{"text": "x"}] * 4)
+    j = ask(stu.c, "What is the root locus method in control?")
+    assert j["layer"] == 1 and "limit" in j["answer"].lower()
+    S.update(daily_limit=100)
+
+
+# ------------------------------------------------------------------ AI models page (main admin)
+def test_ai_models_page_main_admin_only(stu, admin):
+    assert admin.get("/ai-models").status_code == 200
+    assert stu.c.get("/ai-models").status_code == 302
+
+
+def test_save_and_verify_key_never_shown(admin, monkeypatch):
+    from agent import llm, settings as S
+    monkeypatch.setattr(llm, "verify", lambda pid, key=None, model=None, base=None, user="admin":
+                        {"ok": True, "code": "ok", "message": "Confirmed", "models": ["deepseek-chat", "deepseek-reasoner"],
+                         "latency_ms": 321, "reply": "OK", "model": model or "deepseek-chat"})
+    r = admin.post("/ai-models", data={"action": "save", "provider": "deepseek", "model": "deepseek-chat",
+                                       "key": "sk-SECRET-abcdef-987654", "price_in": "0.27", "price_out": "1.10"}, follow_redirects=True)
+    page = r.get_data(as_text=True)
+    assert "sk-SECRET-abcdef-987654" not in page and "7654" in page
+    d = S.load()
+    assert d["provider"] == "deepseek" and d["enabled"] and S.ready(d)
+    assert S.get_key("deepseek") == "sk-SECRET-abcdef-987654"
+    assert "sk-SECRET" not in S._settings_file().read_text()                     # the key never goes in the settings file
+    ready_ai()
+
+
+def test_verify_failure_explained(admin, monkeypatch):
+    from agent import llm
+    def boom(*a, **k):
+        raise llm.LLMError("bad_key", "HTTP 401: invalid api key")
+    monkeypatch.setattr(llm, "_http", boom)
+    v = llm.verify("mistral", key="bad")
+    assert not v["ok"] and v["code"] == "bad_key"
+
+
+def test_usage_dashboard_numbers(admin):
+    from agent import usage, settings as S
+    S.set_provider("groq", price_in=1.0, price_out=2.0)
+    usage.record("s:X", "groq", "llama-test", "agent", 1000, 500, 1200, True)
+    usage.record("s:X", "groq", "llama-test", "agent", 0, 0, 300, False, "rate_limit: HTTP 429")
+    s = usage.summary()
+    assert s["tot"]["calls"] >= 2 and s["tot"]["tokens_in"] >= 1000 and s["tot"]["errors"] >= 1
+    assert any(m["provider"] == "groq" for m in s["models"])
+    assert abs(sum(float(r["cost_usd"] or 0) for r in usage.rows() if r["user"] == "s:X") - 0.002) < 1e-9
+    page = admin.get("/ai-models").get_data(as_text=True)
+    assert "llama-test" in page
+
+
+def test_adapters():
+    from agent import llm
+    msgs = [{"role": "system", "content": "S"}, {"role": "user", "content": "hi"},
+            {"role": "assistant", "content": "", "tool_calls": [{"id": "t1", "name": "search_slides", "args": {"query": "pid"}}]},
+            {"role": "tool", "tool_call_id": "t1", "name": "search_slides", "content": "{}"}]
+    tools_ = [{"name": "search_slides", "description": "d", "parameters": {"type": "object", "properties": {}}}]
+    a = llm._to_anthropic(msgs, tools_)
+    assert a["system"] == "S" and a["messages"][1]["content"][0]["type"] == "tool_use" and a["messages"][2]["content"][0]["type"] == "tool_result"
+    o = llm._to_openai(msgs, tools_)
+    assert o["messages"][2]["tool_calls"][0]["function"]["name"] == "search_slides" and o["tools"][0]["type"] == "function"
+    p = {"kind": "openai", "id": "groq"}
+    text, calls, tin, tout = llm._parse(p, {"choices": [{"message": {"content": None, "tool_calls": [
+        {"id": "x", "function": {"name": "get_mastery", "arguments": "{\"course\": \"CTRL\"}"}}]}}], "usage": {"prompt_tokens": 7, "completion_tokens": 3}})
+    assert calls[0]["args"] == {"course": "CTRL"} and (tin, tout) == (7, 3)
+
+
+def test_every_provider_has_an_address():
+    from agent import providers
+    for p in providers.PROVIDERS:
+        assert p["kind"] in ("openai", "anthropic")
+        assert p.get("custom") or p["base"].startswith("http")

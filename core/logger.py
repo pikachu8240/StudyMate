@@ -22,6 +22,9 @@ SHEETS = {
     "Students": ["id", "time", "student_code", "first_name", "last_name", "email"],
     "Exams": ["id", "time", "student_code", "attempt_id", "n_questions", "correct", "score_pct", "duration_sec", "lang", "wrong", "course"],
     "Assistant": ["id", "time", "student_code", "question", "intent", "matched", "course"],   # what people ask the chat assistant
+    # Rafiq layer 2 (agent/): one row per call to the AI provider (usage dashboard) and one row per agent step (trace)
+    "LLMCalls": ["id", "time", "user", "provider", "model", "kind", "tokens_in", "tokens_out", "latency_ms", "ok", "error", "cost_usd"],
+    "AgentSteps": ["id", "time", "user", "turn", "agent", "step", "tool", "args", "result", "latency_ms", "course"],
 }
 _lock = threading.Lock()
 _ready = set()          # database files already created / checked in this process

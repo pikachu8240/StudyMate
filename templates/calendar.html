@@ -13,7 +13,7 @@
       <button type="button" class="btn small" id="calToday">{{ t('cal_today') }}</button>
     </div>
     <div class="cal" id="cal"></div>
-    <div class="cal-legend"><span><i class="dot-s"></i>{{ t('cal_legend_sched') }}</span><span><i class="dot-a"></i>{{ t('cal_legend_attempt') }}</span></div>
+    <div class="cal-legend"><span><i class="dot-s"></i>{{ t('cal_legend_sched') }}</span><span><i class="dot-a"></i>{{ t('cal_legend_attempt') }}</span>{% if not is_lecturer %}<span><i class="dot-p"></i>{{ t('cal_legend_plan') }}</span>{% endif %}</div>
   </section>
   <aside class="cal-side">
     <div class="card fade" style="--i:2"><h3 id="dayTitle"></h3><div id="dayList"></div></div>

@@ -24,6 +24,10 @@ def delete_student(code):
     assistant.forget_archive(key)
     examdate.forget_student(code)
     backup.forget(key)                     # his personal copies (the site copies age out within a week)
+    from core import events
+    from agent import memory as agent_memory
+    events.forget(key)                     # study sessions Rafiq added to his calendar
+    agent_memory.forget(key)               # Rafiq layer 2: his goal, plan and open quiz
     return students.delete(code)
 
 

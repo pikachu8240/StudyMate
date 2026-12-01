@@ -31,7 +31,7 @@ from core.classifier import TopicClassifier, KIND_NAME
 from core.logger import log_to_excel, read_sheet, ensure_workbook
 from core.search import SearchEngine, build_index, highlight
 from core.topics import load_topics, study_next
-from core.i18n import tr
+from core.i18n import tr, T
 
 app = Flask(__name__)
 from core.icons import icon as _icon, empty as _empty, NOTIF as _NOTIF, noemoji as _noemoji
@@ -44,7 +44,7 @@ app.jinja_env.globals["aud_label"] = _aud_label
 app.jinja_env.globals["photo_ok"] = photoq.available
 app.jinja_env.globals["neural_ok"] = lambda: neural.available()
 app.secret_key = config.SECRET_KEY
-from datetime import timedelta
+from datetime import timedelta, datetime
 app.permanent_session_lifetime = timedelta(days=30)      # "remember me"
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 7 * 24 * 3600     # CSS / JS / images are cached by the browser; the ?v= stamp below changes when a file does
 app.config["MAX_CONTENT_LENGTH"] = 300 * 1024 * 1024  # PDFs (50 MB) and recorded lectures (videos)
@@ -84,6 +84,15 @@ def load_state(code=None):
     qb = pd.read_csv(P.bank).fillna("")
     st["bank"] = qb
     st["qid_topic"] = dict(zip(qb.q_id, qb.topic))
+    # exam-bank questions answered in a Rafiq quiz ("B<n>") also count for the level; kept apart from qid_topic so that
+    # "review my mistakes" (which reads the practice bank) never meets them
+    st["mastery_map"] = dict(st["qid_topic"])
+    try:
+        lab = pd.read_csv(P.labeled) if P.labeled.exists() else None
+        if lab is not None and {"n", "topic"} <= set(lab.columns):
+            st["mastery_map"].update({f"B{int(r.n)}": r.topic for r in lab.itertuples() if str(r.n).isdigit()})
+    except Exception as e:                                         # noqa: BLE001
+        print("bank topics:", e)
     STATE[code] = st
     ensure_workbook()
     return st
@@ -354,7 +363,7 @@ def visit(page):
 def my_mastery(code=None):
     code = code or student()
     rows = [a for a in read_sheet("Answers") if a.get("student_code") == code and a.get("course") == course_code()]
-    return M.replay(rows, S()["qid_topic"])
+    return M.replay(rows, S().get("mastery_map") or S()["qid_topic"])
 
 
 def my_reviews(mastery=None, code=None):
@@ -363,7 +372,7 @@ def my_reviews(mastery=None, code=None):
     if not code:
         return []
     rows = [a for a in read_sheet("Answers") if a.get("student_code") == code and a.get("course") == course_code()]
-    out = insights.reviews(rows, my_mastery(code) if mastery is None else mastery, S()["qid_topic"])
+    out = insights.reviews(rows, my_mastery(code) if mastery is None else mastery, S().get("mastery_map") or S()["qid_topic"])
     for r in out:
         r["name"] = topic_name(r["topic"])
     return out
@@ -830,10 +839,10 @@ def student_home():
 
 
 # ------------------------------------------------------------------ Ask
-def best_method():
+def best_method(code=None):
     """The search model with the best measured quality for this course (MRR, then top-1), from its last evaluation; BM25 when nothing was measured yet."""
     try:
-        m = json.loads((config.course_paths(course_code()).reports / "auto_metrics.json").read_text(encoding="utf-8"))["methods"]
+        m = json.loads((config.course_paths(code or course_code()).reports / "auto_metrics.json").read_text(encoding="utf-8"))["methods"]
         ok = [k for k in m if k in ("tfidf", "bm25", "lsa", "hybrid")]
         return max(ok, key=lambda k: (m[k]["mrr"], m[k]["top1"], k == "bm25"))
     except (OSError, ValueError, KeyError, TypeError):
@@ -1883,6 +1892,11 @@ def _calendar_events():
         d, t = it["when"].split("T")
         ev.append({"date": d, "time": t, "kind": "scheduled", "title": it["title"], "sub": it["note"], "course": title_of.get(it["course"], it["course"]),
                    "id": it["id"], "mine": session.get("lecturer") and can_manage(it["course"])})
+    if not session.get("lecturer"):                                 # the student's own study sessions (added by Rafiq)
+        from core import events as _events
+        for e in _events.for_user(key):
+            ev.append({"date": e["date"], "time": e["time"] or "", "kind": "plan", "title": e["title"], "sub": e.get("note", ""),
+                       "course": title_of.get(e.get("course"), e.get("course") or "")})
     import datetime as _dt
     for c in codes:
         for a in EX.list_attempts(c, None if session.get("lecturer") else key[2:])[:300]:
@@ -1990,7 +2004,7 @@ def course_risk(code, qs=None, ans=None, visits=None):
     if qs is None:
         qs, ans, visits = [[r for r in read_sheet(s) if r.get("course") == code] for s in ("Questions", "Answers", "Visits")]
     st = STATE.get(code) or load_state(code)
-    return insights.at_risk(code, course_students(code), qs, ans, visits, M.replay, st["qid_topic"], len(st["topics"]))
+    return insights.at_risk(code, course_students(code), qs, ans, visits, M.replay, st.get("mastery_map") or st["qid_topic"], len(st["topics"]))
 
 
 def check_risk(code):
@@ -3286,16 +3300,49 @@ _TR_CACHE = {}
 
 
 # ------------------------------------------------------------------ chat assistant (layer 1: intent router, no AI service)
+def _agent_ctx(staff):
+    """What Rafiq layer 2's tools may see for the signed-in person (the same rules the pages use)."""
+    from types import SimpleNamespace
+    if staff:
+        role = "admin" if is_master() else "doctor"
+        courses = [c["code"] for c in config.list_courses() if can_manage(c["code"])]
+    else:
+        role, courses = "student", list(student_course_list() or [])
+    cur = course_code()
+
+    def allowed(gate):
+        if not staff:
+            return True
+        return is_main() if gate == "main" else has_perm(gate)
+
+    return SimpleNamespace(role=role, user=user_key() or "", student=None if staff else student(), courses=courses,
+                           course=cur if cur in courses else (courses[0] if courses else ""), lang=lang(),
+                           state=lambda code: STATE.get(code) or load_state(code), method=best_method,
+                           course_title=lambda code, l=None: course_title(code, l), course_students=course_students,
+                           course_risk=course_risk, image=None, today=None, allowed=allowed, memory={}, sources=[], actions=[],
+                           proposals=[], cache={}, image_conf=None, used_other_tools=False)
+
+
 @app.route("/assistant", methods=["POST"])
 def assistant_api():
-    """One message in, a short answer plus buttons out. Works for students and for the admin side."""
+    """One message in, a short answer plus buttons out. Works for students and for the admin side.
+    Layer 1 (intent router) answers page requests; Rafiq layer 2 (LLM agent, agent/) takes goals and course questions
+    when the main admin has switched it on with a verified model, and falls back to layer 1 on any problem."""
     staff = bool(session.get("lecturer"))
     if not staff and not student():
         return jsonify(ok=False), 401
     from core import assistant
-    q = ((request.get_json(silent=True) or {}).get("q") or "").strip()[:300]
-    if not q:
+    from agent import settings as agent_settings, loop as agent_loop
+    payload = request.get_json(silent=True) or request.form
+    q = ((payload.get("q") or "")).strip()[:300]
+    f = request.files.get("image")
+    image = f.read(6 * 1024 * 1024 + 1) if f and f.filename else None
+    if image is not None and (len(image) > 6 * 1024 * 1024 or staff):
+        return jsonify(ok=False, error=tr("ag_photo_big", lang())), 400
+    if not q and image is None:
         return jsonify(ok=False), 400
+    if image is not None and not q:
+        q = tr("ag_photo_q", lang())
 
     def allowed(gate):                                          # the same rules the pages themselves use
         if not staff:
@@ -3309,23 +3356,176 @@ def assistant_api():
             return None
 
     r = assistant.reply(q, "staff" if staff else "student", allowed, None if staff else next_topic, lang())
-    actions = [{"label": a["label"], "click": a["click"],
-                "url": url_for(a["endpoint"], **a["args"]) if a["endpoint"] else None} for a in r["actions"]]
+    out = None
+    if (image is not None or assistant.needs_agent(q, r)) and agent_settings.ready():
+        ctx = _agent_ctx(staff)
+        ctx.image = image
+        try:
+            out = agent_loop.run(q, ctx)
+        except Exception as e:                                  # noqa: BLE001 - layer 1 always answers
+            print("rafiq layer 2:", type(e).__name__, e)
+            out = None
+    steps, layer, intent, matched = [], 1, r["intent"], r["matched"]
+    if out and out.get("ok"):
+        answer, layer, intent, matched, steps = out["answer"], 2, "agent:" + out["agent"], True, out["steps"]
+        raw = out["actions"]
+    else:
+        answer, raw = r["answer"], r["actions"]
+        if out and out.get("limit"):
+            answer = out["answer"] + "\n\n" + answer
+        if image is not None:                                   # no agent for the photo: send it to Ask with a photo
+            answer = tr("ag_photo_l1", lang())
+            raw = [{"label": tr("ag_photo_btn", lang()), "endpoint": "ask", "args": {"photo": 1}, "click": None}]
+    actions = []
+    for a in raw:
+        try:
+            actions.append({"label": a["label"], "click": a.get("click"),
+                            "url": url_for(a["endpoint"], **(a.get("args") or {})) if a.get("endpoint") else None})
+        except Exception:                                       # noqa: BLE001 - a page that is not there for this person
+            pass
+    for p in (out or {}).get("proposals") or []:                # Monitor: nothing is sent before the doctor presses Approve
+        actions.append({"label": tr("ag_approve", lang(), n=p["n"]), "post": url_for("assistant_approve", pid=p["id"]), "click": None, "url": None})
+        actions.append({"label": tr("ag_dismiss", lang()), "post": url_for("assistant_approve", pid=p["id"], drop=1), "click": None, "url": None})
     try:
-        log("Assistant", {"student_code": student() or actor(), "question": q, "intent": r["intent"],
-                          "matched": "yes" if r["matched"] else "no"})
+        log("Assistant", {"student_code": student() or actor(), "question": q, "intent": intent, "matched": "yes" if matched else "no"})
     except Exception:
         pass
-    assistant.remember(user_key(), {"who": "me", "text": q}, {"who": "bot", "text": r["answer"], "actions": actions})
+    assistant.remember(user_key(), {"who": "me", "text": q}, {"who": "bot", "text": answer, "actions": [a for a in actions if not a.get("post")]})
     try:
-        assistant.archive(user_key(), q, r["answer"], r["intent"], r["matched"], page=(request.get_json(silent=True) or {}).get("page", "")[:120],
+        assistant.archive(user_key(), q, answer, intent, matched, page=str(payload.get("page") or "")[:120],
                           lang=lang(), role="staff" if staff else "student")
     except Exception:                                              # noqa: BLE001 - the record must never break the answer
         pass
-    return jsonify(ok=True, answer=r["answer"], actions=actions)
+    return jsonify(ok=True, answer=answer, actions=actions, steps=steps, layer=layer)
+
+
+@app.route("/assistant/approve/<pid>", methods=["POST"])
+def assistant_approve(pid):
+    """The doctor approves (or drops) a reminder Rafiq's Monitor prepared. Only now is anything sent."""
+    if not session.get("lecturer"):
+        return jsonify(ok=False), 401
+    from agent import memory as agent_memory, trace as agent_trace
+    key = user_key()
+    m = agent_memory.load(key)
+    p = m["pending"].pop(pid, None)
+    agent_memory.save(key, m)
+    if not p or not can_manage(p["course"]):
+        return jsonify(ok=False, answer=tr("ag_gone", lang())), 404
+    if request.args.get("drop"):
+        agent_trace.step(key, pid, "monitor", 99, "propose_alert", {"course": p["course"]}, "dropped by the doctor", 0, p["course"])
+        return jsonify(ok=True, answer=tr("ag_dropped", lang()))
+    mine = {s["code"] for s in course_students(p["course"])}
+    to = ["s:" + c for c in p["students"] if c in mine]
+    if to:
+        notify.push(to, "announce", tr("ag_n_title", lang(), course=course_title(p["course"])), p["message"], url_for("home"))
+    audit.record(actor(), "rafiq_reminder_sent", f"{p['course']} -> {len(to)}")
+    agent_trace.step(key, pid, "monitor", 99, "notify", {"course": p["course"], "students": len(to)}, "approved and sent", 0, p["course"])
+    return jsonify(ok=True, answer=tr("ag_sent", lang(), n=len(to)))
 
 
 # ------------------------------------------------------------------ Rafiq conversations (main admin)
+@app.route("/ai-models", methods=["GET", "POST"])
+@lecturer_required
+def ai_models():
+    """Main admin: choose the AI provider and model for Rafiq layer 2, paste the key, verify it, switch it on,
+    and read the usage dashboard (tokens, time, cost, budget and what the provider says is left)."""
+    if not is_main():
+        flash_t("master_only")
+        return redirect(url_for("staff_home"))
+    from agent import providers as AP, settings as AS, llm as AL, usage as AU, trace as AT
+    if request.method == "POST":
+        action = request.form.get("action", "")
+        pid = request.form.get("provider", "")
+        prov = AP.get(pid)
+
+        def num(name, cast=float, default=0):
+            try:
+                return max(0, cast(request.form.get(name, default) or default))
+            except (TypeError, ValueError):
+                return default
+
+        if action in ("save", "verify", "use", "remove", "models") and not prov:
+            flash_t("ai_bad_provider")
+        elif action == "save":                                  # save the key + model, then verify it straight away
+            model = request.form.get("model", "").strip()[:120]
+            base = request.form.get("base", "").strip()[:300]
+            if base and not re.match(r"^https?://", base):
+                base = ""
+                flash_t("ai_bad_base")
+            AS.set_provider(pid, model=model, base=base or prov.get("base", ""), price_in=num("price_in"), price_out=num("price_out"))
+            key = request.form.get("key", "").strip()
+            if key:
+                AS.set_key(pid, key)
+            v = AL.verify(pid, model=model or None)
+            AS.set_provider(pid, verified=v["ok"], status=v["message"][:200], code=v["code"],
+                            verified_at=datetime.now().strftime("%Y-%m-%d %H:%M"), models=v["models"][:400],
+                            **({"model": v["model"]} if v.get("model") and not model else {}))
+            audit.record(actor(), "ai_model_saved", f"{pid} {model} -> {'ok' if v['ok'] else v['code']}")
+            if v["ok"]:
+                AS.update(provider=pid, model=v.get("model") or model, enabled=True)
+                flash_t("ai_confirmed", name=prov["name"], model=v.get("model") or model, ms=v["latency_ms"])
+            else:
+                flash_t("ai_failed", name=prov["name"], why=tr("ai_code_" + v["code"], lang()) if ("ai_code_" + v["code"]) in T else v["code"], msg=v["message"][:160])
+        elif action == "verify":
+            v = AL.verify(pid, model=AS.provider_cfg(pid).get("model") or None)
+            AS.set_provider(pid, verified=v["ok"], status=v["message"][:200], code=v["code"],
+                            verified_at=datetime.now().strftime("%Y-%m-%d %H:%M"), models=(v["models"] or AS.provider_cfg(pid).get("models", []))[:400])
+            if v["ok"]:
+                flash_t("ai_confirmed", name=prov["name"], model=v.get("model") or "", ms=v["latency_ms"])
+            else:
+                flash_t("ai_failed", name=prov["name"], why=tr("ai_code_" + v["code"], lang()) if ("ai_code_" + v["code"]) in T else v["code"], msg=v["message"][:160])
+        elif action == "use":
+            c = AS.provider_cfg(pid)
+            if not c.get("verified"):
+                flash_t("ai_verify_first")
+            else:
+                model = request.form.get("model", "").strip() or c.get("model")
+                AS.set_provider(pid, model=model)
+                AS.update(provider=pid, model=model)
+                audit.record(actor(), "ai_model_active", f"{pid} {model}")
+                flash_t("ai_now_active", name=prov["name"], model=model)
+        elif action == "remove":
+            AS.set_key(pid, "")
+            AS.set_provider(pid, verified=False, status="", code="")
+            d = AS.load()
+            if d.get("provider") == pid:
+                AS.update(provider="", model="", enabled=False)
+            audit.record(actor(), "ai_key_removed", pid)
+            flash_t("ai_removed", name=prov["name"])
+        elif action == "settings":
+            on = request.form.get("enabled") == "1"
+            AS.update(enabled=on, daily_limit=num("daily_limit", int, 40), monthly_budget=num("monthly_budget", int, 0),
+                      max_steps=min(6, max(1, num("max_steps", int, 6))))
+            audit.record(actor(), "ai_settings", "on" if on else "off")
+            flash_t("ai_saved")
+        elif action == "balance":
+            d = AS.load()
+            b = AL.balance(d.get("provider", ""))
+            lim = d["limits"].get(d.get("provider", ""), {})
+            lim["balance"] = b
+            lim["balance_at"] = datetime.now().strftime("%Y-%m-%d %H:%M")
+            d["limits"][d.get("provider", "")] = lim
+            AS.save(d)
+            flash_t("ai_balance_ok" if b else "ai_balance_none")
+        return redirect(url_for("ai_models") + ("#" + request.form.get("back", "") if request.form.get("back") else ""))
+    d = AS.load()
+    rows = []
+    for p in AP.PROVIDERS:
+        c = AS.provider_cfg(p["id"], d)
+        if c.get("verified_at") or AS.get_key(p["id"]):
+            rows.append({**p, "cfg": c, "masked": AS.masked(p["id"]), "src": AS.key_source(p["id"]), "active": d.get("provider") == p["id"]})
+    cat = [{"id": p["id"], "name": p["name"], "base": p.get("base", ""), "keys": p.get("keys", ""), "free": bool(p.get("free")),
+            "nokey": bool(p.get("nokey")), "custom": bool(p.get("custom")), "kind": p["kind"],
+            "models": (AS.provider_cfg(p["id"], d).get("models") or []) or p.get("models", []),
+            "model": AS.provider_cfg(p["id"], d).get("model", ""), "price_in": AS.provider_cfg(p["id"], d).get("price_in", 0),
+            "price_out": AS.provider_cfg(p["id"], d).get("price_out", 0), "has_key": bool(AS.get_key(p["id"]))} for p in AP.PROVIDERS]
+    u = AU.summary()
+    steps = AT.recent(25)
+    active = AP.get(d.get("provider", ""))
+    return render_template("ai_models.html", d=d, rows=rows, cat=cat, u=u, steps=steps, active=active, ready=AS.ready(d),
+                           lim=d["limits"].get(d.get("provider", ""), {}), T=T)
+
+
 @app.route("/rafiq-log")
 @lecturer_required
 def rafiq_log():

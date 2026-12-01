@@ -277,6 +277,18 @@ def reply(text, side, allowed=lambda g: True, nxt=None, lang=None):
     return {"answer": ans, "actions": [a for a in actions if a["label"]], "intent": top["id"], "matched": True}
 
 
+def needs_agent(text, r):
+    """Rafiq layer 2 (the LLM agent) takes over when layer 1 is not enough: nothing matched, a content question,
+    a study-plan request, or a longer message (a goal, a question with details). A short page request stays in layer 1."""
+    if not r.get("matched"):
+        return True
+    if r.get("intent") in {it["id"] for it in SMALL}:
+        return False
+    if r.get("intent") in ("ask", "ask_fallback", "plan"):
+        return True
+    return len([w for w in norm(text).split(" ") if w]) >= 5
+
+
 def _action(it, i):
     return {"label": it["label"][i], "endpoint": it.get("endpoint"), "args": {}, "click": it.get("click")}
 

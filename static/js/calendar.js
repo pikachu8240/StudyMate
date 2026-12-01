@@ -20,6 +20,7 @@
       var k = iso(new Date(cur.getFullYear(), cur.getMonth(), d)), list = by[k] || [];
       var dots = '', hasS = list.some(function (e) { return e.kind === 'scheduled'; }), hasA = list.some(function (e) { return e.kind === 'attempt'; });
       if (hasS) dots += '<i class="dot-s"></i>'; if (hasA) dots += '<i class="dot-a"></i>';
+      if (list.some(function (e) { return e.kind === 'plan'; })) dots += '<i class="dot-p"></i>';     // the student's own study sessions (Rafiq)
       html += '<button type="button" class="cal-d' + (k === iso(now) ? ' today' : '') + (k === sel ? ' sel' : '') + (list.length ? ' has' : '') + '" data-k="' + k + '"><b>' + d + '</b><span>' + dots + '</span></button>';
     }
     cal.innerHTML = html;

@@ -33,28 +33,68 @@
       var row = document.createElement('div'); row.className = 'as-acts';
       actions.forEach(function (a) {
         var el;
-        if (a.url) { el = document.createElement('a'); el.href = a.url; }
+        if (a.post) {                                                     // Monitor: approve / drop a prepared reminder
+          el = document.createElement('button'); el.type = 'button';
+          el.addEventListener('click', function () {
+            row.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+            fetch(a.post, {method: 'POST', credentials: 'same-origin'}).then(function (r) { return r.json(); })
+              .then(function (j) { add((j && j.answer) || C.err, 'bot'); }).catch(function () { add(C.err, 'bot'); });
+          });
+          el.classList.add('post');
+        } else if (a.url) { el = document.createElement('a'); el.href = a.url; }
         else {
           if (a.click && !document.querySelector(a.click)) return;           // the button does not exist for this person
           el = document.createElement('button'); el.type = 'button';
           el.addEventListener('click', function () { var t = document.querySelector(a.click); if (t) { open(false); t.click(); } });
         }
-        el.className = 'btn teal as-act'; el.textContent = a.label; row.appendChild(el);
+        el.className = 'btn teal as-act' + (a.post ? ' post' : ''); el.textContent = a.label; row.appendChild(el);
       });
       if (row.childNodes.length) m.appendChild(row);
     }
     log.appendChild(m); log.scrollTop = log.scrollHeight; return m;
   }
 
+  function steps(list) {                              // layer 2: what the agent did, one small card per step
+    var box = document.createElement('div'); box.className = 'as-steps';
+    list.forEach(function (s, i) {
+      var c = document.createElement('div'); c.className = 'as-step' + (s.ok ? '' : ' bad'); c.style.animationDelay = (i * 0.12) + 's';
+      var n = document.createElement('i'); n.textContent = s.ok ? '✓' : '!';
+      var t = document.createElement('span'), b = document.createElement('b'); b.textContent = s.label; t.appendChild(b);
+      if (s.detail) { var sm = document.createElement('small'); sm.textContent = s.detail; t.appendChild(sm); }
+      c.appendChild(n); c.appendChild(t); box.appendChild(c);
+    });
+    log.appendChild(box); log.scrollTop = log.scrollHeight;
+  }
+  var photo = document.getElementById('asPhoto'), file = document.getElementById('asFile'), picked = null;
+  if (photo && file) {
+    photo.addEventListener('click', function () { file.click(); });
+    file.addEventListener('change', function () {
+      picked = file.files && file.files[0] ? file.files[0] : null; photo.classList.toggle('on', !!picked);
+      if (picked) { input.placeholder = C.photo_on; input.focus(); }
+    });
+  }
   function send(text) {
-    text = (text || '').trim(); if (!text || busy) return;
-    busy = true; chips.hidden = true; add(text, 'me'); input.value = '';
-    var wait = add(C.wait, 'bot wait');
-    fetch(C.url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({q: text, page: location.pathname}), credentials: 'same-origin'})
+    text = (text || '').trim(); if ((!text && !picked) || busy) return;
+    busy = true; chips.hidden = true; add(text || '📷', 'me'); input.value = '';
+    var wait = add(picked ? C.think : C.wait, 'bot wait'), body, headers = {};
+    if (picked) { body = new FormData(); body.append('q', text); body.append('page', location.pathname); body.append('image', picked); }
+    else { body = JSON.stringify({q: text, page: location.pathname}); headers['Content-Type'] = 'application/json'; }
+    var slow = setTimeout(function () { wait.textContent = C.think; wait.classList.remove('wait'); }, 1500);
+    fetch(C.url, {method: 'POST', headers: headers, body: body, credentials: 'same-origin'})
       .then(function (r) { return r.json(); })
-      .then(function (j) { wait.remove(); if (j && j.ok) add(j.answer, 'bot', j.actions); else add(C.err, 'bot'); })
+      .then(function (j) {
+        wait.remove();
+        if (j && j.ok) {
+          if (j.steps && j.steps.length) steps(j.steps);
+          add(j.answer, 'bot', j.actions);
+          if (j.layer === 2) { var tag = document.createElement('div'); tag.className = 'as-l2'; tag.textContent = C.smart; log.appendChild(tag); }
+        } else add((j && j.error) || C.err, 'bot');
+      })
       .catch(function () { wait.remove(); add(C.err, 'bot'); })
-      .then(function () { busy = false; input.focus(); });
+      .then(function () {
+        clearTimeout(slow); busy = false; input.focus();
+        if (picked) { picked = null; file.value = ''; photo.classList.remove('on'); input.placeholder = input.getAttribute('aria-label'); }
+      });
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });
   chips.addEventListener('click', function (e) { var b = e.target.closest('.as-chip'); if (b) send(b.textContent); });

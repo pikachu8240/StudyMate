@@ -51,3 +51,7 @@ backups/
 data/exam_dates.json
 models/image_model/image_model.joblib
 data/assistant_archive/
+# Rafiq layer 2 (agent/): settings, per-user memory, students' own calendar events (the API keys live in secrets/)
+data/llm_settings.json
+data/agent/
+data/events.json

@@ -1,0 +1,85 @@
+"""The three agents: what each one is for, its instructions and its tools.
+Tutor   — answers only from the slides, quizzes and grades, explains mistakes, handles slide photos.
+Planner — exam date + levels -> study plan, calendar sessions, diagnostic quiz, re-plans after quiz results.
+Monitor — (doctor side) finds students falling behind and PROPOSES reminders; never sends without approval."""
+import re
+
+COMMON = """You are Rafiq (رفيق), the study agent of Masar, a university course site. Today is {today}.
+The signed-in user is a {role}. Their courses: {courses}. Current course: {course}.
+{memory}
+Rules:
+- Work in steps: decide what you need, call ONE OR MORE tools, read the results, then decide again. At most {steps} steps.
+- Course content comes ONLY from search_slides / make_studio_item / grade_quiz results. Never use your own knowledge for course content.
+  Cite every content sentence with its source exactly as given, e.g. (L5 · S9). If search_slides says found=false, answer that it is
+  not found in the course. Never invent slides, numbers, dates or results.
+- search_slides works with English course terms: translate Arabic or Franco-Arabic questions into English before searching.
+- Answer in the user's language: {lang_rule}
+- Be short and practical: a few lines or a short list. No markdown tables. Say what you did (e.g. plan saved, 5 sessions added to the calendar).
+- You only see the signed-in user's own data. Never ask for or reveal another student's data."""
+
+LANG_RULE = {"en": "English.", "ar": "Egyptian Arabic (Arabic letters).",
+             "franco": "Franco-Arabic (Egyptian Arabic written in Latin letters and numbers, like the user)."}
+
+TUTOR = COMMON + """
+You are the TUTOR. Answer questions about the lectures from the slides only (search_slides first, always).
+For a photo: read_image_ocr, then recognize_slide; if recognised=false or confidence < 0.70, ask for a clearer photo or the slide title
+and stop; otherwise search_slides with the photo's main terms, explain with sources, and offer make_studio_item (summary or flashcards).
+When the student asks to be tested, use generate_quiz; when they send answers, use grade_quiz and explain each mistake with its slide."""
+
+PLANNER = COMMON + """
+You are the PLANNER. For an exam goal: get_exam_date (or set_exam_date when the student gives the date or the number of days),
+get_mastery, pick the 3 weakest lectures, build_plan with focus on them, add_calendar_event with from_plan=true, then generate_quiz
+(about 5 questions on those weak lectures) as a diagnostic. Show the quiz questions with their options and tell the student to reply
+with the letters (e.g. 1A 2C 3B).
+When the student sends quiz answers: grade_quiz, then build_plan again (levels changed), update the calendar with from_plan=true,
+and tell them the score, each mistake with its slide, and what changed in the plan."""
+
+MONITOR = COMMON + """
+You are the MONITOR for a doctor. Use get_class_mastery for the course, list the students who are falling behind with the reason
+(low level and/or inactive days), and suggest a short, kind reminder. Use propose_alert to prepare it: it is NOT sent; the doctor will
+press Approve. Never change grades or exams. Never claim a reminder was sent."""
+
+AGENTS = {
+    "tutor": {"prompt": TUTOR, "tools": ["search_slides", "make_studio_item", "read_image_ocr", "recognize_slide", "generate_quiz",
+                                         "grade_quiz", "get_mastery", "build_plan", "add_calendar_event", "open_page"]},
+    "planner": {"prompt": PLANNER, "tools": ["get_exam_date", "set_exam_date", "get_mastery", "build_plan", "add_calendar_event",
+                                             "generate_quiz", "grade_quiz", "search_slides", "open_page"]},
+    "monitor": {"prompt": MONITOR, "tools": ["get_class_mastery", "propose_alert", "search_slides", "make_studio_item", "open_page"]},
+}
+
+_PLAN_WORDS = re.compile(
+    r"\b(exam|exams|test|midterm|final|plan|schedule|study|revise|revision|days?|week|calendar|finished|done|quiz|prepare)\b"
+    r"|امتحان|امتحانات|خطة|خطه|جدول|ذاكر|مذاكرة|مذاكره|ايام|أيام|يوم|اسبوع|أسبوع|خلصت|كويز|راجع|مراجعة|تقويم"
+    r"|\b(em|im)ti7an|\bkhet(a|t)|\bzaker|\bmozakra|\bayam\b|\bkhalast|\bkhlst", re.I)
+_ANSWERS = re.compile(r"(\b\d\s*[\)\.\-:=]?\s*[A-Da-d]\b.*){2,}")
+
+
+def choose(text, role, memory, has_image=False):
+    """Which agent handles this message."""
+    if role in ("doctor", "admin"):
+        return "monitor"
+    if has_image:
+        return "tutor"
+    if memory.get("quiz") and _ANSWERS.search(text or ""):
+        return "planner" if memory.get("plan") else "tutor"
+    if _PLAN_WORDS.search(text or ""):
+        return "planner"
+    return "tutor"
+
+
+def system_prompt(agent, ctx, settings_d, lang):
+    m = ctx.memory
+    mem = []
+    if m.get("goal"):
+        mem.append(f"Current goal: {m['goal']}.")
+    if m.get("plan"):
+        p = m["plan"]
+        mem.append(f"Saved plan for {p['course']}: exam {p.get('exam') or 'not set'}, {len(p['days'])} days.")
+    if m.get("quiz"):
+        mem.append(f"Open quiz {m['quiz']['id']} ({len(m['quiz']['items'])} questions, course {m['quiz']['course']}) waiting for answers.")
+    if ctx.image is not None:
+        mem.append("The user attached a PHOTO to this message.")
+    courses = ", ".join(f"{c} ({ctx.course_title(c, 'en')})" for c in (ctx.courses or [])) or "none"
+    return AGENTS[agent]["prompt"].format(today=(ctx.today.isoformat() if ctx.today else ""), role=ctx.role, courses=courses,
+                                          course=ctx.course, memory=" ".join(mem), steps=settings_d.get("max_steps", 6),
+                                          lang_rule=LANG_RULE[lang])

@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% from "_ui.html" import page_head with context %}
+{% block title %}{{ t('ai_title') }}{% endblock %}
+{% macro dur(ms) -%}{%- set s = (ms / 1000)|round|int -%}{%- if s >= 3600 -%}{{ s // 3600 }}{{ t('ai_h') }} {{ (s % 3600) // 60 }}{{ t('ai_m') }}{%- elif s >= 60 -%}{{ s // 60 }}{{ t('ai_m') }} {{ s % 60 }}{{ t('ai_s') }}{%- else -%}{{ s }}{{ t('ai_s') }}{%- endif -%}{%- endmacro %}
+{% macro n(x) -%}{{ '{:,}'.format(x|int) }}{%- endmacro %}
+{% macro money(x) -%}${{ '%.4f'|format(x) if x < 1 else '%.2f'|format(x) }}{%- endmacro %}
+{% block content %}
+{{ page_head('sparkle', t('ai_title'), t('ai_sub')) }}
+
+{# ---------------- status + main switch #}
+<section class="card ai-status fade" style="--i:1" id="status">
+  <div class="ai-st-main">
+    <span class="ai-dot {{ 'on' if ready else ('mid' if d.enabled else 'off') }}"></span>
+    <div>
+      <h3>{{ t('ai_layer2') }} · {% if ready %}<span class="pill ok">{{ t('ai_running') }}</span>{% elif d.enabled %}<span class="pill mid">{{ t('ai_not_ready') }}</span>{% else %}<span class="pill off">{{ t('ai_off') }}</span>{% endif %}</h3>
+      <p class="muted small">{% if active %}{{ t('ai_active_is') }} <b>{{ active.name }}</b> · <code dir="ltr">{{ d.model }}</code>{% else %}{{ t('ai_none_active') }}{% endif %} — {{ t('ai_fallback_note') }}</p>
+    </div>
+  </div>
+  <form method="post" class="ai-settings">
+    <input type="hidden" name="action" value="settings"><input type="hidden" name="back" value="status">
+    <label class="chk ai-switch"><input type="checkbox" name="enabled" value="1" {{ 'checked' if d.enabled }}> <b>{{ t('ai_switch') }}</b></label>
+    <label>{{ t('ai_daily') }}<input type="number" name="daily_limit" min="0" max="1000" value="{{ d.daily_limit }}"></label>
+    <label>{{ t('ai_budget') }}<input type="number" name="monthly_budget" min="0" step="1000" value="{{ d.monthly_budget }}"></label>
+    <label>{{ t('ai_steps') }}<input type="number" name="max_steps" min="1" max="6" value="{{ d.max_steps }}"></label>
+    <button class="btn" type="submit">{{ t('save') }}</button>
+  </form>
+</section>
+
+{# ---------------- add / change a model #}
+<section class="card fade" style="--i:2" id="add">
+  <div class="card-top"><h3>{{ icon('key') }}{{ t('ai_add') }}</h3></div>
+  <p class="muted small">{{ t('ai_add_sub') }}</p>
+  <form method="post" class="ai-form" autocomplete="off" id="aiForm">
+    <input type="hidden" name="action" value="save"><input type="hidden" name="back" value="add">
+    <div class="ai-fields">
+      <label>{{ t('ai_provider') }}
+        <select name="provider" id="aiProv" required>
+          {% for p in cat %}<option value="{{ p.id }}" {{ 'selected' if d.provider == p.id }}>{{ p.name }}{{ ' · ' ~ t('ai_free_tier') if p.free }}{{ ' ✓' if p.has_key }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>{{ t('ai_model') }}
+        <input type="text" name="model" id="aiModel" list="aiModels" dir="ltr" maxlength="120" placeholder="{{ t('ai_model_ph') }}">
+        <datalist id="aiModels"></datalist>
+      </label>
+      <label>{{ t('ai_key') }}
+        <span class="pw-wrap"><input type="password" name="key" id="aiKey" dir="ltr" autocomplete="new-password" placeholder="{{ t('ai_key_ph') }}"></span>
+        <small class="muted" id="aiKeyHelp"></small>
+      </label>
+      <label id="aiBaseWrap">{{ t('ai_base') }}
+        <input type="url" name="base" id="aiBase" dir="ltr" placeholder="https://…/v1">
+      </label>
+    </div>
+    <details class="ai-price">
+      <summary>{{ t('ai_prices') }}</summary>
+      <div class="ai-fields">
+        <label>{{ t('ai_price_in') }}<input type="number" name="price_in" id="aiPin" min="0" step="0.001" value="0"></label>
+        <label>{{ t('ai_price_out') }}<input type="number" name="price_out" id="aiPout" min="0" step="0.001" value="0"></label>
+      </div>
+      <p class="muted small">{{ t('ai_price_note') }}</p>
+    </details>
+    <button class="btn teal" type="submit">{{ icon('check') }}{{ t('ai_save_verify') }}</button>
+    <p class="muted small">{{ icon('shield', 12) }}{{ t('ai_key_safe') }}</p>
+  </form>
+</section>
+
+{# ---------------- saved providers #}
+<section class="card fade" style="--i:3" id="keys">
+  <div class="card-top"><h3>{{ icon('list') }}{{ t('ai_saved_list') }}</h3><span class="pill">{{ rows|length }}</span></div>
+  {% for r in rows %}
+  <div class="ai-row{{ ' on' if r.active }}">
+    <div class="ai-row-t">
+      <b>{{ r.name }}</b>{% if r.active %} <span class="pill ok">{{ t('ai_in_use') }}</span>{% endif %}
+      <small class="muted" dir="ltr">{{ r.cfg.model }}{% if r.masked %} · {{ r.masked }}{% endif %}{% if r.src == 'env' %} · env{% endif %}</small>
+      <small>{% if r.cfg.verified %}<span class="ok-msg">{{ icon('check', 12) }}{{ t('ai_confirmed_short') }}</span>{% elif r.cfg.status %}<span class="err-msg">{{ icon('alert', 12) }}{{ r.cfg.status }}</span>{% else %}<span class="muted">{{ t('ai_not_checked') }}</span>{% endif %}{% if r.cfg.verified_at %} <span class="muted">· {{ r.cfg.verified_at }}</span>{% endif %}{% if r.cfg.models %} <span class="muted">· {{ r.cfg.models|length }} {{ t('ai_models_n') }}</span>{% endif %}</small>
+    </div>
+    <div class="ai-row-b">
+      {% if r.cfg.verified and not r.active %}<form method="post" class="inline"><input type="hidden" name="action" value="use"><input type="hidden" name="provider" value="{{ r.id }}"><input type="hidden" name="back" value="keys"><button class="btn small" type="submit">{{ t('ai_use') }}</button></form>{% endif %}
+      <form method="post" class="inline"><input type="hidden" name="action" value="verify"><input type="hidden" name="provider" value="{{ r.id }}"><input type="hidden" name="back" value="keys"><button class="btn small ghost" type="submit">{{ icon('refresh', 14) }}{{ t('ai_verify') }}</button></form>
+      {% if r.src != 'env' %}<form method="post" class="inline" onsubmit="return confirm({{ t('ai_remove_q')|tojson }})"><input type="hidden" name="action" value="remove"><input type="hidden" name="provider" value="{{ r.id }}"><input type="hidden" name="back" value="keys"><button class="btn small ghost" type="submit">{{ icon('trash', 14) }}</button></form>{% endif %}
+    </div>
+  </div>
+  {% else %}{{ empty(t('ai_no_keys'), 'key') }}{% endfor %}
+</section>
+
+{# ---------------- usage dashboard #}
+<h2 class="ai-h2" id="usage">{{ icon('chart') }}{{ t('ai_usage') }}</h2>
+<div class="stats ai-stats">
+  <div class="stat"><div class="ic">{{ icon('zap') }}</div><div><div class="v">{{ n(u.tot.calls) }}</div><div class="l">{{ t('ai_calls') }} · {{ u.tot.success }}% {{ t('ai_ok') }}</div></div></div>
+  <div class="stat"><div class="ic">{{ icon('percent') }}</div><div><div class="v">{{ n(u.tot.tokens) }}</div><div class="l">{{ t('ai_tokens') }} ({{ n(u.tot.tokens_in) }} {{ t('ai_in') }} / {{ n(u.tot.tokens_out) }} {{ t('ai_out') }})</div></div></div>
+  <div class="stat"><div class="ic">{{ icon('clock') }}</div><div><div class="v">{{ dur(u.tot.ms) }}</div><div class="l">{{ t('ai_time') }} · {{ t('ai_avg') }} {{ (u.tot.avg_ms / 1000)|round(1) }}{{ t('ai_s') }}</div></div></div>
+  <div class="stat"><div class="ic">{{ icon('receipt') }}</div><div><div class="v">{{ money(u.tot.cost) }}</div><div class="l">{{ t('ai_cost_total') }} · {{ t('ai_month') }} {{ money(u.month_cost) }}</div></div></div>
+</div>
+
+<div class="ai-grid">
+  <section class="card">
+    <div class="card-top"><h3>{{ icon('target') }}{{ t('ai_left') }}</h3>{% if active %}<form method="post" class="inline"><input type="hidden" name="action" value="balance"><input type="hidden" name="back" value="usage"><button class="btn small ghost" type="submit">{{ icon('refresh', 14) }}{{ t('ai_check_credit') }}</button></form>{% endif %}</div>
+    <div class="ai-kv"><span>{{ t('ai_month_used') }}</span><b dir="ltr">{{ n(u.month_tokens) }} {{ t('ai_tokens_w') }}</b></div>
+    {% if u.budget %}
+    <div class="ai-kv"><span>{{ t('ai_budget_left') }}</span><b dir="ltr">{{ n(u.budget_left) }} / {{ n(u.budget) }}</b></div>
+    <div class="vis-bar ai-budget"><i style="width:{{ u.budget_pct }}%"></i></div>
+    {% else %}<p class="muted small">{{ t('ai_no_budget') }}</p>{% endif %}
+    {% if lim.remaining_tokens or lim.remaining_requests %}
+    <div class="ai-kv"><span>{{ t('ai_prov_tokens') }}</span><b dir="ltr">{{ lim.remaining_tokens or '–' }}{% if lim.limit_tokens %} / {{ lim.limit_tokens }}{% endif %}</b></div>
+    <div class="ai-kv"><span>{{ t('ai_prov_req') }}</span><b dir="ltr">{{ lim.remaining_requests or '–' }}{% if lim.limit_requests %} / {{ lim.limit_requests }}{% endif %}</b></div>
+    {% if lim.reset %}<div class="ai-kv"><span>{{ t('ai_reset') }}</span><b dir="ltr">{{ lim.reset }}</b></div>{% endif %}
+    <p class="muted small">{{ t('ai_prov_note') }} {{ lim.at }}</p>
+    {% endif %}
+    {% if lim.balance %}
+    <div class="ai-kv"><span>{{ t('ai_credit') }}</span><b dir="ltr">{% if lim.balance.left_usd is not none %}${{ lim.balance.left_usd }}{% elif lim.balance.left is not none %}{{ lim.balance.left }} {{ lim.balance.currency }}{% elif lim.balance.free_tier %}{{ t('ai_free_tier') }}{% else %}–{% endif %}</b></div>
+    {% endif %}
+    <div class="ai-kv"><span>{{ t('ai_paid_est') }}</span><b dir="ltr">{{ money(u.paid_estimate) }}</b></div>
+  </section>
+  <section class="card">
+    <div class="card-top"><h3>{{ icon('trend') }}{{ t('ai_days') }}</h3></div>
+    <div class="vis-hours ai-days">
+      {% for s in u.series %}<div title="{{ s.day }}: {{ s.tokens }} {{ t('ai_tokens_w') }}, {{ s.calls }} {{ t('ai_calls') }}"><i style="height:{{ (100 * s.tokens / u.max_day)|round|int }}%"></i><small>{{ s.day[8:] }}</small></div>{% endfor %}
+    </div>
+  </section>
+</div>
+
+<div class="ai-grid">
+  <section class="card">
+    <div class="card-top"><h3>{{ icon('brain') }}{{ t('ai_by_model') }}</h3></div>
+    <div class="table-wrap"><table class="tbl ai-tbl">
+      <tr><th>{{ t('ai_model') }}</th><th>{{ t('ai_calls') }}</th><th>{{ t('ai_tokens') }}</th><th>{{ t('ai_avg') }}</th><th>{{ t('ai_cost') }}</th></tr>
+      {% for m in u.models %}<tr><td dir="ltr"><b>{{ m.provider }}</b> {{ m.model }}</td><td>{{ m.calls }}{% if m.errors %} <span class="err-msg">({{ m.errors }}✗)</span>{% endif %}</td><td>{{ n(m.tokens_in + m.tokens_out) }}</td><td>{{ (m.avg_ms / 1000)|round(1) }}{{ t('ai_s') }}</td><td>{{ money(m.cost) }}</td></tr>
+      {% else %}<tr><td colspan="5" class="muted">{{ t('ai_no_use') }}</td></tr>{% endfor %}
+    </table></div>
+  </section>
+  <section class="card">
+    <div class="card-top"><h3>{{ icon('users') }}{{ t('ai_by_user') }}</h3></div>
+    {% set mx = (u.users[0].tokens if u.users else 1) or 1 %}
+    {% for r in u.users %}<div class="rl-bar"><span dir="ltr"><code>{{ r.user }}</code></span><i style="width:{{ (100 * r.tokens / mx)|round|int }}%"></i><b>{{ n(r.tokens) }}</b></div>
+    {% else %}{{ empty(t('ai_no_use'), 'users') }}{% endfor %}
+    {% if u.errors %}<h4 class="ai-h4">{{ icon('alert') }}{{ t('ai_errors') }}</h4>{% for k, c in u.errors %}<div class="ai-kv"><span>{{ t('ai_code_' ~ k) if ('ai_code_' ~ k) in T else k }}</span><b>{{ c }}</b></div>{% endfor %}{% endif %}
+  </section>
+</div>
+
+<section class="card" id="calls">
+  <div class="card-top"><h3>{{ icon('clock') }}{{ t('ai_recent') }}</h3></div>
+  <div class="table-wrap"><table class="tbl ai-tbl">
+    <tr><th>{{ t('ai_when') }}</th><th>{{ t('ai_kind') }}</th><th>{{ t('ai_model') }}</th><th>{{ t('ai_in') }}</th><th>{{ t('ai_out') }}</th><th>{{ t('ai_time') }}</th><th></th></tr>
+    {% for r in u.recent %}<tr><td dir="ltr">{{ r.time[5:16] }}</td><td>{{ r.kind }}</td><td dir="ltr">{{ r.provider }} · {{ r.model }}</td><td>{{ r.tokens_in }}</td><td>{{ r.tokens_out }}</td><td>{{ ((r.latency_ms or 0) / 1000)|round(1) }}{{ t('ai_s') }}</td>
+      <td>{% if r.ok %}<span class="ok-msg">{{ icon('check', 12) }}</span>{% else %}<span class="err-msg" title="{{ r.error }}">{{ icon('alert', 12) }} {{ (r.error or '')[:40] }}</span>{% endif %}</td></tr>
+    {% else %}<tr><td colspan="7" class="muted">{{ t('ai_no_use') }}</td></tr>{% endfor %}
+  </table></div>
+</section>
+
+<section class="card" id="steps">
+  <div class="card-top"><h3>{{ icon('list') }}{{ t('ai_steps_log') }}</h3></div>
+  <p class="muted small">{{ t('ai_steps_sub') }}</p>
+  <div class="table-wrap"><table class="tbl ai-tbl">
+    <tr><th>{{ t('ai_when') }}</th><th>{{ t('ai_who') }}</th><th>{{ t('ai_agent') }}</th><th>#</th><th>{{ t('ai_tool') }}</th><th>{{ t('ai_result') }}</th></tr>
+    {% for s in steps %}<tr><td dir="ltr">{{ s.time[5:16] }}</td><td dir="ltr"><code>{{ s.user }}</code></td><td>{{ s.agent }}</td><td>{{ s.step }}</td><td dir="ltr"><code>{{ s.tool or '—' }}</code></td><td dir="auto" class="ai-res">{{ (s.result or '')[:120] }}</td></tr>
+    {% else %}<tr><td colspan="6" class="muted">{{ t('ai_no_use') }}</td></tr>{% endfor %}
+  </table></div>
+</section>
+
+<script>
+(function () {
+  var CAT = {{ cat|tojson }}, sel = document.getElementById('aiProv'), model = document.getElementById('aiModel'), list = document.getElementById('aiModels'),
+      base = document.getElementById('aiBase'), baseWrap = document.getElementById('aiBaseWrap'), help = document.getElementById('aiKeyHelp'),
+      key = document.getElementById('aiKey'), pin = document.getElementById('aiPin'), pout = document.getElementById('aiPout'),
+      L = {get: {{ t('ai_get_key')|tojson }}, saved: {{ t('ai_key_saved')|tojson }}, nokey: {{ t('ai_key_none_needed')|tojson }}};
+  function fill() {
+    var p = CAT.find(function (x) { return x.id === sel.value; }); if (!p) return;
+    list.innerHTML = ''; p.models.forEach(function (m) { var o = document.createElement('option'); o.value = m; list.appendChild(o); });
+    model.value = p.model || p.models[0] || ''; base.value = p.base || ''; pin.value = p.price_in || 0; pout.value = p.price_out || 0;
+    baseWrap.hidden = !(p.custom || p.id === 'ollama'); base.required = !!p.custom;
+    key.required = !p.has_key && !p.nokey;
+    help.textContent = ''; if (p.nokey) help.textContent = L.nokey; else if (p.has_key) help.textContent = L.saved;
+    if (p.keys) { var a = document.createElement('a'); a.href = p.keys; a.target = '_blank'; a.rel = 'noopener'; a.textContent = ' ' + L.get; help.appendChild(a); }
+  }
+  sel.addEventListener('change', fill); fill();
+})();
+</script>
+{% endblock %}

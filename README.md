@@ -99,6 +99,7 @@ The whole build is one script: `python scripts/build_mechatronics.py "<Course Ma
 | Exam grading | answer key for MCQ / true-false; essays by text similarity + keywords (full / half / zero) | `core/exams.py` |
 | Study Studio | extractive summary, key terms, definitions, flash cards, cloze quiz, mind map — built from the slides, nothing invented | `core/studio.py` |
 | Chat assistant **Rafiq** | intent router (English / Arabic / Franco), permission filter, falls back to slide search | `core/assistant.py` |
+| **Rafiq layer 2 — AI agent** | an LLM agent (any provider the admin chooses) that plans, calls Masar's own functions as tools, observes and re-plans (max 6 steps). Three agents: **Tutor** (answers only from slides with lecture · slide, quizzes, grades, slide photos), **Planner** (exam date + levels → study plan, calendar sessions, diagnostic quiz, re-plan after results), **Monitor** (doctor: students falling behind, reminders sent only after approval). Guard: no slide source → "Not found in the course"; another student's data → refused before any tool; photo confidence < 70 % → asks for a clearer photo. Falls back to layer 1 on any problem | `agent/` |
 | My files | per-student index over his own notes + topic tagging with the course classifier | `core/myfiles.py` |
 
 ### 3.1 Results on the five Mechatronics courses
@@ -185,6 +186,7 @@ The AI-models page of the site (main administrator, second password) shows the a
 | **Backups** (every person) | archive icon in the top bar → backup page: a copy of his own data made every day he visits (last 7 kept), "make a copy now", download any copy, and a full copy with his uploaded files |
 | **My courses** | 5 course cards with a search box, a clear Add / Added control and a count of the chosen courses |
 | **Rafiq** (assistant) | round button on every page: "I need exams" / «عايز امتحانات» / "3ayez emtehan" → answer + button to the page; course questions go to the search; conversation saved |
+| **Rafiq layer 2** (when the admin switches it on) | goals and course questions in English, Arabic or Franco: "I have the Control exam in 5 days, help me study" → step cards (checking your levels, building your plan, adding sessions to your calendar, preparing a quiz) → plan + calendar sessions + diagnostic quiz; "1A 2C 3B…" → graded, levels updated, slide of each mistake, plan revised; 📷 photo of a slide → lecture recognised, explained with sources, summary / flash cards; the student's own study sessions appear on the calendar (green dot) |
 | Motivation | 25 automatic badges + badges made by the doctor, day streak, notifications, calendar |
 | Communication | chat (after the other side accepts), announcements, support button |
 | Account | profile photo and name, password change, delete my account; Arabic / English, light / dark, phone layout |
@@ -205,6 +207,7 @@ The AI-models page of the site (main administrator, second password) shows the a
 | Accounts | approve doctors, add sub-admins with 9 permission ticks, manage students, list of official course codes |
 | AI models page | second password; **how the models work**, the training results of the course (NB / LR / ensemble, CV, three confusion matrices, F1 per lecture, search), the **image model** results and confusion matrices, automatic evaluation, Colab notebooks and results upload |
 | Monitoring | **site visitors** (device, system, browser, country and provider from an offline GeoIP database, busiest hours; latest visits **10 per page with numbered pages**, page 1 refreshes itself every 20 s), **activity log**, support inbox (with password reset) |
+| **AI models** (`/ai-models`) | choose the model behind Rafiq layer 2 from 21 providers (Gemini, Claude, GPT, DeepSeek, Groq, OpenRouter with hundreds of models, Mistral, xAI, Cerebras, Together, Fireworks, SambaNova, NVIDIA, Hugging Face, GitHub Models, Cohere, Qwen, Kimi, GLM, Ollama, or any OpenAI-compatible address), paste the API key, **Save and verify** (the live model list is read from the provider and one test call is made: "Confirmed" or the exact reason — wrong key, quota used up, blocked by the host, wrong model); once confirmed Rafiq uses it at once. On/off switch, answers per user per day, monthly token budget, max steps. **Usage dashboard**: calls and success rate, tokens in/out, total and average time, cost (from the price per million tokens the admin enters — 0 for a free key, or the paid price to see what the same use would cost), budget left, tokens / requests left as the provider reports them, credit left (OpenRouter, DeepSeek), tokens per day, per model, top users, errors, latest calls and every agent step. Keys are kept only in `secrets/` (outside git and the backups) and never shown again |
 | **Rafiq conversations** | every message anyone sends to Rafiq and its answer, kept permanently (the user's "new chat" only clears his window): people list, full conversations, most asked requests, messages Rafiq did not understand, Excel export — `/rafiq-log` |
 | Data vault | everything about every person (own password, 20-minute timeout, every view logged) |
 | **Site backups** | backup page (archive icon): copies of everything not in git, made daily and on demand; download, delete, put back (with the admin password) |
@@ -253,7 +256,7 @@ Browser (Jinja2 pages, one CSS design kit, small JS)  ──►  Flask app (app.
 | Deep learning | TensorFlow / Keras, MobileNetV2 (Google Colab) |
 | Storage | SQLite (`logs.db`, imported once from the old `logs.xlsx`), JSON files, joblib models |
 | Monitoring | GeoIP2Fast (offline) |
-| Quality | pytest (112 automatic tests), Playwright screenshots |
+| Quality | pytest (157 automatic tests), Playwright screenshots |
 | Hosting | GitHub (private) → PythonAnywhere |
 
 ## 7. How the project evolved
@@ -308,7 +311,9 @@ git clone https://github.com/pikachu8240/StudyMate.git && cd StudyMate
 python -m venv venv && source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python app.py                                          # http://127.0.0.1:5000
-python -m pytest -q                                    # 112 automatic tests
+python -m pytest -q                                    # 157 automatic tests (113 site + 44 Rafiq layer 2)
+python scripts/test_llm_hosting.py                     # which AI providers this server can reach
+python scripts/evaluate_agent.py                       # Rafiq layer 2 on the real model -> docs/AGENT_EVAL.md
 python scripts/build_mechatronics.py "<Course Material>"   # rebuild + retrain the twenty courses
 python scripts/train_image_model.py                         # image model (CNN + OCR)
 ```
@@ -320,6 +325,7 @@ python scripts/train_image_model.py                         # image model (CNN +
 | `STUDYMATE_MODELS_PASSWORD` | AI-models page password (optional) |
 | `STUDYMATE_TZ` | time zone, default `Africa/Cairo` |
 | `BREVO_API_KEY` / `RESEND_API_KEY` / `SMTP_*` + `MAIL_FROM` | e-mail (optional) |
+| `RAFIQ_KEY_<PROVIDER>` (e.g. `RAFIQ_KEY_GEMINI`) | optional: an AI key kept in the WSGI file instead of the AI models page (wins over the saved key) |
 
 **Update the live site (PythonAnywhere):** `cd ~/StudyMate && git pull` → Web tab → **Reload**..
 
@@ -327,6 +333,7 @@ python scripts/train_image_model.py                         # image model (CNN +
 ```
 app.py                Flask routes (student, doctor, admin)
 config.py             paths, courses, settings
+agent/                Rafiq layer 2: providers, settings (keys in secrets/), llm client, usage, tools, agents, guard, memory, trace, loop
 core/                 search, classifier, mastery, topics, studio, exams, assistant (Rafiq), myfiles, logger (SQLite),
                       visitors, vault, wipe (danger zone), i18n (EN/AR), icons, chat, notify, badges …
 templates/ static/    pages, CSS design kit, JavaScript
@@ -335,16 +342,16 @@ models/<CODE>/        trained classifier, search index, threshold
 static/reports/       metrics, confusion matrices, charts
 scripts/              build_mechatronics.py, build_passages.py, train.py, train_image_model.py, evaluate.py
 notebooks/            Colab notebooks (search models, image CNN, site test)
-tests/                112 pytest tests
+tests/                157 pytest tests (test_studymate.py, test_agent.py + agent_scenarios.json)
 docs/                 Masar_Report_V2.pdf/.docx, Masar_Presentation_V2.pptx/.pdf, Masar_Demo_V2.mp4, screenshots (README figures)
 ```
 
 ## 12. Limitations and future work
 **Limitations** — search matches words (paraphrases with no shared words are hard; formula-heavy slides such as Robotics score lower) ·
 the bank questions are written by the course team, real student questions may be harder · the image CNN needs more pictures ·
-Rafiq layer 1 understands page requests, not free conversation · free hosting limits memory and outgoing connections.
+Rafiq layer 2 needs an AI key and an address the free host allows (check with `scripts/test_llm_hosting.py`) · free hosting limits memory and outgoing connections · the Study Studio extracts little from some slide decks (Rafiq then summarises the slides themselves).
 
-**Future work** — Rafiq layer 2 with a free language model (Groq / Gemini) answering only from retrieved slides with sources ·
+**Future work** —
 CSRF tokens, secret rotation and backups · import the official student list (code, name, national ID) · LTI 1.3 to open StudyMate inside Moodle and
 university single sign-on · PostgreSQL, own domain and a phone app (PWA) · neural search as default and monthly retraining on real questions ·
 a licence per faculty.
@@ -373,7 +380,13 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 123 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 124 changes in total.
+
+### Tuesday 01 December 2026
+
+| Time | Change |
+|---|---|
+| 18:15 | **Rafiq layer 2 — AI agent** (`agent/`): Tutor / Planner / Monitor agents that plan, call Masar's own functions as 14 permission-checked tools (slide search, levels, exam date, study plan, calendar, quiz + grading, Study Studio, photo OCR + lecture recognition, class levels, reminder proposals, open page), observe and re-plan (max 6 steps); guard (slide sources, "Not found", privacy refusal, photo confidence < 70 %); step cards and photo button in the Rafiq window; doctor approves reminders before anything is sent; students' own study sessions on the calendar. New **AI models** page for the main admin: 21 providers / any OpenAI-compatible model, key saved outside git, Save and verify, on/off, limits, and a full usage dashboard (tokens, time, cost, budget and provider limits left). `scripts/test_llm_hosting.py`, `scripts/evaluate_agent.py`; 44 new tests (157 in total, all pass) |
 
 ### Saturday 21 November 2026
 
