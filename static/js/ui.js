@@ -25,7 +25,7 @@
       try {
         var n = new Date();
         d.textContent = n.toLocaleDateString(loc, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}) + ' · ' +
-                        n.toLocaleTimeString(loc === 'ar-EG' ? 'ar-EG' : 'en-US', {hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true});
+                        n.toLocaleTimeString(loc === 'ar-EG' ? 'ar-EG' : 'en-US', {hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: (function () { try { return (JSON.parse(localStorage.getItem('studymate-prefs') || '{}').clock || '12') !== '24'; } catch (e) { return true; } })()});
       } catch (e) {}
     };
     tick(); setInterval(tick, 1000);

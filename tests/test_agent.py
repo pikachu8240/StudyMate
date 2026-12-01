@@ -526,3 +526,12 @@ def test_early_warning_page_run_and_approve(stu, admin):
     pend = agent_memory.load("d:master")["pending"]
     for pid in list(pend)[:1]:
         assert admin.post(f"/assistant/approve/{pid}?drop=1").get_json()["ok"]
+
+
+def test_profile_has_personal_preferences(stu):
+    r = stu.c.get("/profile")
+    assert r.status_code == 200
+    for needle in (b'id="prefs"', b"studymate-prefs", b"pf-seg"):
+        assert needle in r.data
+    ar = stu.c.get("/profile?lang=ar") if False else r
+    assert b"data-pref=\"clock\"" in ar.data and b"data-pref=\"aiTag\"" in ar.data

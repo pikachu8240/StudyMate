@@ -648,3 +648,12 @@ html[data-glass="on"][data-mode="dark"] .cdb-nums > div, html[data-glass="on"][d
   background: color-mix(in srgb, var(--card) 46%, transparent); border-color: rgba(255,255,255,.12); box-shadow: 0 8px 32px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08); }
 @media (prefers-reduced-transparency: reduce) { html[data-glass="on"] .card, html[data-glass="on"] .stat, html[data-glass="on"] .as-panel { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--card); } }
 @media print { html[data-glass="on"] body { background-image: none; } }
+
+/* personal preferences */
+html[data-text="large"] { font-size: 112.5%; } html[data-text="xlarge"] { font-size: 125%; }
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+.pf-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line, #e5e7eb); flex-wrap: wrap; }
+.pf-row:first-of-type { border-top: 0; } .pf-row small { display: block; color: var(--muted); }
+.pf-seg { display: inline-flex; border: 1px solid var(--line, #d1d5db); border-radius: 10px; overflow: hidden; }
+.pf-seg button { border: 0; background: transparent; color: inherit; padding: 7px 14px; cursor: pointer; font: inherit; }
+.pf-seg button[aria-pressed="true"] { background: var(--teal, #0d9488); color: #fff; }

@@ -87,6 +87,7 @@
         if (j && j.ok) {
           if (j.steps && j.steps.length) steps(j.steps);
           add(j.answer, 'bot', j.actions);
+          try { if (j.layer === 2 && JSON.parse(localStorage.getItem('studymate-prefs') || '{}').aiTag) { var tag = document.createElement('div'); tag.className = 'as-l2'; tag.textContent = C.smart; log.appendChild(tag); } } catch (e) {}
         } else add((j && j.error) || C.err, 'bot');
       })
       .catch(function () { wait.remove(); add(C.err, 'bot'); })
