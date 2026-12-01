@@ -1,0 +1,101 @@
+arabic,english
+نظام التحكم,control system
+نظم التحكم,control systems
+التحكم,control
+حلقة مفتوحة,open loop
+الحلقة المفتوحة,open loop
+حلقة مغلقة,closed loop
+الحلقة المغلقة,closed loop
+التغذية الراجعة,feedback
+التغذية العكسية,feedback
+الاستجابة الزمنية,time response
+الاستجابة,response
+دالة التحويل,transfer function
+دالة النقل,transfer function
+تحويل لابلاس,laplace transform
+لابلاس,laplace
+المخطط الصندوقي,block diagram
+مخطط الصناديق,block diagram
+مخطط الإشارة,signal flow graph
+القطب,pole
+الأقطاب,poles
+الصفر,zero
+الاستقرار,stability
+مستقر,stable
+غير مستقر,unstable
+خطأ الحالة المستقرة,steady-state error
+الخطأ المستقر,steady-state error
+الحالة المستقرة,steady state
+الحالة العابرة,transient
+زمن الصعود,rise time
+زمن الاستقرار,settling time
+التجاوز الأقصى,overshoot
+نسبة التجاوز,percent overshoot
+نسبة التخميد,damping ratio
+التخميد,damping
+التردد الطبيعي,natural frequency
+الدرجة الأولى,first order
+الدرجة الثانية,second order
+روث,routh
+راوث,routh
+جدول روث,routh table
+هورفيتز,hurwitz
+المحل الهندسي للجذور,root locus
+محل الجذور,root locus
+الجذور,roots
+الكسب,gain
+الاستجابة الترددية,frequency response
+بود,bode
+مخطط بود,bode plot
+نيكويست,nyquist
+نايكويست,nyquist
+هامش الكسب,gain margin
+هامش الطور,phase margin
+الطور,phase
+المتحكم,controller
+متحكم,controller
+متحكم بي آي دي,pid controller
+بي اي دي,pid
+التناسبي,proportional
+التكاملي,integral
+التفاضلي,derivative
+المعوض,compensator
+معوض التقدم,lead compensator
+معوض التأخر,lag compensator
+فضاء الحالة,state space
+الحالة,state
+متغيرات الحالة,state variables
+القابلية للتحكم,controllability
+القابلية للمراقبة,observability
+المراقب,observer
+تغذية راجعة للحالة,state feedback
+وضع الأقطاب,pole placement
+التحكم الرقمي,digital control
+الرقمي,digital
+أخذ العينات,sampling
+زمن العينة,sampling time
+تحويل زد,z transform
+المحول التناظري الرقمي,adc
+المحاكاة,simulation
+الاضطراب,disturbance
+المستشعر,sensor
+المشغل,actuator
+المحطة,plant
+تحكم,control
+استجابة,response
+أقطاب,poles
+استقرار,stability
+تخميد,damping
+جذور,roots
+تناسبي,proportional
+تكاملي,integral
+تفاضلي,derivative
+معوض,compensator
+حالة,state
+مراقب,observer
+رقمي,digital
+محاكاة,simulation
+اضطراب,disturbance
+مستشعر,sensor
+مشغل,actuator
+محطة,plant

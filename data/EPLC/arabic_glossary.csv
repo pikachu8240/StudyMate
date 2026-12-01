@@ -1,0 +1,90 @@
+arabic,english
+النظم المدمجة,embedded systems
+النظام المدمج,embedded system
+الأنظمة المدمجة,embedded systems
+المتحكم الدقيق,microcontroller
+متحكم دقيق,microcontroller
+المعالج الدقيق,microprocessor
+المعالج,processor
+ذاكرة,memory
+الذاكرة,memory
+ذاكرة القراءة فقط,rom
+ذاكرة الوصول العشوائي,ram
+الفلاش,flash
+المسجل,register
+المسجلات,registers
+البنية المعمارية,architecture
+المعمارية,architecture
+هارفارد,harvard
+فون نيومان,von neumann
+لغة سي المدمجة,embedded c
+البرمجة بلغة سي,c programming
+مداخل ومخارج,gpio
+المداخل والمخارج,gpio
+الدبوس,pin
+المقاطعة,interrupt
+المقاطعات,interrupts
+المؤقت,timer
+المؤقتات,timers
+العداد,counter
+المرحل,relay
+النبضة المعدلة العرض,pwm
+تعديل عرض النبضة,pwm
+المحول التناظري الرقمي,adc
+محول تناظري رقمي,adc
+التوصيل التسلسلي,serial communication
+الاتصال التسلسلي,serial communication
+يوارت,uart
+اس بي اي,spi
+آي تو سي,i2c
+واجهات الاتصال,communication interfaces
+الطرفيات,peripherals
+نظام التشغيل في الزمن الحقيقي,rtos
+الزمن الحقيقي,real-time
+الوقت الحقيقي,real-time
+المهمة,task
+المهام,tasks
+الجدولة,scheduling
+جدولة المهام,task scheduling
+الإشارة التزامنية,semaphore
+السيمافور,semaphore
+المتحكم المنطقي المبرمج,plc
+متحكم منطقي قابل للبرمجة,plc
+بي ال سي,plc
+المخطط السلمي,ladder diagram
+لغة السلم,ladder logic
+المخطط الكتلي الوظيفي,function block diagram
+النص المهيكل,structured text
+المدخلات,inputs
+المخرجات,outputs
+المؤقتات والعدادات,timers and counters
+الشبكات الصناعية,industrial networks
+سكادا,scada
+بروفيبوس,profibus
+مودباص,modbus
+إيثرنت الصناعي,industrial ethernet
+السلامة,safety
+الصناعة الرابعة,industry 4.0
+إنترنت الأشياء,iot
+مستشعر,sensor
+مشغل,actuator
+معالج,processor
+فلاش,flash
+مسجل,register
+مسجلات,registers
+معمارية,architecture
+دبوس,pin
+مقاطعة,interrupt
+مقاطعات,interrupts
+مؤقت,timer
+مؤقتات,timers
+عداد,counter
+مرحل,relay
+طرفيات,peripherals
+مهمة,task
+مهام,tasks
+جدولة,scheduling
+سيمافور,semaphore
+مدخلات,inputs
+مخرجات,outputs
+سلامة,safety

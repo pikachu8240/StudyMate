@@ -77,8 +77,8 @@ def _cite(h):
 
 def _strip_answer_marks(text):
     """Old banks show the answer of true/false questions inside the text ("( ) True ✔ ( ) False"): never show it."""
-    t = re.sub(r"\(\s*\)\s*(True|False)\s*✔?", "", str(text))
-    return re.sub(r"\s{2,}", " ", t.replace("✔", "")).strip()
+    from core import exams as EX
+    return EX.strip_marks(text)
 
 
 # ------------------------------------------------------------------ student / content tools

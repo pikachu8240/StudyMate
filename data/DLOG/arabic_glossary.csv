@@ -1,0 +1,99 @@
+arabic,english
+أنظمة الأعداد,number systems
+نظام العد,number system
+النظام الثنائي,binary
+الثنائي,binary
+العشري,decimal
+السداسي عشر,hexadecimal
+الثماني,octal
+التحويل بين الأنظمة,number conversion
+المتمم الأول,ones complement
+المتمم الثاني,twos complement
+متمم اثنين,twos complement
+الأكواد,codes
+الكود,code
+كود جراي,gray code
+كود بي سي دي,bcd
+الباريتي,parity
+بت التماثل,parity
+الجبر البولي,boolean algebra
+جبر بول,boolean algebra
+الجبر المنطقي,boolean algebra
+البوابات المنطقية,logic gates
+البوابة,gate
+بوابة و,and gate
+بوابة أو,or gate
+بوابة النفي,not gate
+بوابة ناند,nand gate
+بوابة نور,nor gate
+بوابة اكس أور,xor gate
+دي مورجان,de morgan
+نظرية دي مورجان,de morgan
+جدول الصدق,truth table
+جدول الحقيقة,truth table
+الدالة المنطقية,boolean function
+التبسيط,simplification
+تبسيط,minimization
+خريطة كارنو,karnaugh map
+كارنوه,karnaugh map
+كارنو,karnaugh map
+حد صغير,minterm
+الدائرة التوافقية,combinational circuit
+الدوائر التوافقية,combinational logic
+المنطق التوافقي,combinational logic
+المجمع,adder
+الجامع,adder
+نصف جامع,half adder
+جامع كامل,full adder
+الطارح,subtractor
+المقارن,comparator
+المشفر,encoder
+فك التشفير,decoder
+المضاعف,multiplexer
+موزع,demultiplexer
+الدائرة التتابعية,sequential circuit
+المنطق التتابعي,sequential logic
+المزلاج,latch
+القلاب,flip-flop
+فليب فلوب,flip-flop
+قلاب دي,d flip-flop
+قلاب جي كيه,jk flip-flop
+قلاب تي,t flip-flop
+الساعة,clock
+نبضة الساعة,clock pulse
+العداد,counter
+العدادات,counters
+مسجل الإزاحة,shift register
+المسجل,register
+آلة الحالة المحدودة,finite state machine
+آلة الحالات,state machine
+مخطط الحالة,state diagram
+جدول الحالة,state table
+ميلي,mealy
+مور,moore
+الذاكرة,memory
+ذاكرة,memory
+المنطق القابل للبرمجة,programmable logic
+المصفوفة المنطقية,pla
+اف بي جي اي,fpga
+لغة وصف العتاد,hdl
+فيريلوج,verilog
+في اتش دي ال,vhdl
+ثنائي,binary
+عشري,decimal
+ثماني,octal
+أكواد,codes
+باريتي,parity
+بوابة,gate
+مجمع,adder
+جامع,adder
+طارح,subtractor
+مقارن,comparator
+مشفر,encoder
+مضاعف,multiplexer
+مزلاج,latch
+قلاب,flip-flop
+ساعة,clock
+عداد,counter
+عدادات,counters
+مسجل,register

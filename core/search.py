@@ -41,6 +41,11 @@ EXTRA_STOP = sorted(STOP | {"world", "fix", "program", "real", "life", "people",
 _glossary = None
 
 
+def _spellings(term):
+    base = re.sub("[أإآ]", "ا", str(term)).replace("ى", "ي")
+    return {v for v in (base, base.replace("ة", "ه")) if v != term}
+
+
 def _load_glossary():
     global _glossary
     if _glossary is None:
@@ -48,7 +53,10 @@ def _load_glossary():
         pairs = []
         for f in sorted((config.BASE_DIR / "data").glob("*/arabic_glossary.csv")):   # every course adds its terms
             g = pd.read_csv(f)
-            pairs += list(zip(g.arabic, g.english))
+            for a, e in zip(g.arabic, g.english):
+                pairs.append((a, e))
+                for v in _spellings(a):                          # people write أ/ا, ى/ي and ة/ه in different ways
+                    pairs.append((v, e))
         # longest phrases first so "البحث بالعرض" wins over "البحث"
         _glossary = sorted(pairs, key=lambda x: -len(x[0]))
     return _glossary

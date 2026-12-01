@@ -1,0 +1,92 @@
+arabic,english
+الروبوت,robot
+الروبوتات,robots
+إنسان آلي,robot
+الذراع الروبوتية,robot arm
+ذراع روبوت,robot manipulator
+المناور,manipulator
+المفصل,joint
+المفاصل,joints
+مفصل دوراني,revolute joint
+مفصل انزلاقي,prismatic joint
+الوصلة,link
+درجات الحرية,degrees of freedom
+درجة الحرية,degree of freedom
+مجال العمل,workspace
+حيز العمل,workspace
+المؤثر النهائي,end effector
+الماسك,gripper
+القابض,gripper
+المستشعر,sensor
+المشغل,actuator
+الإطار المرجعي,reference frame
+إطار الإحداثيات,coordinate frame
+التحويلات,transformations
+مصفوفة الدوران,rotation matrix
+مصفوفة التحويل,transformation matrix
+التحويل المتجانس,homogeneous transformation
+الإحداثيات المتجانسة,homogeneous coordinates
+زوايا أويلر,euler angles
+الكواتيرنيون,quaternion
+الدوران,rotation
+الإزاحة,translation
+الانسحاب,translation
+الحركة الأمامية,forward kinematics
+الكينماتيكا الأمامية,forward kinematics
+الكينماتيكا,kinematics
+الكينماتيكس,kinematics
+الحركة العكسية,inverse kinematics
+الكينماتيكا العكسية,inverse kinematics
+دينافيت هارتنبرج,denavit-hartenberg
+دي اتش,denavit-hartenberg
+عوامل دي إتش,dh parameters
+الجاكوبيان,jacobian
+جاكوبيان,jacobian
+مصفوفة جاكوبي,jacobian matrix
+السرعة,velocity
+تفرد,singularity
+الشذوذ,singularity
+نقطة التفرد,singularity
+الستاتيكا,statics
+القوى الاستاتيكية,statics
+الديناميكا,dynamics
+ديناميكا الروبوت,manipulator dynamics
+لاجرانج,lagrange
+نيوتن أويلر,newton-euler
+العزم,torque
+القصور الذاتي,inertia
+التحكم في الروبوت,robot control
+التحكم بالمفصل,joint control
+تحكم القوة,force control
+توليد المسار,trajectory generation
+المسار,trajectory
+مسار,path
+التخطيط للمسار,path planning
+الروبوت المتنقل,mobile robot
+الروبوتات المتنقلة,mobile robots
+تجنب العوائق,obstacle avoidance
+السلامة,safety
+سلامة الروبوت,robot safety
+تشريح الروبوت,robot anatomy
+روبوت,robot
+روبوتات,robots
+مناور,manipulator
+مفصل,joint
+مفاصل,joints
+وصلة,link
+ماسك,gripper
+قابض,gripper
+مستشعر,sensor
+مشغل,actuator
+تحويلات,transformations
+كواتيرنيون,quaternion
+دوران,rotation
+إزاحة,translation
+انسحاب,translation
+كينماتيكا,kinematics
+كينماتيكس,kinematics
+سرعة,velocity
+شذوذ,singularity
+ستاتيكا,statics
+ديناميكا,dynamics
+سلامة,safety

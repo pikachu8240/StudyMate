@@ -1,0 +1,108 @@
+arabic,english
+الدوائر الكهربية,electric circuits
+الدائرة الكهربية,electric circuit
+الدوائر الكهربائية,electric circuits
+التيار,current
+الجهد,voltage
+فرق الجهد,voltage
+القدرة,power
+الطاقة,energy
+المقاومة,resistance
+المقاومات,resistors
+المقاوم,resistor
+قانون أوم,ohms law
+أوم,ohm
+قانون كيرشوف,kirchhoff's law
+قانون كيرشوف للتيار,kirchhoff's current law
+قانون كيرشوف للجهد,kirchhoff's voltage law
+كيرشوف,kirchhoff
+التوالي,series
+على التوالي,series
+التوازي,parallel
+على التوازي,parallel
+مقسم الجهد,voltage divider
+مقسم التيار,current divider
+التحليل العقدي,nodal analysis
+تحليل العقد,nodal analysis
+تحليل الشبكة,mesh analysis
+تحليل العروة,mesh analysis
+تحليل الحلقات,mesh analysis
+نظرية التراكب,superposition
+التراكب,superposition
+نظرية ثيفنين,thevenin
+ثيفنين,thevenin
+نظرية نورتن,norton
+نورتن,norton
+أقصى نقل للقدرة,maximum power transfer
+تحويل المصدر,source transformation
+المصدر المعتمد,dependent source
+المصدر المستقل,independent source
+مضخم العمليات,operational amplifier
+مضخم عمليات,op amp
+المضخم العملياتي,op amp
+المكبر,amplifier
+مكبر العمليات,op amp
+المضخم العاكس,inverting amplifier
+المضخم غير العاكس,non-inverting amplifier
+المكثف,capacitor
+المكثفات,capacitors
+السعة,capacitance
+الملف,inductor
+المحث,inductor
+الحث,inductance
+المحاثة,inductance
+دائرة الدرجة الأولى,first-order circuit
+الدرجة الأولى,first order
+الدرجة الثانية,second order
+ثابت الزمن,time constant
+الاستجابة الطبيعية,natural response
+الاستجابة القسرية,forced response
+الاستجابة الكاملة,complete response
+الشروط الابتدائية,initial conditions
+الدائرة السلسلية,series rlc
+الرنين,resonance
+التخميد,damping
+فوق التخميد,overdamped
+تحت التخميد,underdamped
+التخميد الحرج,critically damped
+الحالة المستقرة الجيبية,sinusoidal steady state
+الجيبية,sinusoidal
+الفازور,phasor
+الطور,phase
+المعاوقة,impedance
+الممانعة,impedance
+السماحية,admittance
+رد الفعل,reactance
+التردد,frequency
+قدرة التيار المتردد,ac power
+القدرة الفعالة,real power
+القدرة الظاهرية,apparent power
+القدرة غير الفعالة,reactive power
+معامل القدرة,power factor
+القيمة الفعالة,rms
+ثلاثي الأطوار,three-phase
+ثلاثة أطوار,three-phase
+نظام ثلاثي الطور,three-phase system
+نجمة,wye
+دلتا,delta
+تيار,current
+قدرة,power
+طاقة,energy
+مقاومة,resistance
+مقاومات,resistors
+مقاوم,resistor
+توالي,series
+توازي,parallel
+تراكب,superposition
+مكبر,amplifier
+مكثف,capacitor
+مكثفات,capacitors
+محاثة,inductance
+رنين,resonance
+تخميد,damping
+جيبية,sinusoidal
+فازور,phasor
+معاوقة,impedance
+ممانعة,impedance
+سماحية,admittance
+تردد,frequency

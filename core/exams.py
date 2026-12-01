@@ -38,12 +38,26 @@ def folder(code):
     return config.course_paths(code).data / "exams"
 
 
+_MARKS = re.compile(r"\(\s*\)\s*(True|False|صح|خطأ)\s*[✔✓☑]?", re.I)
+
+
+def strip_marks(text):
+    """Old banks print the choices and the right answer inside the question ("( ) True ✔ ( ) False"): the choices are shown as
+    buttons, and the tick must never reveal the answer."""
+    t = _MARKS.sub("", str(text or ""))
+    return re.sub(r"\s{2,}", " ", re.sub(r"[✔✓☑]", "", t)).strip()
+
+
 def load_bank(code):
     try:
         b = json.loads((folder(code) / "bank.json").read_text(encoding="utf-8"))
     except Exception:
         b = {}
     b.setdefault("questions", {})
+    for q in b["questions"].values():                        # cleaned when read; the file on disk is left as the admin saved it
+        for side in (q.get("en"), q.get("ar")):
+            if isinstance(side, dict) and "q" in side and ("✔" in side["q"] or "✓" in side["q"] or "( )" in side["q"]):
+                side["q"] = strip_marks(side["q"])
     b["settings"] = {**DEFAULTS, **b.get("settings", {})}
     return b
 

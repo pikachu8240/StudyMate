@@ -612,3 +612,40 @@ def test_prefs_routes_forget_and_quiet_hold(stu, admin):
     RP.defer({"to": "s:" + stu.code, "kind": "announce", "title": "t", "body": "b"})
     assert RP.flush(lambda *a: sent.append(a), hour=12) == 0 and not sent                      # still quiet: held
     assert RP.flush(lambda *a: sent.append(a), hour=23) == 1 and sent                          # quiet over: sent
+
+
+# ------------------------------------------------------------------ data fixes: ✔ leak + Arabic glossaries
+@pytest.mark.parametrize("code", ["CTRL", "ROBO", "EPLC", "DLOG", "CIRC"])
+def test_true_false_questions_never_show_the_answer(code):
+    from core import exams as EX
+    bank = EX.load_bank(code)["questions"]
+    assert bank
+    for q in bank.values():
+        for side in (q.get("en"), q.get("ar")):
+            if side:
+                assert "✔" not in side["q"] and "( )" not in side["q"], side["q"]
+    tf = [q for q in bank.values() if EX.is_tf(q)]
+    assert tf and all(q["en"]["q"] for q in tf)
+
+
+def test_strip_marks_keeps_the_statement():
+    from core import exams as EX
+    assert EX.strip_marks("Current is the rate of flow of charge. ( ) True ✔ ( ) False") == "Current is the rate of flow of charge."
+    assert EX.strip_marks("Open loop corrects disturbances. ( ) True ( ) False ✔") == "Open loop corrects disturbances."
+
+
+@pytest.mark.parametrize("code,q,expect", [("CTRL", "ايه هو المحل الهندسي للجذور", "root locus"), ("CTRL", "اشرح هامش الطور", "phase margin"),
+                                           ("ROBO", "يعني ايه الكينماتيكا العكسية", "inverse kinematics"),
+                                           ("EPLC", "ازاي بتشتغل المقاطعة في المتحكم الدقيق", "interrupt"),
+                                           ("DLOG", "ايه الفرق بين القلاب والمزلاج", "latch"),
+                                           ("CIRC", "اشرح نظرية ثيفنين وقانون أوم", "thevenin")])
+def test_arabic_glossaries_translate_course_terms(code, q, expect):
+    from core import search
+    assert expect in search.translate_arabic(q)
+
+
+@pytest.mark.parametrize("code", ["CTRL", "ROBO", "EPLC", "DLOG", "CIRC"])
+def test_every_course_has_an_arabic_glossary(code):
+    import pandas as pd
+    g = pd.read_csv(config.BASE_DIR / "data" / code / "arabic_glossary.csv")
+    assert len(g) >= 60 and g.arabic.is_unique and not g.isna().any().any()
