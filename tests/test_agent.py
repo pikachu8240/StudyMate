@@ -38,6 +38,8 @@ def _iso(tmp_path_factory):
     from core import rafiq_prefs
     mp.setattr(rafiq_prefs, "_file", lambda: d / "agent_prefs.json")
     mp.setattr(rafiq_prefs, "_dfile", lambda: d / "agent_deferred.json")
+    from core import ui_prefs
+    mp.setattr(ui_prefs, "_file", lambda: d / "ui_prefs.json")
     import app as A
     mp.setattr(A, "WEEKLY_FILE", lambda: d / "weekly_sent.json")
     A.app.config["TESTING"] = True
@@ -531,13 +533,14 @@ def test_early_warning_page_run_and_approve(stu, admin):
         assert admin.post(f"/assistant/approve/{pid}?drop=1").get_json()["ok"]
 
 
-def test_profile_has_personal_preferences(stu):
-    r = stu.c.get("/profile")
+def test_settings_page_holds_the_preferences_and_profile_does_not(stu):
+    r = stu.c.get("/settings")
     assert r.status_code == 200
-    for needle in (b'id="prefs"', b"studymate-prefs", b"pf-seg"):
-        assert needle in r.data
-    ar = stu.c.get("/profile?lang=ar") if False else r
-    assert b"data-pref=\"clock\"" in ar.data and b"data-pref=\"aiTag\"" in ar.data
+    for needle in (b'id="appearance"', b"studymate-prefs", b'data-pref="clock"', b'data-pref="glass"', b'data-pref="aiTag"', b'id="rafiqprefs"', b'id="layout"', b'id="data"'):
+        assert needle in r.data, needle
+    p = stu.c.get("/profile")
+    assert p.status_code == 200 and b'id="prefs"' not in p.data and b'id="rafiqprefs"' not in p.data and b"/settings" in p.data
+    assert b'id="glassBtn"' not in r.data and b'id="glassBtn"' not in p.data         # the header glass button is gone
 
 
 # ------------------------------------------------------------------ Rafiq settings that the agent obeys
@@ -603,7 +606,7 @@ def test_prefs_routes_forget_and_quiet_hold(stu, admin):
     j = r.get_json()
     assert j["ok"] and j["prefs"]["detail"] == "detailed" and j["prefs"]["warn_level"] == 40     # student cannot set doctor thresholds
     assert stu.c.post("/rafiq/forget").get_json()["ok"]
-    assert b'id="rafiqprefs"' in stu.c.get("/profile").data
+    assert b'id="rafiqprefs"' in stu.c.get("/settings").data
     assert admin.post("/rafiq/prefs", json={"warn_level": 55}).get_json()["prefs"]["warn_level"] == 55
     from core import rafiq_prefs as RP
     RP.set_("s:" + stu.code, {"quiet_from": 0, "quiet_to": 23})
@@ -666,3 +669,63 @@ def test_version_page_tells_which_code_runs(stu):
     import app as A
     j = A.app.test_client().get("/version").get_json()
     assert "early_warning" in j["features"] and j["commit"] and j["started"]
+
+
+# ------------------------------------------------------------------ settings page + customisable tabs / shortcuts
+def test_ui_prefs_clean_and_role_aware():
+    from core import ui_prefs as U
+    U.set_("s:ui1", "nav", order=["help", "ask", "bogus"], hide=["home", "badges", "bogus"])
+    p = U.get("s:ui1")["nav"]
+    assert p["order"][:2] == ["help", "ask"] and set(p["order"]) == set(U.ids("nav", "student")) and "bogus" not in p["order"]
+    assert p["hide"] == ["badges"]                                       # Home can never be hidden
+    assert "dash" not in U.get("s:ui1")["nav"]["order"] and "dash" in U.get("d:x")["nav"]["order"]
+    assert U.get("s:nobody")["chips"]["hide"] == [] and U.get(None)["nav"]["hide"] == []
+    U.reset("s:ui1"); assert U.get("s:ui1")["nav"]["hide"] == []
+
+
+def test_student_hides_and_reorders_tabs(stu):
+    r = stu.c.post("/settings/ui", json={"kind": "nav", "order": ["home", "help", "ask", "studio", "courses", "badges", "chat"], "hide": ["badges", "home"]})
+    assert r.get_json()["ok"]
+    html = stu.c.get("/home").data.decode()
+    head = html.split("<nav>")[1].split("</nav>")[0]
+    assert 'href="/badges"' not in head                                 # hidden tab is gone from the nav
+    import re
+    o = {m.group(2): int(m.group(1)) for m in re.finditer(r'style="order:(\d+)" href="(/help|/ask)', head)}
+    assert o["/help"] < o["/ask"]                                       # moved Help above Ask
+    assert "/home" in head                                              # Home is locked
+    s = stu.c.get("/settings").data.decode()
+    assert 'data-id="badges"' in s and "off" in s
+
+
+def test_student_hides_home_shortcut(stu):
+    assert stu.c.get("/home").data.count(b"Ask a question") >= 1
+    stu.c.post("/settings/ui", json={"kind": "chips", "order": ["continue", "ask", "mistakes"], "hide": ["ask"]})
+    html = stu.c.get("/home").data.decode()
+    block = html.split('class="edu-actions"')[1].split("</div>")[0]
+    assert "Ask a question" not in block and "/settings#layout" in block
+
+
+def test_doctor_chips_customisable_but_permissions_still_rule(stu, admin):
+    html = admin.get("/overview").data.decode()
+    assert "/early-warning" in html.split('class="edu-actions"')[1].split("</div>")[0]
+    admin.post("/settings/ui", json={"kind": "chips", "order": ["report", "ann", "ew", "audit", "rafiq", "ai", "support"], "hide": ["ew", "ai"]})
+    block = admin.get("/overview").data.decode().split('class="edu-actions"')[1].split("</div>")[0]
+    assert "/early-warning" not in block and "/ai-models" not in block and "/audit" in block
+    import re
+    o = [m.group(1) for m in re.finditer(r'order:(\d+)" href="(?:/weekly|/report|/announcements)', block)]
+    assert len(o) >= 2 and int(o[0]) > int(o[1])                         # announcements (first in the page) now sits after the report chip
+    assert stu.c.post("/settings/ui", json={"kind": "bogus"}).status_code == 400
+    assert stu.c.post("/settings/ui/reset").get_json()["ok"]
+
+
+def test_ui_settings_need_a_signed_in_person():
+    import app as A
+    c = A.app.test_client()
+    assert c.post("/settings/ui", json={"kind": "nav", "hide": ["help"]}).status_code == 400
+    assert c.get("/settings").status_code == 302
+
+
+def test_glass_css_is_real_frosted_glass():
+    css = (config.BASE_DIR / "static" / "css" / "kit.css").read_text(encoding="utf-8")
+    g = css[css.index("glass look"):css.index("settings page")]
+    assert "backdrop-filter: blur(26px) saturate(190%)" in g and "rgba(255,255,255,.58)" in g and 'html[data-glass="on"] header.top' in g

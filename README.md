@@ -380,12 +380,13 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 130 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 131 changes in total.
 
 ### Tuesday 01 December 2026
 
 | Time | Change |
 |---|---|
+| 22:50 | **Settings page** (gear icon in the header, for students, doctors and the admin): appearance (light/dark, language, 12/24-hour clock, text size, animations, glass look, AI label), **customise the header tabs, header tools and home shortcuts** (show/hide and reorder, saved on the account, Home can't be hidden, permissions still decide what is allowed), Rafiq settings, backup and account links. The Profile page now keeps only personal details and the password. The glass button left the header; the **glass look is now real frosted glass** (see-through white panels with blur over a colourful backdrop, light and dark). |
 | 22:25 | **Checked in a real browser** (student, doctor, Rafiq over HTTP with a test model): everything works. Fixed: early-warning drafts said "level None%" for students who never practised, and a second run stacked duplicate drafts. New page `/version` shows which commit is really running, to confirm a Reload took effect. |
 | 22:10 | **Data fixes**: true/false questions no longer show the right answer (the "( ) True ✔ ( ) False" text is cleaned when the bank is read, the saved file is untouched); **Arabic glossaries** (90 to 107 terms each, with spelling variants) for CTRL, ROBO, EPLC, DLOG and CIRC so Arabic and Egyptian questions find the right slides. |
 | 21:40 | **Rafiq settings the agent obeys** (Profile page, saved on the account, work with any AI model because they go into the prompt and the tools): Rafiq's language (auto / Egyptian / Fusha / English), answer detail, preferred study time (sessions at 09:00 or 19:00), daily study goal in minutes (sizes the plan), quiet hours (a doctor's reminder waits until they end), "remember our chat" switch, **Forget everything** button, and for doctors the early-warning sensitivity (level below % / days inactive). |

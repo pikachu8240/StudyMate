@@ -626,28 +626,59 @@ html[data-mode="dark"] .cdb-card .ring-in { color: var(--ink); }
 .tool-ic { min-width: 40px; padding-inline: 0; display: inline-grid; place-items: center; }
 .tool-ic.on { background: var(--teal-soft); color: var(--teal-dark); }
 
-/* ---------- glass look (optional: the layers button in the header) ---------- */
-html[data-glass="on"] body { background-attachment: fixed;
-  background-image: radial-gradient(700px 480px at 12% 8%, color-mix(in srgb, var(--teal) 38%, transparent), transparent 70%),
-                    radial-gradient(640px 520px at 92% 18%, color-mix(in srgb, var(--orange) 32%, transparent), transparent 70%),
-                    radial-gradient(760px 560px at 55% 105%, color-mix(in srgb, #06b6d4 30%, transparent), transparent 70%); }
+/* ---------- glass look (Settings > Appearance): real frosted glass — see-through white panels over a colourful backdrop ---------- */
+html[data-glass="on"] body { background-attachment: fixed; background-color: #dfe7ff;
+  background-image: radial-gradient(620px 460px at 8% 6%, rgba(59,75,200,.55), transparent 70%),
+                    radial-gradient(560px 480px at 94% 12%, rgba(249,115,22,.50), transparent 70%),
+                    radial-gradient(640px 520px at 78% 98%, rgba(6,182,212,.55), transparent 70%),
+                    radial-gradient(520px 420px at 6% 92%, rgba(217,70,239,.42), transparent 70%); }
+html[data-glass="on"][data-mode="dark"] body { background-color: #0b1020;
+  background-image: radial-gradient(620px 460px at 8% 6%, rgba(99,102,241,.55), transparent 70%),
+                    radial-gradient(560px 480px at 94% 12%, rgba(244,114,60,.38), transparent 70%),
+                    radial-gradient(640px 520px at 78% 98%, rgba(6,182,212,.42), transparent 70%),
+                    radial-gradient(520px 420px at 6% 92%, rgba(192,38,211,.38), transparent 70%); }
 html[data-glass="on"] .card, html[data-glass="on"] .stat, html[data-glass="on"] .cdb-card, html[data-glass="on"] .ccard,
 html[data-glass="on"] .cmenu-btn, html[data-glass="on"] .cmenu-panel, html[data-glass="on"] .as-panel, html[data-glass="on"] .as-msg.bot,
-html[data-glass="on"] .as-form, html[data-glass="on"] .cdb-nums > div, html[data-glass="on"] .cdb-up a {
-  background: color-mix(in srgb, var(--card) 52%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
-  border: 1px solid rgba(255,255,255,.38); box-shadow: 0 8px 32px rgba(31,38,135,.14), inset 0 1px 0 rgba(255,255,255,.45); }
+html[data-glass="on"] .as-form, html[data-glass="on"] .cdb-nums > div, html[data-glass="on"] .cdb-up a, html[data-glass="on"] .page-head,
+html[data-glass="on"] .edu-actions .btn.ghost, html[data-glass="on"] .bell-panel, html[data-glass="on"] .lang-panel, html[data-glass="on"] .pf-seg {
+  background: linear-gradient(135deg, rgba(255,255,255,.58), rgba(255,255,255,.22));
+  -webkit-backdrop-filter: blur(26px) saturate(190%); backdrop-filter: blur(26px) saturate(190%);
+  border: 1px solid rgba(255,255,255,.7);
+  box-shadow: 0 10px 34px rgba(31,38,135,.20), inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.25); }
 html[data-glass="on"] .as-log { background: transparent; }
-html[data-glass="on"] .as-panel { background: color-mix(in srgb, var(--card) 62%, transparent); }
-html[data-glass="on"] header.top nav, html[data-glass="on"] header.top .tools .tool { -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); }
-html[data-glass="on"] .cdb-focus, html[data-glass="on"] .cont { background: linear-gradient(135deg, color-mix(in srgb, var(--teal) 78%, transparent), color-mix(in srgb, var(--teal-dark) 70%, transparent)); border-color: rgba(255,255,255,.3); }
+html[data-glass="on"] .page-head { border-radius: 20px; padding: 12px 14px; }
+html[data-glass="on"] header.top { background: rgba(255,255,255,.28); -webkit-backdrop-filter: blur(28px) saturate(190%); backdrop-filter: blur(28px) saturate(190%); border-bottom: 1px solid rgba(255,255,255,.6); }
+html[data-glass="on"] header.top nav, html[data-glass="on"] header.top .tools .tool { background: rgba(255,255,255,.30); border: 1px solid rgba(255,255,255,.6); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+html[data-glass="on"] input, html[data-glass="on"] select, html[data-glass="on"] textarea { background: rgba(255,255,255,.45); border-color: rgba(255,255,255,.7); }
+html[data-glass="on"] .cdb-focus, html[data-glass="on"] .cont { background: linear-gradient(135deg, rgba(59,75,200,.72), rgba(79,70,229,.50)); border-color: rgba(255,255,255,.45); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); }
+html[data-glass="on"][data-mode="dark"] header.top { background: rgba(15,18,40,.38); border-bottom-color: rgba(255,255,255,.14); }
+html[data-glass="on"][data-mode="dark"] header.top nav, html[data-glass="on"][data-mode="dark"] header.top .tools .tool { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.16); }
+html[data-glass="on"][data-mode="dark"] input, html[data-glass="on"][data-mode="dark"] select, html[data-glass="on"][data-mode="dark"] textarea { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); }
 html[data-glass="on"][data-mode="dark"] .card, html[data-glass="on"][data-mode="dark"] .stat, html[data-glass="on"][data-mode="dark"] .cdb-card,
 html[data-glass="on"][data-mode="dark"] .ccard, html[data-glass="on"][data-mode="dark"] .cmenu-btn, html[data-glass="on"][data-mode="dark"] .cmenu-panel,
 html[data-glass="on"][data-mode="dark"] .as-panel, html[data-glass="on"][data-mode="dark"] .as-msg.bot, html[data-glass="on"][data-mode="dark"] .as-form,
-html[data-glass="on"][data-mode="dark"] .cdb-nums > div, html[data-glass="on"][data-mode="dark"] .cdb-up a {
-  background: color-mix(in srgb, var(--card) 46%, transparent); border-color: rgba(255,255,255,.12); box-shadow: 0 8px 32px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08); }
-@media (prefers-reduced-transparency: reduce) { html[data-glass="on"] .card, html[data-glass="on"] .stat, html[data-glass="on"] .as-panel { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--card); } }
+html[data-glass="on"][data-mode="dark"] .cdb-nums > div, html[data-glass="on"][data-mode="dark"] .cdb-up a, html[data-glass="on"][data-mode="dark"] .page-head,
+html[data-glass="on"][data-mode="dark"] .edu-actions .btn.ghost, html[data-glass="on"][data-mode="dark"] .bell-panel, html[data-glass="on"][data-mode="dark"] .lang-panel,
+html[data-glass="on"][data-mode="dark"] .pf-seg {
+  background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); border-color: rgba(255,255,255,.20);
+  box-shadow: 0 10px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.04); }
+@media (prefers-reduced-transparency: reduce) { html[data-glass="on"] .card, html[data-glass="on"] .stat, html[data-glass="on"] .as-panel, html[data-glass="on"] header.top { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--card); } }
 @media print { html[data-glass="on"] body { background-image: none; } }
+
+/* ---------- settings page ---------- */
+.st-wrap { max-width: 860px; margin: 0 auto; }
+.st-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.st-jump a { padding: 6px 12px; border-radius: 999px; background: var(--chip); color: inherit; text-decoration: none; font-size: .9em; }
+.st-wrap .prof-forms { display: grid; gap: 16px; }
+.st-link { display: block; text-decoration: none; color: inherit; }
+.ui-h { margin: 18px 0 6px; }
+.ui-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ui-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; }
+.ui-list li.off { opacity: .55; }
+.ui-on { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
+.ui-mv { display: inline-flex; gap: 4px; }
+.pf-seg a { padding: 7px 14px; cursor: pointer; color: inherit; text-decoration: none; }
+html .pf-seg a.on { background: var(--teal, #0d9488); color: #fff !important; }
 
 /* personal preferences */
 html[data-text="large"] { font-size: 112.5%; } html[data-text="xlarge"] { font-size: 125%; }

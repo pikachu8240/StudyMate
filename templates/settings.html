@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% from "_ui.html" import page_head %}
+{% block title %}{{ t('st_title') }}{% endblock %}
+{% block content %}
+{{ page_head('sliders', t('st_title'), t('st_sub')) }}
+<div class="st-wrap">
+  <nav class="st-jump" aria-label="{{ t('st_title') }}"><a href="#appearance">{{ t('st_appearance') }}</a><a href="#layout">{{ t('ui_title') }}</a><a href="#rafiqprefs">{{ t('rp_title') }}</a><a href="#data">{{ t('st_backup') }}</a><a href="#account">{{ t('st_account') }}</a></nav>
+  <section class="prof-forms">
+    <div class="card fade" style="--i:1" id="appearance">
+      <h2>{{ icon('sun') }}{{ t('st_appearance') }}</h2>
+      <p class="muted small">{{ t('pf_note') }}</p>
+      <div class="pf-row"><div><b>{{ t('st_mode') }}</b><small>{{ t('st_mode_h') }}</small></div>
+        <div class="pf-seg" id="modeSeg"><button type="button" data-v="light" aria-pressed="false">{{ t('mode_light') }}</button><button type="button" data-v="dark" aria-pressed="false">{{ t('mode_dark') }}</button></div></div>
+      <div class="pf-row"><div><b>{{ t('st_lang') }}</b><small>{{ t('st_lang_h') }}</small></div>
+        <div class="pf-seg"><a role="button" class="{{ 'on' if lang == 'en' }}" {% if lang == 'ar' %}href="{{ lang_url }}"{% endif %}>English</a><a role="button" class="{{ 'on' if lang == 'ar' }}" {% if lang == 'en' %}href="{{ lang_url }}"{% endif %}>العربية</a></div></div>
+      {% for key, label, hint, opts in [
+        ('clock', 'pf_clock', 'pf_clock_h', [('12', 'pf_12'), ('24', 'pf_24')]),
+        ('text', 'pf_text', 'pf_text_h', [('normal', 'pf_t1'), ('large', 'pf_t2'), ('xlarge', 'pf_t3')]),
+        ('motion', 'pf_motion', 'pf_motion_h', [('on', 'pf_on'), ('off', 'pf_off')]),
+        ('glass', 'pf_glass', 'pf_glass_h', [('off', 'pf_off'), ('on', 'pf_on')]),
+        ('aiTag', 'pf_aitag', 'pf_aitag_h', [('off', 'pf_off'), ('on', 'pf_on')])] %}
+      <div class="pf-row"><div><b>{{ t(label) }}</b><small>{{ t(hint) }}</small></div>
+        <div class="pf-seg" data-pref="{{ key }}">{% for v, l in opts %}<button type="button" data-v="{{ v }}" aria-pressed="false">{{ t(l) }}</button>{% endfor %}</div></div>
+      {% endfor %}
+      <p><button class="btn ghost small" type="button" id="pfReset">{{ t('st_reset_look') }}</button></p>
+    </div>
+    <div class="card fade" style="--i:2" id="layout">
+      <h2>{{ icon('list') }}{{ t('ui_title') }}</h2>
+      <p class="muted small">{{ t('ui_note') }}</p>
+      {% for g in ui_groups %}
+      <h3 class="ui-h">{{ t(g.title) }}</h3>
+      <ul class="ui-list" data-kind="{{ g.kind }}">
+        {% for it in g['items'] %}
+        <li data-id="{{ it.id }}" class="{{ 'off' if it.hidden }}">
+          <label class="ui-on"><input type="checkbox" {{ 'checked' if not it.hidden }} {{ 'disabled' if it.locked }}> <span>{{ t(it.label) }}</span>{% if it.locked %}<small class="muted"> · {{ t('ui_locked') }}</small>{% endif %}</label>
+          <span class="ui-mv"><button type="button" class="btn ghost small" data-mv="-1" aria-label="{{ t('ui_up') }}">{{ icon('up', 14) }}</button><button type="button" class="btn ghost small" data-mv="1" aria-label="{{ t('ui_down') }}">{{ icon('down', 14) }}</button></span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endfor %}
+      <p><button class="btn ghost small" type="button" id="uiReset">{{ t('ui_reset') }}</button> <span class="muted small" id="uiMsg" aria-live="polite"></span></p>
+    </div>
+    <div class="card fade" style="--i:1" id="rafiqprefs">
+      <h2>{{ icon('sparkle') }}{{ t('rp_title') }}</h2>
+      <p class="muted small">{{ t('rp_note') }}</p>
+      <div class="pf-row"><div><b>{{ t('rp_lang') }}</b></div><select data-rp="reply_lang"><option value="auto" {% if rp.reply_lang == "auto" %}selected{% endif %}>{{ t('rp_auto') }}</option><option value="egy" {% if rp.reply_lang == "egy" %}selected{% endif %}>{{ t('rp_egy') }}</option><option value="msa" {% if rp.reply_lang == "msa" %}selected{% endif %}>{{ t('rp_msa') }}</option><option value="en" {% if rp.reply_lang == "en" %}selected{% endif %}>{{ t('rp_en') }}</option></select></div>
+      <div class="pf-row"><div><b>{{ t('rp_detail') }}</b></div><select data-rp="detail"><option value="short" {% if rp.detail == "short" %}selected{% endif %}>{{ t('rp_short') }}</option><option value="normal" {% if rp.detail == "normal" %}selected{% endif %}>{{ t('rp_normal') }}</option><option value="detailed" {% if rp.detail == "detailed" %}selected{% endif %}>{{ t('rp_detailed') }}</option></select></div>
+      {% if not is_staff %}
+      <div class="pf-row"><div><b>{{ t('rp_time') }}</b></div><select data-rp="study_time"><option value="any" {% if rp.study_time == "any" %}selected{% endif %}>{{ t('rp_any') }}</option><option value="morning" {% if rp.study_time == "morning" %}selected{% endif %}>{{ t('rp_morning') }}</option><option value="evening" {% if rp.study_time == "evening" %}selected{% endif %}>{{ t('rp_evening') }}</option></select></div>
+      <div class="pf-row"><div><b>{{ t('rp_daily') }}</b><small>{{ t('rp_daily_h') }}</small></div><input type="number" data-rp="daily_min" min="0" max="240" step="15" value="{{ rp.daily_min }}" style="width:90px"></div>
+      <div class="pf-row"><div><b>{{ t('rp_quiet') }}</b><small>{{ t('rp_quiet_h') }}</small></div><div>{{ t('rp_from') }} <select data-rp="quiet_from"><option value="-1" {% if rp.quiet_from < 0 %}selected{% endif %}>{{ t('rp_off') }}</option><option value="0" {% if rp.quiet_from == 0 %}selected{% endif %}>00:00</option><option value="1" {% if rp.quiet_from == 1 %}selected{% endif %}>01:00</option><option value="2" {% if rp.quiet_from == 2 %}selected{% endif %}>02:00</option><option value="3" {% if rp.quiet_from == 3 %}selected{% endif %}>03:00</option><option value="4" {% if rp.quiet_from == 4 %}selected{% endif %}>04:00</option><option value="5" {% if rp.quiet_from == 5 %}selected{% endif %}>05:00</option><option value="6" {% if rp.quiet_from == 6 %}selected{% endif %}>06:00</option><option value="7" {% if rp.quiet_from == 7 %}selected{% endif %}>07:00</option><option value="8" {% if rp.quiet_from == 8 %}selected{% endif %}>08:00</option><option value="9" {% if rp.quiet_from == 9 %}selected{% endif %}>09:00</option><option value="10" {% if rp.quiet_from == 10 %}selected{% endif %}>10:00</option><option value="11" {% if rp.quiet_from == 11 %}selected{% endif %}>11:00</option><option value="12" {% if rp.quiet_from == 12 %}selected{% endif %}>12:00</option><option value="13" {% if rp.quiet_from == 13 %}selected{% endif %}>13:00</option><option value="14" {% if rp.quiet_from == 14 %}selected{% endif %}>14:00</option><option value="15" {% if rp.quiet_from == 15 %}selected{% endif %}>15:00</option><option value="16" {% if rp.quiet_from == 16 %}selected{% endif %}>16:00</option><option value="17" {% if rp.quiet_from == 17 %}selected{% endif %}>17:00</option><option value="18" {% if rp.quiet_from == 18 %}selected{% endif %}>18:00</option><option value="19" {% if rp.quiet_from == 19 %}selected{% endif %}>19:00</option><option value="20" {% if rp.quiet_from == 20 %}selected{% endif %}>20:00</option><option value="21" {% if rp.quiet_from == 21 %}selected{% endif %}>21:00</option><option value="22" {% if rp.quiet_from == 22 %}selected{% endif %}>22:00</option><option value="23" {% if rp.quiet_from == 23 %}selected{% endif %}>23:00</option></select> {{ t('rp_to') }} <select data-rp="quiet_to"><option value="-1" {% if rp.quiet_to < 0 %}selected{% endif %}>{{ t('rp_off') }}</option><option value="0" {% if rp.quiet_to == 0 %}selected{% endif %}>00:00</option><option value="1" {% if rp.quiet_to == 1 %}selected{% endif %}>01:00</option><option value="2" {% if rp.quiet_to == 2 %}selected{% endif %}>02:00</option><option value="3" {% if rp.quiet_to == 3 %}selected{% endif %}>03:00</option><option value="4" {% if rp.quiet_to == 4 %}selected{% endif %}>04:00</option><option value="5" {% if rp.quiet_to == 5 %}selected{% endif %}>05:00</option><option value="6" {% if rp.quiet_to == 6 %}selected{% endif %}>06:00</option><option value="7" {% if rp.quiet_to == 7 %}selected{% endif %}>07:00</option><option value="8" {% if rp.quiet_to == 8 %}selected{% endif %}>08:00</option><option value="9" {% if rp.quiet_to == 9 %}selected{% endif %}>09:00</option><option value="10" {% if rp.quiet_to == 10 %}selected{% endif %}>10:00</option><option value="11" {% if rp.quiet_to == 11 %}selected{% endif %}>11:00</option><option value="12" {% if rp.quiet_to == 12 %}selected{% endif %}>12:00</option><option value="13" {% if rp.quiet_to == 13 %}selected{% endif %}>13:00</option><option value="14" {% if rp.quiet_to == 14 %}selected{% endif %}>14:00</option><option value="15" {% if rp.quiet_to == 15 %}selected{% endif %}>15:00</option><option value="16" {% if rp.quiet_to == 16 %}selected{% endif %}>16:00</option><option value="17" {% if rp.quiet_to == 17 %}selected{% endif %}>17:00</option><option value="18" {% if rp.quiet_to == 18 %}selected{% endif %}>18:00</option><option value="19" {% if rp.quiet_to == 19 %}selected{% endif %}>19:00</option><option value="20" {% if rp.quiet_to == 20 %}selected{% endif %}>20:00</option><option value="21" {% if rp.quiet_to == 21 %}selected{% endif %}>21:00</option><option value="22" {% if rp.quiet_to == 22 %}selected{% endif %}>22:00</option><option value="23" {% if rp.quiet_to == 23 %}selected{% endif %}>23:00</option></select></div></div>
+      {% else %}
+      <div class="pf-row"><div><b>{{ t('rp_warn') }}</b><small>{{ t('rp_warn_h') }}</small></div>
+        <div>{{ t('rp_level') }} <input type="number" data-rp="warn_level" min="10" max="90" value="{{ rp.warn_level }}" style="width:70px">
+        {{ t('rp_days') }} <input type="number" data-rp="warn_days" min="2" max="60" value="{{ rp.warn_days }}" style="width:70px"></div></div>
+      {% endif %}
+      <div class="pf-row"><div><b>{{ t('rp_remember') }}</b><small>{{ t('rp_remember_h') }}</small></div><input type="checkbox" data-rp="remember" {% if rp.remember %}checked{% endif %}></div>
+      <div class="pf-row"><div><b>{{ t('rp_forget') }}</b><small>{{ t('rp_forget_h') }}</small></div><button class="btn red" type="button" id="rpForget">{{ t('rp_forget') }}</button></div>
+      <p class="muted small" id="rpMsg" aria-live="polite"></p>
+    </div>
+    <div class="card fade" style="--i:4" id="data">
+      <h2>{{ icon('archive') }}{{ t('st_backup') }}</h2>
+      <p class="muted small">{{ t('st_backup_h') }}</p>
+      <p><a class="btn" href="{{ url_for('backup_page') }}">{{ icon('archive') }}{{ t('bk_title') }}</a></p>
+    </div>
+    <div class="card fade" style="--i:5" id="account">
+      <h2>{{ icon('user') }}{{ t('st_account') }}</h2>
+      <p class="muted small">{{ t('st_account_h') }}</p>
+      <p class="edu-actions"><a class="btn ghost" href="{{ url_for('profile') }}">{{ icon('user') }}{{ t('nav_profile') }}</a>
+      <a class="btn ghost" href="{{ url_for('notifications_page') }}">{{ icon('bell') }}{{ t('notif_title') }}</a>
+      <a class="btn ghost" href="{{ url_for('help_page') }}">{{ icon('help') }}{{ t('nav_help') }}</a></p>
+    </div>
+  </section>
+</div>
+<script>
+(function () {
+  var K = 'studymate-prefs', D = {clock: '12', text: 'normal', motion: 'on', glass: 'off', aiTag: 'off'};
+  function load() { try { return Object.assign({}, D, JSON.parse(localStorage.getItem(K) || '{}'), {glass: localStorage.getItem('studymate-glass') === 'on' ? 'on' : 'off'}); } catch (e) { return Object.assign({}, D); } }
+  function save(p) {
+    var o = {clock: p.clock, text: p.text === 'normal' ? undefined : p.text, motion: p.motion === 'off' ? 'off' : undefined, aiTag: p.aiTag === 'on'};
+    try { localStorage.setItem(K, JSON.stringify(o)); localStorage.setItem('studymate-glass', p.glass); } catch (e) {}
+    var r = document.documentElement;
+    if (o.text) r.setAttribute('data-text', o.text); else r.removeAttribute('data-text');
+    if (o.motion) r.setAttribute('data-motion', 'off'); else r.removeAttribute('data-motion');
+    if (p.glass === 'on') r.setAttribute('data-glass', 'on'); else r.removeAttribute('data-glass');
+  }
+  var P = load();
+  function paint() { document.querySelectorAll('.pf-seg[data-pref]').forEach(function (g) { var v = P[g.dataset.pref]; g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); }); }); }
+  document.querySelectorAll('.pf-seg[data-pref] button').forEach(function (b) {
+    b.addEventListener('click', function () { P[b.parentNode.dataset.pref] = b.dataset.v; save(P); paint(); });
+  });
+  paint();
+})();
+</script>
+<script>
+(function () {
+  var msg = document.getElementById('rpMsg');
+  function post(url, data) { return fetch(url, {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data || {})}).then(function (r) { return r.json(); }); }
+  document.querySelectorAll('[data-rp]').forEach(function (el) {
+    el.addEventListener('change', function () {
+      var o = {}; o[el.dataset.rp] = el.type === 'checkbox' ? el.checked : el.value;
+      post('/rafiq/prefs', o).then(function (j) { if (msg) msg.textContent = j && j.ok ? {{ t('rp_saved')|tojson }} : ''; });
+    });
+  });
+  var f = document.getElementById('rpForget');
+  if (f) f.addEventListener('click', function () { if (confirm({{ t('rp_forget_q')|tojson }})) post('/rafiq/forget').then(function (j) { if (msg) msg.textContent = (j && j.answer) || ''; }); });
+})();
+</script>
+<script>
+(function () {
+  var msg = document.getElementById('uiMsg');
+  function post(url, data) { return fetch(url, {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data || {})}).then(function (r) { return r.json(); }); }
+  function save(ul) {
+    var order = [], hide = [];
+    ul.querySelectorAll('li').forEach(function (li) { order.push(li.dataset.id); if (!li.querySelector('input').checked) hide.push(li.dataset.id); li.classList.toggle('off', !li.querySelector('input').checked); });
+    post('/settings/ui', {kind: ul.dataset.kind, order: order, hide: hide}).then(function (j) { if (msg) msg.textContent = j && j.ok ? {{ t('ui_saved')|tojson }} : ''; });
+  }
+  document.querySelectorAll('.ui-list').forEach(function (ul) {
+    ul.addEventListener('change', function () { save(ul); });
+    ul.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-mv]'); if (!b) return;
+      var li = b.closest('li'), d = +b.dataset.mv;
+      if (d < 0 && li.previousElementSibling) ul.insertBefore(li, li.previousElementSibling);
+      if (d > 0 && li.nextElementSibling) ul.insertBefore(li.nextElementSibling, li);
+      save(ul);
+    });
+  });
+  var r = document.getElementById('uiReset');
+  if (r) r.addEventListener('click', function () { post('/settings/ui/reset').then(function () { location.reload(); }); });
+  var ms = document.getElementById('modeSeg');
+  function mp() { var m = document.documentElement.getAttribute('data-mode'); ms.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === m ? 'true' : 'false'); }); }
+  ms.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { document.documentElement.setAttribute('data-mode', b.dataset.v); try { localStorage.setItem('studymate-mode', b.dataset.v); } catch (e) {} window.dispatchEvent(new Event('modechange')); mp(); }); });
+  mp();
+  var pr = document.getElementById('pfReset');
+  if (pr) pr.addEventListener('click', function () { try { localStorage.removeItem('studymate-prefs'); localStorage.removeItem('studymate-glass'); } catch (e) {} location.reload(); });
+})();
+</script>
+{% endblock %}

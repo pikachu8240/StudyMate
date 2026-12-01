@@ -14,9 +14,10 @@
     <p class="muted">{{ t('home_sub', course=course) }}</p>
   </div>
   <div class="edu-actions">
-    <a class="btn teal" href="{{ url_for('practice', topic=nxt.topic) if nxt.topic else url_for('practice') }}">{{ t('home_continue') }} {{ icon('arrow') }}</a>
-    <a class="btn ghost" href="{{ url_for('ask') }}">{{ t('home_ask') }}</a>
-    {% if stats.mistakes %}<a class="btn ghost" href="{{ url_for('practice', mode='mistakes') }}">{{ icon('refresh') }}{{ t('review_btn', n=stats.mistakes) }}</a>{% endif %}
+    {% if ui_on('chips','continue') %}<a class="btn teal" style="order:{{ ui_pos('chips','continue') }}" href="{{ url_for('practice', topic=nxt.topic) if nxt.topic else url_for('practice') }}">{{ t('home_continue') }} {{ icon('arrow') }}</a>{% endif %}
+    {% if ui_on('chips','ask') %}<a class="btn ghost" style="order:{{ ui_pos('chips','ask') }}" href="{{ url_for('ask') }}">{{ t('home_ask') }}</a>{% endif %}
+    {% if stats.mistakes and ui_on('chips','mistakes') %}<a class="btn ghost" style="order:{{ ui_pos('chips','mistakes') }}" href="{{ url_for('practice', mode='mistakes') }}">{{ icon('refresh') }}{{ t('review_btn', n=stats.mistakes) }}</a>{% endif %}
+    <a class="btn ghost" style="order:99" href="{{ url_for('settings_page') }}#layout">{{ icon('sliders') }}{{ t('ui_customise') }}</a>
   </div>
 </div>
 

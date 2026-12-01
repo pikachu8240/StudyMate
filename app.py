@@ -21,7 +21,7 @@ from core import studio as STU
 from core import accountdel
 from core import examdate, backup
 from core import faq, modelspw, autoeval, followup, videos, neural, insights, nbresults
-from core import slideview, rafiq_prefs
+from core import slideview, rafiq_prefs, ui_prefs
 from core.passages import lecture_number
 from core import schedule as SCH
 from core import visitors
@@ -1766,6 +1766,47 @@ def profile():
         st = students.get(key[2:]) or {}
         info = {"first": st.get("first", ""), "last": st.get("last", ""), "email": st.get("email", ""), "username": st.get("username", ""), "code": st.get("code", "")}
     return render_template("profile.html", rp=rafiq_prefs.get(key), info=info, is_staff=is_staff, is_master_user=key == "d:" + doctors.MASTER)
+
+
+# ------------------------------------------------------------------ settings page (appearance, layout, Rafiq, backup, account)
+@app.context_processor
+def _ui_layout_ctx():
+    on, pos = ui_prefs.helpers(user_key())
+    return {"ui_on": on, "ui_pos": pos}
+
+
+@app.route("/settings")
+def settings_page():
+    key = user_key()
+    if not key:
+        return redirect(url_for("start", next=request.path))
+    role, cur, groups = ui_prefs.role_of(key), ui_prefs.get(key), []
+    titles = {"nav": "ui_g_nav", "tools": "ui_g_tools", "chips": "ui_g_chips"}
+    for kind in ui_prefs.KINDS:
+        meta = {i: (lab, lock) for i, lab, lock in ui_prefs.CATALOG[kind][role]}
+        groups.append({"kind": kind, "title": titles[kind], "items": [
+            {"id": i, "label": meta[i][0], "locked": meta[i][1], "hidden": i in cur[kind]["hide"]} for i in cur[kind]["order"]]})
+    return render_template("settings.html", rp=rafiq_prefs.get(key), ui_groups=groups, is_staff=key.startswith("d:"))
+
+
+@app.route("/settings/ui", methods=["POST"])
+def settings_ui_save():
+    key = user_key()
+    d = request.get_json(silent=True) or {}
+    if not key or d.get("kind") not in ui_prefs.KINDS:
+        return jsonify({"ok": False}), 400
+    ok = ui_prefs.set_(key, d["kind"], order=d.get("order") if isinstance(d.get("order"), list) else None,
+                       hide=d.get("hide") if isinstance(d.get("hide"), list) else None)
+    return jsonify({"ok": bool(ok)})
+
+
+@app.route("/settings/ui/reset", methods=["POST"])
+def settings_ui_reset():
+    key = user_key()
+    if not key:
+        return jsonify({"ok": False}), 400
+    ui_prefs.reset(key)
+    return jsonify({"ok": True})
 
 
 # ------------------------------------------------------------------ notifications
