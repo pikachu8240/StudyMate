@@ -4,9 +4,16 @@
 {% block content %}
 {{ page_head('sliders', t('st_title'), t('st_sub')) }}
 <div class="st-wrap">
-  <nav class="st-jump" aria-label="{{ t('st_title') }}"><a href="#appearance">{{ t('st_appearance') }}</a><a href="#layout">{{ t('ui_title') }}</a><a href="#rafiqprefs">{{ t('rp_title') }}</a><a href="#data">{{ t('st_backup') }}</a><a href="#account">{{ t('st_account') }}</a></nav>
+  <div class="tabbar" role="tablist" aria-label="{{ t('st_title') }}">
+    <button type="button" data-tab="appearance">{{ icon('sun', 16) }}{{ t('st_appearance') }}</button>
+    <button type="button" data-tab="layout">{{ icon('list', 16) }}{{ t('ui_title') }}</button>
+    <button type="button" data-tab="rafiqprefs">{{ icon('sparkle', 16) }}{{ t('rp_title') }}</button>
+    <button type="button" data-tab="data">{{ icon('archive', 16) }}{{ t('st_backup') }}</button>
+    <button type="button" data-tab="account">{{ icon('user', 16) }}{{ t('st_account') }}</button>
+    {% if admin_role == 'master' %}<button type="button" data-tab="system">{{ icon('lock', 16) }}{{ t('st_t_system') }}</button>{% endif %}
+  </div>
   <section class="prof-forms">
-    <div class="card fade" style="--i:1" id="appearance">
+    <div class="card fade" style="--i:1" id="appearance" data-tabpanel="appearance">
       <h2>{{ icon('sun') }}{{ t('st_appearance') }}</h2>
       <p class="muted small">{{ t('pf_note') }}</p>
       <div class="pf-row"><div><b>{{ t('st_mode') }}</b><small>{{ t('st_mode_h') }}</small></div>
@@ -24,9 +31,10 @@
       {% endfor %}
       <p><button class="btn ghost small" type="button" id="pfReset">{{ t('st_reset_look') }}</button></p>
     </div>
-    <div class="card fade" style="--i:2" id="layout">
+    <div class="card fade" style="--i:2" id="layout" data-tabpanel="layout">
       <h2>{{ icon('list') }}{{ t('ui_title') }}</h2>
       <p class="muted small">{{ t('ui_note') }}</p>
+      <div class="scrollbox tall">
       {% for g in ui_groups %}
       <h3 class="ui-h">{{ t(g.title) }}</h3>
       <ul class="ui-list" data-kind="{{ g.kind }}">
@@ -38,9 +46,10 @@
         {% endfor %}
       </ul>
       {% endfor %}
+      </div>
       <p><button class="btn ghost small" type="button" id="uiReset">{{ t('ui_reset') }}</button> <span class="muted small" id="uiMsg" aria-live="polite"></span></p>
     </div>
-    <div class="card fade" style="--i:1" id="rafiqprefs">
+    <div class="card fade" style="--i:1" id="rafiqprefs" data-tabpanel="rafiqprefs">
       <h2>{{ icon('sparkle') }}{{ t('rp_title') }}</h2>
       <p class="muted small">{{ t('rp_note') }}</p>
       <div class="pf-row"><div><b>{{ t('rp_lang') }}</b></div><select data-rp="reply_lang"><option value="auto" {% if rp.reply_lang == "auto" %}selected{% endif %}>{{ t('rp_auto') }}</option><option value="egy" {% if rp.reply_lang == "egy" %}selected{% endif %}>{{ t('rp_egy') }}</option><option value="msa" {% if rp.reply_lang == "msa" %}selected{% endif %}>{{ t('rp_msa') }}</option><option value="en" {% if rp.reply_lang == "en" %}selected{% endif %}>{{ t('rp_en') }}</option></select></div>
@@ -58,18 +67,39 @@
       <div class="pf-row"><div><b>{{ t('rp_forget') }}</b><small>{{ t('rp_forget_h') }}</small></div><button class="btn red" type="button" id="rpForget">{{ t('rp_forget') }}</button></div>
       <p class="muted small" id="rpMsg" aria-live="polite"></p>
     </div>
-    <div class="card fade" style="--i:4" id="data">
+    <div class="card fade" style="--i:4" id="data" data-tabpanel="data">
       <h2>{{ icon('archive') }}{{ t('st_backup') }}</h2>
       <p class="muted small">{{ t('st_backup_h') }}</p>
-      <p><a class="btn" href="{{ url_for('backup_page') }}">{{ icon('archive') }}{{ t('bk_title') }}</a></p>
+      {% include "_backup_ctl.html" %}
+      <p><a class="btn" href="{{ url_for('backup_page') }}">{{ icon('archive') }}{{ t('bk_open') }}</a></p>
     </div>
-    <div class="card fade" style="--i:5" id="account">
+    <div class="card fade" style="--i:5" id="account" data-tabpanel="account">
       <h2>{{ icon('user') }}{{ t('st_account') }}</h2>
       <p class="muted small">{{ t('st_account_h') }}</p>
       <p class="edu-actions"><a class="btn ghost" href="{{ url_for('profile') }}">{{ icon('user') }}{{ t('nav_profile') }}</a>
       <a class="btn ghost" href="{{ url_for('notifications_page') }}">{{ icon('bell') }}{{ t('notif_title') }}</a>
       <a class="btn ghost" href="{{ url_for('help_page') }}">{{ icon('help') }}{{ t('nav_help') }}</a></p>
     </div>
+    {% if admin_role == 'master' %}
+    <div class="grid-2 fade" id="system" data-tabpanel="system" style="--i:6;gap:16px;align-items:start">
+      <div class="card">
+        <h2>{{ icon('lock') }}{{ t('mdl_title') }}</h2>
+        <p class="muted small">{{ t('mdl_unlock_sub') }}</p>
+        <form method="post" action="{{ url_for('models_unlock') }}">
+          <label for="mpw">{{ t('mdl_pw') }}</label><input id="mpw" type="password" name="pw" autocomplete="off" required>
+          <p><button class="btn" type="submit">{{ t('mdl_open') }}</button></p>
+        </form>
+      </div>
+      <div class="card vlt-entry">
+        <h2>{{ icon('lock') }}{{ t('vlt_title') }}</h2>
+        <p class="muted small">{{ t('vlt_entry_sub') }}</p>
+        <form method="post" action="{{ url_for('vault_page') }}">
+          <label for="vpw">{{ t('vlt_pw') }}</label><input id="vpw" type="password" name="pw" autocomplete="off" required>
+          <p><button class="btn" type="submit">{{ t('vlt_open') }}</button></p>
+        </form>
+      </div>
+    </div>
+    {% endif %}
   </section>
 </div>
 <script>

@@ -19,8 +19,8 @@ CATALOG = {
                     ("badges", "nav_badges", False), ("chat", "nav_chat", False), ("help", "nav_help", False)],
     },
     "tools": {
-        "staff": [("support", "sup_title", False), ("backup", "bk_title", False)],
-        "student": [("support", "sup_title", False), ("search", "qs_title", False), ("backup", "bk_title", False), ("cal", "nav_calendar", False)],
+        "staff": [("support", "sup_title", False)],
+        "student": [("support", "sup_title", False), ("search", "qs_title", False), ("cal", "nav_calendar", False)],
     },
     "chips": {
         "staff": [("ann", "ann_title", False), ("report", "rep_link", False), ("ew", "ew_link", False), ("audit", "aud_link", False),

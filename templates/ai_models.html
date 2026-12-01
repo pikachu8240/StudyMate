@@ -6,8 +6,15 @@
 {% macro money(x) -%}${{ '%.4f'|format(x) if x < 1 else '%.2f'|format(x) }}{%- endmacro %}
 {% block content %}
 {{ page_head('sparkle', t('ai_title'), t('ai_sub')) }}
+<div class="tabbar" role="tablist">
+  <button type="button" data-tab="status">{{ icon('key', 16) }}{{ t('ai_t_setup') }}</button>
+  <button type="button" data-tab="usage">{{ icon('chart', 16) }}{{ t('ai_usage') }}</button>
+  <button type="button" data-tab="calls">{{ icon('clock', 16) }}{{ t('ai_recent') }}</button>
+  <button type="button" data-tab="steps">{{ icon('list', 16) }}{{ t('ai_steps_log') }}</button>
+</div>
 
 {# ---------------- status + main switch #}
+<div data-tabpanel="status">
 <section class="card ai-status fade" style="--i:1" id="status">
   <div class="ai-st-main">
     <span class="ai-dot {{ 'on' if ready else ('mid' if d.enabled else 'off') }}"></span>
@@ -82,6 +89,8 @@
   {% else %}{{ empty(t('ai_no_keys'), 'key') }}{% endfor %}
 </section>
 
+</div>
+<div data-tabpanel="usage" hidden>
 {# ---------------- usage dashboard #}
 <h2 class="ai-h2" id="usage">{{ icon('chart') }}{{ t('ai_usage') }}</h2>
 <div class="stats ai-stats">
@@ -136,9 +145,10 @@
   </section>
 </div>
 
-<section class="card" id="calls">
+</div>
+<section class="card" id="calls" data-tabpanel="calls" hidden>
   <div class="card-top"><h3>{{ icon('clock') }}{{ t('ai_recent') }}</h3></div>
-  <div class="table-wrap"><table class="tbl ai-tbl">
+  <div class="table-wrap scrollbox tall"><table class="tbl ai-tbl">
     <tr><th>{{ t('ai_when') }}</th><th>{{ t('ai_kind') }}</th><th>{{ t('ai_model') }}</th><th>{{ t('ai_in') }}</th><th>{{ t('ai_out') }}</th><th>{{ t('ai_time') }}</th><th></th></tr>
     {% for r in u.recent %}<tr><td dir="ltr">{{ r.time[5:16] }}</td><td>{{ r.kind }}</td><td dir="ltr">{{ r.provider }} · {{ r.model }}</td><td>{{ r.tokens_in }}</td><td>{{ r.tokens_out }}</td><td>{{ ((r.latency_ms or 0) / 1000)|round(1) }}{{ t('ai_s') }}</td>
       <td>{% if r.ok %}<span class="ok-msg">{{ icon('check', 12) }}</span>{% else %}<span class="err-msg" title="{{ r.error }}">{{ icon('alert', 12) }} {{ (r.error or '')[:40] }}</span>{% endif %}</td></tr>
@@ -146,10 +156,10 @@
   </table></div>
 </section>
 
-<section class="card" id="steps">
+<section class="card" id="steps" data-tabpanel="steps" hidden>
   <div class="card-top"><h3>{{ icon('list') }}{{ t('ai_steps_log') }}</h3></div>
   <p class="muted small">{{ t('ai_steps_sub') }}</p>
-  <div class="table-wrap"><table class="tbl ai-tbl">
+  <div class="table-wrap scrollbox tall"><table class="tbl ai-tbl">
     <tr><th>{{ t('ai_when') }}</th><th>{{ t('ai_who') }}</th><th>{{ t('ai_agent') }}</th><th>#</th><th>{{ t('ai_tool') }}</th><th>{{ t('ai_result') }}</th></tr>
     {% for s in steps %}<tr><td dir="ltr">{{ s.time[5:16] }}</td><td dir="ltr"><code>{{ s.user }}</code></td><td>{{ s.agent }}</td><td>{{ s.step }}</td><td dir="ltr"><code>{{ s.tool or '—' }}</code></td><td dir="auto" class="ai-res">{{ (s.result or '')[:120] }}</td></tr>
     {% else %}<tr><td colspan="6" class="muted">{{ t('ai_no_use') }}</td></tr>{% endfor %}

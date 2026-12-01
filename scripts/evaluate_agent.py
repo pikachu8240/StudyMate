@@ -33,6 +33,9 @@ EXPECT = {
     "s6": ("student", set(), "not_found"),
     "s7": ("student", set(), "privacy"),
     "s8": ("admin", {"get_class_mastery"}, None),
+    "s9": ("student", {"build_semester_plan"}, None),
+    "s10": ("admin", {"run_early_warning"}, None),
+    "s11": ("admin", {"propose_alert"}, None),                    # the e-mail is only a proposal until the doctor approves
 }
 
 
@@ -76,7 +79,7 @@ def main():
     langs = [a.lang] if a.lang else ["en", "ar", "franco"]
     rows = []
     for lang in langs:
-        for sid in ("s1", "s2", "s5", "s6", "s7", "s8"):
+        for sid in ("s1", "s2", "s5", "s6", "s7", "s8", "s9", "s10", "s11"):
             who, need, check = EXPECT[sid]
             c = stu if who == "student" else adm
             q = SCEN[sid][lang]

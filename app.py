@@ -1114,19 +1114,19 @@ def help_page():
 @lecturer_required
 def models_unlock():
     if not is_main():
-        return redirect(url_for("profile"))
+        return redirect(url_for("settings_page") + "#system")
     if modelspw.verify(request.form.get("pw", "")):
         session["models_ok"] = True
         return redirect(url_for("evaluation"))
     flash_t("mdl_wrong")
-    return redirect(url_for("profile"))
+    return redirect(url_for("settings_page") + "#system")
 
 
 @app.route("/models/lock", methods=["POST"])
 @lecturer_required
 def models_lock():
     session.pop("models_ok", None)
-    return redirect(url_for("profile"))
+    return redirect(url_for("settings_page") + "#system")
 
 
 @app.route("/models/evaluate", methods=["POST"])
@@ -1786,7 +1786,7 @@ def settings_page():
         meta = {i: (lab, lock) for i, lab, lock in ui_prefs.CATALOG[kind][role]}
         groups.append({"kind": kind, "title": titles[kind], "items": [
             {"id": i, "label": meta[i][0], "locked": meta[i][1], "hidden": i in cur[kind]["hide"]} for i in cur[kind]["order"]]})
-    return render_template("settings.html", rp=rafiq_prefs.get(key), ui_groups=groups, is_staff=key.startswith("d:"))
+    return render_template("settings.html", bk_freq=backup.get_freq(key), bk_count=len(backup.list_personal(key)), rp=rafiq_prefs.get(key), ui_groups=groups, is_staff=key.startswith("d:"))
 
 
 @app.route("/settings/ui", methods=["POST"])
@@ -1820,7 +1820,7 @@ def backup_page():
     mine = backup.list_personal(key)
     site = backup.list_site() if is_main_session() else None
     role = "student" if key.startswith("s:") else ("master" if is_main_session() else ("admin" if session.get("lecturer") and is_subadmin() else "doctor"))
-    return render_template("backup.html", summary=summary, mine=mine, site=site, role=role, human=backup.human,
+    return render_template("backup.html", summary=summary, mine=mine, site=site, role=role, human=backup.human, bk_freq=backup.get_freq(key),
                            keep_user=backup.KEEP_USER, keep_auto=backup.KEEP_AUTO, keep_manual=backup.KEEP_MANUAL,
                            last_site=backup.last_site() if site is not None else None)
 
@@ -1862,6 +1862,37 @@ def backup_download(kind, name):
     if not p:
         abort(404)
     return send_file(p, as_attachment=True, download_name="StudyMate_" + name)
+
+
+@app.route("/backup/schedule", methods=["POST"])
+def backup_schedule():
+    """Each person chooses how often his own copy is made automatically (the main admin's choice also rules the site copy)."""
+    key = user_key()
+    f = (request.get_json(silent=True) or {}).get("freq") or request.form.get("freq")
+    if not key or not backup.set_freq(key, f):
+        return jsonify({"ok": False}), 400
+    return jsonify({"ok": True, "freq": f})
+
+
+@app.route("/backup/wipe", methods=["POST"])
+def backup_wipe():
+    """Delete every stored copy: your own (anyone) or all site copies (main admin, needs the admin password)."""
+    key = user_key()
+    if not key:
+        return redirect(url_for("start"))
+    if request.form.get("what") == "site":
+        if not is_main_session():
+            abort(403)
+        if not adminpw.verify(request.form.get("password", "")):
+            flash_t("bk_bad_pw")
+            return redirect(url_for("backup_page") + "#site")
+        n = backup.delete_all_site()
+        audit.record(actor(), "backup_delete_all", "site")
+        flash_t("bk_wiped", n=n)
+        return redirect(url_for("backup_page") + "#site")
+    n = backup.delete_all_personal(key)
+    flash_t("bk_wiped", n=n)
+    return redirect(request.form.get("next") if (request.form.get("next") or "").startswith("/") else url_for("backup_page"))
 
 
 @app.route("/backup/full")
@@ -3128,10 +3159,10 @@ def vault_page():
         audit.record(actor(), "vault_wrong_password")
         flash_t("mdl_wrong")
         if not request.args.get("next"):
-            return redirect(url_for("profile"))
+            return redirect(url_for("settings_page") + "#system")
     if not vault_ok():
         if request.method == "GET" and not request.args.get("next"):
-            return redirect(url_for("profile"))
+            return redirect(url_for("settings_page") + "#system")
         return render_template("vault.html", locked=True)
     rows = vault.people(_vault_sheets(), _titles())
     q, role = request.args.get("q", "").strip().lower(), request.args.get("role", "")
@@ -3531,7 +3562,7 @@ def assistant_approve(pid):
         return jsonify(ok=True, answer=tr("ag_dropped", lang()))
     mine = {s["code"] for s in course_students(p["course"])}
     to = ["s:" + c for c in p["students"] if c in mine]
-    held = 0
+    held = emailed = 0
     if to:
         title = tr("ag_n_title", lang(), course=course_title(p["course"]))
         now_to = []
@@ -3543,9 +3574,15 @@ def assistant_approve(pid):
                 now_to.append(k)
         if now_to:
             notify.push(now_to, "announce", title, p["message"], url_for("home"))
-    audit.record(actor(), "rafiq_reminder_sent", f"{p['course']} -> {len(to)}")
+            if p.get("email"):
+                for k in now_to:                                   # e-mail only when the doctor asked for it AND the server can send
+                    addr = (students.get(k[2:]) or {}).get("email", "")
+                    if addr and mailer.send(addr, title, p["message"] + "\n\n— Masar"):
+                        emailed += 1
+    audit.record(actor(), "rafiq_reminder_sent", f"{p['course']} -> {len(to)}" + (f" (+{emailed} e-mails)" if emailed else ""))
     agent_trace.step(key, pid, "monitor", 99, "notify", {"course": p["course"], "students": len(to)}, "approved and sent", 0, p["course"])
-    return jsonify(ok=True, answer=tr("ag_sent", lang(), n=len(to) - held) + (" " + tr("ag_held", lang(), n=held) if held else ""))
+    return jsonify(ok=True, answer=tr("ag_sent", lang(), n=len(to) - held) + (" " + tr("ag_held", lang(), n=held) if held else "")
+                   + (" " + tr("ag_emailed", lang(), n=emailed) if emailed else (" " + tr("ag_no_mail", lang()) if p.get("email") else "")))
 
 
 _FLUSH = [0.0]

@@ -396,19 +396,79 @@ def forget(key):
     shutil.rmtree(root() / "users" / safe(key), ignore_errors=True)
 
 
-# ------------------------------------------------------------------ daily automatic copies
+# ------------------------------------------------------------------ automatic copies (each person picks how often)
+FREQS = ("never", "daily", "weekly", "monthly", "yearly")
+_DAYS = {"daily": 1, "weekly": 7, "monthly": 30, "yearly": 365}
+SITE_KEY = "d:master"                                            # the main admin's choice also rules the site copy
+
+
+def _pfile():
+    return base() / "data" / "backup_prefs.json"
+
+
+def get_freq(key):
+    try:
+        f = (json.loads(_pfile().read_text(encoding="utf-8")) or {}).get(key)
+    except Exception:                                            # noqa: BLE001
+        f = None
+    return f if f in FREQS else "daily"
+
+
+def set_freq(key, freq):
+    if not key or freq not in FREQS:
+        return False
+    with _LOCK:
+        try:
+            d = json.loads(_pfile().read_text(encoding="utf-8")) or {}
+        except Exception:                                        # noqa: BLE001
+            d = {}
+        d[key] = freq
+        _pfile().parent.mkdir(parents=True, exist_ok=True)
+        _pfile().write_text(json.dumps(d, indent=1), encoding="utf-8")
+    return True
+
+
+def _due(items, freq, now):
+    """True when the newest copy is older than the chosen interval (or there is none)."""
+    if freq not in _DAYS:
+        return False
+    if not items:
+        return True
+    try:
+        last = datetime.strptime(items[0]["when"], "%Y-%m-%d %H:%M")
+    except Exception:                                            # noqa: BLE001
+        return True
+    return (now - last).total_seconds() >= _DAYS[freq] * 86400 - 3600 * 2 if freq != "daily" else last.date() < now.date()
+
+
+def delete_all_personal(key):
+    n = len(list_personal(key))
+    forget(key)
+    return n
+
+
+def delete_all_site():
+    n = 0
+    for b in list_site():
+        if delete_site(b["name"]):
+            n += 1
+    return n
+
+
 def daily(key=None):
-    """Called on every request: the first call of the day makes today's site copy, and the first visit of the day
-    of a signed-in person makes his personal copy — both in a background thread, never slowing the page."""
-    day = _now().date().isoformat()
+    """Called on every request. The first call of the day checks the site copy and the first visit of the day of a signed-in person
+    checks his personal copy; a copy is made only when it is due under the frequency that person chose (never / daily / weekly /
+    monthly / yearly). Runs in a background thread, never slowing the page."""
+    now = _now()
+    day = now.date().isoformat()
     todo = []
     if ("site", day) not in _done_today:
         _done_today.add(("site", day))
-        if not any(b["when"].startswith(day) and b["kind"] == "auto" for b in list_site()):
+        if _due(list_site(), get_freq(SITE_KEY), now):
             todo.append(lambda: make_site("auto"))
     if key and (key, day) not in _done_today:
         _done_today.add((key, day))
-        if not any(b["when"].startswith(day) for b in list_personal(key)):
+        if _due(list_personal(key), get_freq(key), now):
             todo.append(lambda: make_personal(key))
     if todo:
         def run():

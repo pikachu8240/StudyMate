@@ -478,8 +478,8 @@ def get_class_mastery(ctx, course=None):
                                 "reasons": r["reasons"]} for r in risk[:30]]}
 
 
-def propose_alert(ctx, course=None, student_ids=None, message=""):
-    """PROPOSE a notification to some students of the course. Nothing is sent until the doctor presses Approve."""
+def propose_alert(ctx, course=None, student_ids=None, message="", send_email=False):
+    """PROPOSE a notification (and optionally an e-mail) to some students of the course. Nothing is sent until the doctor presses Approve."""
     _need(ctx, "doctor", "admin")
     code = resolve_course(ctx, course)
     allowed = {s["code"] for s in ctx.course_students(code)}
@@ -490,9 +490,10 @@ def propose_alert(ctx, course=None, student_ids=None, message=""):
     if not msg:
         raise ToolError("message is empty")
     sid = secrets.token_hex(4)
-    ctx.memory["pending"][sid] = {"course": code, "students": ids, "message": msg, "made": _d.datetime.now().strftime("%Y-%m-%d %H:%M")}
-    ctx.proposals.append({"id": sid, "course": code, "n": len(ids), "message": msg})
-    return {"proposal_id": sid, "students": len(ids), "status": "waiting for the doctor's approval — not sent"}
+    ctx.memory["pending"][sid] = {"course": code, "students": ids, "message": msg, "made": _d.datetime.now().strftime("%Y-%m-%d %H:%M"),
+                                  "email": bool(send_email)}
+    ctx.proposals.append({"id": sid, "course": code, "n": len(ids), "message": msg, "email": bool(send_email)})
+    return {"proposal_id": sid, "students": len(ids), "email_too": bool(send_email), "status": "waiting for the doctor's approval — not sent"}
 
 
 def run_early_warning(ctx, course=None):
@@ -556,8 +557,9 @@ TOOLS = {
                           _p({"course": COURSE})),
     "run_early_warning": (run_early_warning, ("doctor", "admin"), "Run the early-warning loop for a course now: finds students falling behind, "
                           "builds each a recovery plan and drafts a message. Nothing is sent before the doctor approves.", _p({"course": COURSE})),
-    "propose_alert": (propose_alert, ("doctor", "admin"), "Propose a reminder to chosen students. NOT sent until the doctor approves.",
-                      _p({"course": COURSE, "student_ids": {"type": "array", "items": {"type": "string"}}, "message": {"type": "string"}},
+    "propose_alert": (propose_alert, ("doctor", "admin"), "Propose a reminder (and with send_email=true also an e-mail) to chosen students. NOT sent until the doctor approves.",
+                      _p({"course": COURSE, "student_ids": {"type": "array", "items": {"type": "string"}}, "message": {"type": "string"},
+                          "send_email": {"type": "boolean", "description": "true when the doctor asks to ALSO e-mail the students"}},
                          ["student_ids", "message"])),
     "open_page": (open_page, ("student", "doctor", "admin"), "Give the user a button to open a site page (e.g. 'exams', 'progress', 'calendar').",
                   _p({"name": {"type": "string"}}, ["name"])),

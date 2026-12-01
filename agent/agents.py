@@ -40,7 +40,8 @@ and tell them the score, each mistake with its slide, and what changed in the pl
 MONITOR = COMMON + """
 You are the MONITOR for a doctor. Use get_class_mastery for the course, list the students who are falling behind with the reason
 (low level and/or inactive days), and suggest a short, kind reminder. Use propose_alert to prepare it: it is NOT sent; the doctor will
-press Approve. Never change grades or exams. Never claim a reminder was sent.
+press Approve. When the doctor asks to e-mail the students set send_email=true (the site sends the e-mail only after Approve, and only if e-mail
+is set up on the server). Never change grades or exams. Never claim a reminder or e-mail was sent.
 When the doctor asks you to follow up the students ("run the early warning", "prepare reminders for the weak students"): run_early_warning
 for the course. It finds the students, builds each a recovery plan and drafts a kind message, all waiting for Approve. Tell the doctor how
 many students and that the reminders are waiting for approval."""

@@ -40,6 +40,7 @@ def _iso(tmp_path_factory):
     mp.setattr(rafiq_prefs, "_dfile", lambda: d / "agent_deferred.json")
     from core import ui_prefs
     mp.setattr(ui_prefs, "_file", lambda: d / "ui_prefs.json")
+    mp.setattr(backup, "_pfile", lambda: d / "backup_prefs.json")
     import app as A
     mp.setattr(A, "WEEKLY_FILE", lambda: d / "weekly_sent.json")
     A.app.config["TESTING"] = True
@@ -729,3 +730,64 @@ def test_glass_css_is_real_frosted_glass():
     css = (config.BASE_DIR / "static" / "css" / "kit.css").read_text(encoding="utf-8")
     g = css[css.index("glass look"):css.index("settings page")]
     assert "backdrop-filter: blur(26px) saturate(190%)" in g and "rgba(255,255,255,.58)" in g and 'html[data-glass="on"] header.top' in g
+
+
+# ------------------------------------------------------------------ settings tabs, backup schedule, e-mail proposals
+def test_settings_is_tabbed_and_holds_admin_tools_for_the_admin(stu, admin):
+    html = stu.c.get("/settings").data.decode()
+    for tab in ("appearance", "layout", "rafiqprefs", "data", "account"):
+        assert f'data-tab="{tab}"' in html and f'data-tabpanel="{tab}"' in html
+    assert 'data-tab="system"' not in html and 'id="mpw"' not in html            # students never see the admin tools
+    a = admin.get("/settings").data.decode()
+    assert 'data-tab="system"' in a and 'id="mpw"' in a and 'id="vpw"' in a
+    prof = admin.get("/profile").data.decode()
+    assert 'id="mpw"' not in prof and 'id="vpw"' not in prof                    # moved out of Profile
+    assert 'scrollbox' in html                                                  # the long layout list scrolls inside its box
+
+
+def test_header_has_no_backup_icon_and_glass_header_is_transparent(stu):
+    head = stu.c.get("/home").data.decode().split("</header>")[0]
+    assert 'href="/backup"' not in head and 'id="glassBtn"' not in head
+    css = (config.BASE_DIR / "static" / "css" / "kit.css").read_text(encoding="utf-8")
+    assert 'html[data-glass="on"] header.top { background: transparent' in css
+
+
+def test_backup_frequency_is_per_person_and_rules_the_automatic_copy(stu):
+    from core import backup as B
+    from datetime import datetime
+    key = "s:" + stu.code
+    assert B.get_freq(key) == "daily"
+    assert stu.c.post("/backup/schedule", json={"freq": "monthly"}).get_json()["ok"]
+    assert B.get_freq(key) == "monthly" and stu.c.post("/backup/schedule", json={"freq": "hourly"}).status_code == 400
+    now = datetime(2026, 12, 1, 12, 0)
+    assert not B._due([{"when": "2026-11-20 10:00"}], "monthly", now) and B._due([{"when": "2026-10-20 10:00"}], "monthly", now)
+    assert B._due([], "weekly", now) and not B._due([], "never", now) and not B._due([{"when": "2026-12-01 01:00"}], "daily", now)
+    assert B._due([{"when": "2026-11-30 23:00"}], "daily", now) and B._due([{"when": "2026-11-20 10:00"}], "weekly", now)
+    assert b'id="bkFreq"' in stu.c.get("/settings").data and b'id="bkFreq"' in stu.c.get("/backup").data
+
+
+def test_backup_wipe_deletes_my_copies_and_site_wipe_needs_the_admin_password(stu, admin):
+    from core import backup as B
+    key = "s:" + stu.code
+    B.make_personal(key); B.make_personal(key)
+    assert len(B.list_personal(key)) >= 1
+    stu.c.post("/backup/wipe", data={"what": "me"})
+    assert B.list_personal(key) == []
+    assert stu.c.post("/backup/wipe", data={"what": "site", "password": "x"}).status_code == 403   # students can never wipe the site copies
+    B.make_site("manual")
+    admin.post("/backup/wipe", data={"what": "site", "password": "wrong-password"})
+    assert B.list_site()                                                                         # wrong password: nothing deleted
+
+
+def test_reminder_can_also_be_e_mailed_only_after_approval(stu, admin, monkeypatch):
+    import app as A
+    from agent import tools, memory as agent_memory
+    sent = []
+    monkeypatch.setattr(A.mailer, "send", lambda to, subj, text, html=None: sent.append(to) or True)
+    ctx = ctx_for("x", role="doctor")
+    out = tools.call(ctx, "propose_alert", {"course": COURSE, "student_ids": [stu.code], "message": "Please revise lecture 2.", "send_email": True})
+    pid = out["proposal_id"]
+    assert out["email_too"] and not sent                                   # nothing leaves before Approve
+    m = agent_memory.load("d:master"); m["pending"][pid] = ctx.memory["pending"][pid]; agent_memory.save("d:master", m)
+    j = admin.post(f"/assistant/approve/{pid}").get_json()
+    assert j["ok"] and len(sent) == 1 and "e-mail" in j["answer"]

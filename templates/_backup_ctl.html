@@ -1,0 +1,17 @@
+{# automatic-backup frequency + delete-all, used on the Backup page and in Settings. needs: bk_freq #}
+<div class="pf-row bk-sched"><div><b>{{ t('bk_sched') }}</b><small>{{ t('bk_sched_h') }}</small></div>
+  <div class="pf-seg" id="bkFreq">{% for f in ['never', 'daily', 'weekly', 'monthly', 'yearly'] %}<button type="button" data-v="{{ f }}" aria-pressed="{{ 'true' if bk_freq == f else 'false' }}">{{ t('bk_f_' ~ f) }}</button>{% endfor %}</div></div>
+<p class="muted small" id="bkMsg" aria-live="polite"></p>
+<form method="post" action="{{ url_for('backup_wipe') }}" onsubmit="return confirm({{ t('bk_wipe_q')|tojson }})">
+  <input type="hidden" name="what" value="me"><input type="hidden" name="next" value="{{ request.path }}">
+  <button class="btn red small" type="submit">{{ icon('trash', 16) }}{{ t('bk_wipe') }}</button>
+</form>
+<script>
+(function () {
+  var g = document.getElementById('bkFreq'), m = document.getElementById('bkMsg');
+  g.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () {
+    fetch('{{ url_for("backup_schedule") }}', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({freq: b.dataset.v})})
+      .then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) { g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); m.textContent = {{ t('bk_saved')|tojson }}; } });
+  }); });
+})();
+</script>

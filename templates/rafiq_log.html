@@ -13,6 +13,7 @@
   <section class="card">
     <div class="card-top"><h3>{{ icon('users') }}{{ t('rl_people') }}</h3><a href="{{ url_for('rafiq_log_xlsx') }}">{{ icon('excel') }}{{ t('rl_excel') }}</a></div>
     <form method="get" class="sbar" style="margin-bottom:10px">{% if sel %}<input type="hidden" name="u" value="{{ sel }}">{% endif %}{{ search_field(t('rl_find'), name='q', value=q) }}</form>
+    <div class="scrollbox tall">
     {% for p in people %}
     <a class="rl-person{{ ' on' if p.file == sel }}" href="{{ url_for('rafiq_log', u=p.file, q=q or None) }}#conv">
       <span class="avatar">{{ p.name[:1]|upper }}</span>
@@ -20,11 +21,12 @@
       <span class="rl-n"><b>{{ p.n }}</b>{% if p.unmatched %}<small class="rl-miss">{{ p.unmatched }} {{ icon('alert', 12) }}</small>{% endif %}</span>
     </a>
     {% else %}{{ empty(t('rl_none'), 'chat') }}{% endfor %}
+    </div>
   </section>
   <section class="card" id="conv">
     <div class="card-top"><h3>{{ icon('chat') }}{{ sel_name or t('rl_pick') }}</h3>{% if conv %}<span class="pill">{{ conv|length }}</span>{% endif %}</div>
     {% if conv %}
-    <div class="rl-conv">
+    <div class="rl-conv scrollbox tall">
       {% for m in conv %}
       <div class="rl-msg me"><div class="b" dir="auto">{{ m.q }}</div><small dir="ltr">{{ m.when }}{% if m.page %} · {{ m.page }}{% endif %}</small></div>
       <div class="rl-msg bot{{ ' miss' if not m.matched }}"><div class="b" dir="auto">{{ m.a }}</div><small>{{ t('rl_req') }}: <code>{{ m.intent }}</code>{% if not m.matched %} · {{ t('rl_not_understood') }}{% endif %}</small></div>

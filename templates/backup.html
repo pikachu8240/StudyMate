@@ -10,7 +10,7 @@
     <div class="bk-status">
       <div><span class="muted small">{{ t('bk_last') }}</span><b dir="ltr">{{ mine[0].when if mine else '—' }}</b></div>
       <div><span class="muted small">{{ t('bk_kept') }}</span><b>{{ mine|length }} / {{ keep_user }}</b></div>
-      <div><span class="muted small">{{ t('bk_auto') }}</span><b>{{ t('bk_auto_daily') }}</b></div>
+      <div><span class="muted small">{{ t('bk_auto') }}</span><b>{{ t('bk_f_' ~ bk_freq) }}</b></div>
     </div>
     <h4 class="bk-h">{{ t('bk_inside') }}</h4>
     <ul class="bk-items">
@@ -22,6 +22,7 @@
       <a class="btn ghost" href="{{ url_for('backup_full') }}">{{ icon('download') }}{{ t('bk_full') }}</a>
     </div>
     <p class="muted small">{{ t('bk_full_note_' + ('student' if role == 'student' else 'staff')) }}</p>
+    {% include "_backup_ctl.html" %}
   </section>
 
   <section class="card fade" style="--i:2">
@@ -68,6 +69,11 @@
     </div>
     {% else %}{{ empty(t('bk_none_site'), 'archive') }}{% endfor %}
   </div>
+  <form method="post" action="{{ url_for('backup_wipe') }}" class="bk-restore" onsubmit="return confirm({{ t('bk_delete_confirm')|tojson }})">
+    <input type="hidden" name="what" value="site">
+    <input type="password" name="password" placeholder="{{ t('bk_admin_pw') }}" required autocomplete="current-password">
+    <button class="btn red small" type="submit">{{ icon('trash', 16) }}{{ t('bk_wipe_site') }}</button>
+  </form>
   <p class="muted small">{{ t('bk_offsite') }}</p>
 </section>
 {% endif %}
