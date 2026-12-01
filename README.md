@@ -381,12 +381,13 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 135 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 136 changes in total.
 
 ### Wednesday 02 December 2026
 
 | Time | Change |
 |---|---|
+| 01:20 | **Animations switch removed** from Settings → Appearance (turning it off used to strip every animation on the site). Everything else in Appearance is unchanged; a saved "off" from before is ignored. |
 | 01:05 | **Notifications**: the list now scrolls inside the panel and nothing is cut off. **Settings lists**: oval rows, round tick boxes, oval up/down buttons with the arrows centred. **Hotline form** matches the site's oval inputs. **AI models page**: deleting a saved model removes it at once (history kept); each saved model shows a health badge (working / quota used up / key expired); the model field is now a themed dropdown with search, a refresh button that reads the provider's real list, and "Add a model"; provider list themed with search and 4 more providers plus longer model lists; open dropdowns no longer hide behind the next card; usage analytics can be filtered (period, provider), customised (show/hide cards) and exported to CSV, and the log is never erased when keys change. 210 tests pass. |
 | 00:40 | **Rafiq works without a model for the simple things**: "I have an exam on 10/12" now saves the date to the calendar and the countdown straight away (`core/quick.py`), in Arabic or English, and only mixed requests ("plan my study too") go on to the agent. **Failover**: if the active AI provider fails (expired key), Rafiq retries the other verified providers. **Composer**: the box grows with the text, the camera became a file button (documents are read on the server, photos go to the agent). **Ask page** has an "Ask Rafiq" button. **Course menu**: readable (opaque popups) and an "All courses" entry. **Storage quotas** (`core/quota.py`, page `/storage`): admin sets MB per student, per doctor and for the whole site; chat and file uploads respect them. Settings rows aligned. 209 tests pass. |
 

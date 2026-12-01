@@ -681,7 +681,6 @@ html .pf-seg a.on { background: var(--teal, #0d9488); color: #fff !important; }
 
 /* personal preferences */
 html[data-text="large"] { font-size: 112.5%; } html[data-text="xlarge"] { font-size: 125%; }
-html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 .pf-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line, #e5e7eb); flex-wrap: wrap; }
 .pf-row:first-of-type { border-top: 0; } .pf-row small { display: block; color: var(--muted); }
 .pf-seg { display: inline-flex; border: 1px solid var(--line, #d1d5db); border-radius: 10px; overflow: hidden; }

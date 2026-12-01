@@ -21,7 +21,6 @@
       try {
         var P = JSON.parse(localStorage.getItem('studymate-prefs') || '{}');
         if (P.text === 'large' || P.text === 'xlarge') document.documentElement.setAttribute('data-text', P.text);
-        if (P.motion === 'off') document.documentElement.setAttribute('data-motion', 'off');
       } catch (e) {}
     })();
   </script>

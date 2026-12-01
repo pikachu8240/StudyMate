@@ -23,7 +23,6 @@
       {% for key, label, hint, opts in [
         ('clock', 'pf_clock', 'pf_clock_h', [('12', 'pf_12'), ('24', 'pf_24')]),
         ('text', 'pf_text', 'pf_text_h', [('normal', 'pf_t1'), ('large', 'pf_t2'), ('xlarge', 'pf_t3')]),
-        ('motion', 'pf_motion', 'pf_motion_h', [('on', 'pf_on'), ('off', 'pf_off')]),
         ('glass', 'pf_glass', 'pf_glass_h', [('off', 'pf_off'), ('on', 'pf_on')]),
         ('aiTag', 'pf_aitag', 'pf_aitag_h', [('off', 'pf_off'), ('on', 'pf_on')])] %}
       <div class="pf-row"><div><b>{{ t(label) }}</b><small>{{ t(hint) }}</small></div>
@@ -105,14 +104,14 @@
 </div>
 <script>
 (function () {
-  var K = 'studymate-prefs', D = {clock: '12', text: 'normal', motion: 'on', glass: 'off', aiTag: 'off'};
+  var K = 'studymate-prefs', D = {clock: '12', text: 'normal', glass: 'off', aiTag: 'off'};
   function load() { try { return Object.assign({}, D, JSON.parse(localStorage.getItem(K) || '{}'), {glass: localStorage.getItem('studymate-glass') === 'on' ? 'on' : 'off'}); } catch (e) { return Object.assign({}, D); } }
   function save(p) {
-    var o = {clock: p.clock, text: p.text === 'normal' ? undefined : p.text, motion: p.motion === 'off' ? 'off' : undefined, aiTag: p.aiTag === 'on'};
+    var o = {clock: p.clock, text: p.text === 'normal' ? undefined : p.text, aiTag: p.aiTag === 'on'};
     try { localStorage.setItem(K, JSON.stringify(o)); localStorage.setItem('studymate-glass', p.glass); } catch (e) {}
     var r = document.documentElement;
     if (o.text) r.setAttribute('data-text', o.text); else r.removeAttribute('data-text');
-    if (o.motion) r.setAttribute('data-motion', 'off'); else r.removeAttribute('data-motion');
+    r.removeAttribute('data-motion');
     if (p.glass === 'on') r.setAttribute('data-glass', 'on'); else r.removeAttribute('data-glass');
   }
   var P = load();
