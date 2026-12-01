@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_ui.html" import page_head %}
+{% block title %}{{ t('care_title') }}{% endblock %}
+{% block content %}
+{{ page_head('🛟', t('care_title'), t('care_sub')) }}
+<div class="card fade" style="--i:1">
+  <p class="muted">{{ t('care_note') }}</p>
+  {% if not rows %}<p>{{ t('care_none') }}</p>{% endif %}
+  {% for r in rows %}
+  <div class="care-row {{ 'urgent' if r.kind == 'crisis' and r.status == 'open' }}">
+    <div>
+      <span class="care-tag {{ 'urgent' if r.kind == 'crisis' }}">{{ t('care_urgent') if r.kind == 'crisis' else t('care_excuse') }}</span>
+      <b dir="auto">{{ r.name }}</b> <small class="muted" dir="ltr">{{ r.student }}{% if r.course %} · {{ r.course }}{% endif %} · {{ r.time }}</small>
+      <p dir="auto">“{{ r.text }}”</p>
+      {% if r.status == 'handled' %}<small class="muted">{{ t('care_done') }} · {{ r.handled_by }} · {{ r.handled_at }}</small>{% endif %}
+    </div>
+    <div class="ew-act">
+      {% if r.kind == 'excuse' and r.chat %}<a class="btn ghost" href="{{ url_for('chat_page', **{'with': 's:' + r.student}) }}">{{ icon('chat') }}{{ t('care_chat') }}</a>{% endif %}
+      {% if r.status == 'open' %}<form method="post"><input type="hidden" name="act" value="handled"><input type="hidden" name="id" value="{{ r.id }}"><button class="btn teal" type="submit">{{ icon('check') }}{{ t('care_mark') }}</button></form>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% if main %}
+<div class="card fade" style="--i:2">
+  <h3>{{ t('care_set') }}</h3>
+  <form method="post" class="care-set"><input type="hidden" name="act" value="settings">
+    <label>{{ t('care_hot') }}<input name="hotline" value="{{ cs.hotline }}" dir="ltr"></label>
+    <label>{{ t('care_emerg') }}<input name="emergency" value="{{ cs.emergency }}" dir="ltr"></label>
+    <label>{{ t('care_hotname_en') }}<input name="hotline_name_en" value="{{ cs.hotline_name_en }}"></label>
+    <label>{{ t('care_hotname_ar') }}<input name="hotline_name_ar" value="{{ cs.hotline_name_ar }}" dir="rtl"></label>
+    <label style="grid-column:1/-1">{{ t('care_extra') }}<input name="extra" value="{{ cs.extra }}"></label>
+    <div><button class="btn teal" type="submit">{{ icon('check') }}{{ t('care_save') }}</button></div>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

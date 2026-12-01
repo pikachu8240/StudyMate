@@ -507,6 +507,19 @@ def run_early_warning(ctx, course=None):
             "students": [{"name": i["name"], "weak": i["weak"], "message": i["message"]} for i in run["items"]]}
 
 
+def contact_doctor(ctx, message="", course=None):
+    """Student only: Rafiq writes to the course doctor in Chat AS the student's agent (an excuse, a question about an exam). Runs through the same care module
+    as the automatic path, so the student always sees exactly what was sent."""
+    _need(ctx, "student")
+    msg = str(message or "").strip()[:300]
+    if not msg:
+        raise ToolError("message is empty")
+    if getattr(ctx, "care_send", None) is None:
+        raise ToolError("not available here")
+    res = ctx.care_send(msg, resolve_course(ctx, course) if course else None)
+    return {"sent": res["kind"] == "excuse", "result": res["kind"], "student_sees": res["answer"]}
+
+
 def open_page(ctx, name=""):
     """Open a Masar page (Rafiq layer 1 understands page names in English, Arabic and Franco)."""
     from core import assistant
@@ -561,6 +574,9 @@ TOOLS = {
                       _p({"course": COURSE, "student_ids": {"type": "array", "items": {"type": "string"}}, "message": {"type": "string"},
                           "send_email": {"type": "boolean", "description": "true when the doctor asks to ALSO e-mail the students"}},
                          ["student_ids", "message"])),
+    "contact_doctor": (contact_doctor, ("student",), "Write to the student's course doctor in Chat on the student's behalf (sickness excuse, missing an exam). "
+                       "Use only when the student clearly wants the doctor told and gave a reason; the student sees exactly what was sent.",
+                       _p({"message": {"type": "string", "description": "the student's reason and what they will miss, in their words"}, "course": COURSE}, ["message"])),
     "open_page": (open_page, ("student", "doctor", "admin"), "Give the user a button to open a site page (e.g. 'exams', 'progress', 'calendar').",
                   _p({"name": {"type": "string"}}, ["name"])),
 }

@@ -11,6 +11,7 @@
 
 | Ask: answer only from the slides | Not found in the course | Study Studio |
 |---|---|---|
+| 23:58 | **Rafiq care module** (`core/care.py`): classifies what a student writes (EN / Arabic / Franco, no model needed). A clear excuse (sickness + a missed exam/lecture) is sent to the course doctor inside Chat as "Rafiq, on behalf of the student" with a notification, and the doctor replies in the same conversation; vague messages get one clarifying question. Crisis wording alerts the admin and the course doctors at once and answers the student with the hotline (editable in the new `/care` page). New `contact_doctor` agent tool, case log with "mark handled". Settings tab bar now stays on one line. |
 | ![ask](docs/screenshots/11_ask_found.jpg) | ![nf](docs/screenshots/12_ask_notfound.jpg) | ![studio](docs/screenshots/16_studio.jpg) |
 
 ---
@@ -380,7 +381,7 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 132 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 133 changes in total.
 
 ### Tuesday 01 December 2026
 

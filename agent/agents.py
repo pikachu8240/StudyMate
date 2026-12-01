@@ -24,7 +24,9 @@ TUTOR = COMMON + """
 You are the TUTOR. Answer questions about the lectures from the slides only (search_slides first, always).
 For a photo: read_image_ocr, then recognize_slide; if recognised=false or confidence < 0.70, ask for a clearer photo or the slide title
 and stop; otherwise search_slides with the photo's main terms, explain with sources, and offer make_studio_item (summary or flashcards).
-When the student asks to be tested, use generate_quiz; when they send answers, use grade_quiz and explain each mistake with its slide."""
+When the student asks to be tested, use generate_quiz; when they send answers, use grade_quiz and explain each mistake with its slide.
+If the student says they are sick or have an emergency and will miss an exam or lecture, use contact_doctor ONCE with their reason and what they miss; never invent a reason,
+and if the reason is vague ask what is wrong first. Self-harm talk is handled before you by the care module, never by you."""
 
 PLANNER = COMMON + """
 You are the PLANNER. For an exam goal: get_exam_date (or set_exam_date when the student gives the date or the number of days),
@@ -48,7 +50,7 @@ many students and that the reminders are waiting for approval."""
 
 AGENTS = {
     "tutor": {"prompt": TUTOR, "tools": ["search_slides", "make_studio_item", "read_image_ocr", "recognize_slide", "generate_quiz",
-                                         "grade_quiz", "get_mastery", "build_plan", "add_calendar_event", "open_page"]},
+                                         "grade_quiz", "get_mastery", "build_plan", "add_calendar_event", "open_page", "contact_doctor"]},
     "planner": {"prompt": PLANNER, "tools": ["get_exam_date", "set_exam_date", "get_mastery", "build_plan", "add_calendar_event",
                                              "get_courses_overview", "build_semester_plan", "generate_quiz", "grade_quiz", "search_slides", "open_page"]},
     "monitor": {"prompt": MONITOR, "tools": ["get_class_mastery", "run_early_warning", "propose_alert", "search_slides", "make_studio_item", "open_page"]},

@@ -2964,7 +2964,7 @@ def find_person(username):
 
 
 def _msg_json(m, me, seen=0):
-    out = {"id": m["id"], "mine": m["from"] == me, "text": m["text"], "time": m["time"], "seen": m["id"] <= seen}
+    out = {"id": m["id"], "mine": m["from"] == me, "text": m["text"], "time": m["time"], "seen": m["id"] <= seen, "via": m.get("via")}
     f = m.get("file")
     if f:
         out["file"] = {"name": f["fname"], "size": f["size"], "img": f.get("img", False), "url": url_for("chat_file", fid=f["fid"])}
@@ -3466,6 +3466,7 @@ def _agent_ctx(staff):
                            course_title=lambda code, l=None: course_title(code, l), course_students=course_students,
                            course_risk=course_risk, image=None, today=None, allowed=allowed, memory={}, sources=[], actions=[],
                            proposals=[], cache={}, image_conf=None, used_other_tools=False,
+                           care_send=None if staff else (lambda msg, course=None: _care_force(msg, course)),
                            prefs=rafiq_prefs.get(user_key() or ""))
 
 
@@ -3481,6 +3482,11 @@ def assistant_api():
     from agent import settings as agent_settings, loop as agent_loop
     payload = request.get_json(silent=True) or request.form
     q = ((payload.get("q") or "")).strip()[:300]
+    care_out = None if staff or not q else _care_reply(q)
+    if care_out:                                                   # a sensitive / excuse message is handled by Rafiq's care module BEFORE any model
+        assistant.remember(user_key(), {"who": "me", "text": q}, {"who": "bot", "text": care_out["answer"], "actions": []})
+        return jsonify(ok=True, answer=care_out["answer"], actions=[{"label": tr("care_open_chat", lang()), "url": url_for("chat_page"), "click": None}] if care_out["kind"] == "excuse" else [],
+                       steps=[], layer=0, care=care_out["kind"])
     f = request.files.get("image")
     image = f.read(6 * 1024 * 1024 + 1) if f and f.filename else None
     if image is not None and (len(image) > 6 * 1024 * 1024 or staff):
@@ -3543,6 +3549,60 @@ def assistant_api():
     except Exception:                                              # noqa: BLE001 - the record must never break the answer
         pass
     return jsonify(ok=True, answer=answer, actions=actions, steps=steps, layer=layer)
+
+
+def _care_reply(q, student_code=None, lang_=None):
+    """Rafiq care module for the signed-in student (core/care.py): crisis alert, excuse-to-doctor, clarifying question. None = not a care message."""
+    from core import care
+    code = student_code or student()
+    if not code or code.startswith("GUEST-"):
+        return None
+    st = students.get(code)
+    if not st:
+        return None
+    courses = [c for c in (st["courses"] or []) if c in course_codes()]
+    cn = lambda c: [course_title(c, "en"), course_title(c, "ar")]
+    return care.handle(q, student=code, name=f"{st['first']} {st['last']}".strip(), courses=courses, course_names=cn, owner_of=course_owner,
+                       person_name=lambda k: (person(k) or {}).get("name"), lang=lang_ or lang(), push=notify.push,
+                       link_for=lambda d: url_for("chat_page", **{"with": "s:" + code}), chat_mod=chat, master_key="d:" + doctors.MASTER)
+
+
+def _care_force(msg, course=None):
+    """Layer-2 tool path: send an excuse for the signed-in student even if the classifier needs more words (the model already judged it)."""
+    from core import care
+    code = student()
+    st = students.get(code) if code else None
+    if not st:
+        return {"kind": "none", "answer": ""}
+    courses = [c for c in (st["courses"] or []) if c in course_codes()]
+    return care._send_excuse(msg, course, True, student=code, name=f"{st['first']} {st['last']}".strip(), courses=courses, owner_of=course_owner,
+                             person_name=lambda k: (person(k) or {}).get("name"), lang=lang(), push=notify.push,
+                             link_for=lambda d: url_for("chat_page", **{"with": "s:" + code}), chat_mod=chat, master_key="d:" + doctors.MASTER,
+                             course_names=lambda c: [course_title(c, "en"), course_title(c, "ar")])
+
+
+@app.route("/care", methods=["GET", "POST"])
+def care_page():
+    """Staff: cases Rafiq raised (urgent wellbeing alerts and excuses) for the courses they manage; the main admin also sets the hotline."""
+    if not session.get("lecturer"):
+        return redirect(url_for("start", next=request.path))
+    from core import care
+    if request.method == "POST":
+        act = request.form.get("act")
+        if act == "handled":
+            care.mark_handled(request.form.get("id", ""), actor())
+        elif act == "settings" and is_main():
+            care.set_settings(request.form)
+            flash_t("care_saved")
+        return redirect(url_for("care_page"))
+    mine = {c["code"] for c in config.list_courses() if can_manage(c["code"])}
+    rows = []
+    for r in reversed(care.cases()):
+        scope = set(r.get("courses") or []) | ({r["course"]} if r.get("course") else set())
+        sk = "d:" + (admin_id() or doctors.MASTER)
+        if is_main() or sk in (r.get("to") or []) or (scope & mine):
+            rows.append(r)
+    return render_template("care.html", rows=rows[:200], cs=care.settings(), main=is_main(), c=lambda k, **kw: care.s(k, lang(), **kw))
 
 
 @app.route("/assistant/approve/<pid>", methods=["POST"])

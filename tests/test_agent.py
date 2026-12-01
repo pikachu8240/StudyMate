@@ -791,3 +791,76 @@ def test_reminder_can_also_be_e_mailed_only_after_approval(stu, admin, monkeypat
     m = agent_memory.load("d:master"); m["pending"][pid] = ctx.memory["pending"][pid]; agent_memory.save("d:master", m)
     j = admin.post(f"/assistant/approve/{pid}").get_json()
     assert j["ok"] and len(sent) == 1 and "e-mail" in j["answer"]
+
+
+# ------------------------------------------------------------------ Rafiq care module (excuse -> doctor, crisis -> staff alert)
+def test_care_classifier_en_ar_franco():
+    from core import care
+    k = lambda t: care.classify(t)["kind"]
+    assert k("I have a cold, I can't come to the micro exam on Sunday") == "excuse"
+    assert k("انا عيان ومش هقدر اجي امتحان الميكرو") == "excuse"
+    assert k("I'm tired") == "ask_reason" and k("انا تعبان") == "ask_reason"
+    assert k("I'm tired, can't come to the exam") == "ask_reason"          # vague reason: Rafiq asks what is wrong first
+    assert k("I have a headache") == "ask_absence"
+    assert k("I want to kill myself") == "crisis" and k("عايز اموت") == "crisis" and k("3ayez amoot") == "crisis"
+    assert k("هموت من الضحك") is None and k("explain the 8051 timers") is None and k("I'm tired of studying hard topics") is None
+
+
+def _care_setup(monkeypatch, d):
+    from core import care
+    import app as A
+    monkeypatch.setattr(care, "LOG", lambda: d / "care_log.json")
+    monkeypatch.setattr(care, "PENDING", lambda: d / "care_pending.json")
+    monkeypatch.setattr(care, "SETTINGS", lambda: d / "care_settings.json")
+    return care, A
+
+
+def test_care_excuse_goes_to_doctor_chat_and_crisis_alerts_staff(_iso, monkeypatch):
+    from core import notify, chat
+    care, A = _care_setup(monkeypatch, _iso)
+    sent = []
+    calls = dict(student="S1", name="Ahmed Test", courses=["C1", "C2"], course_names=lambda c: {"C1": ["Micro", "ميكرو"], "C2": ["Maths", "رياضة"]}[c],
+                 owner_of=lambda c: {"C1": "docA", "C2": "docA"}[c], person_name=lambda k: "Dr A", lang="en",
+                 push=lambda to, kind, title, body="", link="": sent.append((to, kind, title)), link_for=lambda d: "/chat", chat_mod=chat, master_key="d:master")
+    r = care.handle("I'm tired", **calls)
+    assert r["kind"] == "ask_reason" and not sent                           # asks, sends nothing
+    r = care.handle("I have a fever and can't come to the micro exam tomorrow", **calls)
+    assert r["kind"] == "excuse" and "Dr A" in r["answer"] and sent[-1][1] == "care"
+    th = chat.messages("d:docA", "s:S1")
+    assert th and th[-1]["via"] == "rafiq" and "on behalf of Ahmed Test" in th[-1]["text"] and chat.state("d:docA", "s:S1") == "ok"
+    assert care.handle("I have a fever and can't come to the micro exam tomorrow", **calls)["kind"] == "excuse_dup"      # same day, same text: not sent twice
+    n = len(sent)
+    r = care.handle("I will kill myself", **calls)
+    assert r["kind"] == "crisis" and "16328" in r["answer"] and len(sent) == n + 2        # admin + the course doctor
+    assert {x[0][0] for x in sent[n:]} == {"d:master", "d:docA"}
+    assert [c for c in care.cases() if c["kind"] == "crisis" and c["status"] == "open"]
+    cid = [c for c in care.cases() if c["kind"] == "crisis"][-1]["id"]
+    assert care.mark_handled(cid, "admin") and not care.mark_handled(cid, "admin")
+
+
+def test_care_asks_which_course_and_respects_block(_iso, monkeypatch):
+    from core import chat
+    care, A = _care_setup(monkeypatch, _iso)
+    sent = []
+    base = dict(name="Mona", courses=["C1", "C2"], course_names=lambda c: {"C1": ["Micro", "ميكرو"], "C2": ["Maths", "رياضة"]}[c],
+                owner_of=lambda c: {"C1": "docA", "C2": "docB"}[c], person_name=lambda k: k, lang="en",
+                push=lambda to, kind, title, body="", link="": sent.append(to[0]), link_for=lambda d: "/chat", chat_mod=chat, master_key="d:master")
+    r = care.handle("I'm sick and will miss the exam", student="S2", **base)
+    assert r["kind"] == "ask_course" and not sent
+    r = care.handle("Maths", student="S2", **base)
+    assert r["kind"] == "excuse" and sent == ["d:docB"]
+    chat.respond("d:docA", "s:S3", "block")
+    r = care.handle("I'm sick and can't attend the micro lecture", student="S3", **base)
+    assert r["kind"] == "excuse" and "notification" in r["answer"] and not chat.messages("d:docA", "s:S3")     # blocked: notification only
+
+
+def test_care_route_and_page(_iso, stu, admin, monkeypatch):
+    care, A = _care_setup(monkeypatch, _iso)
+    r = stu.c.post("/assistant", json={"q": "عايز اموت"})
+    j = r.get_json()
+    assert j["ok"] and j["layer"] == 0 and j["care"] == "crisis" and "16328" in j["answer"]
+    p = admin.get("/care")
+    assert p.status_code == 200 and "عايز اموت".encode() in p.data
+    assert admin.post("/care", data={"act": "settings", "hotline": "16328", "extra": "Counselling unit: 123"}).status_code == 302
+    assert care.settings()["extra"] == "Counselling unit: 123"
+    assert stu.c.get("/care").status_code == 302                                # students cannot open it

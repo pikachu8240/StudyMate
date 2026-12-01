@@ -1530,6 +1530,16 @@ T.update({
 for _k in [k for k in T if k.startswith("sheet_")]:
     T[_k] = (T[_k][0], T[_k][0])
 
+T.update({
+    "care_open_chat": ("Open chat", "افتح المحادثات"), "care_link": ("Care cases", "حالات الرعاية"), "care_saved": ("Saved.", "اتحفظ."),
+    "care_title": ("Care cases", "حالات الرعاية"), "care_sub": ("Urgent wellbeing alerts and excuses Rafiq sent for students. Reply to excuses in Chat.", "تنبيهات الأزمات والأعذار اللي رفيق بعتها عن الطلبة. رد على الأعذار من المحادثات."),
+    "care_urgent": ("Urgent", "عاجل"), "care_excuse": ("Excuse", "عذر"), "care_open": ("Open", "مفتوحة"), "care_done": ("Handled", "اتعامل معها"),
+    "care_mark": ("Mark as handled", "علّم إنها اتعالجت"), "care_none": ("No cases yet.", "مفيش حالات لسه."), "care_chat": ("Open conversation", "افتح المحادثة"),
+    "care_set": ("Hotline shown to students", "رقم الخط الساخن اللي بيظهر للطالب"), "care_hot": ("Hotline number", "رقم الخط الساخن"), "care_hotname_en": ("Hotline name (English)", "اسم الخط (إنجليزي)"),
+    "care_hotname_ar": ("Hotline name (Arabic)", "اسم الخط (عربي)"), "care_emerg": ("Emergency number", "رقم الطوارئ"), "care_extra": ("Extra line (e.g. the university counselling unit)", "سطر إضافي (مثلًا وحدة الإرشاد في الجامعة)"),
+    "care_save": ("Save", "حفظ"), "care_note": ("Rafiq alerts the admin and the doctors of the student's courses at once, even when no AI model is connected.", "رفيق بيبلّغ الأدمن ودكاترة مواد الطالب فورًا، حتى لو مفيش موديل ذكاء اصطناعي متصل."),
+})
+
 
 def tr(key: str, lang: str = "en", **kw) -> str:
     en, ar = T.get(key, (key, key))

@@ -165,6 +165,26 @@ def send(frm, to, text, file=None):
     return msg, ""
 
 
+def send_system(frm, to, text, via="rafiq"):
+    """A message Rafiq writes AS the student (frm) to a doctor. It opens the conversation (the link becomes accepted) so the doctor can answer in
+    the same chat, but a doctor who BLOCKED the student is respected. Returns (message, error '' | 'blocked')."""
+    text = (text or "").strip()[:MAX_LEN]
+    if not text or frm == to:
+        return None, "empty"
+    with _lock:
+        d = _read()
+        if frm in d["blocks"].get(to, []):
+            return None, "blocked"
+        d["links"][tid(frm, to)] = {"from": frm, "status": "accepted"}
+        th = d["threads"].setdefault(tid(frm, to), {"msgs": [], "read": {}})
+        mid = (th["msgs"][-1]["id"] + 1) if th["msgs"] else (max(th.get("gone", {}).values(), default=0) + 1)
+        msg = {"id": mid, "from": frm, "text": text, "time": datetime.now().strftime("%Y-%m-%d %H:%M"), "via": via}
+        th["msgs"] = (th["msgs"] + [msg])[-KEEP:]
+        th["read"][frm] = mid
+        _write(d)
+    return msg, ""
+
+
 def _visible(th, me):
     gone = th.get("gone", {}).get(me, 0)
     return [m for m in th["msgs"] if m["id"] > gone]

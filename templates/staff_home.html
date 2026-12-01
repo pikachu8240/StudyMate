@@ -16,6 +16,7 @@
     {% if ui_on('chips','rafiq') %}<a class="btn ghost" style="order:{{ ui_pos('chips','rafiq') }}" href="{{ url_for('rafiq_log') }}">{{ icon('chat') }}{{ t('rl_link') }}</a>{% endif %}
     {% if ui_on('chips','ai') %}<a class="btn ghost" style="order:{{ ui_pos('chips','ai') }}" href="{{ url_for('ai_models') }}">{{ icon('sparkle') }}{{ t('ai_link') }}</a>{% endif %}{% endif %}
     {% if master and 'support' in perms and ui_on('chips','support') %}<a class="btn ghost" style="order:{{ ui_pos('chips','support') }}" href="{{ url_for('support_inbox') }}">{{ icon('lifebuoy') }}{{ t('support_inbox') }}{% if support_open %}<span class="sup-count">{{ support_open }}</span>{% endif %}</a>{% endif %}
+    <a class="btn ghost" style="order:98" href="{{ url_for('care_page') }}">{{ icon('heart') }}{{ t('care_link') }}</a>
     <a class="btn ghost" style="order:99" href="{{ url_for('settings_page') }}#layout">{{ icon('sliders') }}{{ t('ui_customise') }}</a>
   </div>
 </div>

@@ -116,7 +116,7 @@ P = {
 }
 
 NOTIF = {"exam": "exam", "student": "cap", "security": "shield", "welcome": "sparkle", "badge": "award", "chat": "chat",
-         "announce": "mega", "report": "chart", "study": "target", "support": "lifebuoy"}
+         "announce": "mega", "report": "chart", "study": "target", "support": "lifebuoy", "care": "heart"}
 
 FLIP = {"arrow", "arrow-l", "back", "next", "send"}       # mirrored on right-to-left pages
 
