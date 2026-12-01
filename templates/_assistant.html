@@ -1,8 +1,9 @@
+{% from "_rafiq_icon.html" import rafiq_icon %}
 {# Chat assistant: floating button + small panel. Answers come from POST /assistant: layer 1 (intent router) or, when the main admin switched it on, layer 2 (the LLM agent, with step cards). #}
-<button type="button" class="as-fab" id="asFab" aria-label="{{ t('as_title') }}" aria-expanded="false" aria-controls="asPanel" title="{{ t('as_title') }}">{{ icon('bot', 24) }}</button>
+<button type="button" class="as-fab" id="asFab" aria-label="{{ t('as_title') }}" aria-expanded="false" aria-controls="asPanel" title="{{ t('as_title') }}"><span class="as-fab-ico">{{ rafiq_icon(32) }}</span><span class="as-fab-dot" aria-hidden="true"></span></button>
 <section class="as-panel" id="asPanel" role="dialog" aria-label="{{ t('as_title') }}" hidden>
   <header class="as-head">
-    <span class="as-ava">{{ icon('bot', 20) }}</span>
+    <span class="as-ava">{{ rafiq_icon(28) }}<i class="as-on" aria-hidden="true"></i></span>
     <div><b>{{ t('as_title') }}</b><small>{{ t('as_sub') }}</small></div>
     <button type="button" class="as-x" id="asNew" aria-label="{{ t('as_new') }}" title="{{ t('as_new') }}">{{ icon('plus', 18) }}</button>
     <button type="button" class="as-x" id="asClose" aria-label="{{ t('close') }}">{{ icon('x', 18) }}</button>
@@ -21,5 +22,5 @@
   </form>
   <p class="as-note">{{ icon('shield', 12) }}{{ t('as_kept_note') }}</p>
 </section>
-<script>window.STUDYMATE_AS = {url: "{{ url_for('assistant_api') }}", hist: "{{ url_for('assistant_history') }}", clear: "{{ url_for('assistant_clear') }}", ask_clear: {{ t('as_new_q')|tojson }}, err: {{ t('as_err')|tojson }}, wait: {{ t('as_wait')|tojson }}, you: {{ t('as_you')|tojson }}, think: {{ t('ag_thinking')|tojson }}, photo_on: {{ t('ag_photo_on')|tojson }}, smart: {{ t('ag_smart')|tojson }}};</script>
+<script>window.STUDYMATE_AS = {url: "{{ url_for('assistant_api') }}", hist: "{{ url_for('assistant_history') }}", clear: "{{ url_for('assistant_clear') }}", ask_clear: {{ t('as_new_q')|tojson }}, err: {{ t('as_err')|tojson }}, wait: {{ t('as_wait')|tojson }}, you: {{ t('as_you')|tojson }}, think: {{ t('ag_thinking')|tojson }}, photo_on: {{ t('ag_photo_on')|tojson }}};</script>
 <script src="{{ url_for('static', filename='js/assistant.js') }}"></script>

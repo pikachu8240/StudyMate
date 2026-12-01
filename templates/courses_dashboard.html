@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% from "_ui.html" import page_head %}
+{% block title %}{{ t('cd_nav') }}{% endblock %}
+{% block content %}
+<div class="cdb-head fade" style="--i:0">
+  {{ page_head('🎓', t('cd_title2'), t('cd_sub2')) }}
+  {% if not guest %}<a class="btn ghost cdb-edit" href="{{ url_for('my_courses') }}">{{ icon('plus') }}{{ t('cd_edit') }}</a>{% endif %}
+</div>
+
+{% if not cards %}
+<div class="card"><p class="muted">{{ icon('inbox') }}{{ t('cd_empty') }}</p><a class="btn teal" href="{{ url_for('my_courses') }}">{{ t('cd_edit') }}</a></div>
+{% else %}
+
+<div class="stats cdb-stats">
+  <div class="stat fade" style="--i:1"><div class="ic">{{ icon('book') }}</div><div><div class="v" data-count="{{ tot.courses }}">0</div><div class="l">{{ t('cd_t_courses') }}</div></div></div>
+  <div class="stat fade" style="--i:2"><div class="ic">{{ icon('target') }}</div><div><div class="v"><span data-count="{{ tot.avg }}">0</span>%</div><div class="l">{{ t('cd_t_avg') }}</div></div></div>
+  <div class="stat fade" style="--i:3"><div class="ic">{{ icon('check') }}</div><div><div class="v" data-count="{{ tot.answered }}">0</div><div class="l">{{ t('cd_t_answers') }}</div></div></div>
+  <div class="stat fade" style="--i:4"><div class="ic">{{ icon('alert') }}</div><div><div class="v" data-count="{{ tot.attention }}">0</div><div class="l">{{ t('cd_t_attn') }}</div></div></div>
+</div>
+
+<div class="cdb-top">
+  {% if focus %}
+  <div class="card cdb-focus fade" style="--i:5">
+    <small>{{ icon('rocket') }}{{ t('cd_focus') }}</small>
+    <h3 dir="auto">{{ focus.title }}</h3>
+    <p>{% if focus.flag == 'exam_soon' %}{{ t('cd_f_exam_soon', d=focus.days_left, p=focus.overall) }}
+       {% elif focus.flag == 'idle' %}{{ t('cd_f_idle', d=focus.idle) }}
+       {% elif focus.flag == 'new' %}{{ t('cd_f_new') }}
+       {% else %}{{ t('cd_f_ok') }}{% endif %}</p>
+    <a class="btn light" href="{{ url_for('choose_course', code=focus.code, next=url_for('practice')) }}">{{ t('cd_practise') }} {{ icon('arrow') }}</a>
+  </div>
+  {% endif %}
+  <div class="card fade" style="--i:6">
+    <div class="card-top"><h3>{{ icon('chart') }}{{ t('cd_compare') }}</h3></div>
+    <div class="cdb-bars">
+      {% for c in cards %}
+      <div class="cdb-bar"><span class="cdb-bn" dir="auto" title="{{ c.title }}">{{ c.code }}</span>
+        <span class="track"><span class="fill {{ c.state }}" data-w="{{ [c.overall, 3]|max }}" style="width:0"></span></span><b>{{ c.overall }}%</b></div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="card fade" style="--i:7">
+    <div class="card-top"><h3>{{ icon('clock') }}{{ t('cd_upcoming') }}</h3></div>
+    {% if soon %}
+    <ul class="cdb-up">
+      {% for c in soon %}<li><a href="{{ url_for('choose_course', code=c.code, next=url_for('plan_page')) }}"><span dir="auto">{{ c.title }}</span>
+        <b class="{{ 'is-near' if c.days_left <= 7 }}">{{ t('cd_exam_today') if c.days_left == 0 else t('cd_exam_in', d=c.days_left) }}</b></a></li>{% endfor %}
+    </ul>
+    {% else %}<p class="muted small">{{ t('cd_none_up') }}</p>{% endif %}
+  </div>
+</div>
+
+<div class="cdb-grid">
+  {% for c in cards %}
+  <article class="card cdb-card st-{{ c.state }} fade" style="--i:{{ [loop.index + 7, 14]|min }}">
+    <header class="cdb-ch">
+      <div class="ring" data-p="{{ c.overall }}" style="--size:78px"><div class="ring-in"><b data-count="{{ c.overall }}">0</b><span>%</span></div></div>
+      <div class="cdb-ct">
+        <h3 dir="auto">{{ c.title }}</h3>
+        <small dir="ltr">{{ c.code }}</small>
+        <div class="cdb-pills">
+          <span class="pill">{{ t('cd_topics_ok', a=c.green, b=c.topics) }}</span>
+          {% if c.exam %}<span class="pill {{ 'bad' if c.days_left <= 7 else '' }}">{{ icon('clock', 13) }}{{ t('cd_exam_today') if c.days_left == 0 else t('cd_exam_in', d=c.days_left) }}</span>
+          {% else %}<span class="pill off">{{ t('cd_no_exam') }}</span>{% endif %}
+        </div>
+      </div>
+    </header>
+    <div class="cdb-nums">
+      <div><b>{{ c.asked }}</b><span>{{ t('cd_asked') }}</span></div>
+      <div><b>{{ (c.acc ~ '%') if c.acc is not none else '–' }}</b><span>{{ t('cd_acc') }}</span></div>
+      <div><b>{{ c.exams }}{% if c.exam_avg is not none %} <small>· {{ c.exam_avg }}%</small>{% endif %}</b><span>{{ t('cd_exams') }}</span></div>
+    </div>
+    <div class="cdb-weak">
+      <h4>{{ t('cd_weak') }}</h4>
+      {% if c.started %}
+      {% for w in c.weak %}<div class="cdb-w"><span dir="auto">{{ w.name }}</span><span class="track"><span class="fill {{ w.colour }}" data-w="{{ [w.pct, 3]|max }}" style="width:0"></span></span><b>{{ w.pct }}%</b></div>{% endfor %}
+      {% else %}<p class="muted small">{{ t('cd_no_weak') }}</p>{% endif %}
+    </div>
+    <p class="muted small cdb-last">{{ icon('clock', 13) }}{{ t('cd_last') }}:
+      {% if c.idle is none %}–{% elif c.idle == 0 %}{{ t('cd_active_today') }}{% else %}{{ t('cd_idle_d', d=c.idle) }}{% endif %}</p>
+    <footer class="cdb-act">
+      <a class="btn teal small" href="{{ url_for('choose_course', code=c.code, next=url_for('student_home')) }}">{{ t('cd_open') }} {{ icon('arrow') }}</a>
+      <a class="btn ghost small" href="{{ url_for('choose_course', code=c.code, next=url_for('practice')) }}">{{ t('cd_practise') }}</a>
+      <a class="btn ghost small" href="{{ url_for('choose_course', code=c.code, next=url_for('plan_page')) }}">{{ t('cd_plan_btn') }}</a>
+    </footer>
+  </article>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

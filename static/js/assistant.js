@@ -87,7 +87,6 @@
         if (j && j.ok) {
           if (j.steps && j.steps.length) steps(j.steps);
           add(j.answer, 'bot', j.actions);
-          if (j.layer === 2) { var tag = document.createElement('div'); tag.className = 'as-l2'; tag.textContent = C.smart; log.appendChild(tag); }
         } else add((j && j.error) || C.err, 'bot');
       })
       .catch(function () { wait.remove(); add(C.err, 'bot'); })

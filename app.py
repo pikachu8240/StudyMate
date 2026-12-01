@@ -2680,6 +2680,78 @@ def my_courses():
     return render_template("my_courses.html", cards=cards, first=not have and not guest, first_visit=not have and not guest, guest=guest)
 
 
+def _courses_overview(me, l):
+    """One analytics card per course the student is registered in: level, topics, practice, exams, exam date, weak topics, last activity."""
+    import datetime as _dt
+    mine = student_course_list()
+    codes = mine if mine is not None else [session.get("course") or config.default_course()]
+    by = {}
+    for sheet in ("Questions", "Answers", "Visits"):
+        for r in read_sheet(sheet):
+            if r.get("student_code") == me:
+                by.setdefault((sheet, r.get("course")), []).append(r)
+    today = _dt.date.today()
+    titles = {c["code"]: (c["name_ar"] if l == "ar" and c["name_ar"] else c["name_en"]) for c in config.list_courses()}
+    cards = []
+    for code in codes:
+        if code not in titles:
+            continue
+        st = STATE.get(code) or load_state(code)
+        qs, ans, vis = by.get(("Questions", code), []), by.get(("Answers", code), []), by.get(("Visits", code), [])
+        mastery = M.replay(ans, st.get("mastery_map") or st["qid_topic"])
+        items = []
+        for _, t in st["topics"].iterrows():
+            lvl = mastery.get(t.topic, 0.0)
+            items.append({"topic": t.topic, "name": t["name_ar"] if l == "ar" and t["name_ar"] else t["name"], "pct": round(lvl * 100),
+                          "colour": M.colour(lvl), "started": t.topic in mastery})
+        n = len(items)
+        overall = round(sum(i["pct"] for i in items) / n) if n else 0
+        done = [a for a in EX.list_attempts(code, me) if a["status"] == "done"] if me and not me.startswith("GUEST-") else []
+        correct = sum(str(a.get("correct")) in ("1", "True") for a in ans)
+        days = [str(x.get("time", ""))[:10] for x in qs + ans + vis if x.get("time")]
+        last = max(days) if days else ""
+        idle = (today - _dt.date.fromisoformat(last)).days if last else None
+        ex = my_exam(code) if me and not me.startswith("GUEST-") else None
+        left = ex["cd"]["days"] if ex else None
+        weak = sorted(items, key=lambda i: i["pct"])[:3]
+        if overall >= 70:
+            state = "green"
+        elif overall >= 40:
+            state = "amber"
+        else:
+            state = "red"
+        flag = ""                                                   # the one line that tells the student what needs attention
+        if left is not None and left <= 7 and overall < 70:
+            flag = "exam_soon"
+        elif idle is not None and idle >= 7:
+            flag = "idle"
+        elif not ans and not qs:
+            flag = "new"
+        cards.append({"code": code, "title": titles[code], "overall": overall, "state": state, "flag": flag, "idle": idle,
+                      "topics": n, "green": sum(i["colour"] == "green" for i in items), "started": sum(i["started"] for i in items),
+                      "asked": len(qs), "answered": len(ans), "acc": round(100 * correct / len(ans)) if ans else None,
+                      "exams": len(done), "exam_avg": round(sum(a["pct"] for a in done) / len(done)) if done else None,
+                      "exam": ex, "days_left": left, "weak": weak})
+    return cards
+
+
+@app.route("/courses")
+@student_required
+def courses_dashboard():
+    """All the student's courses on one page, with the analysis of each: where he stands, what is weak, when the exam is."""
+    me, l = student(), lang()
+    visit("courses")
+    cards = _courses_overview(me, l)
+    started = [c for c in cards if c["answered"] or c["asked"]]
+    tot = {"courses": len(cards), "avg": round(sum(c["overall"] for c in cards) / len(cards)) if cards else 0,
+           "answered": sum(c["answered"] for c in cards), "asked": sum(c["asked"] for c in cards),
+           "exams": sum(c["exams"] for c in cards), "attention": sum(1 for c in cards if c["flag"] in ("exam_soon", "idle"))}
+    soon = sorted([c for c in cards if c["days_left"] is not None], key=lambda c: c["days_left"])
+    focus = sorted(cards, key=lambda c: (c["flag"] not in ("exam_soon", "idle"), c["overall"]))[:1]
+    return render_template("courses_dashboard.html", cards=cards, tot=tot, soon=soon[:5], focus=focus[0] if focus and started else None,
+                           guest=me.startswith("GUEST-"))
+
+
 # ------------------------------------------------------------------ Students (doctor sees only his own courses)
 def students_for_admin():
     """[{code, first, last, username, email, courses: [(code, title, doctor)], created}] visible to this admin / doctor."""

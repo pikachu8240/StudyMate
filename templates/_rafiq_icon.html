@@ -1,0 +1,12 @@
+{# Rafiq's face: a rounded head with a screen, two eyes that blink, a smile, an antenna with a spark and two ear pieces. It takes the colour of its button (currentColor) and the brand colour for the screen. #}
+{% macro rafiq_icon(size=28) %}<svg class="rf" width="{{ size }}" height="{{ size }}" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path class="rf-stem" d="M16 8.2V5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  <path class="rf-spark" d="M16 .8l1.15 2.5 2.55.4-1.9 1.85.45 2.65L16 7.2l-2.25 1.4.45-2.65-1.9-1.85 2.55-.4z" fill="currentColor"/>
+  <rect class="rf-ear" x="2.2" y="14.2" width="3.2" height="7" rx="1.6" fill="currentColor" opacity=".72"/>
+  <rect class="rf-ear" x="26.6" y="14.2" width="3.2" height="7" rx="1.6" fill="currentColor" opacity=".72"/>
+  <rect class="rf-head" x="5.4" y="9.2" width="21.2" height="17.6" rx="7" fill="currentColor"/>
+  <rect class="rf-screen" x="8.2" y="12" width="15.6" height="12" rx="4.6"/>
+  <ellipse class="rf-eye" cx="12.7" cy="16.6" rx="1.7" ry="2.1" fill="currentColor"/>
+  <ellipse class="rf-eye" cx="19.3" cy="16.6" rx="1.7" ry="2.1" fill="currentColor"/>
+  <path d="M13 20.6c1.9 1.5 4.1 1.5 6 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+</svg>{% endmacro %}

@@ -105,6 +105,7 @@ P = {
     "phone": "M7 2h10v20H7zM11 18h2",
     "tablet": "M5 3h14v18H5zM11 18h2",
     "monitor": "M3 4h18v12H3zM8 20h8M12 16v4",
+    "layers": "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5",
     "bot": "M5 8h14v11H5zM12 8V4M9 13h.01M15 13h.01M3 13h2M19 13h2",
     "send": "M21 3L10 14M21 3l-7 18-4-7-7-4z",
     "folder": "M3 6h6l2 2h10v11H3z",

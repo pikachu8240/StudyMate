@@ -1296,7 +1296,7 @@ def test_studio_shelf_and_no_home_tiles(client):
     assert 'data-tool="slides"' not in page and "st-emoji" not in page                       # slide deck removed; every tile uses the same line icons
     assert 'data-tool="listen"' not in page and 'data-tool="flash"' not in page and 'data-tool="report"' not in page
     assert 'href="/exams"' in page and 'href="/progress"' in page and 'href="/materials"' in page
-    assert "st-hub" not in page and 'href="/my-courses"' in page and 'href="/help"' in page
+    assert "st-hub" not in page and 'href="/courses"' in page and 'href="/help"' in page
     assert 'class="tiles"' not in client.get("/home").get_data(as_text=True)
 
 
@@ -2097,3 +2097,10 @@ def test_unlicensed_copy_shows_only_the_licence_page(monkeypatch):
     assert c.get("/static/img/masar_icon.svg").status_code == 200
     assert licence.valid("MASAR-WRONG-KEY") is False
     monkeypatch.setattr(licence, "key_text", lambda: open(config.BASE_DIR / "secrets" / "licence.key").read().strip()) if (config.BASE_DIR / "secrets" / "licence.key").exists() else None
+
+
+def test_courses_dashboard_shows_every_registered_course(client):
+    as_student(client, "Dashy")
+    page = client.get("/courses").get_data(as_text=True)
+    assert "cdb-card" in page and config.DEFAULT_COURSE in page and 'href="/my-courses"' in page
+    assert "smart answer" not in client.get("/home").get_data(as_text=True)

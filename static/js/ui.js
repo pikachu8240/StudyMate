@@ -25,7 +25,7 @@
       try {
         var n = new Date();
         d.textContent = n.toLocaleDateString(loc, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}) + ' · ' +
-                        n.toLocaleTimeString(loc, {hour: '2-digit', minute: '2-digit', second: '2-digit'});
+                        n.toLocaleTimeString(loc === 'ar-EG' ? 'ar-EG' : 'en-US', {hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true});
       } catch (e) {}
     };
     tick(); setInterval(tick, 1000);
