@@ -170,6 +170,25 @@ def _limits(pid, headers):
 
 # ------------------------------------------------------------------ public
 def chat(messages, tools=None, pid=None, model=None, key=None, base=None, user="", kind="agent", max_tokens=900, timeout=None):
+    """One model call. With no provider named (live traffic) and failover on, a failed call is retried on the other VERIFIED providers that
+    have a key (expired key, rate limit, outage), so a dead key does not switch Rafiq's layer 2 off. The reply says which provider answered."""
+    r = _chat_once(messages, tools, pid, model, key, base, user, kind, max_tokens, timeout)
+    d = settings.load()
+    if r["ok"] or pid or key or not d.get("failover", True):
+        return r
+    first = d.get("provider")
+    for p in providers.PROVIDERS:
+        c = settings.provider_cfg(p["id"], d)
+        if p["id"] == first or not c.get("verified") or not (settings.get_key(p["id"]) or p.get("nokey")):
+            continue
+        r2 = _chat_once(messages, tools, p["id"], c.get("model") or None, None, None, user, kind, max_tokens, timeout)
+        if r2["ok"]:
+            r2["failover"] = p["id"]
+            return r2
+    return r
+
+
+def _chat_once(messages, tools=None, pid=None, model=None, key=None, base=None, user="", kind="agent", max_tokens=900, timeout=None):
     d = settings.load()
     pid = pid or d.get("provider")
     t0 = time.time()

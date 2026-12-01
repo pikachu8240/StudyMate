@@ -26,6 +26,7 @@
   <form method="post" class="ai-settings">
     <input type="hidden" name="action" value="settings"><input type="hidden" name="back" value="status">
     <label class="chk ai-switch"><input type="checkbox" name="enabled" value="1" {{ 'checked' if d.enabled }}> <b>{{ t('ai_switch') }}</b></label>
+    <label class="chk"><input type="checkbox" name="failover" value="1" {{ 'checked' if d.failover }}> {{ t('ai_failover') }}</label>
     <label>{{ t('ai_daily') }}<input type="number" name="daily_limit" min="0" max="1000" value="{{ d.daily_limit }}"></label>
     <label>{{ t('ai_budget') }}<input type="number" name="monthly_budget" min="0" step="1000" value="{{ d.monthly_budget }}"></label>
     <label>{{ t('ai_steps') }}<input type="number" name="max_steps" min="1" max="6" value="{{ d.max_steps }}"></label>

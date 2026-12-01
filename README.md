@@ -381,7 +381,13 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 133 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 134 changes in total.
+
+### Wednesday 02 December 2026
+
+| Time | Change |
+|---|---|
+| 00:40 | **Rafiq works without a model for the simple things**: "I have an exam on 10/12" now saves the date to the calendar and the countdown straight away (`core/quick.py`), in Arabic or English, and only mixed requests ("plan my study too") go on to the agent. **Failover**: if the active AI provider fails (expired key), Rafiq retries the other verified providers. **Composer**: the box grows with the text, the camera became a file button (documents are read on the server, photos go to the agent). **Ask page** has an "Ask Rafiq" button. **Course menu**: readable (opaque popups) and an "All courses" entry. **Storage quotas** (`core/quota.py`, page `/storage`): admin sets MB per student, per doctor and for the whole site; chat and file uploads respect them. Settings rows aligned. 209 tests pass. |
 
 ### Tuesday 01 December 2026
 

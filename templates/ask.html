@@ -12,6 +12,7 @@
         <div class="ask-acts">
         {% if photo_ok() %}<button class="btn ghost photo-btn" type="button" id="photoBtn" title="{{ t('ph_btn') }}" aria-label="{{ t('ph_btn') }}">{{ icon('camera') }}<span>{{ t('ph_btn') }}</span></button>
         <input type="file" id="photoIn" accept="image/*" hidden>{% endif %}
+        <button class="btn ghost" type="button" id="askRafiq" title="{{ t('ask_rafiq_t') }}">{{ icon('sparkle') }}<span>{{ t('ask_rafiq') }}</span></button>
         <button class="btn" type="submit">{{ icon('arrow') }}{{ t('ask_btn') }}</button>
         </div>
       </form>
@@ -142,4 +143,5 @@ document.querySelectorAll('form[action*="/helpful/"]').forEach(f => f.addEventLi
     .then(() => { f.parentElement.innerHTML = '<span class="ok">{{ t("thanks") }}</span>'; });
 }));
 </script>
+<script>(function(){var b=document.getElementById('askRafiq');if(!b)return;b.addEventListener('click',function(){var i=document.querySelector('.ask-bar input:not([type=hidden]):not([type=file])');var q=i?i.value.trim():'';if(window.rafiqAsk)window.rafiqAsk(q);});})();</script>
 {% endblock %}

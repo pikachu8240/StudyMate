@@ -41,6 +41,9 @@
               .then(function (j) { add((j && j.answer) || C.err, 'bot'); }).catch(function () { add(C.err, 'bot'); });
           });
           el.classList.add('post');
+        } else if (a.say) {                                               // a button that sends a ready sentence
+          el = document.createElement('button'); el.type = 'button';
+          el.addEventListener('click', function () { send(a.say); });
         } else if (a.url) { el = document.createElement('a'); el.href = a.url; }
         else {
           if (a.click && !document.querySelector(a.click)) return;           // the button does not exist for this person
@@ -65,17 +68,29 @@
     });
     log.appendChild(box); log.scrollTop = log.scrollHeight;
   }
-  var photo = document.getElementById('asPhoto'), file = document.getElementById('asFile'), picked = null;
+  var photo = document.getElementById('asPhoto'), file = document.getElementById('asFile'), picked = null, attach = document.getElementById('asAttach');
+  function grow() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight + 2, 160) + 'px'; }    // the box grows with the text
+  input.addEventListener('input', grow);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(input.value); } });
+  function showAttach() {
+    if (!attach) return;
+    attach.hidden = !picked; attach.textContent = '';
+    if (picked) {
+      var x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'remove');
+      x.addEventListener('click', function () { picked = null; file.value = ''; photo.classList.remove('on'); showAttach(); });
+      attach.appendChild(document.createTextNode('📎 ' + C.attach_on + ' ' + picked.name)); attach.appendChild(x);
+    }
+  }
   if (photo && file) {
     photo.addEventListener('click', function () { file.click(); });
     file.addEventListener('change', function () {
-      picked = file.files && file.files[0] ? file.files[0] : null; photo.classList.toggle('on', !!picked);
-      if (picked) { input.placeholder = C.photo_on; input.focus(); }
+      picked = file.files && file.files[0] ? file.files[0] : null; photo.classList.toggle('on', !!picked); showAttach();
+      if (picked) input.focus();
     });
   }
   function send(text) {
     text = (text || '').trim(); if ((!text && !picked) || busy) return;
-    busy = true; chips.hidden = true; add(text || '📷', 'me'); input.value = '';
+    busy = true; chips.hidden = true; add(text || ('📎 ' + (picked ? picked.name : '')), 'me'); input.value = ''; grow();
     var wait = add(picked ? C.think : C.wait, 'bot wait'), body, headers = {};
     if (picked) { body = new FormData(); body.append('q', text); body.append('page', location.pathname); body.append('image', picked); }
     else { body = JSON.stringify({q: text, page: location.pathname}); headers['Content-Type'] = 'application/json'; }
@@ -93,10 +108,11 @@
       .catch(function () { wait.remove(); add(C.err, 'bot'); })
       .then(function () {
         clearTimeout(slow); busy = false; input.focus();
-        if (picked) { picked = null; file.value = ''; photo.classList.remove('on'); input.placeholder = input.getAttribute('aria-label'); }
+        if (picked) { picked = null; file.value = ''; photo.classList.remove('on'); showAttach(); }
       });
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });
   chips.addEventListener('click', function (e) { var b = e.target.closest('.as-chip'); if (b) send(b.textContent); });
+  window.rafiqAsk = function (text) { open(true); if (text) send(text); else input.focus(); };     // other pages (Ask) hand a question to Rafiq
   try { if (sessionStorage.getItem('as-open') === '1') open(true); } catch (e) {}     // stays open while moving between pages
 })();

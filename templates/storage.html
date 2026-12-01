@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_ui.html" import page_head %}
+{% block title %}{{ t('sto_title') }}{% endblock %}
+{% block content %}
+{{ page_head('🗄️', t('sto_title'), t('sto_sub')) }}
+<div class="card fade" style="--i:1">
+  <h3>{{ t('sto_defaults') }}</h3>
+  <form method="post" class="care-set"><input type="hidden" name="act" value="defaults">
+    <label>{{ t('sto_student') }}<input name="student_gb" type="number" step="0.1" min="0" value="{{ (st.defaults.student_mb / 1024)|round(2) }}" dir="ltr"></label>
+    <label>{{ t('sto_doctor') }}<input name="doctor_gb" type="number" step="0.1" min="0" value="{{ (st.defaults.doctor_mb / 1024)|round(2) }}" dir="ltr"></label>
+    <label>{{ t('sto_site') }}<input name="site_gb" type="number" step="0.1" min="0" value="{{ (st.defaults.site_mb / 1024)|round(2) }}" dir="ltr"></label>
+    <div><button class="btn teal" type="submit">{{ icon('check') }}{{ t('care_save') }}</button></div>
+  </form>
+  <p class="muted small">{{ t('sto_zero') }}</p>
+  <p><b>{{ t('sto_site_now') }}:</b> <span dir="ltr">{{ (site / mb / 1024)|round(2) }} GB</span>{% if st.defaults.site_mb %} / <span dir="ltr">{{ (st.defaults.site_mb / 1024)|round(2) }} GB</span>
+    <progress max="{{ st.defaults.site_mb * mb }}" value="{{ site }}" style="width:100%"></progress>{% endif %}</p>
+</div>
+<div class="card fade" style="--i:2">
+  <h3>{{ t('sto_people') }}</h3>
+  <div class="scrollbox tall"><table>
+    <thead><tr><th>{{ t('sto_name') }}</th><th>{{ t('sto_used') }}</th><th>{{ t('sto_limit') }}</th><th></th></tr></thead>
+    <tbody>{% for r in rows %}<tr>
+      <td dir="auto">{{ r.name }} <small class="muted">· {{ t('role_student') if r.role == 'student' else t('role_doctor') }}</small></td>
+      <td dir="ltr">{{ (r.used / mb)|round(1) }} MB{% if r.limit %}<progress max="{{ r.limit * mb }}" value="{{ r.used }}" style="width:90px;margin-inline-start:8px"></progress>{% endif %}</td>
+      <td><form method="post" style="display:flex;gap:6px;align-items:center"><input type="hidden" name="act" value="user"><input type="hidden" name="key" value="{{ r.key }}">
+        <input name="gb" type="number" step="0.1" min="0" dir="ltr" style="width:90px" value="{{ (r.limit / 1024)|round(2) if r.own else '' }}" placeholder="{{ (r.limit / 1024)|round(2) }} GB">
+        <button class="btn ghost small" type="submit">{{ t('care_save') }}</button></form></td>
+      <td>{% if r.own %}<span class="care-tag">{{ t('sto_custom') }}</span>{% endif %}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% endblock %}

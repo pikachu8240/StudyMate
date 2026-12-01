@@ -76,7 +76,7 @@
 (function () {
   var box = document.getElementById('chatMsgs'), form = document.getElementById('chatForm'), ta = document.getElementById('chatText'), err = document.getElementById('chatErr');
   var last = 0; box.querySelectorAll('.bubble').forEach(function (b) { last = Math.max(last, +b.dataset.id); });
-  var ERR = {rate: {{ t('chat_rate')|tojson }}, empty: '', user: {{ t('chat_not_found')|tojson }}, file_big: {{ t('chat_file_big')|tojson }}, file_type: {{ t('chat_file_type')|tojson }}, pending: {{ t('chat_cannot')|tojson }}, blocked: {{ t('chat_cannot')|tojson }}, blocked_by_me: {{ t('chat_you_blocked', name='')|tojson }}};
+  var ERR = {rate: {{ t('chat_rate')|tojson }}, empty: '', user: {{ t('chat_not_found')|tojson }}, file_big: {{ t('chat_file_big')|tojson }}, file_type: {{ t('chat_file_type')|tojson }}, quota: {{ t('mf_err_quota')|tojson }}, pending: {{ t('chat_cannot')|tojson }}, blocked: {{ t('chat_cannot')|tojson }}, blocked_by_me: {{ t('chat_you_blocked', name='')|tojson }}};
   var fileIn = document.getElementById('chatFile'), picked = document.getElementById('chatPicked');
   fileIn.onchange = function () { picked.hidden = !fileIn.files.length; picked.textContent = fileIn.files.length ? '📎 ' + fileIn.files[0].name : ''; };
   function add(m) {

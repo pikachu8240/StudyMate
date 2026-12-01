@@ -14,13 +14,14 @@
   <div class="as-chips" id="asChips">
     {% for c in (['as_c_dash', 'as_c_exam', 'as_c_up', 'as_c_stu'] if is_lecturer else ['as_c_next', 'as_c_exams', 'as_c_prog', 'as_c_files']) %}<button type="button" class="aud-chip as-chip">{{ t(c) }}</button>{% endfor %}
   </div>
+  <div class="as-attach" id="asAttach" hidden></div>
   <form class="as-form" id="asForm" autocomplete="off">
-    {% if not is_lecturer %}<button type="button" class="as-photo" id="asPhoto" aria-label="{{ t('ag_photo_btn') }}" title="{{ t('ag_photo_btn') }}">{{ icon('camera', 18) }}</button>
-    <input type="file" id="asFile" accept="image/*" hidden>{% endif %}
-    <input type="text" id="asInput" maxlength="300" placeholder="{{ t('as_ph') }}" aria-label="{{ t('as_ph') }}">
+    {% if not is_lecturer %}<button type="button" class="as-photo" id="asPhoto" aria-label="{{ t('as_file_btn') }}" title="{{ t('as_file_btn') }}">{{ icon('clip', 18) }}</button>
+    <input type="file" id="asFile" accept="image/*,.pdf,.docx,.pptx,.txt,.md,.csv" hidden>{% endif %}
+    <textarea id="asInput" rows="1" maxlength="1000" placeholder="{{ t('as_ph') }}" aria-label="{{ t('as_ph') }}"></textarea>
     <button type="submit" class="as-send" aria-label="{{ t('as_send') }}">{{ icon('send', 18) }}</button>
   </form>
   <p class="as-note">{{ icon('shield', 12) }}{{ t('as_kept_note') }}</p>
 </section>
-<script>window.STUDYMATE_AS = {url: "{{ url_for('assistant_api') }}", hist: "{{ url_for('assistant_history') }}", clear: "{{ url_for('assistant_clear') }}", ask_clear: {{ t('as_new_q')|tojson }}, err: {{ t('as_err')|tojson }}, wait: {{ t('as_wait')|tojson }}, you: {{ t('as_you')|tojson }}, think: {{ t('ag_thinking')|tojson }}, photo_on: {{ t('ag_photo_on')|tojson }}, smart: {{ t('ag_smart')|tojson }}};</script>
+<script>window.STUDYMATE_AS = {url: "{{ url_for('assistant_api') }}", hist: "{{ url_for('assistant_history') }}", clear: "{{ url_for('assistant_clear') }}", ask_clear: {{ t('as_new_q')|tojson }}, err: {{ t('as_err')|tojson }}, wait: {{ t('as_wait')|tojson }}, you: {{ t('as_you')|tojson }}, think: {{ t('ag_thinking')|tojson }}, photo_on: {{ t('ag_photo_on')|tojson }}, attach_on: {{ t('as_attach_on')|tojson }}, smart: {{ t('ag_smart')|tojson }}};</script>
 <script src="{{ url_for('static', filename='js/assistant.js') }}"></script>

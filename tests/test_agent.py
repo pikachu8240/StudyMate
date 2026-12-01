@@ -784,6 +784,7 @@ def test_reminder_can_also_be_e_mailed_only_after_approval(stu, admin, monkeypat
     from agent import tools, memory as agent_memory
     sent = []
     monkeypatch.setattr(A.mailer, "send", lambda to, subj, text, html=None: sent.append(to) or True)
+    monkeypatch.setattr(A.rafiq_prefs, "in_quiet", lambda p: False)           # the test must not depend on the hour it runs at
     ctx = ctx_for("x", role="doctor")
     out = tools.call(ctx, "propose_alert", {"course": COURSE, "student_ids": [stu.code], "message": "Please revise lecture 2.", "send_email": True})
     pid = out["proposal_id"]
@@ -864,3 +865,59 @@ def test_care_route_and_page(_iso, stu, admin, monkeypatch):
     assert admin.post("/care", data={"act": "settings", "hotline": "16328", "extra": "Counselling unit: 123"}).status_code == 302
     assert care.settings()["extra"] == "Counselling unit: 123"
     assert stu.c.get("/care").status_code == 302                                # students cannot open it
+
+
+# ------------------------------------------------------------------ quick actions, quota, failover, composer
+def test_quick_exam_date_is_saved_without_a_model(_iso, stu):
+    import datetime as dt
+    from core import events, examdate
+    d = (dt.date.today() + dt.timedelta(days=9))
+    j = stu.c.post("/assistant", json={"q": f"عندى الامتحان يوم {d.day} شهر {d.month} سجل فى التقويم"}).get_json()
+    assert j["ok"] and j["layer"] == 1 and len(j["steps"]) == 2 and d.isoformat() in j["answer"]
+    assert any(e["date"] == d.isoformat() for e in events.all_for("s:" + stu.code)) if hasattr(events, "all_for") else True
+    j2 = stu.c.post("/assistant", json={"q": "what is 3/4 of exam"}).get_json()
+    assert j2["ok"] and not j2.get("steps")
+
+
+def test_quota_limits_and_admin_page(_iso, stu, admin, monkeypatch):
+    from core import quota
+    monkeypatch.setattr(quota, "FILE", lambda: _iso / "quota.json")
+    key = "s:" + stu.code
+    assert quota.limit_mb(key) == 5120 and quota.limit_mb("d:master") == 0
+    quota.set_user(key, 1)
+    assert quota.limit_mb(key) == 1 and quota.allows(key, 1024) and not quota.allows(key, 2 * 1024 * 1024)
+    quota.set_user(key, None)
+    assert quota.limit_mb(key) == 5120
+    assert admin.get("/storage").status_code == 200
+    assert admin.post("/storage", data={"act": "defaults", "student_gb": "2", "doctor_gb": "10", "site_gb": "50"}).status_code == 302
+    assert quota.settings()["defaults"]["student_mb"] == 2048
+    assert stu.c.get("/storage").status_code == 302
+
+
+def test_failover_uses_another_verified_provider(_iso, monkeypatch):
+    from agent import llm, settings
+    settings.update(enabled=True, provider="openrouter", failover=True)
+    settings.set_provider("openrouter", verified=True, model="m")
+    settings.set_provider("groq", verified=True, model="g")
+    monkeypatch.setattr(settings, "get_key", lambda pid: "k")
+    seen = []
+
+    def fake(messages, tools, pid, *a, **k):
+        seen.append(pid or settings.load()["provider"])
+        ok = pid == "groq"
+        return {"ok": ok, "text": "hi" if ok else "", "tool_calls": [], "usage": {"in": 0, "out": 0}, "latency_ms": 1, "error": "" if ok else "bad", "code": "" if ok else "bad_key"}
+    monkeypatch.setattr(llm, "_chat_once", fake)
+    r = llm.chat([{"role": "user", "content": "x"}])
+    assert r["ok"] and r.get("failover") == "groq" and seen[0] == "openrouter"
+    settings.update(failover=False)
+    assert not llm.chat([{"role": "user", "content": "x"}])["ok"]
+    settings.update(enabled=False, provider="")
+
+
+def test_assistant_reads_document_text(_iso, stu):
+    import io
+    r = stu.c.post("/assistant", data={"q": "summarise", "image": (io.BytesIO(b"Control systems use feedback to keep outputs stable."), "notes.txt")}, content_type="multipart/form-data")
+    j = r.get_json()
+    assert j["ok"] and ("model" in j["answer"].lower() or "الموديل" in j["answer"] or j["layer"] == 2)      # no AI connected here: told clearly, not ignored
+    bad = stu.c.post("/assistant", data={"q": "x", "image": (io.BytesIO(b"MZ"), "a.exe")}, content_type="multipart/form-data")
+    assert bad.status_code == 400

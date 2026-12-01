@@ -193,7 +193,8 @@ def add(student, course, name, data, topic_of=None):
     items = files(student, course)
     if len(items) >= MAX_FILES:
         raise ValueError("count")
-    if used_bytes(student) + len(data) > MAX_TOTAL:
+    from core import quota
+    if not quota.allows("s:" + student, len(data)):                 # the admin sets each person's space (core/quota.py)
         raise ValueError("quota")
     ext, pages, ocr = extract(name, data)
     fid = secrets.token_hex(5)

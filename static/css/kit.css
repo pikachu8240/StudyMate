@@ -725,3 +725,23 @@ html[data-glass="on"][data-mode="dark"] header.top nav .chip { background: rgba(
 .care-tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .78rem; font-weight: 700; background: var(--chip); } .care-tag.urgent { background: #d9304f; color: #fff; }
 .care-set { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } .care-set label { display: grid; gap: 4px; font-weight: 600; font-size: .9rem; }
 .bubble .via { display: block; font-size: .72rem; opacity: .75; margin-bottom: 2px; }
+
+/* settings lists: label, checkbox and arrows sit on one centred line */
+.ui-list li { min-height: 54px; }
+.ui-list .ui-on { display: flex; align-items: center; gap: 10px; margin: 0; padding: 0; line-height: 1.2; flex: 1; min-width: 0; cursor: pointer; }
+.ui-list .ui-on input { margin: 0; flex: none; width: 18px; height: 18px; } .ui-list .ui-on span, .ui-list .ui-on small { margin: 0; display: inline-block; }
+.ui-mv { align-items: center; margin: 0; } .ui-mv .btn { margin: 0; width: 44px; height: 34px; padding: 0; display: inline-grid; place-items: center; line-height: 1; }
+.ui-mv .btn svg { display: block; }
+/* popups that float over the page (course menu, bell, language, dropdowns) stay readable even in glass mode */
+html[data-glass="on"] .cmenu-panel, html[data-glass="on"] .bell-panel, html[data-glass="on"] .lang-panel, html[data-glass="on"] .fsel-p {
+  background: rgba(255,255,255,.97); -webkit-backdrop-filter: blur(34px) saturate(180%); backdrop-filter: blur(34px) saturate(180%); border-color: rgba(255,255,255,.9); box-shadow: 0 18px 50px rgba(31,38,135,.30); }
+html[data-glass="on"][data-mode="dark"] .cmenu-panel, html[data-glass="on"][data-mode="dark"] .bell-panel, html[data-glass="on"][data-mode="dark"] .lang-panel, html[data-glass="on"][data-mode="dark"] .fsel-p {
+  background: rgba(22,24,46,.97); border-color: rgba(255,255,255,.22); }
+html[data-glass="on"] .cmenu-item:hover, html[data-glass="on"] .cmenu-item.on { background: rgba(59,75,200,.14); }
+.cmenu-sep { height: 1px; background: var(--line); margin: 4px 2px; border: 0; }
+.cmenu-item.all .cmenu-ic { background: var(--teal); color: #fff; }
+/* Rafiq composer: grows with the text */
+.as-form { align-items: flex-end; }
+.as-form textarea { flex: 1; min-width: 0; min-height: 42px; max-height: 160px; border-radius: 22px; border: 1px solid var(--line); padding: 10px 16px; background: var(--bg); color: var(--ink); font: inherit; line-height: 1.4; resize: none; overflow-y: auto; box-sizing: border-box; }
+.as-form textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal) 16%, transparent); }
+.as-attach { font-size: .78rem; padding: 4px 12px 0; display: flex; gap: 6px; align-items: center; color: var(--muted, #64748b); } .as-attach button { border: 0; background: none; color: inherit; cursor: pointer; padding: 0 4px; font-size: 1rem; }

@@ -21,6 +21,7 @@ DEFAULTS = {
     "daily_limit": 40,         # agent messages per user per day
     "monthly_budget": 1000000, # tokens per month the admin allows (0 = no budget)
     "max_steps": 6,
+    "failover": True,          # if the active provider fails (expired key, limit, outage) try the other verified providers automatically
     "timeout": 30,
     "temperature": 0.2,
     "providers": {},           # pid -> {"model", "base", "price_in", "price_out", "verified", "verified_at", "status", "models": [...]}
@@ -136,7 +137,17 @@ def ready(d=None):
     d = d or load()
     pid = d.get("provider")
     p = providers.get(pid)
-    if not d.get("enabled") or not p:
+    if not d.get("enabled"):
+        return False
+    if not p:
         return False
     c = provider_cfg(pid, d)
-    return bool(c.get("verified")) and bool(get_key(pid) or p.get("nokey"))
+    if bool(c.get("verified")) and bool(get_key(pid) or p.get("nokey")):
+        return True
+    return bool(d.get("failover", True)) and any_backup(d)          # the active one is down: a backup can still answer
+
+
+def any_backup(d=None):
+    """Another verified provider with a key, for failover."""
+    d = d or load()
+    return any(q["id"] != d.get("provider") and provider_cfg(q["id"], d).get("verified") and (get_key(q["id"]) or q.get("nokey")) for q in providers.PROVIDERS)

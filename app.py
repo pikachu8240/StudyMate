@@ -19,7 +19,8 @@ from core import photoq, uploads, vault, wipe
 from core import doctor_requests, bookmarks, audit, announce, plan as planlib, doctors, sheet_sync, students, mailer, notify, profiles, support, passgen, badges, catalog, custom_badges, adminpw, chat
 from core import studio as STU
 from core import accountdel
-from core import examdate, backup
+from core import examdate, backup, events, quota
+from core.care import norm as care_norm
 from core import faq, modelspw, autoeval, followup, videos, neural, insights, nbresults
 from core import slideview, rafiq_prefs, ui_prefs
 from core.passages import lecture_number
@@ -2620,8 +2621,9 @@ def my_files():
     used = MF.used_bytes(me)
     return render_template("my_files.html", items=items, cur=cur, kit=kit, notes=notes, q=q, hits=hits, seed=seed,
                            tool=tool if tool in ("report", "flash", "quiz", "mind") else "report",
-                           limits={"files": MF.MAX_FILES, "mb": MF.MAX_BYTES // 2**20, "total": MF.MAX_TOTAL // 2**20,
-                                   "used": round(used / 2**20, 1), "pct": min(100, round(100 * used / MF.MAX_TOTAL))},
+                           limits={"files": MF.MAX_FILES, "mb": MF.MAX_BYTES // 2**20, "total": quota.limit_mb("s:" + me) or 0,
+                                   "used": round(quota.usage_bytes("s:" + me) / 2**20, 1),
+                                   "pct": min(100, round(100 * quota.usage_bytes("s:" + me) / quota.limit_bytes("s:" + me))) if quota.limit_mb("s:" + me) else 0},
                            exts=", ".join(sorted(MF.EXTS)))
 
 
@@ -3053,6 +3055,8 @@ def chat_send():
     saved = None
     up = request.files.get("file")
     if up and up.filename:
+        if not quota.allows(me, request.content_length or 0):
+            return jsonify(ok=False, error="quota"), 400
         saved, ferr = chat.save_file(up)
         if ferr:
             return jsonify(ok=False, error=ferr), 400
@@ -3481,20 +3485,39 @@ def assistant_api():
     from core import assistant
     from agent import settings as agent_settings, loop as agent_loop
     payload = request.get_json(silent=True) or request.form
-    q = ((payload.get("q") or "")).strip()[:300]
+    q = ((payload.get("q") or "")).strip()[:1000]
     care_out = None if staff or not q else _care_reply(q)
     if care_out:                                                   # a sensitive / excuse message is handled by Rafiq's care module BEFORE any model
         assistant.remember(user_key(), {"who": "me", "text": q}, {"who": "bot", "text": care_out["answer"], "actions": []})
         return jsonify(ok=True, answer=care_out["answer"], actions=[{"label": tr("care_open_chat", lang()), "url": url_for("chat_page"), "click": None}] if care_out["kind"] == "excuse" else [],
                        steps=[], layer=0, care=care_out["kind"])
     f = request.files.get("image")
-    image = f.read(6 * 1024 * 1024 + 1) if f and f.filename else None
-    if image is not None and (len(image) > 6 * 1024 * 1024 or staff):
-        return jsonify(ok=False, error=tr("ag_photo_big", lang())), 400
-    if not q and image is None:
+    image, doc = None, None
+    if f and f.filename:
+        raw_file = f.read(6 * 1024 * 1024 + 1)
+        if len(raw_file) > 6 * 1024 * 1024 or staff:
+            return jsonify(ok=False, error=tr("ag_photo_big", lang())), 400
+        if (f.mimetype or "").startswith("image/") or f.filename.lower().rsplit(".", 1)[-1] in ("png", "jpg", "jpeg", "webp", "gif"):
+            image = raw_file
+        else:
+            doc = _doc_text(f.filename, raw_file)
+            if doc is None:
+                return jsonify(ok=False, error=tr("as_file_type", lang())), 400
+    if not q and image is None and not doc:
         return jsonify(ok=False), 400
     if image is not None and not q:
         q = tr("ag_photo_q", lang())
+    if doc and not q:
+        q = tr("as_doc_q", lang())
+    from agent import settings as _as_ready
+    qa_mixed = None
+    if not staff and not doc and image is None:
+        qa = _quick_do(q, allow_mixed=not _as_ready.ready())
+        if qa and qa.get("mixed"):                                 # "exam on 10/12 AND make me a plan": saved now, the plan answer follows below
+            qa_mixed, qa = qa, None
+        if qa:                                                     # Rafiq did it himself, no model needed
+            assistant.remember(user_key(), {"who": "me", "text": q}, {"who": "bot", "text": qa["answer"], "actions": []})
+            return jsonify(ok=True, answer=qa["answer"], actions=qa["actions"], steps=qa["steps"], layer=1)
 
     def allowed(gate):                                          # the same rules the pages themselves use
         if not staff:
@@ -3513,7 +3536,7 @@ def assistant_api():
         ctx = _agent_ctx(staff)
         ctx.image = image
         try:
-            out = agent_loop.run(q, ctx)
+            out = agent_loop.run(q + (("\n\n[Attached file: " + doc["name"] + "]\n" + doc["text"]) if doc else ""), ctx)
         except Exception as e:                                  # noqa: BLE001 - layer 1 always answers
             print("rafiq layer 2:", type(e).__name__, e)
             out = None
@@ -3525,13 +3548,18 @@ def assistant_api():
         answer, raw = r["answer"], r["actions"]
         if out and out.get("limit"):
             answer = out["answer"] + "\n\n" + answer
+        if doc:                                                 # a file needs the model to read it
+            answer, raw = tr("as_doc_noai", lang()), []
         if image is not None:                                   # no agent for the photo: send it to Ask with a photo
             answer = tr("ag_photo_l1", lang())
             raw = [{"label": tr("ag_photo_btn", lang()), "endpoint": "ask", "args": {"photo": 1}, "click": None}]
+    if qa_mixed and layer == 1:
+        answer, steps = qa_mixed["answer"] + "\n\n" + answer, qa_mixed["steps"]
+        raw = list(qa_mixed["actions"][:1]) + list(raw)
     actions = []
     for a in raw:
         try:
-            actions.append({"label": a["label"], "click": a.get("click"),
+            actions.append({"label": a["label"], "click": a.get("click"), "say": a.get("say"),
                             "url": url_for(a["endpoint"], **(a.get("args") or {})) if a.get("endpoint") else None})
         except Exception:                                       # noqa: BLE001 - a page that is not there for this person
             pass
@@ -3549,6 +3577,95 @@ def assistant_api():
     except Exception:                                              # noqa: BLE001 - the record must never break the answer
         pass
     return jsonify(ok=True, answer=answer, actions=actions, steps=steps, layer=layer)
+
+
+@app.route("/storage", methods=["GET", "POST"])
+def storage_page():
+    """Main admin: how much space each student / doctor may use (defaults + per-person limits), who uses what, and the site's total disk use."""
+    if not session.get("lecturer") or not is_main():
+        return redirect(url_for("start", next=request.path))
+    if request.method == "POST":
+        if request.form.get("act") == "defaults":
+            quota.set_defaults(_gb_mb(request.form.get("student_gb")), _gb_mb(request.form.get("doctor_gb")), _gb_mb(request.form.get("site_gb")))
+        elif request.form.get("act") == "user":
+            key = request.form.get("key", "")
+            if person(key):
+                quota.set_user(key, _gb_mb(request.form.get("gb")) if request.form.get("gb", "").strip() != "" else None)
+        audit.record(actor(), "storage_quota", request.form.get("act", ""))
+        flash_t("care_saved")
+        return redirect(url_for("storage_page"))
+    st = quota.settings()
+    rows = []
+    for s in students.list_students():
+        k = "s:" + s["code"]
+        rows.append({"key": k, "name": f"{s['first']} {s['last']}".strip(), "role": "student", "used": quota.usage_bytes(k), "limit": quota.limit_mb(k), "own": k in st["users"]})
+    for d in doctors.list_doctors():
+        k = "d:" + d["id"]
+        rows.append({"key": k, "name": d["name"], "role": "doctor", "used": quota.usage_bytes(k), "limit": quota.limit_mb(k), "own": k in st["users"]})
+    rows.sort(key=lambda r: -r["used"])
+    return render_template("storage.html", st=st, rows=rows[:300], site=quota.site_bytes(), mb=quota.MB)
+
+
+def _gb_mb(v):
+    try:
+        return int(round(float(str(v).replace(",", ".")) * 1024)) if str(v).strip() != "" else None
+    except ValueError:
+        return None
+
+
+def _doc_text(name, data):
+    """Text of an attached document (pdf, docx, pptx, txt, md, csv) for Rafiq to read; None when the type is not supported."""
+    import io
+    ext = name.lower().rsplit(".", 1)[-1] if "." in name else ""
+    try:
+        if ext in ("txt", "md", "csv"):
+            text = data.decode("utf-8", "ignore")
+        elif ext == "pdf":
+            from pypdf import PdfReader
+            text = "\n".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(data)).pages[:25])
+        elif ext == "docx":
+            import docx
+            text = "\n".join(p.text for p in docx.Document(io.BytesIO(data)).paragraphs)
+        elif ext == "pptx":
+            from pptx import Presentation
+            text = "\n".join(sh.text_frame.text for sl in Presentation(io.BytesIO(data)).slides for sh in sl.shapes if sh.has_text_frame)
+        else:
+            return None
+    except Exception:                                              # noqa: BLE001 - a broken file is simply "not readable"
+        return {"name": name[:80], "text": "(the file could not be read)"}
+    return {"name": name[:80], "text": text.strip()[:9000] or "(no text found in the file)"}
+
+
+def _quick_do(q, allow_mixed=False):
+    """Things Rafiq does by himself without a model (core/quick.py): an exam/quiz on a date -> countdown + calendar event."""
+    from core import quick
+    code = student()
+    if not code or code.startswith("GUEST-"):
+        return None
+    hit = quick.detect(q)
+    if not hit or (hit["mixed"] and not allow_mixed):
+        return None
+    day = hit["date"]
+    st = students.get(code) or {}
+    courses = [c for c in (st.get("courses") or []) if c in course_codes()]
+    t = care_norm(q)
+    course = next((c for c in courses if c.lower() in t or any(n and care_norm(n) in t for n in (course_title(c, "en"), course_title(c, "ar")))), None) or course_code()
+    l = lang()
+    if day <= datetime.now().date() or day > datetime.now().date() + timedelta(days=365):
+        return None
+    title = ("Exam: " if hit["kind"] == "exam" else "Quiz: ") + course_title(course, "en")
+    if l == "ar":
+        title = ("امتحان: " if hit["kind"] == "exam" else "كويز: ") + course_title(course, "ar")
+    steps = []
+    if hit["kind"] == "exam":
+        examdate.set_(code, course, day)
+        steps.append({"ok": True, "label": tr("qa_step_count", l), "detail": f"{course_title(course, l)} · {day.isoformat()}"})
+    events.add(user_key(), day.isoformat(), title, course=course, note="Added by Rafiq", by="rafiq")
+    steps.append({"ok": True, "label": tr("qa_step_cal", l), "detail": f"{title} · {day.isoformat()}"})
+    left = (day - datetime.now().date()).days
+    return {"mixed": hit["mixed"], "answer": tr("qa_done_short" if hit["mixed"] else "qa_done", l, title=title, date=day.isoformat(), n=left), "steps": steps,
+            "actions": [{"label": tr("qa_open_cal", l), "url": url_for("calendar_page"), "click": None},
+                        {"label": tr("qa_plan", l), "click": None, "url": None, "say": tr("qa_plan_q", l)}]}
 
 
 def _care_reply(q, student_code=None, lang_=None):
@@ -3753,7 +3870,7 @@ def ai_models():
             flash_t("ai_removed", name=prov["name"])
         elif action == "settings":
             on = request.form.get("enabled") == "1"
-            AS.update(enabled=on, daily_limit=num("daily_limit", int, 40), monthly_budget=num("monthly_budget", int, 0),
+            AS.update(enabled=on, failover=request.form.get("failover") == "1", daily_limit=num("daily_limit", int, 40), monthly_budget=num("monthly_budget", int, 0),
                       max_steps=min(6, max(1, num("max_steps", int, 6))))
             audit.record(actor(), "ai_settings", "on" if on else "off")
             flash_t("ai_saved")
