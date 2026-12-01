@@ -649,3 +649,20 @@ def test_every_course_has_an_arabic_glossary(code):
     import pandas as pd
     g = pd.read_csv(config.BASE_DIR / "data" / code / "arabic_glossary.csv")
     assert len(g) >= 60 and g.arabic.is_unique and not g.isna().any().any()
+
+
+def test_early_warning_message_has_no_none_and_no_duplicates(stu, monkeypatch):
+    import app as A
+    from agent import pipeline
+    monkeypatch.setattr(A, "course_risk", lambda code, *a, **k: [{"code": stu.code, "name": "Mona Agent", "level": None, "last": "", "days": 20, "reasons": ["inactive"]}])
+    ctx = ctx_for("x", role="doctor")
+    first = pipeline.run(ctx, COURSE)
+    assert len(first["items"]) == 1 and "None" not in first["items"][0]["message"] and "not practised" in first["items"][0]["message"]
+    again = pipeline.run(ctx, COURSE)                              # same doctor memory: nothing new is stacked
+    assert again["items"] == [] and again["already_waiting"] == 1 and len(ctx.memory["pending"]) == 1
+
+
+def test_version_page_tells_which_code_runs(stu):
+    import app as A
+    j = A.app.test_client().get("/version").get_json()
+    assert "early_warning" in j["features"] and j["commit"] and j["started"]

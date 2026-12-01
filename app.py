@@ -3647,6 +3647,34 @@ def ai_models():
                            lim=d["limits"].get(d.get("provider", ""), {}), T=T)
 
 
+import datetime as _dtm
+_STARTED = _dtm.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+
+def _git_commit():
+    """Short hash of the code that is really running (read from .git, no git command needed)."""
+    try:
+        head = (config.BASE_DIR / ".git" / "HEAD").read_text().strip()
+        if head.startswith("ref:"):
+            ref = config.BASE_DIR / ".git" / head.split(" ", 1)[1]
+            if ref.exists():
+                return ref.read_text().strip()[:7]
+            for line in (config.BASE_DIR / ".git" / "packed-refs").read_text().splitlines():
+                if line.endswith(head.split(" ", 1)[1]):
+                    return line.split(" ", 1)[0][:7]
+        return head[:7]
+    except Exception:                                            # noqa: BLE001
+        return "unknown"
+
+
+@app.route("/version")
+def version_page():
+    """Which code is running right now. If this page is missing (404) the site is still on an old copy: Reload the web app."""
+    return jsonify(commit=_git_commit(), started=_STARTED, folder=str(config.BASE_DIR),
+                   features=["courses_dashboard", "glass", "clock_12h", "semester_planner", "early_warning", "ui_preferences", "rafiq_settings",
+                             "tf_answer_hidden", "arabic_glossaries"])
+
+
 @app.route("/early-warning", methods=["GET", "POST"])
 @lecturer_required
 def early_warning():

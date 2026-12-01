@@ -15,10 +15,12 @@ from core.logger import read_sheet
 MAX_STUDENTS = 15
 
 _MSG = {
-    "en": "Hi {name}, your level in {course} is {level}% and the weakest parts are {weak}. {exam}A short plan is in your calendar page: "
-          "{first}. A few focused sessions this week will help a lot.",
-    "ar": "أهلاً {name}، مستواك في {course} {level}% وأضعف الأجزاء: {weak}. {exam}في خطة قصيرة ليك: {first}. "
-          "كام جلسة مركّزة الأسبوع ده هتفرق معاك كتير.",
+    "en": "Hi {name}, {state} The weakest parts are {weak}. {exam}A short plan for you: {first}. A few focused sessions this week will help a lot.",
+    "ar": "أهلاً {name}، {state} أضعف الأجزاء: {weak}. {exam}خطة قصيرة ليك: {first}. كام جلسة مركّزة الأسبوع ده هتفرق معاك كتير.",
+}
+_STATE = {
+    "en": ("your level in {course} is {level}%.", "you have not practised {course} lately."),
+    "ar": ("مستواك في {course} {level}%.", "لسه ما ذاكرتش {course} في الفترة الأخيرة."),
 }
 
 
@@ -48,7 +50,12 @@ def run(ctx, code, today=None, limit=MAX_STUDENTS):
     exam = _next_exam(code, today)
     title = ctx.course_title(code, lang)
     answers = [a for a in read_sheet("Answers") if a.get("course") == code]
+    waiting = {(p.get("course"), c) for p in ctx.memory.get("pending", {}).values() for c in p.get("students", [])}
+    out["already_waiting"] = 0
     for r in risk[:limit]:
+        if (code, r["code"]) in waiting:                      # one draft per student: do not stack a second one
+            out["already_waiting"] += 1
+            continue
         m = M.replay([a for a in answers if a.get("student_code") == r["code"]], tmap)
         weak = [n for t, n in sorted(topics, key=lambda x: m.get(x[0], 0.0))[:3]]
         plan = planlib.study_plan(m, topics, exam if exam and exam > today else None, today=today, max_days=5)
@@ -57,7 +64,8 @@ def run(ctx, code, today=None, limit=MAX_STUDENTS):
         if exam and exam >= today:
             n = (exam - today).days
             exam_txt = (f"الامتحان بعد {n} يوم. " if lang == "ar" else f"Your exam is in {n} days. ")
-        msg = _MSG[lang].format(name=str(r["name"]).split(" ")[0], course=title, level=r["level"], weak=", ".join(weak), exam=exam_txt, first=first)[:400]
+        state = (_STATE[lang][0] if r["level"] is not None else _STATE[lang][1]).format(course=title, level=r["level"])
+        msg = _MSG[lang].format(name=str(r["name"]).split(" ")[0], state=state, weak=", ".join(weak), exam=exam_txt, first=first)[:400]
         pid = secrets.token_hex(4)
         ctx.memory.setdefault("pending", {})[pid] = {"course": code, "students": [r["code"]], "message": msg,
                                                      "made": _d.datetime.now().strftime("%Y-%m-%d %H:%M"), "source": "early_warning"}

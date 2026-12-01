@@ -502,7 +502,7 @@ def run_early_warning(ctx, course=None):
     from agent import pipeline
     code = resolve_course(ctx, course)
     run = pipeline.run(ctx, code)
-    return {"course": code, "students_found": run["found"], "reminders_ready": len(run["items"]),
+    return {"course": code, "students_found": run["found"], "reminders_ready": len(run["items"]), "already_waiting": run.get("already_waiting", 0),
             "students": [{"name": i["name"], "weak": i["weak"], "message": i["message"]} for i in run["items"]]}
 
 

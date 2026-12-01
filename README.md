@@ -380,12 +380,13 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 129 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 130 changes in total.
 
 ### Tuesday 01 December 2026
 
 | Time | Change |
 |---|---|
+| 22:25 | **Checked in a real browser** (student, doctor, Rafiq over HTTP with a test model): everything works. Fixed: early-warning drafts said "level None%" for students who never practised, and a second run stacked duplicate drafts. New page `/version` shows which commit is really running, to confirm a Reload took effect. |
 | 22:10 | **Data fixes**: true/false questions no longer show the right answer (the "( ) True ✔ ( ) False" text is cleaned when the bank is read, the saved file is untouched); **Arabic glossaries** (90 to 107 terms each, with spelling variants) for CTRL, ROBO, EPLC, DLOG and CIRC so Arabic and Egyptian questions find the right slides. |
 | 21:40 | **Rafiq settings the agent obeys** (Profile page, saved on the account, work with any AI model because they go into the prompt and the tools): Rafiq's language (auto / Egyptian / Fusha / English), answer detail, preferred study time (sessions at 09:00 or 19:00), daily study goal in minutes (sizes the plan), quiet hours (a doctor's reminder waits until they end), "remember our chat" switch, **Forget everything** button, and for doctors the early-warning sensitivity (level below % / days inactive). |
 | 21:00 | **My preferences** (Profile page, per person and per device): 12/24-hour clock, text size, turn animations off, glass look, and a switch to show the "smart answer · Rafiq layer 2" label under agent answers (off by default). |
