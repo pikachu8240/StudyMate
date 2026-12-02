@@ -381,12 +381,13 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 146 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 147 changes in total.
 
 ### Wednesday 02 December 2026
 
 | Time | Change |
 |---|---|
+| 18:15 | Rafiq layer-1 care model **round 2**: 1,154 hand-written core messages (was 565; EN 419 / AR 447 / Franco 288) + 316 feeling words = 6,269 training/test messages, grouped 75/25 split (363 core messages held out) and a 51-message blind set. Accuracy 65.4 → **77.6 %** (macro-F1 0.784; Franco 56.8 → 71.0 %); layer 1 acts alone at 83.6 % accuracy; false care on neutral messages 5.5 → 1.1 %; crisis alert 87 % (fresh, harder test; blind 7 of 8). New general crisis rules and a guard so "I don't want to study" is never a crisis. Notebook and docs/CARE_MODEL.md updated |
 | 18:05 | Rafiq **layer 1 now understands**: a trained care & intent model (TF-IDF + logistic regression, 12 classes, English/Arabic/Franco, 3,540 messages, 316 feeling words; 65% on unseen wording, 78% when it answers by itself; 91% of crisis messages alerted, 96.5% at least supported). Without an API key layer 1 comforts, celebrates and **builds a study plan + calendar** from "plan for 5 days for course X"; with layer 2 on, both work as one (layer 2 gets layer 1's reading; layer 1 is the fallback). Admin-only `/care-model` page (add/remove phrases, edit replies, retrain, confusion matrix) for the main admin and sub-admins with the new **care** permission; doctors only view cases. Colab notebook `notebooks/Rafiq_Care_Model.ipynb`, analysis in `docs/CARE_MODEL.md` |
 | 17:25 | Rafiq's care replies ("I'm not well", crisis, excuse to the doctor) now answer in the language the student wrote, not the site language; checked 12 sample messages end to end |
 | 17:40 | Rafiq care: sadness / anxiety / hopelessness / loneliness (not a crisis) now gets a warm reply with the counselling unit and hotline BEFORE any model (EN / Arabic / Franco), without alerting staff; layer 2 got a `wellbeing_support` tool for wording the rules miss (level crisis = the same urgent alert to admin and doctors). Autopilot: one private message per student per window across courses |

@@ -203,3 +203,10 @@ MORE = {
 for _c, _langs in MORE.items():
     for _l, _items in _langs.items():
         SEEDS[_c][_l].extend(_items)
+
+
+# ---- third batch (2 Dec 2026): 1,000+ distinct core messages in total
+from core.nlu_seeds2 import MORE2 as _MORE2          # noqa: E402
+for _c, _langs in _MORE2.items():
+    for _l, _items in _langs.items():
+        SEEDS[_c][_l].extend(_items)

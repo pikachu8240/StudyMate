@@ -77,7 +77,7 @@ def _any(patterns, t):
 CRISIS = [
     r"\bkill (my ?self|me)\b", r"\bsuicid", r"\bend (my|it all|my own) ?(life)?\b", r"\bwant to die\b", r"\bwanna die\b", r"\bdon'?t want to (live|be alive|exist)\b",
     r"\bhurt(ing)? my ?self\b", r"\bself[- ]?harm", r"\bcut(ting)? my ?self\b", r"\bno reason to live\b", r"\bbetter off dead\b", r"\bnot worth living\b",
-    r"\btake my (own )?life\b", r"\bi (will|am going to|'m going to|wanna|want to) die\b",
+    r"\btake my (own )?life\b", r"\b(better|happier) (off )?without me\b", r"\bworld (is|would be) (a )?better (off )?without me", r"\b(rather|prefer to) be dead\b", r"\bwish i (was|were) dead\b", r"جنازتي", r"\bmesh (3ayez|3ayz|3awez|3aiz) a3[ie]+sh\b", r"\bya (re|ra)te?y?n?y? (ma|met)", r"\bi (will|am going to|'m going to|wanna|want to) die\b",
     r"انتحر", r"اقتل نفسي", r"اقتل نفسى", r"ا?موت نفسي", r"عايز اموت", r"عاوز اموت", r"عايزه اموت", r"عاوزه اموت", r"نفسي اموت", r"هموت نفسي", r"هنهي حياتي", r"انهي حياتي",
     r"مش عايز اعيش", r"مش عاوز اعيش", r"مش عايزه اعيش", r"مش عاوزه اعيش", r"ماعدتش عايز اعيش", r"اذي نفسي", r"ايذاء نفسي", r"اجرح نفسي", r"اقطع ايدي",
     r"تعبت من الحياه", r"زهقت من الحياه", r"الموت احسن", r"ارتاح من الدنيا", r"مفيش فايده من حياتي", r"كرهت حياتي",

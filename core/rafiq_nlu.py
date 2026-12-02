@@ -15,7 +15,7 @@ import threading
 from datetime import datetime
 
 import config
-from core import nlu_seeds, nlu_lexicon
+from core import nlu_seeds, nlu_seeds2, nlu_lexicon
 from core.care import norm
 
 _lock = threading.Lock()
@@ -302,6 +302,24 @@ def train(save=True, seed=7, log=print, ship=False):
     }
     log(f"  chosen: {best} | held-out accuracy {metrics['accuracy']:.3f} | macro-F1 {metrics['macro_f1']:.3f} | crisis recall {metrics['safety']['crisis_recall_as_crisis']}")
     final = _candidates()[best].fit([r["text"] for r in rows], [r["label"] for r in rows])        # deployed model sees everything
+    # blind set: written before this round's training, never used for tuning; scored once with the deployed model + the shipped care rules
+    try:
+        bl = [(t, y) for t, y in nlu_seeds2.BLIND if norm(t) not in {norm(r["text"]) for r in rows}]
+        bp = final.predict([t for t, _ in bl]); bpr = final.predict_proba([t for t, _ in bl]); bcl = list(final.classes_)
+        bsc = lambda i: {bcl[j]: float(bpr[i][j]) for j in range(len(bcl))}
+        blv = [care_level(bl[i][0], bsc(i)) for i in range(len(bl))]
+        bcr = [i for i, (_, y) in enumerate(bl) if y == "crisis"]
+        bne = [i for i, (_, y) in enumerate(bl) if y in ("smalltalk", "study_question", "quiz_request", "progress_request", "plan_request", "exam_date")]
+        metrics["blind"] = {"messages": len(bl), "accuracy": round(float(np.mean([bp[i] == bl[i][1] for i in range(len(bl))])), 3),
+                            "crisis_messages": len(bcr), "crisis_gets_alert": round(float(np.mean([blv[i] == "crisis" for i in bcr])), 3) if bcr else None,
+                            "crisis_gets_alert_or_support": round(float(np.mean([blv[i] in ("crisis", "support") for i in bcr])), 3) if bcr else None,
+                            "false_care_on_neutral": round(float(np.mean([blv[i] is not None for i in bne])), 3) if bne else None,
+                            "wrong": [{"text": bl[i][0], "truth": bl[i][1], "predicted": str(bp[i])} for i in range(len(bl)) if bp[i] != bl[i][1]][:30],
+                            "note": "written before training and never used to tune rules or thresholds"}
+    except Exception as e:                                           # noqa: BLE001 - the blind score is extra information
+        metrics["blind"] = {"error": type(e).__name__}
+    metrics["split"] = {"train_rows": len(tr), "test_rows": len(te), "train_core": len({r["group"] for r in tr}), "test_core": len({r["group"] for r in te}),
+                        "rule": "grouped by core message / feeling word: every variant of a message is on one side only (75 % / 25 %)"}
     if save:
         mpath, rdir, dpath = (SHIP_MODEL(), SHIP_REPORT(), SHIP_DATA()) if ship else (RT() / "care_nlu.joblib", RT(), RT() / "dataset.csv")
         mpath.parent.mkdir(parents=True, exist_ok=True)
@@ -346,6 +364,9 @@ def metrics():
 
 
 # ------------------------------------------------------------------ prediction
+_STUDY = re.compile(r"\b(study|studying|revise|revision|lecture|assignment|homework|a3zakr|azaker|mozakra|mo7adra)\b|اذاكر|مذاكر|المحاضر|الواجب|الكلي")
+
+
 def care_level(text, scores):
     """The safety decision layer 1 takes from (rules + model): "crisis" -> urgent alert + hotline; "support" -> warm reply + support unit; None -> not a care message.
     scores = {class: probability} from the model ({} when there is no model; the rules in core/care.py still work alone)."""
@@ -356,7 +377,7 @@ def care_level(text, scores):
     c, d = scores.get("crisis", 0.0), scores.get("distress", 0.0)
     if _care._any(_care.CRISIS_IDIOM, t) and c < 0.8:                   # "dying of laughter": only a very sure model may overrule the idiom filter
         return None
-    if c >= THRESH["crisis"]:
+    if c >= THRESH["crisis"] and not (_STUDY.search(t) and c < 0.8):   # "I don't want to study" is not a crisis: the model alone needs to be very sure when a study word is present
         return "crisis"
     if c + d >= 0.5:
         return "support"

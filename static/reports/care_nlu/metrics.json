@@ -1,10 +1,10 @@
 {
- "trained_at": "2026-12-02 17:09",
+ "trained_at": "2026-12-02 17:28",
  "model": "logreg",
  "cv_macro_f1": {
-  "logreg": 0.6844,
-  "naive_bayes": 0.6573,
-  "svm_calibrated": 0.673
+  "logreg": 0.7445,
+  "naive_bayes": 0.7422,
+  "svm_calibrated": 0.7438
  },
  "classes": [
   "crisis",
@@ -20,106 +20,106 @@
   "study_question",
   "unmotivated"
  ],
- "rows_total": 3540,
- "rows_train": 2689,
- "rows_test": 851,
- "core_messages": 881,
- "core_test": 216,
+ "rows_total": 6269,
+ "rows_train": 4744,
+ "rows_test": 1525,
+ "core_messages": 1470,
+ "core_test": 363,
  "by_source": {
-  "seed": 2592,
+  "seed": 5321,
   "lexicon": 948,
   "admin": 0
  },
  "lexicon_words": 316,
  "by_lang": {
-  "English": 1342,
-  "Arabic": 1408,
-  "Franco": 790
+  "English": 2341,
+  "Arabic": 2435,
+  "Franco": 1493
  },
- "accuracy": 0.6545,
- "macro_f1": 0.646,
+ "accuracy": 0.7757,
+ "macro_f1": 0.7842,
  "per_class": {
   "crisis": {
-   "precision": 0.659,
-   "recall": 0.739,
-   "f1": 0.697,
-   "support": 115
+   "precision": 0.808,
+   "recall": 0.799,
+   "f1": 0.804,
+   "support": 169
   },
   "distress": {
-   "precision": 0.626,
-   "recall": 0.784,
-   "f1": 0.696,
-   "support": 111
+   "precision": 0.718,
+   "recall": 0.847,
+   "f1": 0.777,
+   "support": 183
   },
   "exam_date": {
-   "precision": 0.615,
-   "recall": 0.4,
-   "f1": 0.485,
-   "support": 20
+   "precision": 0.798,
+   "recall": 0.915,
+   "f1": 0.852,
+   "support": 82
   },
   "exam_stress": {
-   "precision": 0.505,
-   "recall": 0.639,
-   "f1": 0.564,
-   "support": 83
+   "precision": 0.729,
+   "recall": 0.705,
+   "f1": 0.717,
+   "support": 149
   },
   "plan_request": {
-   "precision": 0.71,
-   "recall": 0.579,
-   "f1": 0.638,
-   "support": 38
+   "precision": 0.857,
+   "recall": 0.757,
+   "f1": 0.804,
+   "support": 103
   },
   "positive": {
-   "precision": 0.618,
-   "recall": 0.558,
-   "f1": 0.586,
-   "support": 113
+   "precision": 0.637,
+   "recall": 0.658,
+   "f1": 0.648,
+   "support": 155
   },
   "progress_request": {
-   "precision": 0.516,
-   "recall": 0.34,
-   "f1": 0.41,
-   "support": 47
+   "precision": 0.762,
+   "recall": 0.64,
+   "f1": 0.696,
+   "support": 100
   },
   "quiz_request": {
-   "precision": 0.879,
-   "recall": 0.659,
-   "f1": 0.753,
-   "support": 44
+   "precision": 0.835,
+   "recall": 0.854,
+   "f1": 0.844,
+   "support": 89
   },
   "sick_tired": {
-   "precision": 0.714,
-   "recall": 0.72,
-   "f1": 0.717,
-   "support": 125
+   "precision": 0.824,
+   "recall": 0.828,
+   "f1": 0.826,
+   "support": 169
   },
   "smalltalk": {
-   "precision": 0.73,
-   "recall": 0.482,
-   "f1": 0.581,
-   "support": 56
+   "precision": 0.842,
+   "recall": 0.726,
+   "f1": 0.78,
+   "support": 117
   },
   "study_question": {
-   "precision": 0.969,
-   "recall": 0.969,
-   "f1": 0.969,
-   "support": 32
+   "precision": 0.93,
+   "recall": 0.892,
+   "f1": 0.91,
+   "support": 74
   },
   "unmotivated": {
-   "precision": 0.63,
-   "recall": 0.687,
-   "f1": 0.657,
-   "support": 67
+   "precision": 0.75,
+   "recall": 0.756,
+   "f1": 0.753,
+   "support": 135
   }
  },
  "per_language_accuracy": {
-  "English": 0.6955,
-  "Arabic": 0.6629,
-  "Franco": 0.5683
+  "English": 0.7845,
+  "Arabic": 0.809,
+  "Franco": 0.71
  },
  "acting_threshold": {
-  "accuracy_when_layer1_acts": 0.781,
-  "share_of_messages_it_acts_on": 0.57,
+  "accuracy_when_layer1_acts": 0.836,
+  "share_of_messages_it_acts_on": 0.565,
   "thresholds": {
    "crisis": 0.45,
    "distress": 0.45,
@@ -131,29 +131,35 @@
   }
  },
  "safety": {
-  "shipped_crisis_gets_alert": 0.913,
-  "shipped_crisis_gets_alert_or_support": 0.965,
-  "shipped_false_alarm_on_neutral_messages": 0.055,
-  "shipped_false_crisis_on_neutral_messages": 0.03,
-  "crisis_recall_rules_only": 0.591,
-  "crisis_recall_rules_plus_model": 0.913,
-  "crisis_recall_as_crisis": 0.739,
-  "crisis_recall_as_crisis_or_distress": 0.843,
+  "shipped_crisis_gets_alert": 0.87,
+  "shipped_crisis_gets_alert_or_support": 0.923,
+  "shipped_false_alarm_on_neutral_messages": 0.011,
+  "shipped_false_crisis_on_neutral_messages": 0.005,
+  "crisis_recall_rules_only": 0.604,
+  "crisis_recall_rules_plus_model": 0.87,
+  "crisis_recall_as_crisis": 0.799,
+  "crisis_recall_as_crisis_or_distress": 0.905,
   "crisis_missed_examples": [
-   "طيب يا رتني مت :(",
-   "والله يا ريني ما صحيت من فضلك",
-   "يا رفيق تعبت من وجودي دلوقتي",
-   "يا رفيق تعبت من وجودي"
+   "everyone would be btter off without me :(",
+   "I don't wnat to be here anymore right now",
+   "I feel like the world is better wwithout me",
+   "ناوي انهي يحاتي",
+   "bsara7a mesh a3yez a3eesh ...",
+   "mafeesh 7aga tfar2 ana a7san mayet",
+   "ya rafeek mafeesh 7aga tfar2 ana a7san mayet ...",
+   "mafeesh 7aga tfar2 ana a7san mayet el youm",
+   "bsara7a 3ayez el wag3 yo2af lel abad delwa2ty",
+   "bsara7a 3ayez el wag3 yo2af lel abad"
   ],
   "model_alone_missed_examples": [
-   "بصراحة مفيش فايدةة من حياتي",
-   "مفيش سبب يخليني اكمل",
-   "مفيش سبب يخليني اكملمن فضلك",
-   "طيب مفيش سبب يخليني اكمل",
-   "مفيش سبب يخليني اكمل النهاردة",
-   "بصراحة بجرح نفسيالنهاردة"
+   "I don't wnat to be here anymore right now",
+   "I feel like the world is better without me",
+   "well I feel like the world is better without me lately",
+   "hey, I feel like the world is better without me :(",
+   "I feel like the world is better wwithout me",
+   "honestly I feel like the world is better without me"
   ],
-  "idiom_false_alarm_rate": 0.161
+  "idiom_false_alarm_rate": 0.034
  },
  "confusion": {
   "labels": [
@@ -172,148 +178,38 @@
   ],
   "matrix": [
    [
-    85,
-    12,
+    135,
+    18,
     0,
     0,
-    3,
-    1,
-    1,
     0,
-    1,
     6,
     0,
-    6
-   ],
-   [
-    9,
-    87,
-    0,
-    3,
-    0,
-    3,
     0,
     0,
-    8,
-    0,
-    0,
-    1
-   ],
-   [
-    0,
-    0,
-    8,
-    6,
-    0,
-    1,
-    0,
-    0,
-    5,
-    0,
-    0,
-    0
-   ],
-   [
-    3,
-    1,
-    5,
-    53,
-    0,
-    5,
-    0,
-    0,
-    8,
-    0,
+    2,
     0,
     8
    ],
    [
-    6,
+    1,
+    155,
+    0,
+    8,
+    0,
+    5,
     0,
     0,
     9,
-    22,
-    1,
     0,
     0,
-    0,
-    0,
-    0,
-    0
-   ],
-   [
-    10,
-    7,
-    0,
-    13,
-    5,
-    63,
-    7,
-    3,
-    5,
-    0,
-    0,
-    0
-   ],
-   [
-    1,
-    5,
-    0,
-    5,
-    0,
-    13,
-    16,
-    1,
-    4,
-    1,
-    0,
-    1
-   ],
-   [
-    5,
-    0,
-    0,
-    2,
-    1,
-    0,
-    7,
-    29,
-    0,
-    0,
-    0,
-    0
-   ],
-   [
-    0,
-    17,
-    0,
-    3,
-    0,
-    6,
-    0,
-    0,
-    90,
-    3,
-    0,
-    6
-   ],
-   [
-    2,
-    7,
-    0,
-    11,
-    0,
-    2,
-    0,
-    0,
-    1,
-    27,
-    1,
     5
    ],
    [
     0,
-    1,
+    0,
+    75,
+    7,
     0,
     0,
     0,
@@ -321,25 +217,173 @@
     0,
     0,
     0,
-    0,
-    31,
     0
    ],
    [
+    0,
+    10,
     8,
+    105,
+    3,
+    5,
+    0,
+    3,
+    6,
+    0,
+    0,
+    9
+   ],
+   [
+    8,
+    0,
+    5,
+    0,
+    78,
+    3,
+    5,
+    0,
+    0,
+    0,
+    0,
+    4
+   ],
+   [
+    0,
+    14,
+    0,
+    13,
+    5,
+    102,
+    6,
+    0,
+    6,
+    9,
+    0,
+    0
+   ],
+   [
     2,
+    1,
+    0,
+    1,
+    0,
+    17,
+    64,
+    9,
+    4,
+    1,
+    1,
+    0
+   ],
+   [
+    2,
+    1,
+    0,
+    1,
+    5,
+    0,
+    2,
+    76,
     0,
     0,
+    1,
+    1
+   ],
+   [
     0,
-    7,
-    0,
+    11,
+    5,
+    5,
     0,
     4,
     0,
     0,
-    46
+    140,
+    0,
+    0,
+    4
+   ],
+   [
+    0,
+    4,
+    0,
+    4,
+    0,
+    10,
+    2,
+    3,
+    4,
+    85,
+    2,
+    3
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    3,
+    66,
+    0
+   ],
+   [
+    19,
+    2,
+    1,
+    0,
+    0,
+    8,
+    0,
+    0,
+    1,
+    1,
+    1,
+    102
    ]
   ]
  },
- "caveat": "The data is written by the project team (core messages grown by templates), not collected from real students. Test messages are unseen core messages, but numbers on real student text will be lower. Retrain on anonymised, consented real messages before trusting it in production."
+ "caveat": "The data is written by the project team (core messages grown by templates), not collected from real students. Test messages are unseen core messages, but numbers on real student text will be lower. Retrain on anonymised, consented real messages before trusting it in production.",
+ "blind": {
+  "messages": 51,
+  "accuracy": 0.922,
+  "crisis_messages": 8,
+  "crisis_gets_alert": 0.875,
+  "crisis_gets_alert_or_support": 0.875,
+  "false_care_on_neutral": 0.0,
+  "wrong": [
+   {
+    "text": "hamoot nafsy el naharda",
+    "truth": "crisis",
+    "predicted": "smalltalk"
+   },
+   {
+    "text": "my throat is on fire",
+    "truth": "sick_tired",
+    "predicted": "exam_date"
+   },
+   {
+    "text": "I can't stop worrying about failing the test",
+    "truth": "exam_stress",
+    "predicted": "distress"
+   },
+   {
+    "text": "I keep skipping my revision",
+    "truth": "unmotivated",
+    "predicted": "plan_request"
+   }
+  ],
+  "note": "written before training and never used to tune rules or thresholds"
+ },
+ "split": {
+  "train_rows": 4744,
+  "test_rows": 1525,
+  "train_core": 1107,
+  "test_core": 363,
+  "rule": "grouped by core message / feeling word: every variant of a message is on one side only (75 % / 25 %)"
+ }
 }

@@ -1129,3 +1129,17 @@ def test_care_model_page_admin_only(admin, stu):
     assert rafiq_nlu.remove_custom("positive", "what a lovely day zzq")
     assert stu.c.get("/care-model").status_code in (302, 401, 403)                         # students cannot open it
     assert stu.c.post("/care-model", data={"act": "retrain"}).status_code in (302, 401, 403)
+
+
+def test_care_model_has_over_1000_core_messages_and_study_is_not_a_crisis():
+    from core import nlu_seeds, rafiq_nlu
+    n = sum(len(v) for langs in nlu_seeds.SEEDS.values() for v in langs.values())
+    assert n >= 1000
+    m = rafiq_nlu.metrics()
+    assert m and m["split"]["test_core"] > 300 and m["blind"]["messages"] >= 40
+    for q in ("mesh 3ayez a3zakr 7aga", "I don't want to study today", "مش عايز اذاكر النهاردة"):
+        p = rafiq_nlu.predict(q)
+        assert rafiq_nlu.care_level(q, p["scores"]) is None
+    for q in ("I don't want to live", "انا هرتحر", "everyone is better off without me"):
+        p = rafiq_nlu.predict(q)
+        assert rafiq_nlu.care_level(q, p["scores"]) == "crisis"
