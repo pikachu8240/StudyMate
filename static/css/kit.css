@@ -701,7 +701,7 @@ html[data-text="large"] { font-size: 112.5%; } html[data-text="xlarge"] { font-s
 .scrollbox th { position: sticky; top: 0; z-index: 1; background: var(--chip, #eef0fb); }
 .scrollbox .table-wrap { overflow: visible; }
 .fsel { position: relative; display: inline-block; min-width: 200px; }
-.fsel-native { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+.fsel .fsel-native, .ai-fields .fsel .fsel-native { position: absolute !important; inset-inline-start: 0; bottom: 0; opacity: 0 !important; pointer-events: none !important; width: 1px !important; height: 1px !important; min-width: 0 !important; padding: 0 !important; border: 0 !important; margin: 0 !important; clip-path: inset(50%); overflow: hidden; }
 .fsel-b { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: start; line-height: 1.2; min-height: 42px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line, #d1d5db); background: var(--card); color: inherit; font: inherit; cursor: pointer; }
 .fsel-b:hover, .fsel-b:focus-visible { border-color: var(--teal, #3b4bc8); outline: 0; }
 .fsel-b span { flex: 1; }
@@ -841,3 +841,13 @@ html[data-glass="on"] main, html[data-glass="on"] .st-wrap { background: transpa
 .goal-form input { min-height: 42px; border-radius: 999px; padding: 0 14px; }
 .goal-reached { background: #dcfce7; color: #166534; } .goal-behind, .goal-late { background: #fee2e2; color: #991b1b; } .goal-on_track { background: #e0e7ff; color: #3730a3; }
 .goal-link { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+
+/* icon-only / small buttons: icon always dead-centre, same height as the dropdown beside it */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; line-height: 1; }
+.btn svg { flex: none; display: block; margin: 0; }
+.ai-row-b .btn.small { height: 36px; min-height: 36px; padding: 0 14px; }
+.ai-row-b form { display: flex; }
+.ai-row-b .btn.small:has(> svg:only-child) { width: 36px; padding: 0; border-radius: 50%; }
+.ai-model-row .btn { width: 42px !important; height: 42px !important; min-height: 42px; padding: 0 !important; border-radius: 50% !important; display: inline-flex !important; align-items: center; justify-content: center; align-self: center; margin: 0 !important; }
+.ai-form .btn svg, .ai-model-row .btn svg { margin-inline-end: 0; }
+.ai-form .btn:not(.ai-model-row .btn) svg { margin-inline-end: 6px; }

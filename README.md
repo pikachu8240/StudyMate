@@ -381,12 +381,13 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 139 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 140 changes in total.
 
 ### Wednesday 02 December 2026
 
 | Time | Change |
 |---|---|
+| 16:20 | AI-models page: the provider/model lists are always the site's own themed dropdown (the hidden browser list can no longer open), and the refresh circle, Verify-again and delete icons are centred and level with the dropdown |
 | 15:55 | **Rafiq works on its own** (Track 2 agent): a daily loop watches every student, decides by written rules, nudges the student privately, and drafts a message for the doctor to approve when a human is needed; every decision is logged with what it saw, why and which tools it used (page **Rafiq at work**, `/agent-activity`); students set a **goal** (level + date) on `/goals` and Rafiq follows it; `scripts/rafiq_daily.py` for a scheduled task. |
 | 14:55 | **UI polish batch**: password eyes now sit in the middle of every password box (login, profile, settings, vault…); Profile → Back goes straight to Settings; "Mark answered" box, calendar arrows, weekly-bar hover, support-inbox buttons, badge form and Tabs-and-shortcuts spacing restyled; green messages follow the theme; **glass mode now covers every page** (any panel is frosted automatically); "Delete my account" is a true red; early-warning "Run now" now drafts a reminder for **every** falling-behind student of the course (was capped at 15). |
 | 01:45 | **Header hints** (the small card that explains each icon) now stay as long as the mouse is on the icon or a finger is held on it, and disappear the moment the mouse or finger leaves (no 6-second timer any more; a quick tap just does what the icon does). New colours that match both the light and the dark theme. Same for every user. |
