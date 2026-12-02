@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% from "_ui.html" import page_head %}
+{% block title %}{{ t('cm_title') }}{% endblock %}
+{% block content %}
+{{ page_head('🧠', t('cm_title'), t('cm_sub')) }}
+<p class="muted small">{{ icon('shield', 12) }}{{ t('cm_admin_only') }}</p>
+
+<section class="card fade" style="--i:1">
+  <div class="card-top"><h3>{{ icon('chart') }}{{ t('cm_status') }}</h3>
+    <div class="bk-actions">
+      <a class="btn ghost" href="https://colab.research.google.com/github/pikachu8240/StudyMate/blob/main/notebooks/Rafiq_Care_Model.ipynb" target="_blank" rel="noopener">{{ icon('external', 16) }}{{ t('cm_colab') }}</a>
+      <a class="btn ghost" href="{{ url_for('care_model_dataset') }}">{{ icon('download', 16) }}{{ t('cm_csv') }}</a>
+    </div></div>
+  {% if not m %}<p>{{ t('cm_no_model') }}</p>{% else %}
+  <div class="stats ai-stats">
+    <div class="stat"><div><div class="v">{{ '%.1f' % (100 * m.accuracy) }}%</div><div class="l">{{ t('cm_acc') }}</div></div></div>
+    <div class="stat"><div><div class="v">{{ '%.2f' % m.macro_f1 }}</div><div class="l">{{ t('cm_f1') }}</div></div></div>
+    <div class="stat"><div><div class="v">{{ '%.1f' % (100 * m.acting_threshold.accuracy_when_layer1_acts) }}%</div><div class="l">{{ t('cm_acts') }} · {{ '%.0f' % (100 * m.acting_threshold.share_of_messages_it_acts_on) }}% {{ t('cm_cover') }}</div></div></div>
+    <div class="stat"><div><div class="v">{{ m.rows_total }}</div><div class="l">{{ t('cm_rows') }} · {{ m.core_messages }} {{ t('cm_core') }} · {{ m.lexicon_words }} {{ t('cm_words') }}</div></div></div>
+  </div>
+  <p class="muted small" dir="ltr">{{ t('cm_model') }}: <b>{{ m.model }}</b> · {{ t('cm_trained') }}: {{ m.trained_at }} · {% for k, v in m.per_language_accuracy.items() %}{{ k }} {{ '%.0f' % (100 * v) }}%{{ ' · ' if not loop.last }}{% endfor %}</p>
+  <h4>{{ t('cm_safety') }}</h4>
+  <div class="ai-kv"><span>{{ t('cm_crisis_alert') }}</span><b dir="ltr">{{ '%.1f' % (100 * m.safety.shipped_crisis_gets_alert) }}%</b></div>
+  <div class="ai-kv"><span>{{ t('cm_crisis_support') }}</span><b dir="ltr">{{ '%.1f' % (100 * m.safety.shipped_crisis_gets_alert_or_support) }}%</b></div>
+  <div class="ai-kv"><span>{{ t('cm_false') }}</span><b dir="ltr">{{ '%.1f' % (100 * m.safety.shipped_false_alarm_on_neutral_messages) }}%</b></div>
+  <p class="muted small">{{ icon('shield', 12) }}{{ t('cm_caveat') }}</p>
+  <h4>{{ t('cm_per_class') }}</h4>
+  <div class="vlt-scroll"><table class="tbl"><thead><tr><th>{{ t('cm_class') }}</th><th>{{ t('cm_prec') }}</th><th>{{ t('cm_rec') }}</th><th>F1</th><th>{{ t('cm_n') }}</th></tr></thead><tbody>
+    {% for c, v in m.per_class.items() %}<tr><td dir="ltr">{{ c }}</td><td dir="ltr">{{ '%.2f' % v.precision }}</td><td dir="ltr">{{ '%.2f' % v.recall }}</td><td dir="ltr">{{ '%.2f' % v.f1 }}</td><td dir="ltr">{{ v.support }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  <img src="{{ url_for('care_model_confusion') }}" alt="confusion matrix" style="max-width:100%;margin-top:12px;border-radius:12px">
+  {% endif %}
+</section>
+
+<section class="card fade" style="--i:2">
+  <h3>{{ icon('search') }}{{ t('cm_test') }}</h3>
+  <form method="get" class="care-set"><label style="grid-column:1/-1"><input name="t" value="{{ request.args.get('t', '') }}" placeholder="{{ t('cm_test_ph') }}" dir="auto"></label>
+    <div><button class="btn teal" type="submit">{{ icon('search') }}{{ t('cm_go') }}</button></div></form>
+  {% if probe %}
+  <div class="ai-kv"><span>{{ t('cm_read') }}</span><b dir="ltr">{{ probe.p.intent or '—' }} ({{ '%.2f' % probe.p.conf }}) · {{ probe.p.source }}{% if probe.p.days %} · {{ probe.p.days }} d{% endif %}</b></div>
+  <div class="ai-kv"><span>{{ t('cm_level') }}</span><b dir="ltr">{{ probe.level or '—' }}</b></div>
+  <p class="muted small">{{ t('cm_acts_yes') if probe.acts else t('cm_acts_no') }} · {% for c, s in probe.p.top %}<span dir="ltr">{{ c }} {{ '%.2f' % s }}</span>{{ ' · ' if not loop.last }}{% endfor %}</p>
+  {% endif %}
+</section>
+
+<section class="card fade" style="--i:3">
+  <h3>{{ icon('plus') }}{{ t('cm_add') }}</h3>
+  <p class="muted small">{{ t('cm_add_note') }}</p>
+  <form method="post" class="care-set care-2"><input type="hidden" name="act" value="add">
+    <label>{{ t('cm_class') }}<select name="cls" data-fancy>{% for c in classes %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</select></label>
+    <label>{{ t('cm_lang') }}<select name="lang" data-fancy><option value="ar">العربية</option><option value="en">English</option><option value="fr">Franco</option></select></label>
+    <label style="grid-column:1/-1">{{ t('cm_phrase') }}<input name="text" maxlength="200" dir="auto" required></label>
+    <div><button class="btn teal" type="submit">{{ icon('plus') }}{{ t('cm_add') }}</button></div>
+  </form>
+  <h4>{{ t('cm_mine') }}</h4>
+  {% set any = namespace(n=0) %}
+  {% for c, items in custom.items() %}{% for x in items %}{% set any.n = any.n + 1 %}
+  <form method="post" class="ai-kv"><input type="hidden" name="act" value="remove"><input type="hidden" name="cls" value="{{ c }}"><input type="hidden" name="text" value="{{ x.text }}">
+    <span dir="auto">“{{ x.text }}” <small class="muted" dir="ltr">{{ c }} · {{ x.lang }} · {{ x.added }}</small></span><button class="btn small ghost" type="submit">{{ icon('trash', 14) }}{{ t('cm_remove') }}</button></form>
+  {% endfor %}{% endfor %}
+  {% if not any.n %}<p class="muted">{{ t('cm_none') }}</p>{% endif %}
+</section>
+
+<section class="card fade" style="--i:4">
+  <h3>{{ icon('chat') }}{{ t('cm_replies') }}</h3>
+  <p class="muted small">{{ t('cm_replies_note') }}</p>
+  {% for c in reply_classes %}
+  <form method="post" class="care-set"><input type="hidden" name="act" value="reply"><input type="hidden" name="cls" value="{{ c }}">
+    <b dir="ltr" style="grid-column:1/-1">{{ c }}</b>
+    <label style="grid-column:1/-1">English<textarea name="en" rows="3" placeholder="{{ defaults[c][0] }}">{{ replies.get(c, {}).get('en', '') }}</textarea></label>
+    <label style="grid-column:1/-1">العربية<textarea name="ar" rows="3" dir="rtl" placeholder="{{ defaults[c][1] }}">{{ replies.get(c, {}).get('ar', '') }}</textarea></label>
+    <div><button class="btn teal" type="submit">{{ icon('check') }}{{ t('care_save') }}</button></div>
+  </form>
+  {% endfor %}
+</section>
+
+<section class="card fade" style="--i:5">
+  <h3>{{ icon('refresh') }}{{ t('cm_retrain') }}</h3>
+  <p class="muted small">{{ t('cm_retrain_note') }}</p>
+  <form method="post"><input type="hidden" name="act" value="retrain"><button class="btn teal" type="submit">{{ icon('refresh', 16) }}{{ t('cm_retrain') }}</button></form>
+</section>
+{% endblock %}

@@ -20,6 +20,7 @@ from core import doctor_requests, bookmarks, audit, announce, plan as planlib, d
 from core import studio as STU
 from core import accountdel
 from core import examdate, backup, events, quota
+from core import rafiq_nlu
 from core.care import norm as care_norm
 from core import faq, modelspw, autoeval, followup, videos, neural, insights, nbresults
 from core import slideview, rafiq_prefs, ui_prefs
@@ -225,7 +226,7 @@ def my_perms():
         return set(doctors.PERMS)
     if is_subadmin():
         return set(doctors.get(admin_id()).get("perms", []))
-    return set(doctors.PERMS) - {"doctors", "support"}        # a doctor keeps his old access (his own courses)
+    return set(doctors.PERMS) - {"doctors", "support", "care"}        # a doctor keeps his old access (his own courses); care data is edited by admins only
 
 
 def has_perm(key):
@@ -1353,7 +1354,7 @@ def doctors_page():
 
 # ------------------------------------------------------------------ extra admins (main admin only): name, username, password, permissions
 PERM_LABEL = {"content": "adms_p_content", "exams": "adms_p_exams", "badges": "adms_p_badges", "data": "adms_p_data",
-              "students": "adms_p_students", "chat": "adms_p_chat", "support": "adms_p_support", "doctors": "adms_p_doctors", "announce": "adms_p_announce"}
+              "students": "adms_p_students", "chat": "adms_p_chat", "support": "adms_p_support", "doctors": "adms_p_doctors", "announce": "adms_p_announce", "care": "adms_p_care"}
 
 
 @app.route("/admins", methods=["GET", "POST"])
@@ -3488,6 +3489,17 @@ def assistant_api():
     payload = request.get_json(silent=True) or request.form
     q = ((payload.get("q") or "")).strip()[:1000]
     care_out = None if staff or not q else _care_reply(q, lang_="ar" if re.search(r"[\u0600-\u06FF]", q) else None)      # answer in the language the student wrote
+    nlu_p = {"intent": None, "conf": 0.0, "scores": {}, "top": [], "days": None, "source": "none"}
+    if not staff and q:
+        try:
+            nlu_p = rafiq_nlu.predict(q)
+        except Exception as e:                                     # noqa: BLE001 - the understanding model must never break the chat
+            print("rafiq nlu:", type(e).__name__, e)
+    if not care_out and not staff and q:
+        lvl = rafiq_nlu.care_level(q, nlu_p.get("scores") or {})   # the trained model catches wording the rules do not (and never waits for layer 2)
+        if lvl and student() and not str(student()).startswith("GUEST-"):
+            care_out = _care_wellbeing(lvl, q)
+            care_out["kind"] = lvl
     if care_out:                                                   # a sensitive / excuse message is handled by Rafiq's care module BEFORE any model
         assistant.remember(user_key(), {"who": "me", "text": q}, {"who": "bot", "text": care_out["answer"], "actions": []})
         return jsonify(ok=True, answer=care_out["answer"], actions=[{"label": tr("care_open_chat", lang()), "url": url_for("chat_page"), "click": None}] if care_out["kind"] == "excuse" else [],
@@ -3520,6 +3532,15 @@ def assistant_api():
             assistant.remember(user_key(), {"who": "me", "text": q}, {"who": "bot", "text": qa["answer"], "actions": []})
             return jsonify(ok=True, answer=qa["answer"], actions=qa["actions"], steps=qa["steps"], layer=1)
 
+    l2_ready = _as_ready.ready()
+    if not staff and not doc and image is None and not l2_ready and rafiq_nlu.confident(nlu_p):
+        nl = _nlu_reply(q, nlu_p)                                  # layer 1 answers by itself: a plan, comfort for exam stress, a celebration ...
+        if nl and nlu_p.get("intent") != "plan_request" and assistant.reply(q, "student", lambda g: True, None, lang()).get("intent") not in (None, "none"):
+            nl = None                                              # the page router has a concrete page for this ("I need exams"): let it answer
+        if nl:
+            assistant.remember(user_key(), {"who": "me", "text": q}, {"who": "bot", "text": nl["answer"], "actions": []})
+            return jsonify(ok=True, answer=nl["answer"], actions=nl["actions"], steps=nl.get("steps", []), layer=1, nlu=nlu_p["intent"])
+
     def allowed(gate):                                          # the same rules the pages themselves use
         if not staff:
             return True
@@ -3536,6 +3557,7 @@ def assistant_api():
     if (image is not None or assistant.needs_agent(q, r)) and agent_settings.ready():
         ctx = _agent_ctx(staff)
         ctx.image = image
+        ctx.nlu_hint = rafiq_nlu.hint(nlu_p, lang()) if not staff else ""      # the two layers work as one: layer 2 starts from what layer 1 understood
         try:
             out = agent_loop.run(q + (("\n\n[Attached file: " + doc["name"] + "]\n" + doc["text"]) if doc else ""), ctx)
         except Exception as e:                                  # noqa: BLE001 - layer 1 always answers
@@ -3547,6 +3569,9 @@ def assistant_api():
         raw = out["actions"]
     else:
         answer, raw = r["answer"], r["actions"]
+        nl = _nlu_reply(q, nlu_p) if (not staff and not doc and image is None and l2_ready and rafiq_nlu.confident(nlu_p)) else None
+        if nl:                                                  # layer 2 was on but failed: layer 1 still answers what it understood
+            answer, raw, steps_nl = nl["answer"], nl["actions"], nl.get("steps", [])
         if out and out.get("limit"):
             answer = out["answer"] + "\n\n" + answer
         if doc:                                                 # a file needs the model to read it
@@ -3685,6 +3710,59 @@ def _care_reply(q, student_code=None, lang_=None):
                        link_for=lambda d: url_for("chat_page", **{"with": "s:" + code}), chat_mod=chat, master_key="d:" + doctors.MASTER)
 
 
+def _nlu_course(q, ctx):
+    """The course a plan request is about: a code or a name in the text, else the only / current course."""
+    t = rafiq_nlu.norm(q)
+    for c in ctx.courses or []:
+        names = [c.lower()] + [rafiq_nlu.norm(x or "") for x in (ctx.course_title(c, "en"), ctx.course_title(c, "ar"))]
+        if any(n and (n in t.split() or (len(n) > 3 and n in t)) for n in names):
+            return c
+    if len(ctx.courses or []) == 1:
+        return ctx.courses[0]
+    return None
+
+
+def _nlu_reply(q, p):
+    """Layer 1 answers by itself (no model): from what rafiq_nlu understood. -> {"answer", "actions", "steps"} or None (let the normal router answer)."""
+    intent = p.get("intent")
+    lang_ = "ar" if re.search(r"[\u0600-\u06FF]", q) else lang()
+    if intent in ("exam_stress", "unmotivated", "positive"):
+        acts = [] if intent == "positive" else [{"label": "Study goal" if lang_ != "ar" else "هدف المذاكرة", "url": url_for("goals_page"), "click": None}]
+        return {"answer": rafiq_nlu.reply_text(intent, lang_), "actions": acts, "steps": []}
+    if intent == "sick_tired":
+        from core import care
+        return {"answer": care.s("sorry_ask_reason", lang_), "actions": [], "steps": []}
+    if intent == "plan_request":
+        from agent import tools as agent_tools, memory as agent_memory
+        ctx = _agent_ctx(False)
+        code = _nlu_course(q, ctx)
+        if not code:
+            names = ", ".join(f"{c} ({course_title(c, lang_)})" for c in ctx.courses[:8])
+            en, ar = rafiq_nlu.REPLY["plan_ask_course"]
+            return {"answer": (ar if lang_ == "ar" else en).format(courses=names), "actions": [], "steps": []}
+        ctx.memory = agent_memory.load(ctx.user)
+        ctx.today = datetime.now().date()
+        days = p.get("days") or 7
+        try:
+            plan = agent_tools.build_plan(ctx, course=code, days=days)
+            ev = agent_tools.add_calendar_event(ctx, from_plan=True)
+            agent_memory.save(ctx.user, ctx.memory)
+        except Exception as e:                                  # noqa: BLE001 - fall back to the normal router
+            print("layer-1 plan:", type(e).__name__, e)
+            return None
+        lines = []
+        for d in plan["days"][:7]:
+            lines.append("• %s: %s" % (d["date"], ("مراجعة · " if lang_ == "ar" else "review · ") + ", ".join(d["topics"][:3]) if d["review"] else ", ".join(d["topics"][:3])))
+        a = (ev or {}).get("added", 0) if isinstance(ev, dict) else 0
+        added = a if isinstance(a, int) else len(a)
+        en, ar = rafiq_nlu.REPLY["plan_made"]
+        cal = ((" وضفتها في التقويم (%d جلسة)" % added) if lang_ == "ar" else (" and added it to your calendar (%d sessions)" % added)) if added else ""
+        return {"answer": (ar if lang_ == "ar" else en).format(n=len(plan["days"]), course=course_title(code, lang_), cal=cal, days="\n".join(lines)),
+                "actions": [{"label": "Calendar" if lang_ != "ar" else "التقويم", "url": url_for("calendar_page"), "click": None}],
+                "steps": [{"tool": "build_plan", "detail": "%s · %s" % (code, days)}]}
+    return None
+
+
 def _care_wellbeing(level, msg):
     """Layer-2 tool path: the model judged the student is struggling in words the rules missed. support -> support text; crisis -> the urgent staff alert."""
     from core import care
@@ -3714,6 +3792,68 @@ def _care_force(msg, course=None):
                              course_names=lambda c: [course_title(c, "en"), course_title(c, "ar")])
 
 
+def _care_editor():
+    """Who may EDIT the care data (hotline, reply texts, training phrases, retrain): the main admin and sub-admins given the "care" permission. Doctors only read cases."""
+    return bool(session.get("lecturer")) and is_master() and has_perm("care")
+
+
+@app.route("/care-model", methods=["GET", "POST"])
+def care_model_page():
+    """Admin (care permission): Rafiq's layer-1 understanding model - metrics, a test box, the phrases the admin adds, the reply texts, retraining."""
+    if not session.get("lecturer"):
+        return redirect(url_for("start", next=request.path))
+    if not _care_editor():
+        flash_t("adms_no_perm")
+        return redirect(url_for("care_page"))
+    if request.method == "POST":
+        act = request.form.get("act", "")
+        if act == "add":
+            ok = rafiq_nlu.add_custom(request.form.get("cls", ""), request.form.get("text", ""), request.form.get("lang", "ar"))
+            audit.record(actor(), "care_phrase_add", request.form.get("cls", ""))
+            flash_t("cm_added" if ok else "cm_not_added")
+        elif act == "remove":
+            rafiq_nlu.remove_custom(request.form.get("cls", ""), request.form.get("text", ""))
+            audit.record(actor(), "care_phrase_remove", request.form.get("cls", ""))
+        elif act == "reply":
+            rafiq_nlu.set_reply(request.form.get("cls", ""), request.form.get("en", ""), request.form.get("ar", ""))
+            audit.record(actor(), "care_reply_edit", request.form.get("cls", ""))
+            flash_t("care_saved")
+        elif act == "retrain":
+            try:
+                m = rafiq_nlu.train(log=lambda *a: None)
+                audit.record(actor(), "care_model_retrain", "acc %.3f" % m["accuracy"])
+                flash_t("cm_retrained", acc="%.1f" % (100 * m["accuracy"]), rows=m["rows_total"])
+            except Exception as e:                                   # noqa: BLE001
+                print("care retrain:", type(e).__name__, e)
+                flash_t("cm_retrain_failed")
+        return redirect(url_for("care_model_page"))
+    t = (request.args.get("t") or "").strip()[:300]
+    probe = None
+    if t:
+        p = rafiq_nlu.predict(t)
+        probe = {"p": p, "level": rafiq_nlu.care_level(t, p.get("scores") or {}), "acts": rafiq_nlu.confident(p)}
+    return render_template("care_model.html", m=rafiq_nlu.metrics(), custom=rafiq_nlu.custom(), classes=rafiq_nlu.CLASSES, probe=probe,
+                           replies=rafiq_nlu.replies(), reply_classes=rafiq_nlu.REPLY_CLASSES, defaults=rafiq_nlu.REPLY, tm=rafiq_nlu.THRESH)
+
+
+@app.route("/care-model/confusion.png")
+def care_model_confusion():
+    f = rafiq_nlu.REPORT() / "confusion_matrix.png"
+    if not _care_editor() or not f.exists():
+        abort(404)
+    return send_file(str(f), mimetype="image/png")
+
+
+@app.route("/care-model/dataset.csv")
+def care_model_dataset():
+    if not _care_editor():
+        return redirect(url_for("start"))
+    f = rafiq_nlu.DATASET()
+    if not f.exists():
+        return redirect(url_for("care_model_page"))
+    return send_file(str(f), mimetype="text/csv", as_attachment=True, download_name="rafiq_care_dataset.csv")
+
+
 @app.route("/care", methods=["GET", "POST"])
 def care_page():
     """Staff: cases Rafiq raised (urgent wellbeing alerts and excuses) for the courses they manage; the main admin also sets the hotline."""
@@ -3724,7 +3864,7 @@ def care_page():
         act = request.form.get("act")
         if act == "handled":
             care.mark_handled(request.form.get("id", ""), actor())
-        elif act == "settings" and is_main():
+        elif act == "settings" and _care_editor():
             care.set_settings(request.form)
             flash_t("care_saved")
         return redirect(url_for("care_page"))
@@ -3735,7 +3875,7 @@ def care_page():
         sk = "d:" + (admin_id() or doctors.MASTER)
         if is_main() or sk in (r.get("to") or []) or (scope & mine):
             rows.append(r)
-    return render_template("care.html", rows=rows[:200], cs=care.settings(), main=is_main(), c=lambda k, **kw: care.s(k, lang(), **kw))
+    return render_template("care.html", rows=rows[:200], cs=care.settings(), main=_care_editor(), c=lambda k, **kw: care.s(k, lang(), **kw))
 
 
 @app.route("/assistant/approve/<pid>", methods=["POST"])

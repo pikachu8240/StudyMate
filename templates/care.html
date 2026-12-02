@@ -22,6 +22,7 @@
   {% endfor %}
 </div>
 {% if main %}
+<div class="card fade" style="--i:2"><a class="btn teal" href="{{ url_for('care_model_page') }}">{{ icon('brain', 16) }}{{ t('cm_link') }}</a></div>
 <div class="card fade" style="--i:2">
   <h3>{{ t('care_set') }}</h3>
   <form method="post" class="care-set care-2"><input type="hidden" name="act" value="settings">

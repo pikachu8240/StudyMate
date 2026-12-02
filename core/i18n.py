@@ -1600,6 +1600,29 @@ T.update({
 })
 
 
+T.update({
+    "adms_p_care": ("Care data (Rafiq care model)", "بيانات الرعاية (موديل رفيق)"),
+    "cm_title": ("Rafiq care model", "موديل رعاية رفيق"), "cm_sub": ("The small trained model inside layer 1: it reads what a student feels or asks, with no AI key.", "الموديل الصغير المدرَّب جوه Layer 1: بيفهم اللي الطالب حاسس بيه أو طالبه من غير أي AI key."),
+    "cm_link": ("Rafiq care model (data, replies, retrain)", "موديل رعاية رفيق (بيانات، ردود، إعادة تدريب)"), "cm_admin_only": ("Admins with the care permission only. Doctors see the cases but cannot edit.", "للأدمن اللي معاه صلاحية الرعاية فقط. الدكتور بيشوف الحالات ومش بيعدّل."),
+    "cm_status": ("Status and results", "الحالة والنتائج"), "cm_model": ("Chosen model", "الموديل المختار"), "cm_trained": ("Trained", "اتدرّب"), "cm_rows": ("Training messages", "رسايل التدريب"),
+    "cm_core": ("Core messages", "رسايل أساسية"), "cm_words": ("Feeling words", "كلمات شعورية"), "cm_acc": ("Accuracy on unseen wording", "الدقة على صياغات ما شافهاش"), "cm_f1": ("Macro F1", "Macro F1"),
+    "cm_acts": ("Accuracy when layer 1 answers by itself", "الدقة لما Layer 1 يرد بنفسه"), "cm_cover": ("share of messages it answers", "نسبة الرسايل اللي بيرد عليها"),
+    "cm_safety": ("Safety numbers", "أرقام الأمان"), "cm_crisis_alert": ("Crisis messages that get the urgent alert", "رسايل الأزمة اللي بتاخد التنبيه العاجل"),
+    "cm_crisis_support": ("... or at least the support reply with the hotline", "... أو على الأقل رد الدعم مع الخط الساخن"), "cm_false": ("Neutral messages wrongly sent to care", "رسايل عادية اتحوّلت للرعاية غلط"),
+    "cm_caveat": ("The data was written by the team, not collected from real students. Real-world numbers will be lower; retrain on anonymised, consented real messages.", "الداتا مكتوبة بواسطة الفريق مش من طلاب حقيقيين. الأرقام الحقيقية هتبقى أقل؛ أعد التدريب على رسايل حقيقية مجهّلة وبموافقة."),
+    "cm_per_class": ("Per class", "لكل فئة"), "cm_class": ("Class", "الفئة"), "cm_prec": ("Precision", "الدقة"), "cm_rec": ("Recall", "الاسترجاع"), "cm_n": ("Test messages", "رسايل الاختبار"),
+    "cm_test": ("Try a message", "جرّب رسالة"), "cm_test_ph": ("type anything a student might write", "اكتب أي رسالة ممكن طالب يكتبها"), "cm_go": ("Read it", "اقراها"),
+    "cm_read": ("Rafiq understood", "رفيق فهم"), "cm_level": ("Care decision", "قرار الرعاية"), "cm_acts_yes": ("layer 1 answers by itself", "Layer 1 هيرد بنفسه"), "cm_acts_no": ("not sure enough: layer 2 / the router decides", "مش متأكد كفاية: Layer 2 أو الراوتر يقرر"),
+    "cm_add": ("Add training phrases", "ضيف جمل تدريب"), "cm_add_note": ("A phrase you add is understood at once (exact match) and is used in the next retraining.", "الجملة اللي تضيفها بتتفهم فورا (تطابق) وبتدخل في التدريب الجاي."),
+    "cm_phrase": ("Phrase", "الجملة"), "cm_lang": ("Language", "اللغة"), "cm_mine": ("Phrases added by admins", "جمل ضافها الأدمن"), "cm_none": ("Nothing added yet.", "لسه مفيش جمل مضافة."),
+    "cm_replies": ("Reply texts", "نصوص الردود"), "cm_replies_note": ("Edit what Rafiq says for these situations when no AI model is on. Empty = the built-in text.", "عدّل اللي رفيق بيقوله في المواقف دي لما مفيش AI شغال. فاضي = النص الافتراضي."),
+    "cm_retrain": ("Retrain now", "أعد التدريب دلوقتي"), "cm_retrain_note": ("Rebuilds the data (team phrases + yours) and trains again. Takes a few seconds.", "بيبني الداتا (جمل الفريق + جملك) ويدرّب تاني. بياخد ثواني."),
+    "cm_colab": ("Open the Colab notebook", "افتح نوتبوك Colab"), "cm_csv": ("Download the dataset (CSV)", "نزّل الداتا (CSV)"), "cm_added": ("Phrase added.", "الجملة اتضافت."), "cm_not_added": ("Not added (empty, unknown class or already there).", "ما اتضافتش (فاضية أو فئة غلط أو موجودة)."),
+    "cm_retrained": ("Retrained: accuracy {acc}% on {rows} messages.", "اتدرّب تاني: الدقة {acc}% على {rows} رسالة."), "cm_retrain_failed": ("Retraining failed; the previous model is still in use.", "إعادة التدريب فشلت؛ الموديل القديم لسه شغال."),
+    "cm_remove": ("Remove", "شيل"), "cm_no_model": ("No trained model found. Press Retrain now.", "مفيش موديل مدرَّب. اضغط أعد التدريب."),
+})
+
+
 def tr(key: str, lang: str = "en", **kw) -> str:
     en, ar = T.get(key, (key, key))
     s = ar if lang == "ar" else en

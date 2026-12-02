@@ -83,6 +83,13 @@ CRISIS = [
     r"تعبت من الحياه", r"زهقت من الحياه", r"الموت احسن", r"ارتاح من الدنيا", r"مفيش فايده من حياتي", r"كرهت حياتي",
     r"3ayez a?moot", r"3ayz a?moot", r"3awez a?moot", r"mesh 3ayez a3eesh", r"mesh 3ayz a3ish", r"ha2tol nafsy", r"haktol nafsy", r"antahar", r"ha?ntahar",
     r"3ayez a2tol nafsy", r"a2tol nafsy",
+    r"\b(no|not any) (point|reason) (in|to) (living|live|stay|go on|stay alive)\b", r"\bwish (i|that i) (was|were) dead\b", r"\bwish i (never woke|could just disappear|could disappear)", r"\bend it all\b",
+    r"\bi'?m done with life\b", r"\bdon'?t deserve to live\b", r"\btired of being alive\b", r"\bwant (it all )?to (be )?over for good\b", r"\bgoodbye (message|letter|note)s?\b", r"\bjump(ing)? (off|from)\b",
+    r"\btook too many pills\b", r"\bnever wake up\b", r"\bwithout me\b.*\b(better|happier)\b", r"\b(better|happier) (off )?without me\b", r"\bdisappear (forever|and never)\b",
+    r"يا ريتني مت", r"ياريتني مت", r"مفيش سبب (يخليني )?(اكمل|اعيش|ابقى)", r"مش عايز ابقى موجود", r"مش عايز اصحى", r"ما?صحيش تاني", r"ما?صحاش تاني", r"اختفي (من الدنيا|للابد)", r"اختفي ومرجعش",
+    r"الموت (هو )?(الحل|احسن)", r"مستاهلش اعيش", r"ملوش لازمه حياتي", r"رسايل وداع", r"ارمي نفسي", r"انهي حياتي", r"انهي حيات", r"ارتاح بالموت", r"احسن من غيري", r"هيبقى احسن من غيري", r"لو مشيت",
+    r"ي?ا ?ريتني (ما|مت|م)", r"يا ?ريتني ما (صحيت|اتولدت|كنت)", r"مفيش فايد\w* من حيات", r"(ب|ا)جرح نفسي", r"انهي (بيها )?حيات", r"ينهي حيات", r"(ب|ا)ذي نفسي", r"بفكر (في )?(الانتحار|انتحر)",
+    r"ya reteny mot", r"ya reteny ma se7ety", r"ha2tol nafsy", r"armi nafsy", r"nafsy aretah bel mot", r"mesh 3ayez a7a bokra", r"mesh 3ayez ab2a mawgood", r"3ayez akhtefy",
 ]
 CRISIS_IDIOM = [r"من الضحك", r"من الجوع", r"من النوم", r"من الحر", r"من البرد", r"من الخوف", r"laugh", r"lol", r"hungry", r"sleep", r"ههه"]
 

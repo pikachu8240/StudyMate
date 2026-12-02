@@ -92,6 +92,8 @@ def system_prompt(agent, ctx, settings_d, lang):
         mem.append(f"Open quiz {m['quiz']['id']} ({len(m['quiz']['items'])} questions, course {m['quiz']['course']}) waiting for answers.")
     if ctx.image is not None:
         mem.append("The user attached a PHOTO to this message.")
+    if getattr(ctx, "nlu_hint", ""):
+        mem.append(ctx.nlu_hint + " (a small trained model read the message first; use it as a hint, trust your own judgement if it looks wrong).")
     pf = getattr(ctx, "prefs", None)
     if pf:
         from core import rafiq_prefs

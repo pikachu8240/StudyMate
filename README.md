@@ -381,12 +381,13 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 145 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 146 changes in total.
 
 ### Wednesday 02 December 2026
 
 | Time | Change |
 |---|---|
+| 18:05 | Rafiq **layer 1 now understands**: a trained care & intent model (TF-IDF + logistic regression, 12 classes, English/Arabic/Franco, 3,540 messages, 316 feeling words; 65% on unseen wording, 78% when it answers by itself; 91% of crisis messages alerted, 96.5% at least supported). Without an API key layer 1 comforts, celebrates and **builds a study plan + calendar** from "plan for 5 days for course X"; with layer 2 on, both work as one (layer 2 gets layer 1's reading; layer 1 is the fallback). Admin-only `/care-model` page (add/remove phrases, edit replies, retrain, confusion matrix) for the main admin and sub-admins with the new **care** permission; doctors only view cases. Colab notebook `notebooks/Rafiq_Care_Model.ipynb`, analysis in `docs/CARE_MODEL.md` |
 | 17:25 | Rafiq's care replies ("I'm not well", crisis, excuse to the doctor) now answer in the language the student wrote, not the site language; checked 12 sample messages end to end |
 | 17:40 | Rafiq care: sadness / anxiety / hopelessness / loneliness (not a crisis) now gets a warm reply with the counselling unit and hotline BEFORE any model (EN / Arabic / Franco), without alerting staff; layer 2 got a `wellbeing_support` tool for wording the rules miss (level crisis = the same urgent alert to admin and doctors). Autopilot: one private message per student per window across courses |
 | 17:05 | Admin and chart polish: hotline form in two wide columns (names no longer cut), backup buttons the same size in one row, storage Save level with its inputs, Vault password and Danger zone moved into the vault tabs, people list scrolls with a fixed header, chart numbers show on the bar instead of a black tooltip, Back returns to the page you came from, Rafiq chat box matches its round buttons; 218 tests pass |

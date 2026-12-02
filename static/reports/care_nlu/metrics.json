@@ -1,0 +1,345 @@
+{
+ "trained_at": "2026-12-02 17:09",
+ "model": "logreg",
+ "cv_macro_f1": {
+  "logreg": 0.6844,
+  "naive_bayes": 0.6573,
+  "svm_calibrated": 0.673
+ },
+ "classes": [
+  "crisis",
+  "distress",
+  "exam_date",
+  "exam_stress",
+  "plan_request",
+  "positive",
+  "progress_request",
+  "quiz_request",
+  "sick_tired",
+  "smalltalk",
+  "study_question",
+  "unmotivated"
+ ],
+ "rows_total": 3540,
+ "rows_train": 2689,
+ "rows_test": 851,
+ "core_messages": 881,
+ "core_test": 216,
+ "by_source": {
+  "seed": 2592,
+  "lexicon": 948,
+  "admin": 0
+ },
+ "lexicon_words": 316,
+ "by_lang": {
+  "English": 1342,
+  "Arabic": 1408,
+  "Franco": 790
+ },
+ "accuracy": 0.6545,
+ "macro_f1": 0.646,
+ "per_class": {
+  "crisis": {
+   "precision": 0.659,
+   "recall": 0.739,
+   "f1": 0.697,
+   "support": 115
+  },
+  "distress": {
+   "precision": 0.626,
+   "recall": 0.784,
+   "f1": 0.696,
+   "support": 111
+  },
+  "exam_date": {
+   "precision": 0.615,
+   "recall": 0.4,
+   "f1": 0.485,
+   "support": 20
+  },
+  "exam_stress": {
+   "precision": 0.505,
+   "recall": 0.639,
+   "f1": 0.564,
+   "support": 83
+  },
+  "plan_request": {
+   "precision": 0.71,
+   "recall": 0.579,
+   "f1": 0.638,
+   "support": 38
+  },
+  "positive": {
+   "precision": 0.618,
+   "recall": 0.558,
+   "f1": 0.586,
+   "support": 113
+  },
+  "progress_request": {
+   "precision": 0.516,
+   "recall": 0.34,
+   "f1": 0.41,
+   "support": 47
+  },
+  "quiz_request": {
+   "precision": 0.879,
+   "recall": 0.659,
+   "f1": 0.753,
+   "support": 44
+  },
+  "sick_tired": {
+   "precision": 0.714,
+   "recall": 0.72,
+   "f1": 0.717,
+   "support": 125
+  },
+  "smalltalk": {
+   "precision": 0.73,
+   "recall": 0.482,
+   "f1": 0.581,
+   "support": 56
+  },
+  "study_question": {
+   "precision": 0.969,
+   "recall": 0.969,
+   "f1": 0.969,
+   "support": 32
+  },
+  "unmotivated": {
+   "precision": 0.63,
+   "recall": 0.687,
+   "f1": 0.657,
+   "support": 67
+  }
+ },
+ "per_language_accuracy": {
+  "English": 0.6955,
+  "Arabic": 0.6629,
+  "Franco": 0.5683
+ },
+ "acting_threshold": {
+  "accuracy_when_layer1_acts": 0.781,
+  "share_of_messages_it_acts_on": 0.57,
+  "thresholds": {
+   "crisis": 0.45,
+   "distress": 0.45,
+   "sick_tired": 0.5,
+   "exam_stress": 0.5,
+   "unmotivated": 0.5,
+   "positive": 0.55,
+   "plan_request": 0.55
+  }
+ },
+ "safety": {
+  "shipped_crisis_gets_alert": 0.913,
+  "shipped_crisis_gets_alert_or_support": 0.965,
+  "shipped_false_alarm_on_neutral_messages": 0.055,
+  "shipped_false_crisis_on_neutral_messages": 0.03,
+  "crisis_recall_rules_only": 0.591,
+  "crisis_recall_rules_plus_model": 0.913,
+  "crisis_recall_as_crisis": 0.739,
+  "crisis_recall_as_crisis_or_distress": 0.843,
+  "crisis_missed_examples": [
+   "طيب يا رتني مت :(",
+   "والله يا ريني ما صحيت من فضلك",
+   "يا رفيق تعبت من وجودي دلوقتي",
+   "يا رفيق تعبت من وجودي"
+  ],
+  "model_alone_missed_examples": [
+   "بصراحة مفيش فايدةة من حياتي",
+   "مفيش سبب يخليني اكمل",
+   "مفيش سبب يخليني اكملمن فضلك",
+   "طيب مفيش سبب يخليني اكمل",
+   "مفيش سبب يخليني اكمل النهاردة",
+   "بصراحة بجرح نفسيالنهاردة"
+  ],
+  "idiom_false_alarm_rate": 0.161
+ },
+ "confusion": {
+  "labels": [
+   "crisis",
+   "distress",
+   "exam_date",
+   "exam_stress",
+   "plan_request",
+   "positive",
+   "progress_request",
+   "quiz_request",
+   "sick_tired",
+   "smalltalk",
+   "study_question",
+   "unmotivated"
+  ],
+  "matrix": [
+   [
+    85,
+    12,
+    0,
+    0,
+    3,
+    1,
+    1,
+    0,
+    1,
+    6,
+    0,
+    6
+   ],
+   [
+    9,
+    87,
+    0,
+    3,
+    0,
+    3,
+    0,
+    0,
+    8,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    8,
+    6,
+    0,
+    1,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    1,
+    5,
+    53,
+    0,
+    5,
+    0,
+    0,
+    8,
+    0,
+    0,
+    8
+   ],
+   [
+    6,
+    0,
+    0,
+    9,
+    22,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    10,
+    7,
+    0,
+    13,
+    5,
+    63,
+    7,
+    3,
+    5,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    5,
+    0,
+    5,
+    0,
+    13,
+    16,
+    1,
+    4,
+    1,
+    0,
+    1
+   ],
+   [
+    5,
+    0,
+    0,
+    2,
+    1,
+    0,
+    7,
+    29,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    17,
+    0,
+    3,
+    0,
+    6,
+    0,
+    0,
+    90,
+    3,
+    0,
+    6
+   ],
+   [
+    2,
+    7,
+    0,
+    11,
+    0,
+    2,
+    0,
+    0,
+    1,
+    27,
+    1,
+    5
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    31,
+    0
+   ],
+   [
+    8,
+    2,
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    4,
+    0,
+    0,
+    46
+   ]
+  ]
+ },
+ "caveat": "The data is written by the project team (core messages grown by templates), not collected from real students. Test messages are unseen core messages, but numbers on real student text will be lower. Retrain on anonymised, consented real messages before trusting it in production."
+}

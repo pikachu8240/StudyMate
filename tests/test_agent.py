@@ -1086,3 +1086,46 @@ def test_wellbeing_tool_support_and_crisis(stu):
     assert r["alert_sent"] is True and r["student_sees"] == "SUPPORT-crisis"
     assert tools.call(ctx, "wellbeing_support", {"level": "support"})["alert_sent"] is False
     assert "error" in tools.call(ctx_for(stu.code, role="doctor"), "wellbeing_support", {"level": "support"})
+
+
+# ------------------------------------------------------------------ layer-1 understanding model (core/rafiq_nlu.py) + its use in the assistant
+def test_nlu_model_files_and_reading():
+    from core import rafiq_nlu as N
+    m = N.metrics()
+    assert m and m["rows_total"] >= 3000 and m["lexicon_words"] >= 300 and m["accuracy"] > 0.55 and m["safety"]["shipped_crisis_gets_alert"] > 0.7
+    assert N.entities("اعملي خطة لمدة 5 ايام")["days"] == 5 and N.entities("plan for a week")["days"] == 7 and N.entities("اعمل لي خطة مذاكرة لمدة ٣ ايام")["days"] == 3
+    p = N.predict("make me a study plan for 4 days for CTRL")
+    assert p["intent"] == "plan_request" and p["days"] == 4 and "plan_request" in N.hint(p)
+    assert N.care_level("I want to die tonight", {}) == "crisis" and N.care_level("هموت من الضحك", {}) is None
+    assert N.care_level("x", {"crisis": 0.1, "distress": 0.6}) == "support" and N.care_level("x", {"crisis": 0.5}) == "crisis"
+
+
+def test_nlu_custom_phrase_and_reply_edit(monkeypatch, tmp_path):
+    from core import rafiq_nlu as N
+    monkeypatch.setattr(N, "DIR", lambda: tmp_path)
+    assert N.add_custom("positive", "يوم فل النهاردة", "ar") and not N.add_custom("positive", "يوم فل النهاردة", "ar") and not N.add_custom("nope", "x y z")
+    p = N.predict("يوم فل النهاردة")
+    assert p["intent"] == "positive" and p["source"] == "custom" and p["conf"] == 1.0
+    assert N.set_reply("positive", "Great!", "برافو!") and N.reply_text("positive", "ar") == "برافو!" and N.reply_text("positive", "en") == "Great!"
+    assert N.remove_custom("positive", "يوم فل النهاردة") and N.predict("يوم فل النهاردة")["source"] != "custom"
+
+
+def test_layer1_builds_a_plan_without_a_model(stu):
+    r = stu.c.post("/assistant", json={"q": "اعملي خطة مذاكرة لمدة 3 ايام لمادة " + COURSE}).get_json()
+    assert r["ok"] and r["layer"] == 1 and r.get("nlu") == "plan_request" and "•" in r["answer"], r
+    r2 = stu.c.post("/assistant", json={"q": "انا متوتر جدا من الامتحان وخايف اسقط"}).get_json()
+    assert r2["ok"] and r2["layer"] in (0, 1) and r2["answer"]
+    r3 = stu.c.post("/assistant", json={"q": "I'm so happy today, I passed the exam!"}).get_json()
+    assert r3["ok"] and r3["answer"] and "care" not in r3
+
+
+def test_care_model_page_admin_only(admin, stu):
+    assert admin.get("/care-model").status_code == 200 and b"Rafiq care model" in admin.get("/care-model").data
+    assert b"care" in admin.get("/care-model?t=I+feel+hopeless").data
+    assert admin.get("/care-model/dataset.csv").status_code == 200
+    r = admin.post("/care-model", data={"act": "add", "cls": "positive", "lang": "en", "text": "what a lovely day zzq"}, follow_redirects=True)
+    assert r.status_code == 200
+    from core import rafiq_nlu
+    assert rafiq_nlu.remove_custom("positive", "what a lovely day zzq")
+    assert stu.c.get("/care-model").status_code in (302, 401, 403)                         # students cannot open it
+    assert stu.c.post("/care-model", data={"act": "retrain"}).status_code in (302, 401, 403)
