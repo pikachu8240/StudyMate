@@ -1022,3 +1022,28 @@ def test_goals_page_and_agent_activity_page(stu, admin):
     assert admin.get("/agent-activity").status_code == 200
     assert admin.post("/agent-activity", follow_redirects=True).status_code == 200
     assert stu.c.get("/agent-activity").status_code in (302, 401, 403)                      # students cannot open the staff page
+
+
+# ------------------------------------------------------------------ honesty fixes (live test 2 Dec 2026)
+def test_new_student_has_no_weakest(stu):
+    from agent import tools
+    r = tools.call(ctx_for(stu.code), "get_mastery", {"course": COURSE})
+    if r["answers"] == 0:
+        assert r["no_data"] and r["weakest"] == []
+
+
+def test_made_up_exam_date_is_removed_and_tool_names_hidden():
+    from agent import guard
+    ctx = SimpleNamespace(image=None, image_conf=None, sources=[], used_other_tools=True, exam_unknown=True)
+    out = guard.finish("Plan:\nDay 1: L1\nYour exam is on 7 December (5 days left)\nTry generate_quiz now", ctx, "planner", "en")
+    assert "7 December" not in out and "generate_quiz" not in out and "No exam date is set" in out
+    ar = guard.finish("تاريخ الامتحان 7 ديسمبر\nجرب generate_quiz", ctx, "planner", "ar")
+    assert "7 ديسمبر" not in ar and "generate_quiz" not in ar and "مفيش ميعاد" in ar
+    ctx.exam_unknown = False
+    assert "7 December" in guard.finish("Your exam is on 7 December", ctx, "planner", "en")
+
+
+def test_latex_becomes_plain_text():
+    from agent import guard
+    out = guard._plain_math("It is \\[ \\frac{V(s)}{U(s)} = \\frac{1}{m s + b} \\] with \\(m/b\\).")
+    assert "\\" not in out and "V(s)/U(s)" in out and "m/b" in out

@@ -1,2 +1,0 @@
-Outlines
-1. Adversarial Search

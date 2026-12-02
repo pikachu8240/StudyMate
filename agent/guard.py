@@ -61,13 +61,62 @@ def private_request(text, role):
     return role == "student" and bool(_PRIV_RE.search(text or ""))
 
 
+_TOOL_WORDS = {"generate_quiz": ("a short quiz", "كويز قصير"), "grade_quiz": ("grading your quiz", "تصحيح الكويز"),
+               "build_plan": ("a study plan", "خطة مذاكرة"), "get_mastery": ("your levels", "مستواك"),
+               "get_exam_date": ("your exam date", "ميعاد امتحانك"), "set_exam_date": ("your exam date", "ميعاد امتحانك"),
+               "add_calendar_event": ("the calendar", "التقويم"), "search_slides": ("the slides", "الشرائح"),
+               "make_studio_item": ("a summary", "ملخص"), "build_semester_plan": ("a semester plan", "خطة الترم"),
+               "get_courses_overview": ("your courses", "موادك"), "contact_doctor": ("your doctor", "الدكتور"),
+               "open_page": ("the page", "الصفحة")}
+_TOOL_RE = re.compile(r"[`*]*\b(" + "|".join(_TOOL_WORDS) + r")\b[`*]*(\(\))?")
+_MONTHS = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*|يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر"
+_EXAM_W = re.compile(r"exam|امتحان|إمتحان", re.I)
+_DATE_W = re.compile(r"\d|" + _MONTHS, re.I)
+
+
+def _plain_math(text):
+    """The site does not draw LaTeX: turn the common LaTeX into plain readable text."""
+    t = re.sub(r"\\\[\s*(.*?)\s*\\\]", lambda m: "\n" + m.group(1) + "\n", text, flags=re.S)
+    t = re.sub(r"\\\(\s*(.*?)\s*\\\)", r"\1", t, flags=re.S)
+    for _ in range(3):
+        t = re.sub(r"\\d?frac\{([^{}]*)\}\{([^{}]*)\}", lambda m: (f"({m.group(1)})/({m.group(2)})" if re.search(r"[+\-\s]", m.group(1) + m.group(2)) else f"{m.group(1)}/{m.group(2)}"), t)
+    for a, b in (("\\cdot", "·"), ("\\times", "×"), ("\\left", ""), ("\\right", ""), ("\\le", "≤"), ("\\ge", "≥"), ("\\approx", "≈"),
+                 ("\\sqrt", "√"), ("\\omega", "ω"), ("\\zeta", "ζ"), ("\\sigma", "σ"), ("\\tau", "τ"), ("\\theta", "θ"), ("\\infty", "∞"), ("\\pi", "π")):
+        t = t.replace(a, b)
+    return t.replace("{", "").replace("}", "") if "\\" not in t and re.search(r"[a-zA-Z]_\{|\^\{", t) else t
+
+
+def _plain_tools(text, lang):
+    """Never show an internal tool name to the student."""
+    return _TOOL_RE.sub(lambda m: _TOOL_WORDS[m.group(1)][1 if lang != "en" else 0], text)
+
+
+def _drop_made_up_exam(text, lang):
+    """A line that gives an exam date while the site knows none is removed and replaced by one honest sentence."""
+    keep, dropped = [], False
+    for ln in text.splitlines():
+        if _EXAM_W.search(ln) and _DATE_W.search(ln) and not re.search(r"(no|not set|مفيش|لسه)", ln, re.I):
+            dropped = True
+            continue
+        keep.append(ln)
+    out = "\n".join(keep).strip()
+    if dropped:
+        note = {"en": "No exam date is set yet. Tell me yours and I will plan around it.",
+                "ar": "لسه مفيش ميعاد امتحان متسجل. قولّي ميعاده وأظبط الخطة عليه.",
+                "franco": "Lessa mafesh me3ad emti7an mosagal. Ollly me3ado w azabbat el khetta 3aleih."}[lang if lang in ("en", "ar") else "franco"]
+        out += "\n\n" + note
+    return out
+
+
 def finish(answer, ctx, agent, lang):
     """Apply the after-rules to the model's final answer."""
     if ctx.image is not None and ctx.image_conf is not None and ctx.image_conf < 0.70 and not ctx.sources:
         return msg("blurry", lang)
     if agent == "tutor" and not ctx.sources and not ctx.used_other_tools:
         return msg("not_found", lang)
-    a = (answer or "").strip()
+    a = _plain_math(_plain_tools((answer or "").strip(), lang))
+    if getattr(ctx, "exam_unknown", False):
+        a = _drop_made_up_exam(a, lang)
     if ctx.sources and agent in ("tutor", "planner") and not re.search(r"\bL\d+\s*[·.\-]\s*S\d+|\bL\d+\b", a):
         a += f"\n\n{msg('sources', lang)}: " + ", ".join(ctx.sources[:6])
     return a

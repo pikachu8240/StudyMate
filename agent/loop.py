@@ -39,6 +39,8 @@ def _detail(name, res, ar):
     if name == "search_slides":
         return ("لقيت: " if ar else "Found: ") + ", ".join(s["source"] for s in res.get("slides", [])) if res.get("found") else (
             "مش موجود في الشرايح" if ar else "Not in the slides")
+    if name == "get_mastery" and res.get("no_data"):
+        return "لسه مفيش بيانات" if ar else "No data yet"
     if name == "get_mastery":
         return ("الأضعف: " if ar else "Weakest: ") + ", ".join(res.get("weakest", [])[:3])
     if name in ("get_exam_date", "set_exam_date"):
@@ -154,6 +156,10 @@ def _run_tool(ctx, turn, agent, n, call, ar, out):
     res = tools.call(ctx, call["name"], call.get("args") or {})
     ms = int((time.time() - t0) * 1000)
     ok = "error" not in res
+    if ok and call["name"] == "get_exam_date" and res.get("date") is None:
+        ctx.exam_unknown = True                                 # the guard removes any exam date the model makes up
+    if ok and call["name"] == "set_exam_date" and res.get("date"):
+        ctx.exam_unknown = False
     if ok and call["name"] not in CONTENT_TOOLS:
         ctx.used_other_tools = True
     lab = LABELS.get(call["name"], (call["name"], call["name"]))[1 if ar else 0]

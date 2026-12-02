@@ -110,6 +110,9 @@ def get_mastery(ctx, course=None):
     m, n = _mastery(ctx, code)
     rows = [{"topic": t, "name": name, "level": round(m.get(t, 0.0) * 100), "colour": M.colour(m.get(t, 0.0)),
              "practised": t in m} for t, name in _topics(ctx, code)]
+    if n == 0:                                                 # nothing practised yet: there is no "weakest", say so
+        return {"course": code, "answers": 0, "no_data": True, "topics": rows, "weakest": [],
+                "message": "The student has not answered any question yet, so there are NO levels. Say there is no data yet; do not name weak lectures."}
     weakest = sorted(rows, key=lambda r: (r["level"], not r["practised"]))[:3]
     return {"course": code, "answers": n, "topics": rows, "weakest": [r["name"] for r in weakest]}
 
@@ -126,7 +129,8 @@ def get_exam_date(ctx, course=None):
     if nxt:
         day = _d.date.fromisoformat(nxt["when"][:10])
         return {"course": code, "date": day.isoformat(), "days_left": (day - today).days, "source": "doctor", "title": nxt.get("title", "")}
-    return {"course": code, "date": None, "message": "no exam date set"}
+    return {"course": code, "date": None, "exam_known": False,
+            "message": "NO exam date is set. Do NOT state, guess or imply any exam date or days left. Tell the student none is set and ask for it (or offer a general plan)."}
 
 
 def set_exam_date(ctx, course=None, date=None, days_from_now=None):
