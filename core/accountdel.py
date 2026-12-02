@@ -23,6 +23,8 @@ def delete_student(code):
     assistant.forget(key)
     assistant.forget_archive(key)
     examdate.forget_student(code)
+    from core import goals
+    goals.forget_student(code)             # his goals (Rafiq's daily loop)
     backup.forget(key)                     # his personal copies (the site copies age out within a week)
     from core import events
     from agent import memory as agent_memory

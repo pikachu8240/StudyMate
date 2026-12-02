@@ -825,3 +825,19 @@ html[data-glass="on"][data-mode="dark"] .flash { background: rgba(20,184,166,.16
 html[data-glass="on"] .gl { background: linear-gradient(135deg, rgba(255,255,255,.58), rgba(255,255,255,.22)) !important; -webkit-backdrop-filter: blur(26px) saturate(190%); backdrop-filter: blur(26px) saturate(190%); border: 1px solid rgba(255,255,255,.7); box-shadow: 0 10px 34px rgba(31,38,135,.20), inset 0 1px 0 rgba(255,255,255,.95); }
 html[data-glass="on"][data-mode="dark"] .gl { background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.04)) !important; border-color: rgba(255,255,255,.20); box-shadow: 0 10px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.22); }
 html[data-glass="on"] main, html[data-glass="on"] .st-wrap { background: transparent; }
+/* Rafiq at work + goals */
+.ap-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.ap-stats { display: flex; gap: 22px; flex-wrap: wrap; } .ap-stats div { text-align: center; min-width: 80px; } .ap-stats b { display: block; font-size: 1.6rem; } .ap-stats small { color: var(--muted); }
+.ap-item { border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin: 12px 0; }
+.ap-item.ap-escalate { border-color: #f59e0b; } .ap-item.ap-congratulate { border-color: #16a34a; }
+.ap-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .ap-head .pill { margin-inline-start: auto; }
+.ap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 8px; } .ap-grid p { margin: 4px 0; }
+.ap-row { padding: 10px 0; border-top: 1px solid var(--line); }
+.goal-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; } .goal-top h3 { margin: 0; }
+.goal-meter { position: relative; height: 14px; border-radius: 999px; background: var(--chip); margin: 14px 0 10px; overflow: visible; }
+.goal-meter i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #6366f1, #3b4bc8); }
+.goal-meter b { position: absolute; top: -5px; width: 4px; height: 24px; border-radius: 4px; background: #f97316; transform: translateX(-2px); }
+.goal-form { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-top: 12px; } .goal-form label { display: grid; gap: 6px; font-size: .9rem; }
+.goal-form input { min-height: 42px; border-radius: 999px; padding: 0 14px; }
+.goal-reached { background: #dcfce7; color: #166534; } .goal-behind, .goal-late { background: #fee2e2; color: #991b1b; } .goal-on_track { background: #e0e7ff; color: #3730a3; }
+.goal-link { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }

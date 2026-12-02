@@ -4017,6 +4017,113 @@ def early_warning():
     return render_template("early_warning.html", items=items, courses=[{"code": c, "title": course_title(c)} for c in mine])
 
 
+# ------------------------------------------------------------------ Rafiq's daily loop (agent/autopilot.py) and student goals
+def _autopilot_ctx():
+    """What the loop may use when nobody is signed in (it runs by itself): the same course data the pages use."""
+    from types import SimpleNamespace
+    links = {"progress": "/progress", "goals": "/goals", "early_warning": "/early-warning"}
+
+    def pctx(code, mem):
+        owner = course_owner(code) or doctors.MASTER
+        return SimpleNamespace(role="doctor", user="d:" + owner, student=None, courses=[code], course=code, lang="ar",
+                               state=lambda c: STATE.get(c) or load_state(c), method=best_method,
+                               course_title=lambda c, l=None: course_title(c, l), course_students=course_students,
+                               course_risk=course_risk, image=None, today=None, allowed=lambda gate: True, memory=mem, sources=[],
+                               actions=[], proposals=[], cache={}, image_conf=None, used_other_tools=False, care_send=None,
+                               prefs=rafiq_prefs.get("d:" + owner))
+
+    return SimpleNamespace(course_codes=lambda: [c["code"] for c in config.list_courses()], course_students=course_students,
+                           state=lambda c: STATE.get(c) or load_state(c), course_title=lambda c, l=None: course_title(c, l),
+                           owner=lambda c: course_owner(c) or doctors.MASTER, push=notify.push, link=lambda k: links[k],
+                           pipeline_ctx=pctx, doctor_title=lambda c: tr("ap_doc_title", "ar", course=course_title(c, "ar")),
+                           doctor_body=lambda n: tr("ap_doc_body", "ar", n=n))
+
+
+_AP_BUSY = {"on": False}
+
+
+def _autopilot_job(force=False, only=None):
+    from agent import autopilot
+    if _AP_BUSY["on"]:
+        return None
+    _AP_BUSY["on"] = True
+    try:
+        return autopilot.run_all(_autopilot_ctx(), force=force, only=only)
+    except Exception as e:                                       # noqa: BLE001 - the loop must never break the site
+        print("autopilot failed:", type(e).__name__, e)
+        return None
+    finally:
+        _AP_BUSY["on"] = False
+
+
+@app.after_request
+def _autopilot_daily(resp):
+    """The first page opened each day wakes Rafiq's loop in the background (a PythonAnywhere scheduled task can call scripts/rafiq_daily.py instead)."""
+    try:
+        if (not app.config.get("TESTING") and request.method == "GET" and resp.status_code == 200 and resp.mimetype == "text/html"
+                and not _AP_BUSY["on"]):
+            from agent import autopilot
+            if not autopilot.ran_today():
+                import threading
+                threading.Thread(target=_autopilot_job, daemon=True).start()
+    except Exception:                                            # noqa: BLE001
+        pass
+    return resp
+
+
+def _level_of(code, student_code):
+    """A student's overall level in percent (mean over practised topics) or None before enough answers."""
+    st = STATE.get(code) or load_state(code)
+    rows = [a for a in read_sheet("Answers") if a.get("student_code") == student_code and a.get("course") == code]
+    m = M.replay(rows, st.get("mastery_map") or st["qid_topic"])
+    return round(sum(m.values()) / len(m) * 100) if (m and len(rows) >= insights.MIN_ANSWERS) else None
+
+
+@app.route("/goals", methods=["GET", "POST"])
+@student_required
+def goals_page():
+    from core import goals as G
+    from agent import autopilot
+    me, mine = student(), student_course_list() or []
+    if request.method == "POST":
+        code = request.form.get("course", "")
+        if code in mine:
+            if request.form.get("action") == "clear":
+                G.clear(me, code)
+                flash_t("goal_cleared")
+            elif G.set_(me, code, request.form.get("target", ""), request.form.get("day", ""), base=_level_of(code, me)):
+                flash_t("goal_saved")
+            else:
+                flash_t("goal_bad")
+        return redirect(url_for("goals_page"))
+    rows = []
+    for c in mine:
+        g = G.get(me, c)
+        lvl = _level_of(c, me)
+        rows.append({"code": c, "title": course_title(c), "goal": g, "level": lvl, "pr": G.progress(g, lvl) if g else None})
+    return render_template("goals.html", rows=rows, did=autopilot.decisions(student=me, limit=30), today=datetime.now().date().isoformat())
+
+
+@app.route("/agent-activity", methods=["GET", "POST"])
+@lecturer_required
+def agent_activity():
+    """Rafiq at work: every decision of the daily loop with what it saw, what it chose, which tools it used and why."""
+    from agent import autopilot
+    mine = [c["code"] for c in config.list_courses() if can_manage(c["code"])]
+    if request.method == "POST":
+        r = _autopilot_job(force=True, only=mine) if not _AP_BUSY["on"] else None
+        flash_t("ap_ran", n=(r or {}).get("decisions", 0), a=(r or {}).get("nudges", 0), e=(r or {}).get("escalated", 0))
+        return redirect(url_for("agent_activity"))
+    rows = autopilot.decisions(course=mine, limit=200)
+    acted = [r for r in rows if r["decision"] != "none"]
+    day = rows[0]["day"] if rows else ""
+    today = [r for r in rows if r["day"] == day]
+    stats = {"watched": len(today), "acted": sum(1 for r in today if r["decision"] != "none"),
+             "nudged": sum(1 for r in today if "nudge student" in r["action"]), "escalated": sum(1 for r in today if r["decision"] == "escalate")}
+    names = {c["code"]: course_title(c["code"]) for c in config.list_courses()}
+    return render_template("agent_activity.html", rows=acted[:80], quiet=len(rows) - len(acted), stats=stats, day=day, names=names, ran=autopilot.ran_today())
+
+
 @app.route("/rafiq-log")
 @lecturer_required
 def rafiq_log():

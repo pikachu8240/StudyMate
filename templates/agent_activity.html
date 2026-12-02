@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_ui.html" import page_head %}
+{% block title %}{{ t('ap_title') }}{% endblock %}
+{% block content %}
+{{ page_head('bulb', t('ap_title'), t('ap_sub')) }}
+<div class="card fade" style="--i:1">
+  <div class="ap-top">
+    <div class="ap-stats">
+      <div><b>{{ stats.watched }}</b><small>{{ t('ap_watched') }}</small></div>
+      <div><b>{{ stats.acted }}</b><small>{{ t('ap_acted') }}</small></div>
+      <div><b>{{ stats.nudged }}</b><small>{{ t('ap_nudged') }}</small></div>
+      <div><b>{{ stats.escalated }}</b><small>{{ t('ap_escalated') }}</small></div>
+    </div>
+    <form method="post"><button class="btn teal" type="submit">{{ icon('rocket') }}{{ t('ap_run') }}</button></form>
+  </div>
+  <p class="muted small">{{ t('ap_how') }} {% if day %}{{ t('ap_last', day=day) }}{% else %}{{ t('ap_never') }}{% endif %}</p>
+  <p class="small"><a href="{{ url_for('early_warning') }}">{{ icon('inbox') }}{{ t('ap_to_drafts') }}</a></p>
+</div>
+<div class="card fade" style="--i:2">
+  <h3>{{ t('ap_decisions') }}</h3>
+  {% for d in rows %}
+  <div class="ap-item ap-{{ d.decision }}">
+    <div class="ap-head"><b dir="auto">{{ d.name }}</b> <small class="muted">{{ names.get(d.course, d.course) }} · {{ d.time }}</small>
+      <span class="pill">{{ t('ap_d_' ~ d.decision) }}</span></div>
+    <div class="ap-grid">
+      <div><small class="muted">{{ t('ap_saw') }}</small>
+        <p class="small">{{ t('ap_level') }}: {{ (d.observed.level ~ '%') if d.observed.level is not none else '–' }} · {{ t('ap_idle') }}: {{ d.observed.inactive_days if d.observed.inactive_days is not none else '–' }}
+          {% if d.observed.exam_days is not none %}· {{ t('ap_exam') }}: {{ d.observed.exam_days }}{% endif %}
+          {% if d.observed.goal %}<br>{{ t('ap_goal') }}: {{ d.observed.goal.target }}% / {{ d.observed.goal.day }} ({{ d.observed.goal.status }}){% endif %}
+          {% if d.observed.weak %}<br>{{ t('ap_weak') }}: <span dir="auto">{{ d.observed.weak|join(', ') }}</span>{% endif %}</p></div>
+      <div><small class="muted">{{ t('ap_why') }}</small><p class="small">{{ d.why }}</p></div>
+      <div><small class="muted">{{ t('ap_did') }}</small><p class="small">{{ d.action }}</p>
+        <p class="small">{% for x in d.tools %}<span class="pill">{{ x }}</span> {% endfor %}</p></div>
+    </div>
+  </div>
+  {% else %}<p class="muted">{{ icon('inbox') }}{{ t('ap_empty') }}</p>{% endfor %}
+  {% if quiet %}<p class="muted small">{{ t('ap_quiet', n=quiet) }}</p>{% endif %}
+</div>
+{% endblock %}

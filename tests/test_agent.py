@@ -38,8 +38,12 @@ def _iso(tmp_path_factory):
     from core import rafiq_prefs
     mp.setattr(rafiq_prefs, "_file", lambda: d / "agent_prefs.json")
     mp.setattr(rafiq_prefs, "_dfile", lambda: d / "agent_deferred.json")
-    from core import ui_prefs
+    from core import ui_prefs, goals
+    from agent import autopilot
     mp.setattr(ui_prefs, "_file", lambda: d / "ui_prefs.json")
+    mp.setattr(goals, "_file", lambda: d / "goals.json")
+    mp.setattr(autopilot, "_file", lambda: d / "agent_decisions.json")
+    mp.setattr(autopilot, "_last_file", lambda: d / "autopilot_last.json")
     mp.setattr(backup, "_pfile", lambda: d / "backup_prefs.json")
     import app as A
     mp.setattr(A, "WEEKLY_FILE", lambda: d / "weekly_sent.json")
@@ -942,3 +946,79 @@ def test_ai_models_page_delete_filters_export(_iso, admin, monkeypatch):
     j = admin.post("/ai-models/models", json={"provider": "openrouter"}).get_json()
     assert j["ok"] and j["models"] == ["m1", "m2", "m3"]
     assert admin.post("/ai-models/models", json={"provider": "nope"}).status_code == 400
+
+
+# ------------------------------------------------------------------ Rafiq's daily loop (agent/autopilot.py) + goals
+def test_goal_progress_lines():
+    from datetime import date
+    from core import goals
+    t = date(2026, 12, 2)
+    g = {"target": 80, "day": "2027-01-01", "created": "2026-12-02", "base": 20}
+    assert goals.progress(g, None, t)["status"] == "no_data"
+    assert goals.progress(g, 85, t)["status"] == "reached"
+    assert goals.progress(g, 20, date(2026, 12, 17))["status"] == "behind"          # half-way in time, no progress
+    assert goals.progress(g, 55, date(2026, 12, 17))["status"] == "on_track"
+    assert goals.progress(g, 30, date(2027, 1, 5))["status"] == "late"
+    assert goals.set_("S1", "CTRL", 80, "2020-01-01") is None and goals.set_("S1", "CTRL", 5, "2999-01-01") is None
+
+
+def test_decide_rules_read_in_priority_order():
+    from agent import autopilot as AP
+    base = {"level": 70, "inactive": 1, "exam_days": None, "weak": ["x"], "goal": None, "goal_progress": None}
+    assert AP.decide(base, 40, 7, None, False)[0] == "none"
+    assert AP.decide({**base, "level": 30}, 40, 7, None, False)[0] == "nudge"
+    assert AP.decide({**base, "level": 30}, 40, 7, 1, False)[0] == "wait"                  # nudged yesterday
+    assert AP.decide({**base, "inactive": 15}, 40, 7, None, False)[0] == "escalate"        # 2x the warning limit
+    assert AP.decide({**base, "level": 30, "exam_days": 5, "inactive": 8}, 40, 7, None, False)[0] == "escalate"
+    done = {**base, "goal": {"target": 60}, "goal_progress": {"status": "reached"}}
+    assert AP.decide(done, 40, 7, None, False)[0] == "congratulate" and AP.decide(done, 40, 7, None, True)[0] == "none"
+
+
+def test_daily_loop_nudges_alone_and_drafts_for_the_doctor(monkeypatch):
+    import datetime as dt
+    import app as A
+    from agent import autopilot as AP, memory as agent_memory
+    from core import notify, doctors
+    fake = [{"code": "S9001", "first": "Idle", "last": "Student", "created": "2026-10-01"}]
+    monkeypatch.setattr(A, "course_students", lambda code: fake if code == COURSE else [])
+    ctx = A._autopilot_ctx()
+    today = dt.date(2026, 12, 2)
+    before = len(notify._load())
+    out = AP.run_all(ctx, today=today, only=[COURSE], force=True)
+    assert out["escalated"] == 1 and out["nudges"] == 1 and out["decisions"] == 1
+    new = notify._load()[before:]
+    assert any("s:S9001" in n["to"] and n["kind"] == "study" for n in new)                  # private nudge to the student only
+    row = AP.decisions(student="S9001")[0]
+    assert row["decision"] == "escalate" and "propose_alert" in row["tools"] and row["why"]
+    assert any(p["students"] == ["S9001"] for p in agent_memory.load("d:" + doctors.MASTER)["pending"].values())   # waits for Approve
+    assert not any("s:S9001" in n["to"] and "approve" in n["title"].lower() for n in new)    # nothing else was sent to him
+    again = AP.run_all(ctx, today=today, only=[COURSE], force=True)                          # same day: no second nudge
+    assert again["nudges"] == 0
+    assert AP.run_all(ctx, today=today).get("skipped") and AP.ran_today(today)
+
+
+def test_daily_loop_holds_a_nudge_in_quiet_hours(monkeypatch):
+    import datetime as dt
+    import app as A
+    from agent import autopilot as AP
+    from core import notify, rafiq_prefs
+    fake = [{"code": "S9002", "first": "Quiet", "last": "One", "created": "2026-10-01"}]
+    monkeypatch.setattr(A, "course_students", lambda code: fake if code == COURSE else [])
+    monkeypatch.setattr(rafiq_prefs, "in_quiet", lambda p, hour=None: True)
+    before = len(notify._load())
+    out = AP.run_all(A._autopilot_ctx(), today=dt.date(2026, 12, 3), only=[COURSE], force=True)
+    assert out["held"] == 1 and not any("s:S9002" in n["to"] for n in notify._load()[before:])
+
+
+def test_goals_page_and_agent_activity_page(stu, admin):
+    r = stu.c.post("/goals", data={"course": COURSE, "action": "set", "target": "75", "day": "2999-01-01"}, follow_redirects=True)
+    assert r.status_code == 200
+    from core import goals
+    assert goals.get(stu.code, COURSE)["target"] == 75
+    assert stu.c.get("/goals").status_code == 200 and b"75" in stu.c.get("/goals").data
+    assert stu.c.get("/home").status_code == 200 and b"/goals" in stu.c.get("/home").data
+    stu.c.post("/goals", data={"course": COURSE, "action": "clear"})
+    assert goals.get(stu.code, COURSE) is None
+    assert admin.get("/agent-activity").status_code == 200
+    assert admin.post("/agent-activity", follow_redirects=True).status_code == 200
+    assert stu.c.get("/agent-activity").status_code in (302, 401, 403)                      # students cannot open the staff page

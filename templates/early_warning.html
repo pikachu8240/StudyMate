@@ -9,6 +9,7 @@
     <button class="btn teal" type="submit">{{ icon('rocket') }}{{ t('ew_run') }}</button>
   </form>
   <p class="muted">{{ t('ew_how') }}</p>
+  <p class="small"><a href="{{ url_for('agent_activity') }}">{{ icon('bulb') }}{{ t('ap_title') }}</a></p>
 </div>
 {% if items %}
 <div class="card fade" style="--i:2">

@@ -66,6 +66,8 @@
 
     {{ countdown_card(exam, url_for('home'), 2) }}
 
+    <a class="card fade goal-link" style="--i:2" href="{{ url_for('goals_page') }}"><span class="ph-ic">{{ icon('target', 22) }}</span><div><b>{{ t('goal_title') }}</b><div class="muted small">{{ t('goal_sub') }}</div></div></a>
+
     <div class="card fade" style="--i:3">
       <div class="week">
         {% for w in week %}
