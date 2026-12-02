@@ -208,7 +208,8 @@ def run_all(ctx, today=None, only=None, force=False):
         for s in studs:
             o = observe(code, s, answers, last_seen_all.get(code, {}), tmap, topics, today)
             mine = [r for r in prior + log if r.get("student") == s["code"] and r.get("course") == code]
-            nd = [r for r in mine if r.get("action", "").startswith("nudge") or r.get("action", "").startswith("congrat")]
+            every = [r for r in prior + log if r.get("student") == s["code"]]          # a student gets ONE private message per window, whatever the course
+            nd = [r for r in every if r.get("action", "").startswith("nudge") or r.get("action", "").startswith("congrat")]
             last_nudge = (today - _d.date.fromisoformat(nd[-1]["day"])).days if nd else None
             done_sent = any(r.get("decision") == "congratulate" for r in mine)
             decision, why = decide(o, warn_level, warn_days, last_nudge, done_sent)
@@ -240,6 +241,9 @@ def run_all(ctx, today=None, only=None, force=False):
                    "observed": {"level": o["level"], "inactive_days": o["inactive"], "exam_days": o["exam_days"], "weak": o["weak"],
                                 "goal": ({"target": o["goal"]["target"], "day": o["goal"]["day"], "status": o["goal_progress"]["status"]} if o["goal"] else None)},
                    "decision": decision, "why": why, "action": action, "tools": tools}
+            if decision == "wait" and last_nudge == 0:                # already messaged today: do not log the same wait again and again
+                out["decisions"] -= 1
+                continue
             log.append(row)
             if decision != "none":                                   # the AI-models trace shows only real steps
                 trace.step("system", run_id, "monitor", 1, tools[-1], {"student": s["code"], "decision": decision}, why, 0, code)

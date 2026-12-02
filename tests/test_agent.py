@@ -994,6 +994,7 @@ def test_daily_loop_nudges_alone_and_drafts_for_the_doctor(monkeypatch):
     assert not any("s:S9001" in n["to"] and "approve" in n["title"].lower() for n in new)    # nothing else was sent to him
     again = AP.run_all(ctx, today=today, only=[COURSE], force=True)                          # same day: no second nudge
     assert again["nudges"] == 0
+    assert not any(r["decision"] == "wait" for r in AP.decisions(student="S9001"))          # no "waiting" rows piling up on a re-run
     assert AP.run_all(ctx, today=today).get("skipped") and AP.ran_today(today)
 
 
