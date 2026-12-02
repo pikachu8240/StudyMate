@@ -5,7 +5,7 @@
 {{ page_head('🗄️', t('sto_title'), t('sto_sub')) }}
 <div class="card fade" style="--i:1">
   <h3>{{ t('sto_defaults') }}</h3>
-  <form method="post" class="care-set"><input type="hidden" name="act" value="defaults">
+  <form method="post" class="care-set sto-set"><input type="hidden" name="act" value="defaults">
     <label>{{ t('sto_student') }}<input name="student_gb" type="number" step="0.1" min="0" value="{{ (st.defaults.student_mb / 1024)|round(2) }}" dir="ltr"></label>
     <label>{{ t('sto_doctor') }}<input name="doctor_gb" type="number" step="0.1" min="0" value="{{ (st.defaults.doctor_mb / 1024)|round(2) }}" dir="ltr"></label>
     <label>{{ t('sto_site') }}<input name="site_gb" type="number" step="0.1" min="0" value="{{ (st.defaults.site_mb / 1024)|round(2) }}" dir="ltr"></label>

@@ -289,6 +289,7 @@ T = {
     "vlt_q": ('Questions asked', 'أسئلة سألها'),
     "vlt_a": ('Practice answers', 'إجابات تدريب'),
     "vlt_none": ('Nobody matches.', 'مفيش حد مطابق.'),
+    "vlt_tab_pw": ('Vault password', 'باسورد الخزنة'), "vlt_tab_danger": ('Danger zone', 'منطقة الخطر'),
     "vlt_change_pw": ('Change the vault password', 'غيّر باسورد الخزنة'),
     "vlt_pw_current": ('Current vault password', 'باسورد الخزنة الحالي'),
     "vlt_pw_new": ('New password (8+ characters)', 'باسورد جديد (8 حروف أو أكتر)'),

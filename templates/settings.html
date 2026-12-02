@@ -69,8 +69,7 @@
     <div class="card fade" style="--i:4" id="data" data-tabpanel="data">
       <h2>{{ icon('archive') }}{{ t('st_backup') }}</h2>
       <p class="muted small">{{ t('st_backup_h') }}</p>
-      {% include "_backup_ctl.html" %}
-      <p><a class="btn" href="{{ url_for('backup_page') }}">{{ icon('archive') }}{{ t('bk_open') }}</a></p>
+      {% set show_open = True %}{% include "_backup_ctl.html" %}
     </div>
     <div class="card fade" style="--i:5" id="account" data-tabpanel="account">
       <h2>{{ icon('user') }}{{ t('st_account') }}</h2>

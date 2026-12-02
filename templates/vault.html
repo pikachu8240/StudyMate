@@ -31,12 +31,25 @@
   <nav class="seg" aria-label="{{ t('vlt_role') }}">
     <a class="{{ 'on' if not role }}" href="{{ url_for('vault_page', q=q or None, course=course or None) }}">{{ icon('users') }}{{ t('vlt_all') }} <b>{{ total }}</b></a>
     {% for r, lab, ic in [('student', t('role_student'), 'cap'), ('doctor', t('role_doctor'), 'teacher'), ('admin', t('vlt_subadmin'), 'shield'), ('main', t('role_admin'), 'crown')] %}
-    <a class="{{ 'on' if role == r }}" href="{{ url_for('vault_page', role=r, q=q or None, course=course or None) }}">{{ icon(ic) }}{{ lab }} <b>{{ counts.get(r, 0) }}</b></a>{% endfor %}
+    <a class="{{ 'on' if role == r and tab != 'password' }}" href="{{ url_for('vault_page', role=r, q=q or None, course=course or None) }}">{{ icon(ic) }}{{ lab }} <b>{{ counts.get(r, 0) }}</b></a>{% endfor %}
+    <span class="seg-gap" aria-hidden="true"></span>
+    <a class="{{ 'on' if tab == 'password' }}" href="{{ url_for('vault_page', tab='password') }}">{{ icon('key') }}{{ t('vlt_tab_pw') }}</a>
+    <a class="seg-danger" href="{{ url_for('vault_danger') }}">{{ icon('alert') }}{{ t('vlt_tab_danger') }}</a>
   </nav>
 </section>
+{% if tab == 'password' %}
+<section class="card">
+  <h3 style="margin-top:0">{{ icon('key') }}{{ t('vlt_change_pw') }}</h3>
+  <form method="post" action="{{ url_for('vault_password') }}" class="stack" style="max-width:420px">
+    <input type="password" name="old" placeholder="{{ t('vlt_pw_current') }}" required autocomplete="current-password">
+    <input type="password" name="new" placeholder="{{ t('vlt_pw_new') }}" required minlength="8" autocomplete="new-password">
+    <button class="btn" type="submit">{{ icon('check') }}{{ t('save') }}</button>
+  </form>
+</section>
+{% else %}
 <section class="card">
   <p class="muted small" style="margin-top:0">{{ t('vlt_n_found', n=rows|length) }} · {{ t('vlt_click') }}</p>
-  <div class="table-wrap"><table class="vlt-table">
+  <div class="table-wrap vlt-scroll"><table class="vlt-table">
     <thead><tr><th>{{ t('vlt_person') }}</th><th>{{ t('vlt_role') }}</th><th>{{ t('email') }}</th><th>{{ t('vlt_code_dept') }}</th><th>{{ t('vlt_courses') }}</th><th>{{ t('vlt_last') }}</th><th class="num">{{ t('vlt_q') }}</th></tr></thead>
     <tbody>
     {% for r in rows %}
@@ -53,13 +66,6 @@
     </tbody>
   </table></div>
 </section>
-<a class="card wp-link" href="{{ url_for('vault_danger') }}" style="margin-top:14px"><b>{{ icon('alert') }}{{ t('wp_title') }}</b><small>{{ t('wp_link_sub') }}</small><span>{{ icon('arrow') }}</span></a>
-<details class="card" style="margin-top:14px"><summary><b>{{ icon('key') }}{{ t('vlt_change_pw') }}</b></summary>
-  <form method="post" action="{{ url_for('vault_password') }}" class="stack" style="max-width:420px;margin-top:10px">
-    <input type="password" name="old" placeholder="{{ t('vlt_pw_current') }}" required autocomplete="current-password">
-    <input type="password" name="new" placeholder="{{ t('vlt_pw_new') }}" required minlength="8" autocomplete="new-password">
-    <button class="btn" type="submit">{{ t('save') }}</button>
-  </form>
-</details>
+{% endif %}
 {% endif %}
 {% endblock %}

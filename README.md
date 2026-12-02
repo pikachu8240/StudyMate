@@ -381,12 +381,13 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 141 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 142 changes in total.
 
 ### Wednesday 02 December 2026
 
 | Time | Change |
 |---|---|
+| 17:05 | Admin and chart polish: hotline form in two wide columns (names no longer cut), backup buttons the same size in one row, storage Save level with its inputs, Vault password and Danger zone moved into the vault tabs, people list scrolls with a fixed header, chart numbers show on the bar instead of a black tooltip, Back returns to the page you came from, Rafiq chat box matches its round buttons; 218 tests pass |
 | 16:40 | Rafiq honesty fixes found in the live test: it can no longer state an exam date the site does not have, a new student with no answers gets "no data yet" instead of invented weak lectures, tool names and LaTeX no longer show in replies, plan steps run together to be faster; the stray test course MUL9 removed from the repository; 220 tests pass |
 | 16:20 | AI-models page: the provider/model lists are always the site's own themed dropdown (the hidden browser list can no longer open), and the refresh circle, Verify-again and delete icons are centred and level with the dropdown |
 | 15:55 | **Rafiq works on its own** (Track 2 agent): a daily loop watches every student, decides by written rules, nudges the student privately, and drafts a message for the doctor to approve when a human is needed; every decision is logged with what it saw, why and which tools it used (page **Rafiq at work**, `/agent-activity`); students set a **goal** (level + date) on `/goals` and Rafiq follows it; `scripts/rafiq_daily.py` for a scheduled task. |

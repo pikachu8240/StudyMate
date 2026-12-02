@@ -24,7 +24,7 @@
 {% if main %}
 <div class="card fade" style="--i:2">
   <h3>{{ t('care_set') }}</h3>
-  <form method="post" class="care-set"><input type="hidden" name="act" value="settings">
+  <form method="post" class="care-set care-2"><input type="hidden" name="act" value="settings">
     <label>{{ t('care_hot') }}<input name="hotline" value="{{ cs.hotline }}" dir="ltr"></label>
     <label>{{ t('care_emerg') }}<input name="emergency" value="{{ cs.emergency }}" dir="ltr"></label>
     <label>{{ t('care_hotname_en') }}<input name="hotline_name_en" value="{{ cs.hotline_name_en }}"></label>

@@ -3178,7 +3178,7 @@ def vault_page():
         rows = [r for r in rows if r["role"] == role]
     if q:
         rows = [r for r in rows if q in " ".join(str(r[k]) for k in ("name", "username", "email", "uni_code", "dept", "key")).lower()]
-    return render_template("vault.html", locked=False, rows=rows, q=request.args.get("q", ""), role=role, counts=counts, total=sum(counts.values()), course=course,
+    return render_template("vault.html", locked=False, tab=request.args.get("tab", ""), rows=rows, q=request.args.get("q", ""), role=role, counts=counts, total=sum(counts.values()), course=course,
                            course_opts=[(c, t_) for c, t_ in _titles().items()])
 
 

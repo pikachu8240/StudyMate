@@ -851,3 +851,50 @@ html[data-glass="on"] main, html[data-glass="on"] .st-wrap { background: transpa
 .ai-model-row .btn { width: 42px !important; height: 42px !important; min-height: 42px; padding: 0 !important; border-radius: 50% !important; display: inline-flex !important; align-items: center; justify-content: center; align-self: center; margin: 0 !important; }
 .ai-form .btn svg, .ai-model-row .btn svg { margin-inline-end: 0; }
 .ai-form .btn:not(.ai-model-row .btn) svg { margin-inline-end: 6px; }
+
+/* ---- admin polish (2 Dec 2026) ---- */
+/* backup buttons: same size, one row */
+.bk-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+.bk-actions form { margin: 0; display: flex; }
+.bk-actions .btn { height: 44px; padding: 0 20px; display: inline-flex; align-items: center; gap: 8px; font-size: .95rem; margin: 0; }
+/* hotline form: two wide columns so the names are not cut */
+.care-set.care-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.care-set.care-2 input { text-overflow: ellipsis; }
+@media (max-width: 640px) { .care-set.care-2 { grid-template-columns: 1fr; } }
+/* storage defaults: Save level with the inputs */
+.care-set.sto-set { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; gap: 12px; }
+.care-set.sto-set .btn { height: 42px; padding: 0 22px; display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+@media (max-width: 760px) { .care-set.sto-set { grid-template-columns: 1fr; } }
+/* vault: extra tabs + scrollable people list */
+.seg .seg-gap { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
+.seg > a.seg-danger { color: #b4232c; }
+.seg > a.seg-danger:hover { background: color-mix(in srgb, #dc2626 10%, transparent); color: #b4232c; }
+.vlt-scroll { max-height: 62vh; overflow: auto; border-radius: 14px; }
+.vlt-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.vlt-table th, .vlt-table td { text-align: start; vertical-align: middle; padding: 10px 14px; white-space: nowrap; }
+.vlt-table td:nth-child(4), .vlt-table td:nth-child(5) { white-space: normal; }
+.vlt-table th { position: sticky; top: 0; z-index: 2; background: var(--card); box-shadow: 0 1px 0 var(--line); font-size: .85rem; color: var(--muted); }
+.vlt-table th.num, .vlt-table td.num { text-align: end; }
+html[data-glass="on"] .vlt-table th { background: rgba(255,255,255,.78); backdrop-filter: blur(8px); }
+html[data-glass="on"][data-mode="dark"] .vlt-table th { background: rgba(15,23,42,.8); }
+
+/* chart bars: value label sits right above the bar you point at */
+.chart .bar { overflow: visible; }
+.chart .bar i, .vis-hours i { position: relative; }
+.chart .bar i[data-val]::after, .vis-hours i[data-val]::after {
+  content: attr(data-val); position: absolute; left: 50%; bottom: 100%; margin-bottom: 6px; z-index: 5;
+  transform: translate(-50%, 4px) scale(.92); opacity: 0; pointer-events: none; white-space: nowrap;
+  font-size: 12.5px; font-weight: 700; line-height: 1; padding: 5px 9px; border-radius: 999px;
+  background: var(--card); color: var(--teal-dark); border: 1px solid var(--line); box-shadow: 0 6px 16px rgba(30,45,80,.16);
+  transition: opacity .15s ease, transform .15s ease; }
+.chart .col:hover .bar i[data-val]::after, .vis-hours > div:hover i[data-val]::after { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.vis-hours > div:first-child i[data-val]::after { left: 0; transform: translate(0, 4px) scale(.92); }
+.vis-hours > div:first-child:hover i[data-val]::after { transform: translate(0, 0) scale(1); }
+.vis-hours > div:last-child i[data-val]::after { left: auto; right: 0; transform: translate(0, 4px) scale(.92); }
+.vis-hours > div:last-child:hover i[data-val]::after { transform: translate(0, 0) scale(1); }
+.vis-hours { overflow: visible; padding-top: 28px; height: 168px; }
+
+/* Rafiq composer: the box was taller than its two round buttons (padding was added on top of the JS height) */
+.as-form textarea { box-sizing: border-box; height: 42px; line-height: 20px; padding: 10px 16px; }
+.as-form { align-items: flex-end; }
+.as-send, .as-photo { width: 42px; height: 42px; }

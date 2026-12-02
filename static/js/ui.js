@@ -185,3 +185,10 @@
     build();
   });
 })();
+
+/* ---- chart bars: the number shows on the bar itself (no black browser tooltip) ---- */
+(function () {
+  function lift(el, bar) { var t = el.getAttribute('title'); if (!t) return; bar.setAttribute('data-val', t); el.removeAttribute('title'); }
+  document.querySelectorAll('.chart .bar i[title]').forEach(function (i) { lift(i, i); });
+  document.querySelectorAll('.vis-hours > div[title]').forEach(function (d) { var i = d.querySelector('i'); if (i) lift(d, i); });
+})();

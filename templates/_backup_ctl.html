@@ -2,10 +2,13 @@
 <div class="pf-row bk-sched"><div><b>{{ t('bk_sched') }}</b><small>{{ t('bk_sched_h') }}</small></div>
   <div class="pf-seg" id="bkFreq">{% for f in ['never', 'daily', 'weekly', 'monthly', 'yearly'] %}<button type="button" data-v="{{ f }}" aria-pressed="{{ 'true' if bk_freq == f else 'false' }}">{{ t('bk_f_' ~ f) }}</button>{% endfor %}</div></div>
 <p class="muted small" id="bkMsg" aria-live="polite"></p>
+<div class="bk-actions">
 <form method="post" action="{{ url_for('backup_wipe') }}" onsubmit="return confirm({{ t('bk_wipe_q')|tojson }})">
   <input type="hidden" name="what" value="me"><input type="hidden" name="next" value="{{ request.path }}">
-  <button class="btn red small" type="submit">{{ icon('trash', 16) }}{{ t('bk_wipe') }}</button>
+  <button class="btn red" type="submit">{{ icon('trash', 16) }}{{ t('bk_wipe') }}</button>
 </form>
+{% if show_open %}<a class="btn" href="{{ url_for('backup_page') }}">{{ icon('archive', 16) }}{{ t('bk_open') }}</a>{% endif %}
+</div>
 <script>
 (function () {
   var g = document.getElementById('bkFreq'), m = document.getElementById('bkMsg');

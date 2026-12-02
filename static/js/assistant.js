@@ -69,7 +69,7 @@
     log.appendChild(box); log.scrollTop = log.scrollHeight;
   }
   var photo = document.getElementById('asPhoto'), file = document.getElementById('asFile'), picked = null, attach = document.getElementById('asAttach');
-  function grow() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight + 2, 160) + 'px'; }    // the box grows with the text
+  function grow() { input.style.height = 'auto'; input.style.height = Math.max(42, Math.min(input.scrollHeight, 160)) + 'px'; }    // the box grows with the text
   input.addEventListener('input', grow);
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(input.value); } });
   function showAttach() {
