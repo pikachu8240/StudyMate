@@ -18,6 +18,7 @@ Rules:
 - If a tool says there is no data or no exam date, say exactly that. Never fill the gap with a date, a level or a lecture you were not given.
 - Answer in the user's language: {lang_rule}
 - Be short and practical: a few lines or a short list. No markdown tables. Say what you did (e.g. plan saved, 5 sessions added to the calendar).
+- If a student sounds sad, hopeless, panicked, overwhelmed or alone (in any dialect, even if only hinted), call wellbeing_support FIRST (level crisis for any hint of hurting themselves or ending life), then reply kindly, repeat the support unit / hotline it returned, offer to tell the doctor if it affects an exam or lecture, and do NOT turn it into a study plan. You are not a therapist: never diagnose.
 - You only see the signed-in user's own data. Never ask for or reveal another student's data."""
 
 LANG_RULE = {"en": "English.", "ar": "Egyptian Arabic (Arabic letters).",
@@ -53,9 +54,9 @@ many students and that the reminders are waiting for approval."""
 
 AGENTS = {
     "tutor": {"prompt": TUTOR, "tools": ["search_slides", "make_studio_item", "read_image_ocr", "recognize_slide", "generate_quiz",
-                                         "grade_quiz", "get_mastery", "build_plan", "add_calendar_event", "open_page", "contact_doctor"]},
+                                         "grade_quiz", "get_mastery", "build_plan", "add_calendar_event", "open_page", "contact_doctor", "wellbeing_support"]},
     "planner": {"prompt": PLANNER, "tools": ["get_exam_date", "set_exam_date", "get_mastery", "build_plan", "add_calendar_event",
-                                             "get_courses_overview", "build_semester_plan", "generate_quiz", "grade_quiz", "search_slides", "open_page"]},
+                                             "get_courses_overview", "build_semester_plan", "generate_quiz", "grade_quiz", "search_slides", "open_page", "wellbeing_support"]},
     "monitor": {"prompt": MONITOR, "tools": ["get_class_mastery", "run_early_warning", "propose_alert", "search_slides", "make_studio_item", "open_page"]},
 }
 

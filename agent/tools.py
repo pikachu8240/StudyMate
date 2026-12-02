@@ -524,6 +524,17 @@ def contact_doctor(ctx, message="", course=None):
     return {"sent": res["kind"] == "excuse", "result": res["kind"], "student_sees": res["answer"]}
 
 
+def wellbeing_support(ctx, level="support", message=""):
+    """Student only. The model judged that the student is struggling emotionally in words the care module's rules did not catch.
+    level 'support' -> the support unit / hotline text; level 'crisis' -> the same urgent alert to the admin and the doctors as the automatic path."""
+    _need(ctx, "student")
+    if getattr(ctx, "care_wellbeing", None) is None:
+        raise ToolError("not available here")
+    lvl = "crisis" if str(level).lower() == "crisis" else "support"
+    res = ctx.care_wellbeing(lvl, str(message or "")[:300])
+    return {"level": lvl, "alert_sent": lvl == "crisis", "student_sees": res["answer"]}
+
+
 def open_page(ctx, name=""):
     """Open a Masar page (Rafiq layer 1 understands page names in English, Arabic and Franco)."""
     from core import assistant
@@ -581,6 +592,10 @@ TOOLS = {
     "contact_doctor": (contact_doctor, ("student",), "Write to the student's course doctor in Chat on the student's behalf (sickness excuse, missing an exam). "
                        "Use only when the student clearly wants the doctor told and gave a reason; the student sees exactly what was sent.",
                        _p({"message": {"type": "string", "description": "the student's reason and what they will miss, in their words"}, "course": COURSE}, ["message"])),
+    "wellbeing_support": (wellbeing_support, ("student",), "The student is struggling emotionally (sad, hopeless, panicking, overwhelmed, alone, or hints at hurting themselves) "
+                          "in words the automatic care rules did not catch. level='support' gives the counselling unit and hotline; level='crisis' (any hint of self-harm or ending life) "
+                          "ALSO alerts the admin and the doctors at once. Then answer warmly and do not coach studying.",
+                          _p({"level": {"type": "string", "enum": ["support", "crisis"]}, "message": {"type": "string", "description": "what the student said, in their words"}}, ["level"])),
     "open_page": (open_page, ("student", "doctor", "admin"), "Give the user a button to open a site page (e.g. 'exams', 'progress', 'calendar').",
                   _p({"name": {"type": "string"}}, ["name"])),
 }

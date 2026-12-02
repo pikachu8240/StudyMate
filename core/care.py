@@ -98,6 +98,13 @@ ABSENCE = [
     r"امتحان", r"ميد", r"كويز", r"اختبار", r"محاضره", r"سكشن", r"معمل", r"غياب", r"اغيب", r"هتغيب", r"مش هاقدر اجي", r"مش هقدر اجي", r"مش هجي", r"مش هاجي", r"مش هحضر", r"مش هاحضر", r"مش هقدر احضر", r"مقدرش اجي", r"مقدرش احضر",
     r"\bemt7an\b", r"\bimt7an\b", r"\bmo7adra\b", r"\bmesh hagy\b", r"\bmesh ha7dar\b",
 ]
+DISTRESS = [
+    r"\b(depress(ed|ion)|anxiety|anxious|panic( attack)?s?|hopeless|worthless|lonely|alone|burn(t|ed)? ?out|breaking down|can'?t cope|can'?t take (it|this) any ?more|falling apart|crying|empty inside|feel(ing)? (so )?(down|sad|low|numb))\b",
+    r"\bi hate (myself|my life)\b", r"\bnobody (cares|understands)\b", r"\bnot okay\b", r"\bmental(ly)? (health|exhausted|drained)\b",
+    r"مكتيب", r"اكتياب", r"قلق", r"قلقان", r"متوتر جدا", r"نوبه? ?(هلع|قلق)", r"خنقه", r"مخنوق", r"حاسس بالوحده", r"وحيد", r"زهقت", r"محبط", r"يايس", r"احباط", r"مفيش امل",
+    r"مش قادر اكمل", r"مش قادره اكمل", r"مش قادر استحمل", r"انهيار", r"منهار", r"منهاره", r"بعيط", r"مفيش حد فاهمني", r"نفسيتي (تعبانه|وحشه|زفت)", r"ضغط نفسي", r"تعبان نفسيا", r"تعبانه نفسيا",
+    r"\b(ana )?(ta3ban nafseyan|nafseety ta3ba?na|mekta2eb|makhnoo?2|mohbat|7asess belwa7da|manhar)\b",
+]
 CANCEL = [r"^(no|nope|cancel|never ?mind|forget it|stop)\b", r"^(لا|الغي|الغاء|خلاص|مش مهم|سيبك|مفيش حاجه)\b", r"^la2?\b"]
 
 
@@ -118,6 +125,8 @@ def classify(text):
     words = len(t.split())
     if strong and absent:
         return {"kind": "excuse", "reason": True, "absence": True}
+    if _any(DISTRESS, t) and not strong:
+        return {"kind": "support", "absence": absent}                # emotional distress, not a crisis: warm reply + the support unit
     if (vague and absent) and not strong:
         return {"kind": "ask_reason", "absence": True}               # "I'm tired, can't come to the exam": what is wrong?
     if strong and not absent and words <= 14:
@@ -153,6 +162,16 @@ TXT = {
                "• {hotline_name}: {hotline}  ·  الطوارئ / الإسعاف: {emergency}\n{extra}"
                "• وكمان بلّغت الأدمن والدكاترة علشان حد من الجامعة يطمّن عليك ويتكلم معاك. ده بس علشان تلاقي دعم.\n\n"
                "لو إنت في خطر دلوقتي اتصل بـ {emergency} أو روح أقرب مستشفى وخليك مع حد. أنا هنا وبسمعك — احكيلي إيه اللي بيحصل."),
+    "support": ("I'm sorry you're going through this, and I'm glad you said it. Feeling this way is hard, and it is not a weakness — it can get lighter with support.\n\n"
+                "• Talking to someone helps: a friend, someone in your family, or the university counselling unit.\n"
+                "• {hotline_name}: {hotline}  ·  Emergency: {emergency}\n{extra}"
+                "• If this is affecting your studies (an exam or a lecture you can't attend), tell me which one and I'll let your doctor know for you.\n\n"
+                "I'm not a therapist, but I'm here — what is making it so heavy right now?",
+                "ألف سلامة عليك، وأنا مبسوط إنك قلتلي. الإحساس ده تقيل وده مش ضعف — وممكن يخف بالدعم.\n\n"
+                "• الكلام مع حد بيفرق: صاحب، حد من أهلك، أو وحدة الإرشاد والدعم النفسي في الجامعة.\n"
+                "• {hotline_name}: {hotline}  ·  الطوارئ: {emergency}\n{extra}"
+                "• لو ده بيأثر على مذاكرتك (امتحان أو محاضرة مش هتقدر تحضرها) قولي أنهي واحدة وأنا أبلّغ الدكتور بدالك.\n\n"
+                "أنا مش معالج نفسي، بس أنا هنا — إيه اللي مخلّي الموضوع تقيل عليك دلوقتي؟"),
     "doc_title": ("{name} sent you an excuse (via Rafiq)", "{name} بعتلك عذر (عن طريق رفيق)"),
     "crisis_title": ("⚠ Urgent: {name} may need support", "⚠ عاجل: {name} ممكن يحتاج دعم"),
     "crisis_body": ("Rafiq detected a very sensitive message. Please contact the student as soon as you can. Message: “{msg}”",
@@ -160,7 +179,15 @@ TXT = {
 }
 
 
+def _support_vars():
+    c = settings()
+    extra = ("• " + c["extra"] + "\n") if c.get("extra") else ""
+    return {"hotline": c["hotline"], "emergency": c["emergency"], "extra": extra, "hotline_name": c["hotline_name_en"], "hotline_name_ar": c["hotline_name_ar"]}
+
+
 def s(key, lang="en", **kw):
+    if key == "support" and lang == "ar":
+        kw["hotline_name"] = kw.get("hotline_name_ar", kw.get("hotline_name", ""))
     en, ar = TXT[key]
     return (ar if lang == "ar" else en).format(**kw)
 
@@ -249,6 +276,9 @@ def handle(text, *, student, name, courses, course_names, owner_of, person_name,
     kind = cl["kind"]
     if kind is None:
         return None
+    if kind == "support":
+        _pending_set(key, {"text": text[:300], "need": "absence"} if cl.get("absence") else None)
+        return {"answer": s("support", lang, **_support_vars()), "kind": "support", "case": None}
     if kind == "crisis":
         _pending_set(key, None)
         return _crisis(text, student=student, name=name, courses=courses, owner_of=owner_of, lang=lang, push=push, master_key=master_key)

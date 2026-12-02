@@ -66,7 +66,7 @@ _TOOL_WORDS = {"generate_quiz": ("a short quiz", "كويز قصير"), "grade_qu
                "get_exam_date": ("your exam date", "ميعاد امتحانك"), "set_exam_date": ("your exam date", "ميعاد امتحانك"),
                "add_calendar_event": ("the calendar", "التقويم"), "search_slides": ("the slides", "الشرائح"),
                "make_studio_item": ("a summary", "ملخص"), "build_semester_plan": ("a semester plan", "خطة الترم"),
-               "get_courses_overview": ("your courses", "موادك"), "contact_doctor": ("your doctor", "الدكتور"),
+               "get_courses_overview": ("your courses", "موادك"), "contact_doctor": ("your doctor", "الدكتور"), "wellbeing_support": ("support", "الدعم"),
                "open_page": ("the page", "الصفحة")}
 _TOOL_RE = re.compile(r"[`*]*\b(" + "|".join(_TOOL_WORDS) + r")\b[`*]*(\(\))?")
 _MONTHS = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*|يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر"

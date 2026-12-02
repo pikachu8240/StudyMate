@@ -1057,3 +1057,32 @@ def test_care_answers_in_the_language_written(_iso, stu, monkeypatch):
     assert j["care"] == "ask_reason" and re.search(r"[؀-ۿ]", j["answer"])
     j = stu.c.post("/assistant", json={"q": "عايز اموت"}).get_json()
     assert j["care"] == "crisis" and "16328" in j["answer"] and re.search(r"[؀-ۿ]", j["answer"])
+
+
+# ------------------------------------------------------------------ care: emotional distress (not a crisis) -> support unit, and the layer-2 tool
+def test_care_distress_goes_to_support_not_alert(_iso, monkeypatch):
+    from core import chat
+    care, A = _care_setup(monkeypatch, _iso)
+    k = lambda t: care.classify(t)["kind"]
+    for t in ("I feel so depressed and hopeless", "انا مخنوق ومش قادر اكمل", "أنا مكتئب", "I'm having a panic attack", "حاسس بالوحدة"):
+        assert k(t) == "support", t
+    assert k("I'm tired") == "ask_reason" and k("I want to kill myself") == "crisis" and k("I have a fever and can't come to the exam") == "excuse"
+    assert k("explain the PID controller") is None
+    sent = []
+    calls = dict(student="S1", name="Ahmed Test", courses=["C1"], course_names=lambda c: ["Micro", "ميكرو"], owner_of=lambda c: "docA", person_name=lambda k: "Dr A",
+                 lang="ar", push=lambda to, kind, title, body="", link="": sent.append(to), link_for=lambda d: "/chat", chat_mod=chat, master_key="d:master")
+    care.set_settings({"extra": "وحدة الإرشاد: مبنى 3"})
+    n_cases = len(care.cases())
+    r = care.handle("انا مخنوق ومش قادر اكمل", **calls)
+    assert r["kind"] == "support" and care.settings()["hotline"] in r["answer"] and "وحدة الإرشاد" in r["answer"] and "الدكتور" in r["answer"]
+    assert not sent and len(care.cases()) == n_cases          # support alone never alerts the staff
+
+
+def test_wellbeing_tool_support_and_crisis(stu):
+    from agent import tools
+    ctx = ctx_for(stu.code)
+    ctx.care_wellbeing = lambda lvl, msg: {"answer": "SUPPORT-" + lvl}
+    r = tools.call(ctx, "wellbeing_support", {"level": "crisis", "message": "x"})
+    assert r["alert_sent"] is True and r["student_sees"] == "SUPPORT-crisis"
+    assert tools.call(ctx, "wellbeing_support", {"level": "support"})["alert_sent"] is False
+    assert "error" in tools.call(ctx_for(stu.code, role="doctor"), "wellbeing_support", {"level": "support"})

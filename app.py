@@ -3471,6 +3471,7 @@ def _agent_ctx(staff):
                            course_risk=course_risk, image=None, today=None, allowed=allowed, memory={}, sources=[], actions=[],
                            proposals=[], cache={}, image_conf=None, used_other_tools=False,
                            care_send=None if staff else (lambda msg, course=None: _care_force(msg, course)),
+                           care_wellbeing=None if staff else (lambda level, msg: _care_wellbeing(level, msg)),
                            prefs=rafiq_prefs.get(user_key() or ""))
 
 
@@ -3682,6 +3683,21 @@ def _care_reply(q, student_code=None, lang_=None):
     return care.handle(q, student=code, name=f"{st['first']} {st['last']}".strip(), courses=courses, course_names=cn, owner_of=course_owner,
                        person_name=lambda k: (person(k) or {}).get("name"), lang=lang_ or lang(), push=notify.push,
                        link_for=lambda d: url_for("chat_page", **{"with": "s:" + code}), chat_mod=chat, master_key="d:" + doctors.MASTER)
+
+
+def _care_wellbeing(level, msg):
+    """Layer-2 tool path: the model judged the student is struggling in words the rules missed. support -> support text; crisis -> the urgent staff alert."""
+    from core import care
+    code = student()
+    st = students.get(code) if code else None
+    if not st:
+        return {"kind": "none", "answer": ""}
+    lang_ = "ar" if re.search(r"[\u0600-\u06FF]", msg or "") else lang()
+    if level == "crisis":
+        courses = [c for c in (st["courses"] or []) if c in course_codes()]
+        return care._crisis(msg or "(flagged by Rafiq)", student=code, name=f"{st['first']} {st['last']}".strip(), courses=courses, owner_of=course_owner,
+                            lang=lang_, push=notify.push, master_key="d:" + doctors.MASTER)
+    return {"kind": "support", "answer": care.s("support", lang_, **care._support_vars())}
 
 
 def _care_force(msg, course=None):
