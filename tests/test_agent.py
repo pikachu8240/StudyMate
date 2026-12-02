@@ -1047,3 +1047,12 @@ def test_latex_becomes_plain_text():
     from agent import guard
     out = guard._plain_math("It is \\[ \\frac{V(s)}{U(s)} = \\frac{1}{m s + b} \\] with \\(m/b\\).")
     assert "\\" not in out and "V(s)/U(s)" in out and "m/b" in out
+
+
+def test_care_answers_in_the_language_written(_iso, stu, monkeypatch):
+    import re
+    care, A = _care_setup(monkeypatch, _iso)
+    j = stu.c.post("/assistant", json={"q": "انا تعبان"}).get_json()          # site language is English, the message is Arabic
+    assert j["care"] == "ask_reason" and re.search(r"[؀-ۿ]", j["answer"])
+    j = stu.c.post("/assistant", json={"q": "عايز اموت"}).get_json()
+    assert j["care"] == "crisis" and "16328" in j["answer"] and re.search(r"[؀-ۿ]", j["answer"])

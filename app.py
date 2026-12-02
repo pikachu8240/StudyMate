@@ -3486,7 +3486,7 @@ def assistant_api():
     from agent import settings as agent_settings, loop as agent_loop
     payload = request.get_json(silent=True) or request.form
     q = ((payload.get("q") or "")).strip()[:1000]
-    care_out = None if staff or not q else _care_reply(q)
+    care_out = None if staff or not q else _care_reply(q, lang_="ar" if re.search(r"[\u0600-\u06FF]", q) else None)      # answer in the language the student wrote
     if care_out:                                                   # a sensitive / excuse message is handled by Rafiq's care module BEFORE any model
         assistant.remember(user_key(), {"who": "me", "text": q}, {"who": "bot", "text": care_out["answer"], "actions": []})
         return jsonify(ok=True, answer=care_out["answer"], actions=[{"label": tr("care_open_chat", lang()), "url": url_for("chat_page"), "click": None}] if care_out["kind"] == "excuse" else [],
