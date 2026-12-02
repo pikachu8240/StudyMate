@@ -782,3 +782,46 @@ html[data-glass="on"][data-mode="dark"] .care-set input { background: rgba(15,23
 .card:has(.fsel-p:not([hidden])), section:has(.fsel-p:not([hidden])), .ai-filter:has(.fsel-p:not([hidden])) { position: relative; z-index: 60; }
 
 .ai-fields { align-items: start; } .ai-fields > label { align-content: start; }
+
+/* ---- 2 Dec (afternoon): follow-up form, calendar arrows, streak bars, spacing, flash ---- */
+.fu-form { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+.fu-form input[type=text] { flex: 1 1 150px; min-width: 130px; height: 38px; border-radius: 999px; border: 1px solid var(--line); padding: 0 14px; background: var(--card); color: var(--ink); font: inherit; box-sizing: border-box; }
+.fu-form input[type=text]:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal) 16%, transparent); }
+.fu-form .btn { height: 38px; padding: 0 16px; border-radius: 999px; margin: 0; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.cal-bar .cal-step { width: 44px; height: 44px; min-width: 44px; padding: 0; border-radius: 50%; display: inline-grid; place-items: center; line-height: 0; border-width: 2px; }
+.cal-bar .cal-step .cal-arr { width: 22px; height: 22px; margin: 0 !important; }
+html[dir="rtl"] .cal-bar .cal-step .cal-arr { transform: scaleX(-1); }
+.cal-bar .cal-step:hover { background: var(--teal-soft); color: var(--teal); }
+/* weekly bars: the day you point at grows and turns deeper than the rest */
+.chart .col { cursor: default; transition: transform .2s ease; }
+.chart .bar { transition: transform .2s ease, box-shadow .2s ease; transform-origin: bottom center; }
+.chart .col:hover .bar, .chart .col:focus-within .bar { transform: scale(1.16, 1.04); box-shadow: 0 8px 22px rgba(67,56,202,.35); }
+.chart .col:hover .bar i { background: linear-gradient(180deg, #6366f1, #3730a3); }
+.chart .col:hover span { color: var(--ink); font-weight: 700; }
+.sup-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.sup-actions form { margin: 0; } .sup-actions .btn { height: 38px; padding: 0 18px; border-radius: 999px; margin: 0; display: inline-flex; align-items: center; gap: 6px; }
+.sup-item { padding: 16px 4px 18px; } .sup-item + .sup-item { border-top: 1px solid var(--line); }
+.sup-item p { margin: 10px 0 0; }
+/* badges create form spacing */
+.codes-form { display: grid; gap: 18px; }
+.codes-form .actions { gap: 18px; }
+.codes-form label { display: grid; gap: 8px; }
+.codes-form textarea { margin-top: 2px; }
+.codes-form .btn[type="submit"] { justify-self: start; margin-top: 4px; }
+.ic-pick { display: flex; flex-wrap: wrap; gap: 10px; border: 0; padding: 0; margin: 0; }
+.ic-pick legend { padding: 0; margin-bottom: 8px; }
+.ic-pick label { display: inline-grid; gap: 0; }
+/* tabs and shortcuts spacing */
+.ui-list { gap: 12px; }
+.ui-h { margin: 28px 0 12px; }
+.ui-list li { min-height: 60px; padding-block: 8px; }
+/* flash messages: themed */
+.flash { display: flex; align-items: center; gap: 10px; background: var(--teal-soft, #e6f4f1); border: 1px solid color-mix(in srgb, var(--teal, #0f766e) 35%, transparent); color: var(--ink, #134e4a); border-radius: 999px; padding: 12px 20px; box-shadow: 0 6px 18px rgba(15,118,110,.10); }
+.flash::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--teal, #0f766e); flex: none; }
+html[data-mode="dark"] .flash { background: rgba(20,184,166,.14); border-color: rgba(45,212,191,.4); color: #d7fbf3; }
+html[data-glass="on"] .flash { background: rgba(255,255,255,.35); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); }
+html[data-glass="on"][data-mode="dark"] .flash { background: rgba(20,184,166,.16); }
+/* generic glass: any panel tagged by the base.html script */
+html[data-glass="on"] .gl { background: linear-gradient(135deg, rgba(255,255,255,.58), rgba(255,255,255,.22)) !important; -webkit-backdrop-filter: blur(26px) saturate(190%); backdrop-filter: blur(26px) saturate(190%); border: 1px solid rgba(255,255,255,.7); box-shadow: 0 10px 34px rgba(31,38,135,.20), inset 0 1px 0 rgba(255,255,255,.95); }
+html[data-glass="on"][data-mode="dark"] .gl { background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.04)) !important; border-color: rgba(255,255,255,.20); box-shadow: 0 10px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.22); }
+html[data-glass="on"] main, html[data-glass="on"] .st-wrap { background: transparent; }

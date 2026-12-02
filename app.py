@@ -4001,7 +4001,7 @@ def early_warning():
             ctx.memory = agent_memory.load(key)
             run = pipeline.run(ctx, code)
             agent_memory.save(key, ctx.memory)
-            flash_t("ew_done", n=len(run["items"]))
+            flash_t("ew_done", n=len(run["items"]) + run.get("already_waiting", 0), f=run["found"])
         return redirect(url_for("early_warning"))
     m = agent_memory.load(key)
     names = {}

@@ -245,7 +245,7 @@ html[dir="rtl"] .tip::before { inset-inline-start: auto; left: calc(var(--ax, 50
 
 /* password eye */
 .pw-wrap { position: relative; display: block; }
-.pw-wrap input { padding-inline-end: 46px !important; }
+.pw-wrap input { padding-inline-end: 46px !important; margin: 0 !important; display: block; width: 100%; box-sizing: border-box; }
 .pw-eye { position: absolute; top: 50%; margin-top: -16px; inset-inline-end: 10px; width: 32px; height: 32px; display: grid; place-items: center; border: 0; background: transparent; color: #64748b; border-radius: 50%; cursor: pointer; padding: 0; transition: background .15s, color .15s, transform .15s; }
 .pw-eye:hover { background: var(--teal-soft); color: var(--teal); } .pw-eye:active { transform: scale(.88); } .pw-eye.on { color: var(--teal); }
 .passgen { flex-wrap: wrap; }
@@ -370,8 +370,9 @@ nav a { position: relative; }
 .ex-opt h3 { margin: 0; font-size: 18px; } .ex-opt p { margin: 0; }
 @media (max-width: 800px) { .ex-opts { grid-template-columns: 1fr; } }
 /* ---- profile: delete the account ---- */
-.del-card { border: 1.5px solid #f1b5b2; } .del-card summary { cursor: pointer; font-weight: 700; color: #a03a36; }
-.del-card .btn.red { background: #d9534f; color: #fff; }
+.del-card { border: 1.5px solid #f4a5a0; } .del-card summary { cursor: pointer; font-weight: 800; color: #dc2626; }
+.del-card .btn.red { background: #dc2626; color: #fff; }
+html[data-mode="dark"] .del-card { border-color: rgba(248,113,113,.45); } html[data-mode="dark"] .del-card summary { color: #ff8b8b; }
 
 /* ---- Studio hub bar (Exams, Progress, Materials live inside the Studio) ---- */
 .st-hub { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); width: fit-content; max-width: 100%; }

@@ -12,7 +12,7 @@ import secrets
 from core import mastery as M, plan as planlib, schedule
 from core.logger import read_sheet
 
-MAX_STUDENTS = 15
+MAX_STUDENTS = 500          # every falling-behind student of the course gets a draft (drafts are templates, cheap)
 
 _MSG = {
     "en": "Hi {name}, {state} The weakest parts are {weak}. {exam}A short plan for you: {first}. A few focused sessions this week will help a lot.",

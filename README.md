@@ -381,12 +381,13 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 137 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 138 changes in total.
 
 ### Wednesday 02 December 2026
 
 | Time | Change |
 |---|---|
+| 14:55 | **UI polish batch**: password eyes now sit in the middle of every password box (login, profile, settings, vault…); Profile → Back goes straight to Settings; "Mark answered" box, calendar arrows, weekly-bar hover, support-inbox buttons, badge form and Tabs-and-shortcuts spacing restyled; green messages follow the theme; **glass mode now covers every page** (any panel is frosted automatically); "Delete my account" is a true red; early-warning "Run now" now drafts a reminder for **every** falling-behind student of the course (was capped at 15). |
 | 01:45 | **Header hints** (the small card that explains each icon) now stay as long as the mouse is on the icon or a finger is held on it, and disappear the moment the mouse or finger leaves (no 6-second timer any more; a quick tap just does what the icon does). New colours that match both the light and the dark theme. Same for every user. |
 | 01:20 | **Animations switch removed** from Settings → Appearance (turning it off used to strip every animation on the site). Everything else in Appearance is unchanged; a saved "off" from before is ignored. |
 | 01:05 | **Notifications**: the list now scrolls inside the panel and nothing is cut off. **Settings lists**: oval rows, round tick boxes, oval up/down buttons with the arrows centred. **Hotline form** matches the site's oval inputs. **AI models page**: deleting a saved model removes it at once (history kept); each saved model shows a health badge (working / quota used up / key expired); the model field is now a themed dropdown with search, a refresh button that reads the provider's real list, and "Add a model"; provider list themed with search and 4 more providers plus longer model lists; open dropdowns no longer hide behind the next card; usage analytics can be filtered (period, provider), customised (show/hide cards) and exported to CSV, and the log is never erased when keys change. 210 tests pass. |

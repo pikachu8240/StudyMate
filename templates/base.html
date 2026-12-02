@@ -110,8 +110,8 @@
   {% if in_studio %}
   <a class="back-arrow" href="{{ url_for('studio') }}" title="{{ t('nav_studio') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>{{ t('nav_studio') }}</span></a>
   {% elif request.endpoint not in ('home', 'start', 'staff_home', 'student_home', 'lecturer_login', 'register', 'register_student', 'register_doctor', 'forgot') and not embed %}
-  <a class="back-arrow" href="{{ url_for('home') }}" id="backArrow" title="{{ t('go_back') }}" aria-label="{{ t('go_back') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>{{ t('go_back') }}</span></a>
-  <script>document.getElementById('backArrow').addEventListener('click', function (e) { if (history.length > 1 && document.referrer.indexOf(location.host) > -1) { e.preventDefault(); history.back(); } });</script>
+  <a class="back-arrow" href="{{ url_for('settings_page') if request.endpoint == 'profile' else url_for('home') }}" id="backArrow" title="{{ t('go_back') }}" aria-label="{{ t('go_back') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>{{ t('go_back') }}</span></a>
+  <script>document.getElementById('backArrow').addEventListener('click', function (e) { if (!{{ 'true' if request.endpoint == 'profile' else 'false' }} && history.length > 1 && document.referrer.indexOf(location.host) > -1) { e.preventDefault(); history.back(); } });</script>
   {% endif %}
   {% block content %}{% endblock %}
 </main>
@@ -261,18 +261,17 @@
   var OFF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 20C5 20 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 4.2A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="M1 1l22 22"/></svg>';
   var SHOW = {{ t('pw_show')|tojson }}, HIDE = {{ t('pw_hide')|tojson }};
   document.querySelectorAll('input[type=password]').forEach(function (inp) {
-    var w = document.createElement('span'); w.className = 'pw-wrap';
+    var w = document.createElement('span'), cs = getComputedStyle(inp); w.className = 'pw-wrap';
+    w.style.marginTop = cs.marginTop; w.style.marginBottom = cs.marginBottom; w.style.gridColumn = cs.gridColumn;   /* the wrap takes over the input's outer spacing, so the eye is centred on the box itself */
     inp.parentNode.insertBefore(w, inp); w.appendChild(inp);
     var b = document.createElement('button'); b.type = 'button'; b.className = 'pw-eye'; b.innerHTML = EYE;
     b.title = SHOW; b.setAttribute('aria-label', SHOW); b.setAttribute('aria-pressed', 'false'); w.appendChild(b);
-    function place() { b.style.top = (inp.offsetTop + inp.offsetHeight / 2 - 16) + 'px'; }
     function set(on) {
       inp.type = on ? 'text' : 'password'; b.innerHTML = on ? OFF : EYE; b.title = on ? HIDE : SHOW;
       b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('on', on);
     }
     b.onclick = function () { set(inp.type === 'password'); inp.focus(); };
     inp.addEventListener('pw-show', function () { set(true); });
-    place(); window.addEventListener('resize', place); window.addEventListener('load', place);
   });
 })();
 </script>
@@ -330,5 +329,35 @@ document.addEventListener('click', function (e) {
   setInterval(send, 1000);
 })();
 </script>{% endif %}
+<script>
+/* glass everywhere: tag any panel-like element that paints a solid "card" colour, so frosted glass works on every page for every role */
+(function () {
+  var de = document.documentElement, t = 0, probe;
+  function rgb(c) { var m = c && c.match(/rgba?\(([^)]+)\)/); if (!m) return null; var p = m[1].split(',').map(parseFloat); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; }
+  function run() {
+    t = 0;
+    var on = de.getAttribute('data-glass') === 'on', old = document.querySelectorAll('.gl');
+    if (!on) { for (var i = 0; i < old.length; i++) old[i].classList.remove('gl'); return; }
+    if (!probe) { probe = document.createElement('i'); probe.style.cssText = 'position:absolute;visibility:hidden;width:0;height:0;background:var(--card)'; document.body.appendChild(probe); }
+    var card = rgb(getComputedStyle(probe).backgroundColor), els = document.querySelectorAll('main *, .page-head, aside *');
+    for (var j = 0; j < els.length; j++) {
+      var el = els[j];
+      if (el.classList.contains('gl') || el.matches('.btn, .pill, input, select, textarea, i, svg, svg *, th, td, tr, label, .fsel-p, .fsel-b, option')) continue;
+      var cs = getComputedStyle(el), c = rgb(cs.backgroundColor);
+      if (!c || c.a < .9 || !card) continue;
+      if (Math.abs(c.r - card.r) + Math.abs(c.g - card.g) + Math.abs(c.b - card.b) > 6) continue;
+      if (parseFloat(cs.borderTopLeftRadius) < 8 || el.offsetWidth < 90 || el.offsetHeight < 30 || (el.tagName === 'BUTTON' && el.offsetHeight < 64)) continue;
+      el.classList.add('gl');
+    }
+  }
+  function sched() { if (!t) t = setTimeout(run, 80); }
+  document.addEventListener('DOMContentLoaded', function () {
+    run();
+    new MutationObserver(sched).observe(de, { attributes: true, attributeFilter: ['data-glass', 'data-mode'] });
+    new MutationObserver(sched).observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('load', sched);
+  });
+})();
+</script>
 </body>
 </html>

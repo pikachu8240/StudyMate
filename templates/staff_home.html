@@ -91,10 +91,10 @@
       <div class="cal-grid">
         <section>
           <div class="cal-bar">
-            <button type="button" class="btn ghost small" id="prev" aria-label="‹">{{ '›' if lang == 'ar' else '‹' }}</button>
+            <button type="button" class="btn ghost small cal-step" id="prev" aria-label="{{ t('cal_prev') }}"><svg class="cal-arr" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
             <select id="month" aria-label="month"></select>
             <input id="year" type="number" min="2000" max="2100" aria-label="year">
-            <button type="button" class="btn ghost small" id="next" aria-label="›">{{ '‹' if lang == 'ar' else '›' }}</button>
+            <button type="button" class="btn ghost small cal-step" id="next" aria-label="{{ t('cal_next') }}"><svg class="cal-arr" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             <button type="button" class="btn small" id="calToday">{{ t('cal_today') }}</button>
           </div>
           <div class="cal" id="cal"></div>

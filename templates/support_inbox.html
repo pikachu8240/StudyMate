@@ -20,10 +20,12 @@
     <div class="sup-top"><b>{{ m.name or '—' }}</b> <small class="muted" dir="ltr">{{ m.contact }}{% if m.ident %} · @{{ m.ident }}{% endif %} · {{ m.time }}</small>
       <span class="pill">{{ t('sup_done') if m.status == 'done' else t('sup_open') }}</span></div>
     <p>{{ m.message }}</p>
-    <form method="post"><input type="hidden" name="id" value="{{ m.id }}"><input type="hidden" name="status" value="{{ 'open' if m.status == 'done' else 'done' }}">
+    <div class="sup-actions">
+    <form method="post" class="inline"><input type="hidden" name="id" value="{{ m.id }}"><input type="hidden" name="status" value="{{ 'open' if m.status == 'done' else 'done' }}">
       <button class="btn small ghost" type="submit">{{ t('sup_reopen') if m.status == 'done' else t('sup_mark_done') }}</button></form>
-    {% if m.acct %}<form method="post" style="display:inline"><input type="hidden" name="action" value="reset"><input type="hidden" name="who" value="{{ m.ident }}"><input type="hidden" name="who2" value="{{ m.contact }}">
+    {% if m.acct %}<form method="post" class="inline"><input type="hidden" name="action" value="reset"><input type="hidden" name="who" value="{{ m.ident }}"><input type="hidden" name="who2" value="{{ m.contact }}">
       <button class="btn small teal" type="submit">{{ icon('key') }}{{ t('sup_reset') }}</button></form>{% endif %}
+    </div>
   </div>
   {% else %}{{ empty(t('sup_none'), 'inbox') }}{% endfor %}
 </div>
