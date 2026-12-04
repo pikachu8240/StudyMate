@@ -3471,7 +3471,7 @@ def _agent_ctx(staff):
                            course_title=lambda code, l=None: course_title(code, l), course_students=course_students,
                            course_risk=course_risk, image=None, today=None, allowed=allowed, memory={}, sources=[], actions=[],
                            proposals=[], cache={}, image_conf=None, used_other_tools=False,
-                           care_send=None if staff else (lambda msg, course=None: _care_force(msg, course)),
+                           care_send=None if staff else (lambda msg, course=None, doctor=None: _care_force(msg, course, doctor)),
                            care_wellbeing=None if staff else (lambda level, msg: _care_wellbeing(level, msg)),
                            prefs=rafiq_prefs.get(user_key() or ""))
 
@@ -3996,18 +3996,30 @@ def _care_wellbeing(level, msg):
     return {"kind": "support", "answer": care.s("support", lang_, **care._support_vars())}
 
 
-def _care_force(msg, course=None):
-    """Layer-2 tool path: send an excuse for the signed-in student even if the classifier needs more words (the model already judged it)."""
+def _care_force(msg, course=None, doctor=None):
+    """Layer-2 tool path: send a message for the signed-in student to a doctor of HIS OWN courses (by course, or by the doctor's username / name),
+    even if the classifier needs more words (the model already judged it). Kind "excuse" keeps the old excuse flow; anything else is a plain message."""
     from core import care
     code = student()
     st = students.get(code) if code else None
     if not st:
         return {"kind": "none", "answer": ""}
     courses = [c for c in (st["courses"] or []) if c in course_codes()]
-    return care._send_excuse(msg, course, True, student=code, name=f"{st['first']} {st['last']}".strip(), courses=courses, owner_of=course_owner,
-                             person_name=lambda k: (person(k) or {}).get("name"), lang=lang(), push=notify.push,
-                             link_for=lambda d: url_for("chat_page", **{"with": "s:" + code}), chat_mod=chat, master_key="d:" + doctors.MASTER,
-                             course_names=lambda c: [course_title(c, "en"), course_title(c, "ar")])
+    kw = dict(student=code, name=f"{st['first']} {st['last']}".strip(), courses=courses, owner_of=course_owner,
+              person_name=lambda k: (person(k) or {}).get("name"), lang=lang(), push=notify.push,
+              link_for=lambda d: url_for("chat_page", **{"with": "s:" + code}), chat_mod=chat, master_key="d:" + doctors.MASTER,
+              course_names=lambda c: [course_title(c, "en"), course_title(c, "ar")])
+    key = None
+    if doctor:                                                    # "message doctor ahmed.ali" -> one of the student's own doctors only
+        want = care_norm(str(doctor)).replace("دكتور", "").replace("dr.", "").replace("dr ", "").strip()
+        for k in care._doctors_for(courses, course_owner):
+            pp = person(k) or {}
+            if want and (want == care_norm(pp.get("username") or "") or want in care_norm(pp.get("name") or "") or care_norm(pp.get("username") or "") in want.split()):
+                key = k
+                break
+        if not key:
+            return {"kind": "no_doctor", "answer": care.s("msg_no_doctor", lang())}
+    return care.send_message(msg, course, only_doctor=key, **kw)
 
 
 def _care_editor():

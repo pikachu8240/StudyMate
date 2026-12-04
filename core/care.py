@@ -370,12 +370,13 @@ TXT.update({
                  "اتبعتت لـ {doctors} في المحادثات بالنيابة عنك. ده النص اللي اتبعت بالظبط:\n«{msg}»\nهيوصلك إشعار لما الدكتور يرد."),
     "msg_blocked": ("I couldn't deliver it in Chat, so I sent {doctors} a notification with your message:\n“{msg}”",
                     "مقدرتش أوصلها في المحادثات، فبعتّ لـ {doctors} إشعار فيه رسالتك:\n«{msg}»"),
+    "msg_no_doctor": ("I couldn't find that doctor among your course doctors. Tell me the course or the doctor's name as it appears in Chat.", "ملقتش الدكتور ده ضمن دكاترة موادك. قولي اسم المادة أو اسم الدكتور زي ما ظاهر في الشات."),
     "msg_empty": ("What should I tell the doctor? Write the message and I'll send it.", "أقول للدكتور إيه؟ اكتب الرسالة وأنا أبعتها."),
 })
 
 
-def send_message(text, course, *, student, name, courses, course_names, owner_of, person_name, lang, push, link_for, chat_mod, master_key):
-    """Rafiq writes the student's message to the doctor of `course` in Chat (as the student's agent) and logs it on the Care page.
+def send_message(text, course, *, student, name, courses, course_names, owner_of, person_name, lang, push, link_for, chat_mod, master_key, only_doctor=None):
+    """Rafiq writes the student's message to the doctor of `course` (or to `only_doctor`, a key 'd:<id>' that must be one of the student's own doctors) in Chat (as the student's agent) and logs it on the Care page.
     -> {"answer", "kind": "message" | "ask_course" | "excuse_limit" | "msg_empty", "case"}"""
     said = re.sub(r"\s+", " ", str(text or "")).strip()[:400]
     if len(said) < 2:
@@ -383,7 +384,11 @@ def send_message(text, course, *, student, name, courses, course_names, owner_of
     if len(_sent_recently(student, 3600)) >= MAX_EXCUSES_PER_HOUR:
         return {"answer": s("limit", lang), "kind": "excuse_limit", "case": None}
     docs = _doctors_for([course] if course else list(courses), owner_of)
-    if not course and len(docs) > 1:
+    if only_doctor:
+        docs = [only_doctor] if only_doctor in _doctors_for(list(courses), owner_of) else []
+        if not docs:
+            return {"answer": s("msg_no_doctor", lang), "kind": "no_doctor", "case": None}
+    if not course and not only_doctor and len(docs) > 1:
         listing = ", ".join(f"{c} ({(course_names(c) or [''])[0]})" for c in courses)
         return {"answer": s("msg_ask_course", lang, courses=listing), "kind": "ask_course", "case": None}
     if not docs:

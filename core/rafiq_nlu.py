@@ -234,7 +234,7 @@ def _fill(rng, tpl, lang):
 FIELDS = ["text", "label", "label_ar", "lang", "source", "dataset", "orig_label", "group", "split", "predicted", "predicted_ar", "correct", "words", "chars"]
 
 
-def team_rows(seed=7, per_core=5, with_custom=True, gid0=10_000_000):
+def team_rows(seed=7, per_core=8, with_custom=True, gid0=10_000_000):
     """Team-written phrases (app commands + Franco) grown into variants, the feeling-word lexicon, and the admin's phrases.
     Every core message / word is one group, so all its variants land on the same side of the split."""
     rng = random.Random(seed)
@@ -299,7 +299,7 @@ def real_rows():
     return out
 
 
-def build_dataset(seed=7, per_core=5, with_custom=True):
+def build_dataset(seed=7, per_core=8, with_custom=True):
     """-> list of {"text","label","lang","group","source","dataset","orig_label"}: real datasets + team phrases + admin phrases."""
     return real_rows() + team_rows(seed, per_core, with_custom)
 
@@ -362,7 +362,7 @@ def _candidates():
 
 def _weights(rows):
     """Team phrases are few but they are exactly the app's commands: give each a little more weight so 50,000 real tweets do not drown them."""
-    return [2.0 if r["source"] in ("team", "admin") else 1.0 for r in rows]
+    return [2.0 if r["source"] == "admin" else 1.5 if r["source"] == "team" else 3.0 if r.get("dataset") == "egyptian_student_mh" else 1.0 for r in rows]
 
 
 def _fit(name, rows):

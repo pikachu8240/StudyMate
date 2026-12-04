@@ -117,7 +117,6 @@
   </div>
 </details>
 <p class="muted small">{{ icon('shield', 12) }}{{ t('ai_keep_note') }}</p>
-<section class="card"><div class="card-top"><h3>{{ icon('brain') }}{{ t('cm_title') }}</h3><a class="btn teal" href="{{ url_for('care_model_page') }}">{{ icon('heart', 16) }}{{ t('cm_link') }}</a></div><p class="muted small">{{ t('cm_sub') }}</p></section>
 <div class="stats ai-stats" data-cardbox="totals">
   <div class="stat"><div class="ic">{{ icon('zap') }}</div><div><div class="v">{{ n(u.tot.calls) }}</div><div class="l">{{ t('ai_calls') }} · {{ u.tot.success }}% {{ t('ai_ok') }}</div></div></div>
   <div class="stat"><div class="ic">{{ icon('percent') }}</div><div><div class="v">{{ n(u.tot.tokens) }}</div><div class="l">{{ t('ai_tokens') }} ({{ n(u.tot.tokens_in) }} {{ t('ai_in') }} / {{ n(u.tot.tokens_out) }} {{ t('ai_out') }})</div></div></div>

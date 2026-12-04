@@ -22,9 +22,6 @@
   {% endfor %}
 </div>
 {% if main %}
-<div class="card fade" style="--i:2"><h3>{{ icon('brain') }}{{ t('cm_sys_title') }}</h3><p class="muted small">{{ t('cm_sys_sub') }}</p>
-  <form method="post" action="{{ url_for('care_model_unlock') }}" class="care-set care-2"><label>{{ t('mdl_pw') }}<input type="password" name="pw" autocomplete="off" required></label>
-    <div style="align-self:end"><button class="btn teal" type="submit">{{ icon('lock', 16) }}{{ t('mdl_open') }}</button></div></form></div>
 <div class="card fade" style="--i:2">
   <h3>{{ t('care_set') }}</h3>
   <form method="post" class="care-set care-2"><input type="hidden" name="act" value="settings">

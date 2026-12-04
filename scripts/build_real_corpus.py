@@ -60,9 +60,9 @@ LABEL_AR = {"crisis": "خطر / أفكار انتحار", "distress": "ضيق ن
             "message_doctor": "رسالة للدكتور", "study_question": "سؤال في المادة", "smalltalk": "عادي / كلام عام", "off_topic": "طلب خارج الموقع"}
 
 # caps keep one huge dataset from drowning the others (and keep the model small enough for the server)
-CAP = {("kaggle_mental_health", "smalltalk"): 3500, ("kaggle_mental_health", "distress"): 5500, ("kaggle_mental_health", "crisis"): 4500,
-       ("kaggle_mental_health", "negative"): 2700, ("goemotions", "positive"): 4500, ("goemotions", "negative"): 4500, ("goemotions", "smalltalk"): 3000,
-       ("astd", "smalltalk"): 1500, ("massive", "off_topic"): 1500}
+CAP = {("kaggle_mental_health", "smalltalk"): 7000, ("kaggle_mental_health", "distress"): 9500, ("kaggle_mental_health", "crisis"): 8500,
+       ("kaggle_mental_health", "negative"): 2700, ("goemotions", "positive"): 11000, ("goemotions", "negative"): 11000, ("goemotions", "smalltalk"): 8000,
+       ("astd", "smalltalk"): 4000, ("massive", "off_topic"): 3500}
 MAX_CHARS = 300
 
 

@@ -511,7 +511,7 @@ def run_early_warning(ctx, course=None):
             "students": [{"name": i["name"], "weak": i["weak"], "message": i["message"]} for i in run["items"]]}
 
 
-def contact_doctor(ctx, message="", course=None):
+def contact_doctor(ctx, message="", course=None, doctor=None):
     """Student only: Rafiq writes to the course doctor in Chat AS the student's agent (an excuse, a question about an exam). Runs through the same care module
     as the automatic path, so the student always sees exactly what was sent."""
     _need(ctx, "student")
@@ -520,8 +520,8 @@ def contact_doctor(ctx, message="", course=None):
         raise ToolError("message is empty")
     if getattr(ctx, "care_send", None) is None:
         raise ToolError("not available here")
-    res = ctx.care_send(msg, resolve_course(ctx, course) if course else None)
-    return {"sent": res["kind"] == "excuse", "result": res["kind"], "student_sees": res["answer"]}
+    res = ctx.care_send(msg, resolve_course(ctx, course) if course else None, str(doctor).strip()[:60] if doctor else None)
+    return {"sent": res["kind"] in ("excuse", "message"), "result": res["kind"], "student_sees": res["answer"]}
 
 
 def wellbeing_support(ctx, level="support", message=""):
@@ -589,9 +589,10 @@ TOOLS = {
                       _p({"course": COURSE, "student_ids": {"type": "array", "items": {"type": "string"}}, "message": {"type": "string"},
                           "send_email": {"type": "boolean", "description": "true when the doctor asks to ALSO e-mail the students"}},
                          ["student_ids", "message"])),
-    "contact_doctor": (contact_doctor, ("student",), "Write to the student's course doctor in Chat on the student's behalf (sickness excuse, missing an exam). "
-                       "Use only when the student clearly wants the doctor told and gave a reason; the student sees exactly what was sent.",
-                       _p({"message": {"type": "string", "description": "the student's reason and what they will miss, in their words"}, "course": COURSE}, ["message"])),
+    "contact_doctor": (contact_doctor, ("student",), "Send a message in Chat to one of the student's OWN doctors on the student's behalf (a sickness excuse, a question, any note). "
+                       "Pick the doctor by course, or by the doctor's username / name when the student names them. Use only when the student clearly wants a doctor told; the student sees exactly what was sent.",
+                       _p({"message": {"type": "string", "description": "what to tell the doctor, in the student's words"}, "course": COURSE,
+                           "doctor": {"type": "string", "description": "the doctor's username or name when the student gave one (must be a doctor of the student's courses)"}}, ["message"])),
     "wellbeing_support": (wellbeing_support, ("student",), "The student is struggling emotionally (sad, hopeless, panicking, overwhelmed, alone, or hints at hurting themselves) "
                           "in words the automatic care rules did not catch. level='support' gives the counselling unit and hotline; level='crisis' (any hint of self-harm or ending life) "
                           "ALSO alerts the admin and the doctors at once. Then answer warmly and do not coach studying.",

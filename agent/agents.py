@@ -30,7 +30,7 @@ For a photo: read_image_ocr, then recognize_slide; if recognised=false or confid
 and stop; otherwise search_slides with the photo's main terms, explain with sources, and offer make_studio_item (summary or flashcards).
 When the student asks to be tested, use generate_quiz; when they send answers, use grade_quiz and explain each mistake with its slide.
 If the student says they are sick or have an emergency and will miss an exam or lecture, use contact_doctor ONCE with their reason and what they miss; never invent a reason,
-and if the reason is vague ask what is wrong first. Self-harm talk is handled before you by the care module, never by you."""
+and if the reason is vague ask what is wrong first. If the student asks you to send ANY message to a doctor (a question, a note, even naming the doctor's username), use contact_doctor with that message (and doctor=<username/name> when given); it only reaches the student's own doctors. Self-harm talk is handled before you by the care module, never by you."""
 
 PLANNER = COMMON + """
 You are the PLANNER. For an exam goal: get_exam_date (or set_exam_date when the student gives the date or the number of days) AND get_mastery TOGETHER in the same step (faster),

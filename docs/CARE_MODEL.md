@@ -1,5 +1,42 @@
-# Rafiq layer-1 care & intent model: full analysis (round 3, real data)
-*Masar (مسار) · AI Laboratory · 4 December 2026 · code: `core/rafiq_nlu.py`, `core/care.py`, `core/franco.py`, `core/quick.py`, `scripts/build_real_corpus.py` · notebook: `notebooks/Rafiq_Care_Model.ipynb`*
+# Rafiq layer-1 care & intent model: full analysis (round 4, 96k messages)
+*Masar (مسار) · AI Laboratory · 4 December 2026 (night) · code: `core/rafiq_nlu.py`, `core/care.py`, `core/franco.py`, `core/quick.py`, `scripts/build_real_corpus.py` · notebook: `notebooks/Rafiq_Care_Model.ipynb`*
+
+## 0. Round 4 (4 Dec 2026, night): 96,162 messages, Arabic + English — current numbers
+The admin asked to raise training to about 100,000 messages in Arabic and English. Caps per dataset were raised, and 8 variants per team phrase (was 5) plus a new batch of Egyptian command phrases (`core/nlu_seeds4.py`: plan, quiz, progress, exam date, reminder, message the doctor, concept question) were added. Feelings and sentiment still come only from real datasets; the commands that exist only in Masar are team-written.
+
+| | |
+|---|---|
+| Messages / words | **96,162** / 1,671,683: real 85,513 (English 56,372 · Arabic 29,141) + team 10,649 |
+| Split | train 67,345 · validation 11,509 · test 17,308 |
+| **Test accuracy / macro-F1** | **74.8 % / 0.796** (round 3 on 63k: 76.8 % / 0.814; the test set is now bigger and harder: more noisy Reddit and tweets) |
+| Train accuracy / gap | 93.2 % / 0.18 |
+| Learning curve (test) | 65.6 % → 70.3 % → 73.1 % → 74.8 % at 7,885 / 19,713 / 39,427 / 78,854 rows: still rising, gap shrinking |
+| By language | English 74.0 % · Arabic 76.3 % · Franco 74.4 % |
+| Layer 1 acting alone | 82.2 % correct on 54.9 % of messages |
+| Crisis: alert / alert or support | 68.1 % / 90.7 % (the care rules catch clear wording first) |
+| False crisis on neutral messages | 0.2 % |
+
+Rows per dataset:
+
+| Dataset | Rows |
+|---|---|
+| kaggle_mental_health | 27,283 |
+| goemotions | 25,057 |
+| emotone_ar | 7,856 |
+| astd | 6,473 |
+| cairodep | 6,485 |
+| egy_disorders | 1,797 |
+| arabic_depression_tweets | 588 |
+| arabic_suicide_a | 1,521 |
+| massive | 8,293 |
+| egyptian_student_mh | 160 |
+| masar_team | 9,701 |
+| masar_lexicon | 948 |
+
+Per-dataset test accuracy: arabic_depression_tweets 58.9% · arabic_suicide_a 73.5% · astd 65.9% · cairodep 84.9% · egy_disorders 83.4% · egyptian_student_mh 41.7% · emotone_ar 70.6% · goemotions 74.3% · kaggle_mental_health 71.8% · masar_lexicon 82.8% · masar_team 72.1% · massive 91.8%.
+Per-class F1: message_doctor 0.97 · reminder 0.95 · quiz_request 0.91 · study_question 0.89 · off_topic 0.89 · plan_request 0.86 · exam_date 0.80 · positive 0.76 · progress_request 0.76 · smalltalk 0.75 · crisis 0.74 · distress 0.73 · unmotivated 0.72 · exam_stress 0.70 · sick_tired 0.66 · negative 0.66.
+
+The sections below describe round 3 (63k messages) and keep the method, which is unchanged.
 
 ## 1. Why this model exists
 Rafiq has two layers. **Layer 2** is an LLM agent: it plans, calls Masar's tools and re-plans, but it needs an API key. **Layer 1** is small, always on and free: it reads a message in **English, Egyptian Arabic or Franco** and decides what the student **feels** or **wants**. It then acts by itself with no LLM. It comforts, alerts a human in a crisis, builds a study plan, creates an exam, saves an exam date, sets a reminder, sends a message to the doctor, or finds the lecture that explains a concept.

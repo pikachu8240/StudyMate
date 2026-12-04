@@ -220,3 +220,9 @@ from core.nlu_seeds3 import MORE3 as _MORE3          # noqa: E402
 for _c, _langs in _MORE3.items():
     for _l, _items in _langs.items():
         SEEDS.setdefault(_c, {}).setdefault(_l, []).extend(_items)
+
+# ---- fifth batch (4 Dec 2026): more Egyptian / plain Arabic + English command phrases (plan, quiz, progress, exam date, reminder, message doctor, concept)
+from core.nlu_seeds4 import MORE4 as _MORE4          # noqa: E402
+for _c, _langs in _MORE4.items():
+    for _l, _items in _langs.items():
+        SEEDS.setdefault(_c, {}).setdefault(_l, []).extend(_items)
