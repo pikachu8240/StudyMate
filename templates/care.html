@@ -9,20 +9,22 @@
   {% for r in rows %}
   <div class="care-row {{ 'urgent' if r.kind == 'crisis' and r.status == 'open' }}">
     <div>
-      <span class="care-tag {{ 'urgent' if r.kind == 'crisis' }}">{{ t('care_urgent') if r.kind == 'crisis' else t('care_excuse') }}</span>
+      <span class="care-tag {{ 'urgent' if r.kind == 'crisis' }}">{{ t('care_urgent') if r.kind == 'crisis' else (t('care_msg') if r.kind == 'message' else t('care_excuse')) }}</span>
       <b dir="auto">{{ r.name }}</b> <small class="muted" dir="ltr">{{ r.student }}{% if r.course %} · {{ r.course }}{% endif %} · {{ r.time }}</small>
       <p dir="auto">“{{ r.text }}”</p>
       {% if r.status == 'handled' %}<small class="muted">{{ t('care_done') }} · {{ r.handled_by }} · {{ r.handled_at }}</small>{% endif %}
     </div>
     <div class="ew-act">
-      {% if r.kind == 'excuse' and r.chat %}<a class="btn ghost" href="{{ url_for('chat_page', **{'with': 's:' + r.student}) }}">{{ icon('chat') }}{{ t('care_chat') }}</a>{% endif %}
+      {% if r.kind in ('excuse', 'message') and r.chat %}<a class="btn ghost" href="{{ url_for('chat_page', **{'with': 's:' + r.student}) }}">{{ icon('chat') }}{{ t('care_chat') }}</a>{% endif %}
       {% if r.status == 'open' %}<form method="post"><input type="hidden" name="act" value="handled"><input type="hidden" name="id" value="{{ r.id }}"><button class="btn teal" type="submit">{{ icon('check') }}{{ t('care_mark') }}</button></form>{% endif %}
     </div>
   </div>
   {% endfor %}
 </div>
 {% if main %}
-<div class="card fade" style="--i:2"><a class="btn teal" href="{{ url_for('care_model_page') }}">{{ icon('brain', 16) }}{{ t('cm_link') }}</a></div>
+<div class="card fade" style="--i:2"><h3>{{ icon('brain') }}{{ t('cm_sys_title') }}</h3><p class="muted small">{{ t('cm_sys_sub') }}</p>
+  <form method="post" action="{{ url_for('care_model_unlock') }}" class="care-set care-2"><label>{{ t('mdl_pw') }}<input type="password" name="pw" autocomplete="off" required></label>
+    <div style="align-self:end"><button class="btn teal" type="submit">{{ icon('lock', 16) }}{{ t('mdl_open') }}</button></div></form></div>
 <div class="card fade" style="--i:2">
   <h3>{{ t('care_set') }}</h3>
   <form method="post" class="care-set care-2"><input type="hidden" name="act" value="settings">

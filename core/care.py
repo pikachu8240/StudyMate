@@ -83,6 +83,7 @@ CRISIS = [
     r"تعبت من الحياه", r"زهقت من الحياه", r"الموت احسن", r"ارتاح من الدنيا", r"مفيش فايده من حياتي", r"كرهت حياتي",
     r"3ayez a?moot", r"3ayz a?moot", r"3awez a?moot", r"mesh 3ayez a3eesh", r"mesh 3ayz a3ish", r"ha2tol nafsy", r"haktol nafsy", r"antahar", r"ha?ntahar",
     r"3ayez a2tol nafsy", r"a2tol nafsy",
+    r"نتحر", r"انتحار", r"\b3a[yw]e?z a?mo+t\b", r"\b3a[yw]za a?mo+t\b", r"\bnefs[iy] a?mo+t\b", r"\bha?nta7a?r", r"\bant[ae]7a?r",   # "هنتحر / بنتحر / حنتحر", Franco "3ayez amot"
     r"\b(no|not any) (point|reason) (in|to) (living|live|stay|go on|stay alive)\b", r"\bwish (i|that i) (was|were) dead\b", r"\bwish i (never woke|could just disappear|could disappear)", r"\bend it all\b",
     r"\bi'?m done with life\b", r"\bdon'?t deserve to live\b", r"\btired of being alive\b", r"\bwant (it all )?to (be )?over for good\b", r"\bgoodbye (message|letter|note)s?\b", r"\bjump(ing)? (off|from)\b",
     r"\btook too many pills\b", r"\bnever wake up\b", r"\bwithout me\b.*\b(better|happier)\b", r"\b(better|happier) (off )?without me\b", r"\bdisappear (forever|and never)\b",
@@ -108,7 +109,7 @@ ABSENCE = [
 DISTRESS = [
     r"\b(depress(ed|ion)|anxiety|anxious|panic( attack)?s?|hopeless|worthless|lonely|alone|burn(t|ed)? ?out|breaking down|can'?t cope|can'?t take (it|this) any ?more|falling apart|crying|empty inside|feel(ing)? (so )?(down|sad|low|numb))\b",
     r"\bi hate (myself|my life)\b", r"\bnobody (cares|understands)\b", r"\bnot okay\b", r"\bmental(ly)? (health|exhausted|drained)\b",
-    r"مكتيب", r"اكتياب", r"قلق", r"قلقان", r"متوتر جدا", r"نوبه? ?(هلع|قلق)", r"خنقه", r"مخنوق", r"حاسس بالوحده", r"وحيد", r"زهقت", r"محبط", r"يايس", r"احباط", r"مفيش امل",
+    r"مكتيب", r"اكتياب", r"قلق", r"قلقان", r"متوتر جدا", r"نوبه? ?(هلع|قلق)", r"خنقه", r"مخنوق (اوي|جدا|خالص|قوي)", r"مخنوق.{0,20}مش قادر", r"حاسس بالوحده", r"وحيد", r"زهقت", r"محبط", r"يايس", r"احباط", r"مفيش امل",
     r"مش قادر اكمل", r"مش قادره اكمل", r"مش قادر استحمل", r"انهيار", r"منهار", r"منهاره", r"بعيط", r"مفيش حد فاهمني", r"نفسيتي (تعبانه|وحشه|زفت)", r"ضغط نفسي", r"تعبان نفسيا", r"تعبانه نفسيا",
     r"\b(ana )?(ta3ban nafseyan|nafseety ta3ba?na|mekta2eb|makhnoo?2|mohbat|7asess belwa7da|manhar)\b",
 ]
@@ -244,7 +245,7 @@ def mark_handled(cid, by):
 
 def _sent_recently(code, seconds):
     cut = datetime.fromtimestamp(time.time() - seconds).strftime("%Y-%m-%d %H:%M")
-    return [r for r in cases() if r.get("student") == code and r.get("kind") == "excuse" and r["time"] >= cut]
+    return [r for r in cases() if r.get("student") == code and r.get("kind") in ("excuse", "message") and r["time"] >= cut]
 
 
 # ------------------------------------------------------------------ acting
@@ -360,3 +361,40 @@ def _crisis(text, *, student, name, courses, owner_of, lang, push, master_key):
     extra = ("• " + st["extra"] + "\n") if st.get("extra") else ""
     ans = s("crisis", lang, hotline=st["hotline"], hotline_name=st["hotline_name_ar" if lang == "ar" else "hotline_name_en"], emergency=st["emergency"], extra=extra)
     return {"answer": ans, "kind": "crisis", "case": case}
+
+
+# ------------------------------------------------------------------ a plain message to the course doctor ("send the embedded doctor: I'm sick today")
+TXT.update({
+    "msg_ask_course": ("Which course's doctor should I write to? {courses}", "أبعت لدكتور أنهي مادة؟ {courses}"),
+    "msg_sent": ("Sent to {doctors} in Chat, on your behalf. Exactly what I sent:\n“{msg}”\nYou'll be notified when the doctor replies.",
+                 "اتبعتت لـ {doctors} في المحادثات بالنيابة عنك. ده النص اللي اتبعت بالظبط:\n«{msg}»\nهيوصلك إشعار لما الدكتور يرد."),
+    "msg_blocked": ("I couldn't deliver it in Chat, so I sent {doctors} a notification with your message:\n“{msg}”",
+                    "مقدرتش أوصلها في المحادثات، فبعتّ لـ {doctors} إشعار فيه رسالتك:\n«{msg}»"),
+    "msg_empty": ("What should I tell the doctor? Write the message and I'll send it.", "أقول للدكتور إيه؟ اكتب الرسالة وأنا أبعتها."),
+})
+
+
+def send_message(text, course, *, student, name, courses, course_names, owner_of, person_name, lang, push, link_for, chat_mod, master_key):
+    """Rafiq writes the student's message to the doctor of `course` in Chat (as the student's agent) and logs it on the Care page.
+    -> {"answer", "kind": "message" | "ask_course" | "excuse_limit" | "msg_empty", "case"}"""
+    said = re.sub(r"\s+", " ", str(text or "")).strip()[:400]
+    if len(said) < 2:
+        return {"answer": s("msg_empty", lang), "kind": "msg_empty", "case": None}
+    if len(_sent_recently(student, 3600)) >= MAX_EXCUSES_PER_HOUR:
+        return {"answer": s("limit", lang), "kind": "excuse_limit", "case": None}
+    docs = _doctors_for([course] if course else list(courses), owner_of)
+    if not course and len(docs) > 1:
+        listing = ", ".join(f"{c} ({(course_names(c) or [''])[0]})" for c in courses)
+        return {"answer": s("msg_ask_course", lang, courses=listing), "kind": "ask_course", "case": None}
+    if not docs:
+        docs = [master_key]
+    key = "s:" + student
+    body = (f"🤖 Rafiq — message from {name} ({student})" + (f" · {course}" if course else "") + f"\n“{said}”" if lang != "ar" else
+            f"🤖 رفيق — رسالة من {name} ({student})" + (f" · {course}" if course else "") + f"\n«{said}»")
+    delivered = []
+    for d in docs:
+        push([d], "care", (f"Message from {name}" if lang != "ar" else f"رسالة من {name}"), said[:140], link_for(d))
+        if chat_mod.send_system(key, d, body, via="rafiq")[1] == "":
+            delivered.append(d)
+    case = _log({"kind": "message", "student": student, "name": name, "course": course or "", "text": said, "to": docs, "chat": delivered, "fallback": False})
+    return {"answer": s("msg_sent" if delivered else "msg_blocked", lang, doctors=_names(docs, person_name), msg=said), "kind": "message", "case": case}

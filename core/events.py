@@ -60,3 +60,15 @@ def forget(user):
         d = _load()
         if d.pop(user, None) is not None:
             _save(d)
+
+
+def set_time(user, ev_id, time):
+    """Set the time (HH:MM) of one event; -> the event or None."""
+    with _LOCK:
+        d = _load()
+        for r in d.get(user, []):
+            if r["id"] == ev_id:
+                r["time"] = time
+                _save(d)
+                return r
+    return None

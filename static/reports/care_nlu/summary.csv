@@ -1,0 +1,56 @@
+﻿dataset,label,label_ar,rows,test_accuracy_of_dataset
+arabic_depression_tweets,distress,ضيق نفسي (اكتئاب / قلق),393,0.537
+arabic_depression_tweets,smalltalk,عادي / كلام عام,195,0.537
+arabic_suicide_a,crisis,خطر / أفكار انتحار,685,0.7138
+arabic_suicide_a,smalltalk,عادي / كلام عام,836,0.7138
+astd,negative,زعلان / مخنوق,1678,0.6802
+astd,positive,مبسوط,795,0.6802
+astd,smalltalk,عادي / كلام عام,1500,0.6802
+cairodep,distress,ضيق نفسي (اكتئاب / قلق),3319,0.854
+cairodep,smalltalk,عادي / كلام عام,3166,0.854
+egy_disorders,crisis,خطر / أفكار انتحار,600,0.8403
+egy_disorders,distress,ضيق نفسي (اكتئاب / قلق),1197,0.8403
+egyptian_student_mh,exam_stress,ضغط دراسة / امتحانات,40,0.28
+egyptian_student_mh,negative,زعلان / مخنوق,40,0.28
+egyptian_student_mh,positive,مبسوط,40,0.28
+egyptian_student_mh,smalltalk,عادي / كلام عام,40,0.28
+emotone_ar,negative,زعلان / مخنوق,3866,0.7233
+emotone_ar,positive,مبسوط,2469,0.7233
+emotone_ar,smalltalk,عادي / كلام عام,1521,0.7233
+goemotions,negative,زعلان / مخنوق,4500,0.7668
+goemotions,positive,مبسوط,4500,0.7668
+goemotions,smalltalk,عادي / كلام عام,3000,0.7668
+kaggle_mental_health,crisis,خطر / أفكار انتحار,4500,0.7315
+kaggle_mental_health,distress,ضيق نفسي (اكتئاب / قلق),5500,0.7315
+kaggle_mental_health,negative,زعلان / مخنوق,2283,0.7315
+kaggle_mental_health,smalltalk,عادي / كلام عام,3500,0.7315
+masar_lexicon,distress,ضيق نفسي (اكتئاب / قلق),240,0.9126
+masar_lexicon,exam_stress,ضغط دراسة / امتحانات,183,0.9126
+masar_lexicon,positive,مبسوط,180,0.9126
+masar_lexicon,sick_tired,تعبان جسديًا,201,0.9126
+masar_lexicon,unmotivated,مفيش حافز,144,0.9126
+masar_team,crisis,خطر / أفكار انتحار,682,0.7428
+masar_team,distress,ضيق نفسي (اكتئاب / قلق),496,0.7428
+masar_team,exam_date,ميعاد امتحان,357,0.7428
+masar_team,exam_stress,ضغط دراسة / امتحانات,411,0.7428
+masar_team,message_doctor,رسالة للدكتور,94,0.7428
+masar_team,negative,زعلان / مخنوق,180,0.7428
+masar_team,off_topic,طلب خارج الموقع,63,0.7428
+masar_team,plan_request,طلب خطة مذاكرة,421,0.7428
+masar_team,positive,مبسوط,447,0.7428
+masar_team,progress_request,سؤال عن المستوى,431,0.7428
+masar_team,quiz_request,طلب كويز / امتحان,418,0.7428
+masar_team,reminder,تذكير / تقويم,102,0.7428
+masar_team,sick_tired,تعبان جسديًا,491,0.7428
+masar_team,smalltalk,عادي / كلام عام,488,0.7428
+masar_team,study_question,سؤال في المادة,319,0.7428
+masar_team,unmotivated,مفيش حافز,425,0.7428
+massive,message_doctor,رسالة للدكتور,1042,0.9152
+massive,off_topic,طلب خارج الموقع,1500,0.9152
+massive,reminder,تذكير / تقويم,2770,0.9152
+massive,smalltalk,عادي / كلام عام,252,0.9152
+massive,study_question,سؤال في المادة,729,0.9152
+
+TOTAL rows,63229,,words,985674
+real,56456,team,6773,admin,0
+test accuracy,0.7679,macro F1,0.8136,train accuracy,0.9489

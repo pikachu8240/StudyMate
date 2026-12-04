@@ -18,10 +18,14 @@ CLASSES
   exam_date       tells an exam date                       -> (handled by core/quick.py)
   study_question  asks about course content                -> slide search
   smalltalk       greetings, thanks, idioms that sound dark but are not (laughing to death ...)
+  negative        everyday bad mood: upset, fed up, "مخنوق" (not clinical) -> warm reply the admin can edit   (added 4 Dec 2026)
+  reminder        "remind me / فكرني" -> calendar event + notification (+ e-mail) on the day
+  message_doctor  "send a message to my doctor" -> Rafiq writes to the course doctor in Chat
+  off_topic       requests outside Masar (music, weather, food) -> polite "not something I do"
 """
 
-CLASSES = ["crisis", "distress", "sick_tired", "exam_stress", "unmotivated", "positive", "plan_request", "quiz_request",
-           "progress_request", "exam_date", "study_question", "smalltalk"]
+CLASSES = ["crisis", "distress", "negative", "sick_tired", "exam_stress", "unmotivated", "positive", "plan_request", "quiz_request",
+           "progress_request", "exam_date", "reminder", "message_doctor", "study_question", "smalltalk", "off_topic"]
 
 SEEDS = {
     "crisis": {
@@ -210,3 +214,9 @@ from core.nlu_seeds2 import MORE2 as _MORE2          # noqa: E402
 for _c, _langs in _MORE2.items():
     for _l, _items in _langs.items():
         SEEDS[_c][_l].extend(_items)
+
+# ---- fourth batch (4 Dec 2026): classes added with the real-data model (negative, reminder, message_doctor, off_topic)
+from core.nlu_seeds3 import MORE3 as _MORE3          # noqa: E402
+for _c, _langs in _MORE3.items():
+    for _l, _items in _langs.items():
+        SEEDS.setdefault(_c, {}).setdefault(_l, []).extend(_items)

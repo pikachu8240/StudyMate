@@ -110,8 +110,12 @@
   {% if in_studio %}
   <a class="back-arrow" href="{{ url_for('studio') }}" title="{{ t('nav_studio') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>{{ t('nav_studio') }}</span></a>
   {% elif request.endpoint not in ('home', 'start', 'staff_home', 'student_home', 'lecturer_login', 'register', 'register_student', 'register_doctor', 'forgot') and not embed %}
-  <a class="back-arrow" href="{{ url_for('settings_page') if request.endpoint == 'profile' else url_for('home') }}" id="backArrow" title="{{ t('go_back') }}" aria-label="{{ t('go_back') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>{{ t('go_back') }}</span></a>
-  <script>document.getElementById('backArrow').addEventListener('click', function (e) { /* back = the page you came from; the href is only the fallback */ var r = ''; try { r = new URL(document.referrer).origin === location.origin ? document.referrer : ''; } catch (x) {} if (r && r !== location.href && history.length > 1) { e.preventDefault(); history.back(); } });</script>
+  <a class="back-arrow" href="{{ url_for('settings_page') + ('#system' if request.endpoint in ('care_model_page', 'storage_page', 'evaluation') else '') if request.endpoint in ('profile', 'care_model_page', 'storage_page', 'evaluation') else url_for('home') }}" id="backArrow" title="{{ t('go_back') }}" aria-label="{{ t('go_back') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>{{ t('go_back') }}</span></a>
+  <script>(function () { /* Back = the last DIFFERENT page you came from (a form that reloads this page, or ?t= tests, do not count); the href is only the fallback */
+    var K = 'mback:' + location.pathname, r = '';
+    try { var u = new URL(document.referrer); if (u.origin === location.origin && u.pathname !== location.pathname) { sessionStorage.setItem(K, document.referrer); } r = sessionStorage.getItem(K) || ''; } catch (x) {}
+    document.getElementById('backArrow').addEventListener('click', function (e) { if (r && r.split('#')[0] !== location.href.split('#')[0]) { e.preventDefault(); location.href = r; } });
+  })();</script>
   {% endif %}
   {% block content %}{% endblock %}
 </main>

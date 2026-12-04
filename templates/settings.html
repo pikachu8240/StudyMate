@@ -89,6 +89,14 @@
           <p><button class="btn" type="submit">{{ t('mdl_open') }}</button></p>
         </form>
       </div>
+      <div class="card">
+        <h2>{{ icon('brain') }}{{ t('cm_sys_title') }}</h2>
+        <p class="muted small">{{ t('cm_sys_sub') }}</p>
+        <form method="post" action="{{ url_for('care_model_unlock') }}">
+          <label for="cmpw">{{ t('mdl_pw') }}</label><input id="cmpw" type="password" name="pw" autocomplete="off" required>
+          <p><button class="btn" type="submit">{{ t('mdl_open') }}</button></p>
+        </form>
+      </div>
       <div class="card vlt-entry">
         <h2>{{ icon('lock') }}{{ t('vlt_title') }}</h2>
         <p class="muted small">{{ t('vlt_entry_sub') }}</p>

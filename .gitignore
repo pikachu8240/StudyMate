@@ -55,6 +55,8 @@ data/assistant_archive/
 data/llm_settings.json
 data/agent/
 data/events.json
+data/reminders.json
+data/rafiq_pending.json
 
 # Rafiq care model: admin-edited data and the admin's own retraining (the shipped model lives in models/care/)
 data/care_model/custom.json
@@ -63,3 +65,4 @@ data/care_model/runtime/
 data/care_pending.json
 data/care_log.json
 data/care_settings.json
+data/care_model/raw/

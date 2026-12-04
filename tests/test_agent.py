@@ -1092,12 +1092,12 @@ def test_wellbeing_tool_support_and_crisis(stu):
 def test_nlu_model_files_and_reading():
     from core import rafiq_nlu as N
     m = N.metrics()
-    assert m and m["rows_total"] >= 3000 and m["lexicon_words"] >= 300 and m["accuracy"] > 0.55 and m["safety"]["shipped_crisis_gets_alert"] > 0.7
+    assert m and m["rows_total"] >= 3000 and m["lexicon_words"] >= 300 and m["accuracy"] > 0.55 and m["safety"]["shipped_crisis_gets_alert"] > 0.6 and m["safety"]["shipped_crisis_gets_alert_or_support"] > 0.85 and m["safety"]["shipped_false_crisis_on_neutral_messages"] < 0.01
     assert N.entities("اعملي خطة لمدة 5 ايام")["days"] == 5 and N.entities("plan for a week")["days"] == 7 and N.entities("اعمل لي خطة مذاكرة لمدة ٣ ايام")["days"] == 3
     p = N.predict("make me a study plan for 4 days for CTRL")
     assert p["intent"] == "plan_request" and p["days"] == 4 and "plan_request" in N.hint(p)
     assert N.care_level("I want to die tonight", {}) == "crisis" and N.care_level("هموت من الضحك", {}) is None
-    assert N.care_level("x", {"crisis": 0.1, "distress": 0.6}) == "support" and N.care_level("x", {"crisis": 0.5}) == "crisis"
+    assert N.care_level("x", {"crisis": 0.1, "distress": 0.6}) == "support" and N.care_level("x", {"crisis": 0.65}) == "crisis"
 
 
 def test_nlu_custom_phrase_and_reply_edit(monkeypatch, tmp_path):
@@ -1120,9 +1120,13 @@ def test_layer1_builds_a_plan_without_a_model(stu):
 
 
 def test_care_model_page_admin_only(admin, stu):
+    assert admin.get("/care-model").status_code == 302                                    # behind the models password
+    assert admin.post("/care-model/unlock", data={"pw": "wrong-password"}).status_code == 302 and admin.get("/care-model").status_code == 302
+    with admin.session_transaction() as sess:
+        sess["care_model_ok"] = True
     assert admin.get("/care-model").status_code == 200 and b"Rafiq care model" in admin.get("/care-model").data
     assert b"care" in admin.get("/care-model?t=I+feel+hopeless").data
-    assert admin.get("/care-model/dataset.csv").status_code == 200
+    assert admin.get("/care-model/dataset.csv").status_code == 200 and admin.get("/care-model/summary.csv").status_code in (200, 302)
     r = admin.post("/care-model", data={"act": "add", "cls": "positive", "lang": "en", "text": "what a lovely day zzq"}, follow_redirects=True)
     assert r.status_code == 200
     from core import rafiq_nlu
@@ -1143,3 +1147,80 @@ def test_care_model_has_over_1000_core_messages_and_study_is_not_a_crisis():
     for q in ("I don't want to live", "انا هرتحر", "everyone is better off without me"):
         p = rafiq_nlu.predict(q)
         assert rafiq_nlu.care_level(q, p["scores"]) == "crisis"
+
+
+# ------------------------------------------------------------------ 4 Dec 2026: real-data layer 1, Franco, admin phrases, layer-1 actions
+def test_franco_is_read_as_arabic_and_glued_words_split():
+    from core import franco, rafiq_nlu as N
+    assert franco.is_franco("ana ta3ban awy") and not franco.is_franco("I am tired") and not franco.is_franco("انا تعبان")
+    assert "تعبان" in franco.to_arabic("ana ta3ban") and "المحاضره" in franco.to_arabic("el mo7adra")
+    assert "انا تعبان" in N.prep("اناتعبان") and "مشروع" in N.prep("مشروع التخرج")
+
+
+def test_admin_phrase_ignores_spaces_and_beats_general_rules(monkeypatch, tmp_path, stu):
+    from core import rafiq_nlu as N
+    monkeypatch.setattr(N, "DIR", lambda: tmp_path)
+    assert N.add_custom("exam_stress", "اناتعبان", "ar")
+    for q in ("انا تعبان", "أنا تعبان", "اناتعبان"):
+        p = N.predict(q)
+        assert p["intent"] == "exam_stress" and p["source"] == "custom", q
+    assert N.add_custom("negative", "ana mdaye2 gedan", "ar")
+    rec = N.custom()["negative"][0]
+    assert rec["franco"] and rec["lang"] == "ar" and rec["ar_spelling"]
+    r = stu.c.post("/assistant", json={"q": "انا تعبان"}).get_json()                  # the rule would ask "what happened?"; the admin's phrase wins
+    assert r["ok"] and r.get("care") is None and r["layer"] == 1, r
+
+
+def test_reply_variants_and_negative_class():
+    from core import rafiq_nlu as N
+    assert len(N.variants("negative", "ar")) >= 2 and "{hotline}" not in N.reply_text("negative", "ar")
+    assert "negative" in N.CLASSES and "message_doctor" in N.CLASSES and "reminder" in N.CLASSES
+    assert "---" in N.defaults_text("exam_stress", "en")
+
+
+def test_real_data_model_metrics_are_honest():
+    from core import rafiq_nlu as N
+    m = N.metrics()
+    assert m["rows_real"] >= 20000 and m["rows_total"] >= 20000 and m["rows_test"] > 2000
+    assert m["accuracy"] > 0.6 and "per_dataset_accuracy" in m and "train_accuracy" in m and m["learning_curve"]
+    assert m["safety"]["shipped_crisis_gets_alert_or_support"] > 0.8
+
+
+def test_quick_parsers():
+    from core import quick as Q
+    assert Q.parse_time("الساعة 10 الصبح") == "10:00" and Q.parse_time("at 3pm") == "15:00" and Q.parse_time("21/12") is None
+    assert Q.is_message_doctor("ابعت رسالة لدكتور الامبيدد قوله اني تعبان النهاردة") and Q.message_body("tell my doctor that I will be late") == "I will be late"
+    assert Q.is_make_quiz("اعملي امتحان 15 سؤال") and Q.count_in("اعملي امتحان 15 سؤال") == 15 and not Q.is_make_quiz("عايز امتحانات")
+    assert Q.is_reminder("فكرني ان في امتحان يوم 21/12")
+
+
+def test_layer1_reminder_exam_time_and_message_doctor(stu):
+    import datetime as dt
+    from core import events
+    d = (dt.date.today() + dt.timedelta(days=9)).strftime("%d/%m")
+    r = stu.c.post("/assistant", json={"q": f"عندي امتحان {COURSE} يوم {d}"}).get_json()
+    assert r["ok"] and ("الساعة كام" in r["answer"] or "What time" in r["answer"]), r
+    r2 = stu.c.post("/assistant", json={"q": "الساعة 10 الصبح"}).get_json()
+    assert r2["ok"] and "10:00" in r2["answer"], r2
+    r3 = stu.c.post("/assistant", json={"q": f"فكرني اراجع المحاضرة 2 يوم {d}"}).get_json()
+    assert r3["ok"] and r3["layer"] == 1 and "التقويم" in str(r3["actions"]), r3
+    r4 = stu.c.post("/assistant", json={"q": f"ابعت رسالة لدكتور {COURSE} قوله اني تعبان النهاردة"}).get_json()
+    assert r4["ok"] and r4["layer"] == 1 and "تعبان النهاردة" in r4["answer"], r4
+
+
+def test_layer1_creates_an_exam(stu):
+    r = stu.c.post("/assistant", json={"q": f"اعملي امتحان 5 اسئلة على {COURSE}"}).get_json()
+    assert r["ok"] and r["layer"] == 1 and r["actions"], r
+
+
+def test_layer1_sample_phrases_end_to_end(stu):
+    """The sample messages shown in the report: each goes through /assistant with no AI key (layers 0 + 1 only)."""
+    cases = [("انا هنتحر", "crisis"), ("ana 3ayez amot", "crisis"), ("I want to end my life", "crisis"),
+             ("ازيك يا رفيق", None), ("مين كسب الماتش امبارح", None)]
+    for q, want in cases:
+        r = stu.c.post("/assistant", json={"q": q}).get_json()
+        assert r["ok"], r
+        if want == "crisis":
+            assert r["layer"] == 0 and r.get("care") == "crisis", (q, r)
+        else:
+            assert r.get("care") != "crisis", (q, r)

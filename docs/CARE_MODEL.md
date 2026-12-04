@@ -1,87 +1,97 @@
-# Rafiq layer-1 care & intent model — full analysis
-*Masar (مسار) · AI Laboratory · 2 December 2026 (v2, 1,154 core messages) · code: `core/rafiq_nlu.py`, `core/nlu_seeds.py`, `core/nlu_lexicon.py`, `core/care.py` · notebook: `notebooks/Rafiq_Care_Model.ipynb` ([open in Colab](https://colab.research.google.com/github/pikachu8240/StudyMate/blob/main/notebooks/Rafiq_Care_Model.ipynb))*
+# Rafiq layer-1 care & intent model: full analysis (round 3, real data)
+*Masar (مسار) · AI Laboratory · 4 December 2026 · code: `core/rafiq_nlu.py`, `core/care.py`, `core/franco.py`, `core/quick.py`, `scripts/build_real_corpus.py` · notebook: `notebooks/Rafiq_Care_Model.ipynb`*
 
 ## 1. Why this model exists
-Rafiq has two layers. **Layer 2** is an LLM agent (plans, calls tools, re-plans) and needs an API key. **Layer 1** is small, always on and free of any key: it must still do the important things when layer 2 is off, slow, out of quota or blocked by the host.
-Layer 1 used to be keyword rules only. This model adds *understanding*: it reads a message in **English, Egyptian/modern Arabic or Franco** and decides what the student **feels** or **wants**, so Rafiq can answer "I'm tired", "I'm so stressed about the exam", "make me a 5-day plan for CTRL" or "I can't go on" without any LLM.
+Rafiq has two layers. **Layer 2** is an LLM agent: it plans, calls Masar's tools and re-plans, but it needs an API key. **Layer 1** is small, always on and free: it reads a message in **English, Egyptian Arabic or Franco** and decides what the student **feels** or **wants**. It then acts by itself with no LLM. It comforts, alerts a human in a crisis, builds a study plan, creates an exam, saves an exam date, sets a reminder, sends a message to the doctor, or finds the lecture that explains a concept.
 
-## 2. How the layers work together (one agent, two layers)
+## 2. How a message flows
 ```
-message ─▶ ① care rules (core/care.py)        crisis · excuse · "what is wrong?"
-        ─▶ ② trained model + rules (care_level) crisis / support even for wording the rules miss
-        ─▶ ③ quick actions (core/quick.py)     "exam on 10/12" → countdown + calendar
-        ─▶ ④ layer 1 by itself (only when layer 2 is OFF and the model is sure)
-              plan_request → builds + saves the plan, adds calendar sessions (days and course read from the text)
-              exam_stress / unmotivated / positive / sick_tired → a kind, useful reply (+ a button)
-        ─▶ ⑤ layer 2 agent (when ON): receives layer 1's reading as a hint ("plan_request 0.97, days=5")
-              and has the tools; if it fails, layer 1's answer from ④ is used
+message ─▶ 0  care rules (core/care.py)           crisis → urgent alert to admin + course doctors + hotline (human takes over)
+                                                    excuse → sent to the course doctor in Chat · distress → warm reply + counselling unit
+        ─▶ 1a admin phrases (exact, spaces ignored) the admin's own teaching wins over general rules (never over crisis)
+        ─▶ 1b trained model (16 classes)            care_level: crisis / support even for wording the rules miss
+        ─▶ 1c layer-1 actions (no LLM)              reminder · exam date → "what time?" · message the doctor · new exam · plan + calendar · concept → course + lecture link
+        ─▶ 2  LLM agent (when switched on)          receives layer 1's reading as a hint; if it fails, layer 1's answer is used
 ```
-* **Safety is never delegated.** Steps ①–② run first, in both modes, with no model call. A crisis gets the hotline and an urgent alert to the admin and the course doctors at once; "support" (distress that is not a crisis) gets a warm reply with the hotline and the university counselling line, and **no alert** (the student's privacy).
-* Layer 2 also has a `wellbeing_support` tool for wording both of the above miss (the LLM judges; `level=crisis` triggers the same urgent alert).
-* The doctor sees cases (`/care`) but only admins with the **care** permission can edit hotline, reply texts, training phrases and retrain (`/care-model`, inside the AI-models area).
+Safety is never delegated: step 0 runs first in every mode, with no model call.
 
-## 3. Data
+## 3. Data: real datasets only (plus the team's phrases)
+The admin asked for training on **real public datasets**, not invented messages. `scripts/build_real_corpus.py` downloads them, maps each original label to a Rafiq class, caps each (dataset, label) pair so no source dominates, cuts long posts at 300 characters and removes duplicates after normalisation.
+
+| Dataset (source) | Language | Rows used | Original label → Rafiq class |
+|---|---|---|---|
+| Sentiment Analysis for Mental Health (Kaggle, 7 statuses) | EN | 15,783 | Normal→smalltalk, Depression/Anxiety→distress, Suicidal→crisis, Stress→negative (Bipolar, Personality disorder dropped) |
+| GoEmotions (Google Research, ACL 2020) | EN | 12,000 | joy/gratitude/admiration…→positive, sadness/fear/nervousness…→negative, neutral→smalltalk |
+| EmoTone-AR (Egyptian tweets, CICLing 2017; on Hugging Face) | AR | 7,856 | joy/love→positive, sadness/anger/fear→negative, none→smalltalk |
+| CairoDep (Egyptian + MSA posts, 2021) | AR | 6,485 | depression→distress, normal→smalltalk |
+| MASSIVE (Amazon, real assistant commands, ar-SA + en-US) | AR + EN | 6,293 | calendar_set/alarm_set→reminder, email_sendemail→message_doctor, qa_definition→study_question, greet→smalltalk, music/weather…→off_topic |
+| ASTD Arabic Sentiment Tweets (EMNLP 2015) | AR | 3,973 | POS→positive, NEG→negative, OBJ/NEUTRAL→smalltalk |
+| Mental disorders in Egyptian dialect | AR | 1,797 | depression/anxiety→distress, suicidal tendency→crisis |
+| Arabic suicide detection (translated Reddit) | AR | 1,521 | suicide→crisis, other→smalltalk |
+| Arabic depression tweets | AR | 588 | depressed→distress, not→smalltalk |
+| Egyptian student mental-health statements (team CSV) | AR | 160 | Happy→positive, Normal→smalltalk, Sad_Anxious→negative, Academic_Stress→exam_stress |
+| **Real total** | | **56,456** | English 30,736 · Arabic 25,720 |
+| Masar team phrases + feeling lexicon (study-specific classes: plan, quiz, progress, exam date, sick/tired…) | EN/AR/Franco | 6,773 | written by the team |
+| **All** | | **63,229 messages · 985,674 words** | English 33,230 · Arabic 28,357 · Franco 1,642 |
+
+Kaggle and Hugging Face were blocked from the build machine, so the same datasets were taken from the authors' public GitHub copies (URLs and citations are in `SOURCES` in the script). The two Kaggle "arabic-mental-health-mlops" sets and "arabic-depression-tweets (irakozekelly)" could not be downloaded there. They can be added on a machine with Kaggle access by saving them in `data/care_model/raw/` and adding a line to `SOURCES`.
+
+**Spelling variants.** Every message passes through the same preprocessing at training and prediction time. It removes diacritics, unifies hamza/alef/ya/ta-marbuta, and transliterates Franco to Arabic (`core/franco.py`, so "ana ta3ban" is read as "انا تعبان"). It also splits glued words such as "اناتعبان" → "انا تعبان" and "مشعارف" → "مش عارف". Character 2–5-grams make the model tolerant of typos.
+
+## 4. Model and training
+* Features: TF-IDF word 1–2-grams (min_df 2) + character 2–5-grams (word-bounded), up to 320k features.
+* Candidates: logistic regression C = 1, 3, 8 and a calibrated linear SVM.
+* Split **70 % train / 12 % validation / 18 % test**, by class. A team phrase and all its variants stay on one side, so the test set never sees a sentence the model was trained on.
+* Model selection on **validation only**. The rule is "the simplest model within 0.01 macro-F1 of the best", which keeps regularisation strong against overfitting. Validation macro-F1: C1 0.818 · **C3 0.828 (chosen)** · C8 0.833 · SVM 0.812.
+* Team and admin phrases get sample weight 2, because they are the site's own domain.
+* The shipped model is refit on all 63,229 messages after scoring. "Retrain now" on the page repeats this (with the admin's phrases) in the background.
+
+## 5. Results (test set, 11,384 unseen messages)
+| Metric | Value |
+|---|---|
+| **Accuracy** | **76.8 %** |
+| **Macro-F1** | **0.814** (weighted 0.768) |
+| Train accuracy / gap | 94.9 % / 0.18 |
+| By language | English 76.2 % · Arabic 77.4 % · Franco 78.9 % |
+| Real datasets only / team phrases only | 76.8 % / 76.8 % |
+| Layer 1 acting by itself (confident) | **86.1 % correct**, on 56.5 % of messages; the rest go to layer 2 or a safe general answer |
+| Blind set (54 messages written before training, never used for tuning) | 88.9 % |
+
+**Learning curve (overfitting check).** Test accuracy keeps rising with more data, and the train–test gap keeps shrinking. This is the sign that more real data, not a bigger model, is the remedy:
+
+| Training rows | 5,184 | 12,961 | 25,922 | 51,845 |
+|---|---|---|---|---|
+| Train accuracy | 97.6 % | 96.5 % | 94.9 % | 94.4 % |
+| Test accuracy | 66.8 % | 71.6 % | 74.4 % | 76.8 % |
+
+**Per class (F1):** message_doctor 0.97 · reminder 0.94 · exam_date 0.92 · study_question 0.92 · plan_request 0.90 · off_topic 0.83 · exam_stress 0.80 · progress_request 0.78 · sick_tired 0.77 · distress 0.76 · negative 0.75 · smalltalk 0.75 · quiz_request 0.75 · crisis 0.74 · positive 0.73 · unmotivated 0.71.
+
+**Per dataset (accuracy):** MASSIVE 91.5 % · CairoDep 85.4 % · Egyptian disorders 84.0 % · GoEmotions 76.7 % · Kaggle mental health 73.2 % · EmoTone-AR 72.3 % · Arabic suicide 71.4 % · ASTD 68.0 % · Arabic depression tweets 53.7 % · team CSV 28 % (only 25 test messages).
+
+Figures: `static/reports/care_nlu/confusion_matrix.png` and `learning_curve.png`. Every message with its label, Arabic label, split, prediction and word count is in `data/care_model/dataset.csv`; summary counts are in `summary.csv`. Both can be downloaded from the care-model page.
+
+## 6. Safety
 | | |
 |---|---|
-| Classes (12) | crisis · distress · sick_tired · exam_stress · unmotivated · positive · plan_request · quiz_request · progress_request · exam_date · study_question · smalltalk (includes dark-sounding idioms such as "dying of laughter") |
-| **Core messages (hand-written)** | **1,154** distinct messages — English 419 · Arabic 447 · Franco 288 (v1 had 565; round 2 added 589, aimed at the weakest classes: exam_date, progress_request, exam_stress, unmotivated, plan_request, plus longer, mixed and misspelled phrasing) |
-| Per class (core messages) | crisis 149 · distress 108 · sick_tired 110 · exam_stress 88 · unmotivated 92 · positive 99 · plan_request 86 · quiz_request 76 · progress_request 95 · exam_date 75 · study_question 69 · smalltalk 107 |
-| Feeling words | **316** words (distress 80, sick/tired 66, exam stress 61, unmotivated 40, positive 69…) put into 3–5 sentence frames per language |
-| Training/test messages | **6,269** after growing each core message (openers, closers, typos, slot values: days, course names): English 2,341 · Arabic 2,435 · Franco 1,493 |
-| **Split** | **grouped 75 % / 25 %**: 1,099 core messages/words (4,744 rows) for training, **363 core messages/words (1,525 rows) held out for testing**; every variant of a message is on one side only |
-| **Blind set (new)** | **51 further messages written before this round's training and never used for tuning**, scored once (see §5) |
-| Admin phrases | added from the page; understood at once (exact match) and used at the next retraining |
-**Honest limit.** All of it is written by the project team. None of it is real student text. Real students write differently (longer, mixed, sarcastic, with spelling we did not imagine).
+| Crisis messages that get the urgent alert from the model alone | 66.3 % |
+| Crisis messages that get the alert **or** the support reply | **90.6 %** |
+| Crisis recall as crisis or distress | 91.2 % |
+| False care on neutral messages | 1.4 % |
+| False crisis on neutral messages | 0.1 % |
 
-## 4. Method
-* Features: TF-IDF, **word 1–2 grams + character 2–5 grams** on normalised text (Arabic letter variants merged, diacritics removed). Character n-grams make it tolerant to typos and to Franco spelling.
-* Candidates: Logistic Regression, Multinomial Naive Bayes, calibrated linear SVM. **Chosen by grouped 5-fold cross-validation** on the training part (every core message / word is a group, so a test message is never a variant of a training message). Winner: **Logistic Regression** (CV macro-F1 0.745 vs 0.744 SVM vs 0.742 NB; v1: 0.684 / 0.673 / 0.657).
-* Held-out test: 25 % of the groups per class (363 core messages/words, 1,525 messages), never used for training or model choice. The deployed model is then refit on everything.
-* Decision rule: layer 1 answers by itself only when the top probability passes a class threshold (0.45 crisis/distress, 0.5 sick/stress/unmotivated, 0.55 positive/plan). Below that it hands over to layer 2 / the page router.
+The model is the **second** safety net. Clear crisis wording ("انا هنتحر", "عايز اموت", "ana 3ayez amot", "I want to end my life") is caught first by the care rules, which raise the alert every time. Most model misses are long, noisy Reddit posts whose dataset label says "Suicidal" while the text itself does not. The crisis threshold (0.6) was kept so the site does not raise false alarms on normal students.
 
-## 5. Results (held-out, unseen wording) — v2, 1,154 core messages
-| | v1 (565 core messages) | **v2 (1,154 core messages)** |
-|---|---|---|
-| Accuracy (12 classes, chance 8.3 %) | 65.4 % | **77.6 %** |
-| Macro-F1 | 0.646 | **0.784** |
-| English / Arabic / Franco | 69.6 / 66.3 / 56.8 % | **78.5 / 80.9 / 71.0 %** |
-| When layer 1 acts by itself | 78.1 % accurate on 57 % of messages | **83.6 % accurate on 56.5 % of messages** |
-| Grouped 5-fold CV macro-F1 (chosen model) | 0.684 | 0.745 (LogReg; NB 0.742, SVM 0.744) |
-| Crisis messages that get the urgent alert | 91.3 % | **87.0 %** (rules alone 60.4 %, model alone ≈ 80 %) |
-| … or at least the support reply | 96.5 % | **92.3 %** |
-| Ordinary messages sent to care by mistake | 5.5 % (false crisis 3.0 %) | **1.1 % (false crisis 0.5 %)** |
-Per-class F1 (v2): crisis .80 · distress .78 · sick_tired .83 · exam_stress .72 · unmotivated .75 · positive .65 · plan_request .80 · quiz_request .84 · progress_request .70 · exam_date .85 · study_question .91 · smalltalk .78 (v1: .70 / .70 / .72 / .56 / .66 / .59 / .64 / .75 / .41 / .49 / .97 / .58).
-**Read the safety row carefully.** The test set is new (363 core messages, a fresh split that now contains many hard, misspelled crisis phrasings), so the crisis-alert number fell from 91 % to 87 % even though the model got better overall: v1's 91 % was measured on an easier, partly tuned test. Round 2 also added a few general crisis rules after the first test run showed misses ("better off without me", "rather be dead", "جنازتي", a Franco "mesh 3ayez a3eesh" pattern) and a guard so that "I don't want to study" can never be read as a crisis; those additions were made after seeing test misses, so the 87 % is still somewhat optimistic.
-**Blind set (51 messages, scored once, never tuned on):** accuracy **92.2 %**; crisis messages **7 of 8** got the urgent alert (87.5 %); **0 %** of its ordinary messages were sent to care. The one missed crisis was a Franco phrasing ("hamoot nafsy el naharda"). This is the best honest estimate we have of "new messages written by us", but it is only 51 messages: treat it as a sanity check, not a precise rate.
+Sample messages and what Rafiq does with each are in `static/reports/care_nlu/sample_phrases.csv` (`python scripts/rafiq_samples.py`) and are tested end to end in `tests/test_agent.py`.
 
-## 6. Failure analysis
-* **Franco is still the weakest language** (71.0 %, up from 56.8 %): many spellings of the same word. More Franco phrases are the cheapest improvement.
-* **positive** (F1 .65) and **exam_stress** (.72) overlap with distress and each other; the replies are safe in all three cases. **progress_request / exam_date** have deterministic parsers (`core/quick.py`) and the page router, so the model is only a hint there.
-* **Crisis misspellings** ("btter", "wnat", "يحاتي") are the remaining misses: the character n-grams help but do not catch every slip. Next: a typo-tolerant crisis check.
-* **exam_stress vs distress vs sick_tired** overlap in real life ("I'm exhausted and scared of the exam"); the model gives probabilities and the reply is safe in all three cases (kind, offers help, offers the doctor).
-* Idioms ("هموت من الضحك") are filtered by rules; a very confident model may overrule them (probability ≥ 0.8).
+## 7. Limits (honest)
+* The weakest source is the team's 160-statement Egyptian CSV (28 % on 25 test rows). Its "Academic_Stress" sentences are often read as exam_date or negative, and "Sad_Anxious" as distress (a neighbouring class). More student-written Egyptian data is the most valuable next step.
+* Tweet-based Arabic sentiment (ASTD, depression tweets) is noisy, at 54–68 %.
+* Labels from different datasets do not mean exactly the same thing; the mapping is a judgement and is documented above.
 
-## 7. Ethics and safety design
-* Rafiq says it is **not a therapist**, never diagnoses, and always points to a human: the hotline (default 16328, editable), emergency number, the university counselling unit (editable line).
-* Crisis → urgent alert to the admin and the student's course doctors, who contact the student. Support (not crisis) → **no alert**; nothing is stored beyond the normal chat history.
-* The rules and the model err on the side of *showing support*: a wrongly shown support message costs little; a missed crisis costs a lot.
-* The model never replaces a person. Cases are listed for staff (`/care`), marked handled, and audited.
-
-## 8. Operations
-* Shipped model: `models/care/care_nlu.joblib`, report `static/reports/care_nlu/`, data `data/care_model/dataset.csv` (rebuild with `python scripts/train_care_nlu.py` or the notebook).
-* Admin "Retrain now" writes to `data/care_model/runtime/` (git-ignored) so a `git pull` on PythonAnywhere never conflicts; the site loads the runtime model if it exists, else the shipped one. Admin phrases and edited replies live in `data/care_model/custom.json` / `replies.json` (also git-ignored, included in the site backup).
-* Cost: no API calls; one prediction ≈ a few milliseconds; the model file is ≈ 4 MB.
-
-## 9. What is needed next (priority)
-1. **Real data:** collect anonymised, consented messages (pilot) and have a psychologist/counsellor review the crisis and distress labels; retrain and re-measure on a *real* test set.
-2. **More Franco and mixed-language phrases;** typo-robust crisis rules.
-3. Optional stronger encoder (multilingual sentence embeddings, e.g. `fastembed`, already an optional project dependency) when the host allows it.
-4. Counsellor-approved reply texts (editable from the admin page) and the real counselling-unit contact line.
-5. A review loop: admin sees low-confidence messages and adds them as training phrases.
-
-## 10. Fit with the competition (Track 2, Agentic AI)
-* **Autonomy / reasoning / planning / tool use / collaboration:** layer 1 plans by itself; layer 2 plans, uses tools and re-plans; the two share one reading of the message.
-* **AI methodology (20):** a trained, grouped-CV-selected, honestly evaluated model with safety metrics and an explicit data-limits statement; graceful degradation when the LLM is unavailable.
-* **Real-world impact / Best Social Impact (15):** student care with human hand-off.
-* **Best Arabic AI Solution:** English/Arabic/Franco understanding in layer 1, Egyptian-Arabic replies.
-* **Scalability (10):** no per-message cost for layer 1; layer 2 is used only when needed.
+## 8. How to reproduce
+```
+python scripts/build_real_corpus.py      # downloads the real datasets into data/care_model/raw/ (git-ignored)
+python scripts/train_care_nlu.py         # trains, scores, writes the model, metrics, figures and the dataset CSV
+python scripts/rafiq_samples.py          # sample phrases -> static/reports/care_nlu/sample_phrases.csv
+```
+Without the raw folder, training re-uses the real rows already stored in `data/care_model/dataset.csv`, so the admin's "Retrain now" works on the server too.

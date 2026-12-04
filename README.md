@@ -100,6 +100,7 @@ The whole build is one script: `python scripts/build_mechatronics.py "<Course Ma
 | Exam grading | answer key for MCQ / true-false; essays by text similarity + keywords (full / half / zero) | `core/exams.py` |
 | Study Studio | extractive summary, key terms, definitions, flash cards, cloze quiz, mind map — built from the slides, nothing invented | `core/studio.py` |
 | Chat assistant **Rafiq** | intent router (English / Arabic / Franco), permission filter, falls back to slide search | `core/assistant.py` |
+| **Rafiq layer 1 — care & intent model** | TF-IDF (word 1–2 + char 2–5-grams) → logistic regression, 16 classes, trained on **63,229 messages (56,456 from 10 real public datasets**: Kaggle mental health, GoEmotions, EmoTone-AR, CairoDep, MASSIVE, ASTD, Egyptian disorders, Arabic suicide/depression, the team CSV). Test accuracy **76.8 %**, macro-F1 0.814, 86.1 % when layer 1 acts alone; learning curve shows no overfitting growth; Franco and glued words ("اناتعبان") understood. Acts with no LLM: reminders (+ e-mail), exam date → asks the time, message to the doctor, new exam on the Exams page, study plan + calendar, concept → course + lecture link. Analysis: `docs/CARE_MODEL.md` | `core/rafiq_nlu.py`, `core/franco.py`, `scripts/build_real_corpus.py` |
 | **Rafiq layer 2 — AI agent** | an LLM agent (any provider the admin chooses) that plans, calls Masar's own functions as tools, observes and re-plans (max 6 steps). Three agents: **Tutor** (answers only from slides with lecture · slide, quizzes, grades, slide photos), **Planner** (exam date + levels → study plan, calendar sessions, diagnostic quiz, re-plan after results), **Monitor** (doctor: students falling behind, reminders sent only after approval). Guard: no slide source → "Not found in the course"; another student's data → refused before any tool; photo confidence < 70 % → asks for a clearer photo. Falls back to layer 1 on any problem | `agent/` |
 | My files | per-student index over his own notes + topic tagging with the course classifier | `core/myfiles.py` |
 
@@ -312,7 +313,7 @@ git clone https://github.com/pikachu8240/StudyMate.git && cd StudyMate
 python -m venv venv && source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python app.py                                          # http://127.0.0.1:5000
-python -m pytest -q                                    # 157 automatic tests (113 site + 44 Rafiq layer 2)
+python -m pytest -q                                    # 233 automatic tests (113 site + 44 Rafiq layer 2)
 python scripts/test_llm_hosting.py                     # which AI providers this server can reach
 python scripts/evaluate_agent.py                       # Rafiq layer 2 on the real model -> docs/AGENT_EVAL.md
 python scripts/build_mechatronics.py "<Course Material>"   # rebuild + retrain the twenty courses
@@ -381,7 +382,13 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 147 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 148 changes in total.
+
+### Friday 04 December 2026
+
+| Time | Change |
+|---|---|
+| 20:00 | Rafiq layer 1 **round 3, real data**: trained on **63,229 messages** (56,456 from 10 real public datasets, 6,773 team phrases; 985,674 words), 16 classes (new: negative, reminder, message_doctor, off_topic), 70/12/18 split, model chosen on validation. Test accuracy **76.8 %**, macro-F1 0.814, layer 1 alone 86.1 %; confusion matrix, learning curve, per-dataset table, full dataset CSV and sample-phrase CSV. Layer 1 now acts without an LLM: reminders with e-mail, exam date then "what time?", message to the course doctor, a real exam on the Exams page, concept → course + lecture link. Care model page moved to **Settings → System** behind the AI-models password (admin only), with a "how it works" guide, more reply variants (Arabic + English, several per class), admin phrases that ignore spaces ("اناتعبان"), language Arabic / English only with Franco understood; "هنتحر" and Franco "3ayez amot" now raise the crisis alert. Back button returns to the last page (all users). 233 tests pass |
 
 ### Wednesday 02 December 2026
 

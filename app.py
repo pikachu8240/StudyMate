@@ -3495,6 +3495,13 @@ def assistant_api():
             nlu_p = rafiq_nlu.predict(q)
         except Exception as e:                                     # noqa: BLE001 - the understanding model must never break the chat
             print("rafiq nlu:", type(e).__name__, e)
+    from core import quick as _q0
+    if care_out and care_out.get("kind") != "crisis" and _q0.is_message_doctor(q):
+        care_out = None                                            # "send the doctor a message: I'm tired" is a request to send, handled by layer 1 below
+    if care_out and nlu_p.get("source") == "custom" and care_out.get("kind") != "crisis" and nlu_p.get("intent") not in ("crisis", "distress"):
+        care_out = None                                            # a phrase the admin taught wins over the general care rules (never over crisis safety)
+    if care_out and care_out.get("kind") == "ask_reason" and rafiq_nlu.replies().get("sick_tired"):
+        care_out["answer"] = rafiq_nlu.reply_text("sick_tired", "ar" if re.search(r"[\u0600-\u06FF]", q) else lang())   # the admin's own words for "I'm tired"
     if not care_out and not staff and q:
         lvl = rafiq_nlu.care_level(q, nlu_p.get("scores") or {})   # the trained model catches wording the rules do not (and never waits for layer 2)
         if lvl and student() and not str(student()).startswith("GUEST-"):
@@ -3525,6 +3532,14 @@ def assistant_api():
     from agent import settings as _as_ready
     qa_mixed = None
     if not staff and not doc and image is None:
+        try:
+            l1 = _l1_pending(q) or _l1_do(q, nlu_p)                # layer 1 acts by itself: a follow-up answer, a message to the doctor, a reminder, a new exam
+        except Exception as e:                                     # noqa: BLE001 - never break the chat
+            print("layer-1 action:", type(e).__name__, e)
+            l1 = None
+        if l1:
+            assistant.remember(user_key(), {"who": "me", "text": q}, {"who": "bot", "text": l1["answer"], "actions": []})
+            return jsonify(ok=True, answer=l1["answer"], actions=l1["actions"], steps=l1.get("steps", []), layer=1, nlu=nlu_p.get("intent"))
         qa = _quick_do(q, allow_mixed=not _as_ready.ready())
         if qa and qa.get("mixed"):                                 # "exam on 10/12 AND make me a plan": saved now, the plan answer follows below
             qa_mixed, qa = qa, None
@@ -3535,7 +3550,7 @@ def assistant_api():
     l2_ready = _as_ready.ready()
     if not staff and not doc and image is None and not l2_ready and rafiq_nlu.confident(nlu_p):
         nl = _nlu_reply(q, nlu_p)                                  # layer 1 answers by itself: a plan, comfort for exam stress, a celebration ...
-        if nl and nlu_p.get("intent") != "plan_request" and assistant.reply(q, "student", lambda g: True, None, lang()).get("intent") not in (None, "none"):
+        if nl and nlu_p.get("intent") not in ("plan_request", "study_question") and assistant.reply(q, "student", lambda g: True, None, lang()).get("intent") not in (None, "none"):
             nl = None                                              # the page router has a concrete page for this ("I need exams"): let it answer
         if nl:
             assistant.remember(user_key(), {"who": "me", "text": q}, {"who": "bot", "text": nl["answer"], "actions": []})
@@ -3686,10 +3701,17 @@ def _quick_do(q, allow_mixed=False):
     if hit["kind"] == "exam":
         examdate.set_(code, course, day)
         steps.append({"ok": True, "label": tr("qa_step_count", l), "detail": f"{course_title(course, l)} · {day.isoformat()}"})
-    events.add(user_key(), day.isoformat(), title, course=course, note="Added by Rafiq", by="rafiq")
-    steps.append({"ok": True, "label": tr("qa_step_cal", l), "detail": f"{title} · {day.isoformat()}"})
+    from core import quick as _qk, reminders
+    tm = _qk.parse_time(re.sub(r"\d{1,2}[/.-]\d{1,2}([/.-]\d{2,4})?", " ", q)) or ""
+    ev = events.add(user_key(), day.isoformat(), title, time=tm, course=course, note="Added by Rafiq", by="rafiq")
+    reminders.add(user_key(), day.isoformat(), title, time=tm, course=course, email=st.get("email", ""), exam=hit["kind"] == "exam")
+    steps.append({"ok": True, "label": tr("qa_step_cal", l), "detail": f"{title} · {day.isoformat()}" + (f" {tm}" if tm else "")})
     left = (day - datetime.now().date()).days
-    return {"mixed": hit["mixed"], "answer": tr("qa_done_short" if hit["mixed"] else "qa_done", l, title=title, date=day.isoformat(), n=left), "steps": steps,
+    ans = tr("qa_done_short" if hit["mixed"] else "qa_done", l, title=title, date=day.isoformat(), n=left)
+    if not tm and not hit["mixed"]:                               # ask the time once; the answer updates the calendar event
+        _qk.pending_set(user_key(), {"kind": "exam_time", "event": ev["id"], "title": title})
+        ans += "\n" + ("الامتحان الساعة كام؟ (مثلًا: الساعة 10 الصبح) — وهفكرك قبلها بيوم." if l == "ar" else "What time is it? (e.g. 10 am) — I'll also remind you the day before.")
+    return {"mixed": hit["mixed"], "answer": ans, "steps": steps,
             "actions": [{"label": tr("qa_open_cal", l), "url": url_for("calendar_page"), "click": None},
                         {"label": tr("qa_plan", l), "click": None, "url": None, "say": tr("qa_plan_q", l)}]}
 
@@ -3725,13 +3747,14 @@ def _nlu_course(q, ctx):
 def _nlu_reply(q, p):
     """Layer 1 answers by itself (no model): from what rafiq_nlu understood. -> {"answer", "actions", "steps"} or None (let the normal router answer)."""
     intent = p.get("intent")
-    lang_ = "ar" if re.search(r"[\u0600-\u06FF]", q) else lang()
-    if intent in ("exam_stress", "unmotivated", "positive"):
-        acts = [] if intent == "positive" else [{"label": "Study goal" if lang_ != "ar" else "هدف المذاكرة", "url": url_for("goals_page"), "click": None}]
+    lang_ = _l1_lang(q)
+    if intent in ("exam_stress", "unmotivated", "positive", "negative", "off_topic", "sick_tired"):
+        acts = [] if intent in ("positive", "off_topic", "sick_tired") else [{"label": "Study goal" if lang_ != "ar" else "هدف المذاكرة", "url": url_for("goals_page"), "click": None}]
+        if intent in ("exam_stress", "unmotivated"):
+            acts.append({"label": "اعملي خطة" if lang_ == "ar" else "Make me a plan", "click": None, "url": None, "say": "اعملي خطة مذاكرة 5 ايام" if lang_ == "ar" else "make me a 5 day study plan"})
         return {"answer": rafiq_nlu.reply_text(intent, lang_), "actions": acts, "steps": []}
-    if intent == "sick_tired":
-        from core import care
-        return {"answer": care.s("sorry_ask_reason", lang_), "actions": [], "steps": []}
+    if intent == "study_question":
+        return _l1_concept(q)
     if intent == "plan_request":
         from agent import tools as agent_tools, memory as agent_memory
         ctx = _agent_ctx(False)
@@ -3761,6 +3784,201 @@ def _nlu_reply(q, p):
                 "actions": [{"label": "Calendar" if lang_ != "ar" else "التقويم", "url": url_for("calendar_page"), "click": None}],
                 "steps": [{"tool": "build_plan", "detail": "%s · %s" % (code, days)}]}
     return None
+
+
+def _l1_me():
+    """(code, student record, courses) of the signed-in real student, or (None, None, [])."""
+    code = student()
+    if not code or code.startswith("GUEST-"):
+        return None, None, []
+    st = students.get(code) or {}
+    return code, st, [c for c in (st.get("courses") or []) if c in course_codes()]
+
+
+def _l1_course_in(q, courses):
+    """A course named in the text (code, English or Arabic title, Franco read as Arabic); None when none / several."""
+    from core import franco
+    texts = [care_norm(q)] + ([care_norm(franco.to_arabic(q))] if franco.is_franco(q) else [])
+    for c in courses:
+        names = [c.lower()] + [care_norm(x or "") for x in (course_title(c, "en"), course_title(c, "ar"))]
+        words = [w for n in names[1:] for w in n.split() if len(w) > 4]
+        for t in texts:
+            if any(n and (n in t.split() or (len(n) > 3 and n in t)) for n in names) or any(w in t for w in words):
+                return c
+    return None
+
+
+def _l1_lang(q):
+    from core import franco
+    return "ar" if (re.search(r"[\u0600-\u06FF]", q) or franco.is_franco(q)) else lang()
+
+
+def _l1_send_doctor(q, body, course):
+    from core import care
+    code, st, courses = _l1_me()
+    l = _l1_lang(q)
+    r = care.send_message(body, course, student=code, name=f"{st['first']} {st['last']}".strip(), courses=courses,
+                          course_names=lambda c: [course_title(c, "en"), course_title(c, "ar")], owner_of=course_owner,
+                          person_name=lambda k: (person(k) or {}).get("name"), lang=l, push=notify.push,
+                          link_for=lambda d: url_for("chat_page", **{"with": "s:" + code}), chat_mod=chat, master_key="d:" + doctors.MASTER)
+    from core import quick
+    if r["kind"] == "ask_course":
+        quick.pending_set(user_key(), {"kind": "msg_course", "body": body})
+    acts = [{"label": tr("care_open_chat", lang()), "url": url_for("chat_page"), "click": None}] if r["kind"] == "message" else []
+    return {"answer": r["answer"], "actions": acts, "steps": [{"ok": True, "label": "message_doctor", "detail": course or ""}] if r["kind"] == "message" else []}
+
+
+def _l1_make_quiz(q, course):
+    """Create a real exam attempt on the Exams page from the course's question bank (random questions), and give the student the button."""
+    from core import quick
+    code, st, courses = _l1_me()
+    l = _l1_lang(q)
+    course = course or (course_code() if course_code() in courses else (courses[0] if len(courses) == 1 else None))
+    if not course:
+        quick.pending_set(user_key(), {"kind": "quiz_course", "n": quick.count_in(q)})
+        names = ", ".join(f"{c} ({course_title(c, l)})" for c in courses[:8])
+        return {"answer": ("على أنهي مادة؟ " if l == "ar" else "Which course? ") + names, "actions": [], "steps": []}
+    pool = EX.eligible(course)
+    if not pool:
+        return {"answer": ("مادة %s لسه مفيهاش بنك أسئلة للامتحانات. تقدر تتدرب من صفحة التدريب." if l == "ar" else "%s has no exam question bank yet. You can practise on the Practice page.") % course_title(course, l),
+                "actions": [{"label": "Practice" if l != "ar" else "التدريب", "url": url_for("choose_course", code=course, next=url_for("practice")), "click": None}], "steps": []}
+    att = EX.active_attempt(course, code)
+    made = False
+    if not att:
+        att = EX.new_attempt(course, code, lang(), quick.count_in(q, default=min(10, len(pool))))
+        made = True
+    n = len(att["qids"])
+    mins = max(1, round(att["seconds"] / 60))
+    if l == "ar":
+        ans = (f"تمام — عملتلك امتحان {n} سؤال على مادة {course_title(course, l)} (الأسئلة عشوائية من بنك المادة، الوقت حوالي {mins} دقيقة). اضغط «ابدأ الامتحان» وهتلاقيه في صفحة الامتحانات."
+               if made else f"عندك امتحان مفتوح بالفعل في {course_title(course, l)} ({n} سؤال). اضغط «كمّل الامتحان».")
+    else:
+        ans = (f"Done — I created a {n}-question exam on {course_title(course, l)} (random questions from the course bank, about {mins} min). Press “Start the exam”; it is on your Exams page."
+               if made else f"You already have an open exam in {course_title(course, l)} ({n} questions). Press “Continue the exam”.")
+    return {"answer": ans, "actions": [{"label": ("ابدأ الامتحان" if made else "كمّل الامتحان") if l == "ar" else ("Start the exam" if made else "Continue the exam"),
+                                        "url": url_for("choose_course", code=course, next=url_for("exams_take")), "click": None}],
+            "steps": [{"ok": True, "label": "create_exam", "detail": f"{course} · {n}"}]}
+
+
+def _l1_reminder(q, day=None, time_=""):
+    """"فكرني ان في امتحان يوم 21/12" -> calendar event + a reminder (notification, and e-mail when mail is set up) on the day."""
+    from core import quick, reminders
+    code, st, courses = _l1_me()
+    l = _l1_lang(q)
+    day = day or quick.parse_date(q)
+    if not day:
+        quick.pending_set(user_key(), {"kind": "reminder_date", "text": q})
+        return {"answer": "أفكرك إمتى؟ اكتب اليوم (مثلًا 21/12 أو بكرة أو بعد 3 أيام)." if l == "ar" else "When should I remind you? Write the day (e.g. 21/12, tomorrow, in 3 days).", "actions": [], "steps": []}
+    time_ = time_ or quick.parse_time(q) or ""
+    course = _l1_course_in(q, courses)
+    exam = bool(re.search(quick.EXAM, care_norm(q)))
+    what = re.sub(r"(?i)" + quick.REMIND + r"|\b(me|to|about|that|on|at)\b|يوم|الساعه|الساعة|\d{1,2}[/.-]\d{1,2}([/.-]\d{2,4})?|ان |إن |بكره|بكرة", " ", q)
+    what = re.sub(r"\s+", " ", what).strip(" ،,.-") or ("امتحان" if l == "ar" else "Reminder")
+    title = (("امتحان: " + course_title(course, "ar")) if (exam and course and l == "ar") else ("Exam: " + course_title(course, "en")) if (exam and course) else what)[:120]
+    ev = events.add(user_key(), day.isoformat(), title, time=time_, course=course or "", note="Reminder by Rafiq", by="rafiq")
+    if exam and course:
+        examdate.set_(code, course, day)
+    reminders.add(user_key(), day.isoformat(), title, time=time_, course=course or "", email=st.get("email", ""), exam=exam)
+    when = day.isoformat() + (f" {time_}" if time_ else "")
+    mail_on = mailer.enabled() and st.get("email")
+    ans = (f"تمام — هفكرك يوم {when}: «{title}». حطيته في التقويم، وهيوصلك إشعار" + (" وإيميل" if mail_on else "") + (" يوم الامتحان واليوم اللي قبله." if exam else " في اليوم ده.")) if l == "ar" else \
+          (f"Done — I'll remind you on {when}: “{title}”. It's in your calendar and you'll get a notification" + (" and an e-mail" if mail_on else "") + (" on the exam day and the day before." if exam else " that day."))
+    if exam and not time_:
+        quick.pending_set(user_key(), {"kind": "exam_time", "event": ev["id"], "title": title})
+        ans += "\n" + ("الامتحان الساعة كام؟ (مثلًا: الساعة 10 الصبح)" if l == "ar" else "What time is the exam? (e.g. 10 am)")
+    return {"answer": ans, "actions": [{"label": "التقويم" if l == "ar" else "Calendar", "url": url_for("calendar_page"), "click": None}],
+            "steps": [{"ok": True, "label": "reminder", "detail": when}]}
+
+
+def _l1_pending(q):
+    """A short answer to a question layer 1 asked a moment ago (the exam time, which course, which day)."""
+    from core import quick
+    pend = quick.pending_get(user_key())
+    if not pend:
+        return None
+    code, st, courses = _l1_me()
+    l = _l1_lang(q)
+    t = care_norm(q)
+    if re.search(r"^(لا|لأ|no|cancel|الغي|خلاص|مش مهم|la2)\b", t):
+        quick.pending_set(user_key(), None)
+        return {"answer": "تمام." if l == "ar" else "OK.", "actions": [], "steps": []}
+    if pend["kind"] == "exam_time":
+        tm = quick.parse_time(q) or (f"{int(t):02d}:00" if re.fullmatch(r"\d{1,2}", t.translate(quick._AR_DIGITS)) and 0 < int(t.translate(quick._AR_DIGITS)) < 24 else None)
+        if tm and len(t.split()) <= 6:
+            h = int(tm[:2])
+            if re.fullmatch(r"\d{1,2}", t) and 1 <= h <= 7:
+                tm = f"{h + 12:02d}:00"
+            events.set_time(user_key(), pend["event"], tm)
+            quick.pending_set(user_key(), None)
+            return {"answer": (f"تمام، سجلت الامتحان الساعة {tm}. بالتوفيق! تحب أعملك خطة مذاكرة لحد اليوم ده؟" if l == "ar" else f"Saved: the exam is at {tm}. Good luck! Want a study plan up to that day?"),
+                    "actions": [{"label": "التقويم" if l == "ar" else "Calendar", "url": url_for("calendar_page"), "click": None}], "steps": [{"ok": True, "label": "exam_time", "detail": tm}]}
+        return None
+    course = _l1_course_in(q, courses)
+    if pend["kind"] == "msg_course" and course:
+        quick.pending_set(user_key(), None)
+        return _l1_send_doctor(q, pend["body"], course)
+    if pend["kind"] == "quiz_course" and course:
+        quick.pending_set(user_key(), None)
+        return _l1_make_quiz(q + f" {pend.get('n', 10)} questions", course)
+    if pend["kind"] == "reminder_date":
+        day = quick.parse_date(q) or (datetime.now().date() + timedelta(days=1) if re.search(r"بكره|بكرة|tomorrow|bokra", t) else None)
+        if day:
+            quick.pending_set(user_key(), None)
+            return _l1_reminder(pend["text"] + " " + q, day=day)
+    return None
+
+
+def _l1_do(q, p):
+    """Things layer 1 DOES by itself, model or not: write to the doctor, set a reminder, create an exam. -> reply dict or None."""
+    from core import quick
+    code, st, courses = _l1_me()
+    if not code:
+        return None
+    intent = p.get("intent") if rafiq_nlu.confident(p) else None
+    if quick.is_message_doctor(q) or intent == "message_doctor":
+        course = _l1_course_in(q, courses)
+        return _l1_send_doctor(q, quick.message_body(q), course)
+    if quick.is_reminder(q) or intent == "reminder":
+        return _l1_reminder(q)
+    if quick.is_make_quiz(q) or (intent == "quiz_request" and re.search(r"اعمل|اعملي|جهز|create|make|e3mel", care_norm(q))):
+        return _l1_make_quiz(q, _l1_course_in(q, courses))
+    return None
+
+
+def _l1_concept(q):
+    """"قانون كيرشوف" -> which of MY courses explains it, the lecture and slide, a short excerpt, and a button that opens it. None when no course has it."""
+    code, st, courses = _l1_me()
+    if not courses:
+        return None
+    l = _l1_lang(q)
+    best = None
+    for c in courses:
+        try:
+            stt = STATE.get(c) or load_state(c)
+            found, hits = stt["engine"].search(q, method=best_method(c))
+        except Exception:                                          # noqa: BLE001 - a course without an index is skipped
+            continue
+        if found and hits and (best is None or hits[0]["score"] > best[1][0]["score"]):
+            best = (c, hits)
+    if not best:
+        return None
+    c, hits = best
+    h = hits[0]
+    from core import exams as _ex
+    text = _ex.strip_marks(str(h["text"]))
+    text = re.sub(r"\s+", " ", text).strip()
+    excerpt = text[:420] + ("…" if len(text) > 420 else "")
+    others = sorted({f"L{x['lecture']}" for x in hits[1:3] if x["lecture"] != h["lecture"]})
+    lt = str(h.get("lecture_title") or "").strip()
+    if l == "ar":
+        ans = (f"لقيتها في مادة {course_title(c, 'ar')} — محاضرة {h['lecture']}" + (f" ({lt})" if lt else "") + f"، سلايد {h['slide']}:\n«{excerpt}»"
+               + (f"\nوكمان في {', '.join(others)}." if others else "") + "\nافتح المحاضرة وكمّل مذاكرة 💪 — ولو عايز أعملك كويز على الجزء ده قولي.")
+    else:
+        ans = (f"Found it in {course_title(c, 'en')} — lecture {h['lecture']}" + (f" ({lt})" if lt else "") + f", slide {h['slide']}:\n“{excerpt}”"
+               + (f"\nAlso in {', '.join(others)}." if others else "") + "\nOpen the lecture and keep going 💪 — say the word and I'll quiz you on it.")
+    return {"answer": ans, "actions": [{"label": "افتح المحاضرة" if l == "ar" else "Open the lecture", "url": url_for("choose_course", code=c, next=url_for("ask", q=q)), "click": None},
+                                       {"label": "كويز على الجزء ده" if l == "ar" else "Quiz me on it", "click": None, "url": None, "say": ("اعملي امتحان 5 اسئلة على " if l == "ar" else "make me a 5 question quiz on ") + c}],
+            "steps": [{"ok": True, "label": "search_all_courses", "detail": f"{c} · L{h['lecture']} S{h['slide']}"}]}
 
 
 def _care_wellbeing(level, msg):
@@ -3797,14 +4015,35 @@ def _care_editor():
     return bool(session.get("lecturer")) and is_master() and has_perm("care")
 
 
+def _care_model_open():
+    """The care-model page sits behind the same password as the AI models page (asked once per session, from Settings -> System or the Care page)."""
+    return bool(session.get("care_model_ok") or session.get("models_ok"))
+
+
+@app.route("/care-model/unlock", methods=["POST"])
+def care_model_unlock():
+    if not session.get("lecturer") or not _care_editor():
+        return redirect(url_for("start", next=request.path))
+    if modelspw.verify(request.form.get("pw", "")):
+        session["care_model_ok"] = True
+        audit.record(actor(), "care_model_opened")
+        return redirect(url_for("care_model_page"))
+    flash_t("mdl_wrong")
+    return redirect((url_for("settings_page") + "#system") if is_main() else url_for("care_page"))
+
+
 @app.route("/care-model", methods=["GET", "POST"])
 def care_model_page():
-    """Admin (care permission): Rafiq's layer-1 understanding model - metrics, a test box, the phrases the admin adds, the reply texts, retraining."""
+    """Admin (care permission + the models password): Rafiq's layer-1 understanding model - how it works, metrics, a test box,
+    the phrases the admin adds, the reply texts, retraining in the background."""
     if not session.get("lecturer"):
         return redirect(url_for("start", next=request.path))
     if not _care_editor():
         flash_t("adms_no_perm")
         return redirect(url_for("care_page"))
+    if not _care_model_open():
+        flash_t("cm_need_pw")
+        return redirect((url_for("settings_page") + "#system") if is_main() else url_for("care_page"))
     if request.method == "POST":
         act = request.form.get("act", "")
         if act == "add":
@@ -3819,39 +4058,52 @@ def care_model_page():
             audit.record(actor(), "care_reply_edit", request.form.get("cls", ""))
             flash_t("care_saved")
         elif act == "retrain":
-            try:
-                m = rafiq_nlu.train(log=lambda *a: None)
-                audit.record(actor(), "care_model_retrain", "acc %.3f" % m["accuracy"])
-                flash_t("cm_retrained", acc="%.1f" % (100 * m["accuracy"]), rows=m["rows_total"])
-            except Exception as e:                                   # noqa: BLE001
-                print("care retrain:", type(e).__name__, e)
-                flash_t("cm_retrain_failed")
-        return redirect(url_for("care_model_page"))
+            if rafiq_nlu.start_retrain():
+                audit.record(actor(), "care_model_retrain", "started")
+                flash_t("cm_retrain_started")
+            else:
+                flash_t("cm_retrain_busy")
+        return redirect(url_for("care_model_page", _anchor=request.form.get("anchor") or None))
     t = (request.args.get("t") or "").strip()[:300]
     probe = None
     if t:
+        from core import franco
         p = rafiq_nlu.predict(t)
-        probe = {"p": p, "level": rafiq_nlu.care_level(t, p.get("scores") or {}), "acts": rafiq_nlu.confident(p)}
+        probe = {"p": p, "level": rafiq_nlu.care_level(t, p.get("scores") or {}), "acts": rafiq_nlu.confident(p),
+                 "franco": franco.to_arabic(t) if franco.is_franco(t) else ""}
     return render_template("care_model.html", m=rafiq_nlu.metrics(), custom=rafiq_nlu.custom(), classes=rafiq_nlu.CLASSES, probe=probe,
-                           replies=rafiq_nlu.replies(), reply_classes=rafiq_nlu.REPLY_CLASSES, defaults=rafiq_nlu.REPLY, tm=rafiq_nlu.THRESH)
+                           replies=rafiq_nlu.replies(), reply_classes=rafiq_nlu.REPLY_CLASSES, defaults_text=rafiq_nlu.defaults_text,
+                           tm=rafiq_nlu.THRESH, label_ar=rafiq_nlu.LABEL_AR, job=rafiq_nlu.JOB)
 
 
-@app.route("/care-model/confusion.png")
-def care_model_confusion():
-    f = rafiq_nlu.REPORT() / "confusion_matrix.png"
-    if not _care_editor() or not f.exists():
+@app.route("/care-model/<name>.png")
+def care_model_confusion(name="confusion_matrix"):
+    if name not in ("confusion_matrix", "learning_curve"):
+        abort(404)
+    f = rafiq_nlu.REPORT() / f"{name}.png"
+    if not _care_editor() or not _care_model_open() or not f.exists():
         abort(404)
     return send_file(str(f), mimetype="image/png")
 
 
 @app.route("/care-model/dataset.csv")
 def care_model_dataset():
-    if not _care_editor():
+    if not _care_editor() or not _care_model_open():
         return redirect(url_for("start"))
     f = rafiq_nlu.DATASET()
     if not f.exists():
         return redirect(url_for("care_model_page"))
-    return send_file(str(f), mimetype="text/csv", as_attachment=True, download_name="rafiq_care_dataset.csv")
+    return send_file(str(f), mimetype="text/csv", as_attachment=True, download_name="rafiq_layer1_training_data.csv")
+
+
+@app.route("/care-model/summary.csv")
+def care_model_summary():
+    if not _care_editor() or not _care_model_open():
+        return redirect(url_for("start"))
+    f = rafiq_nlu.REPORT() / "summary.csv"
+    if not f.exists():
+        return redirect(url_for("care_model_page"))
+    return send_file(str(f), mimetype="text/csv", as_attachment=True, download_name="rafiq_layer1_summary.csv")
 
 
 @app.route("/care", methods=["GET", "POST"])
@@ -4198,7 +4450,21 @@ def _autopilot_ctx():
 _AP_BUSY = {"on": False}
 
 
+def _send_reminders():
+    """Rafiq's reminders due today (and exams tomorrow): notification + e-mail. Runs with the daily loop."""
+    from core import reminders
+    def email_of(key):
+        st = students.get(key[2:]) if key.startswith("s:") else None
+        return (st or {}).get("email", "")
+    try:
+        return reminders.send_due(notify.push, mail=mailer.send if mailer.enabled() else None, email_of=email_of)
+    except Exception as e:                                         # noqa: BLE001
+        print("reminders:", type(e).__name__, e)
+        return 0
+
+
 def _autopilot_job(force=False, only=None):
+    _send_reminders()
     from agent import autopilot
     if _AP_BUSY["on"]:
         return None
