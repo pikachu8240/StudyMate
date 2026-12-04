@@ -31,6 +31,12 @@ def _iso(tmp_path_factory):
                          (audit, "FILE", "audit.jsonl"), (chat, "FILE", "chat.json"), (backup, "root", "backups"),
                          (assistant, "_hist_dir", "assistant"), (assistant, "_arch_dir", "assistant_archive")]:
         mp.setattr(mod, name, (lambda p: (lambda: p))(d / f))
+    from core import care, reminders
+    for mod, name, f in [(reminders, "FILE", "reminders.json"), (care, "LOG", "care_log.json"), (care, "PENDING", "care_pending.json"), (care, "SETTINGS", "care_settings.json")]:
+        mp.setattr(mod, name, (lambda p: (lambda: p))(d / f))
+    from core import wellbeing
+    for name, f in [("CHATS", "wb_chats.json"), ("APPTS", "wb_appts.json"), ("SETTINGS", "wb_settings.json")]:
+        mp.setattr(wellbeing, name, (lambda p: (lambda: p))(d / f))
     from agent import settings, memory
     mp.setattr(settings, "_settings_file", lambda: d / "llm_settings.json")
     mp.setattr(settings, "_keys_file", lambda: d / "secrets" / "llm_keys.json")
@@ -540,8 +546,8 @@ def test_early_warning_page_run_and_approve(stu, admin):
 
 def test_settings_page_holds_the_preferences_and_profile_does_not(stu):
     r = stu.c.get("/settings")
-    assert r.status_code == 200
-    for needle in (b'id="appearance"', b"studymate-prefs", b'data-pref="clock"', b'data-pref="glass"', b'data-pref="aiTag"', b'id="rafiqprefs"', b'id="layout"', b'id="data"'):
+    assert r.status_code == 200 and b'data-pref="aiTag"' not in r.data                   # the AI label switch is for the admin only
+    for needle in (b'id="appearance"', b"studymate-prefs", b'data-pref="clock"', b'data-pref="glass"', b'id="rafiqprefs"', b'id="layout"', b'id="data"'):
         assert needle in r.data, needle
     p = stu.c.get("/profile")
     assert p.status_code == 200 and b'id="prefs"' not in p.data and b'id="rafiqprefs"' not in p.data and b"/settings" in p.data
@@ -1224,3 +1230,24 @@ def test_layer1_sample_phrases_end_to_end(stu):
             assert r["layer"] == 0 and r.get("care") == "crisis", (q, r)
         else:
             assert r.get("care") != "crisis", (q, r)
+
+
+def test_wellbeing_chat_booking_and_admin_dashboard(stu, admin):
+    import datetime as dt
+    from core import wellbeing
+    assert stu.c.get("/wellbeing").status_code == 200
+    r = stu.c.post("/wellbeing/chat", json={"text": "انا مخنوق من المذاكرة"}).get_json()
+    assert r["ok"] and r["answer"] and r["category"] in ("emotional", "academic", "other")
+    r = stu.c.post("/wellbeing/chat", json={"text": "انا هنتحر"}).get_json()
+    assert r["ok"] and r["category"] == "crisis" and r["offer"]
+    days = [d for d in wellbeing.slots("en") if any(t["free"] for t in d["times"])]
+    d0 = days[0]
+    t0 = next(t["time"] for t in d0["times"] if t["free"])
+    b = stu.c.post("/wellbeing/book", json={"date": d0["date"], "time": t0, "note": "مخنوق"})
+    assert b.status_code == 200 and b.get_json()["ok"]
+    assert stu.c.post("/wellbeing/book", json={"date": d0["date"], "time": t0}).status_code == 409          # the slot is taken / same day
+    p = admin.get("/care")
+    assert p.status_code == 200 and b"cw-stats" in p.data and t0.encode() in p.data
+    appt = wellbeing.mine(stu.code if hasattr(stu, "code") else stu.c.get("/wellbeing") and "")[0] if False else None
+    assert admin.post("/care/hours", data={"start": "9", "end": "14", "minutes": "60", "horizon": "14", "day": ["6", "0", "1", "2", "3"]}).status_code == 302
+    assert stu.c.get("/care").status_code in (302, 403)                                                      # students never reach the care dashboard

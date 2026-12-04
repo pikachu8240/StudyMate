@@ -470,6 +470,8 @@ T = {
     "adv_no_notebook": ('No Colab results imported yet. Run the two notebooks and import their results to compare.', 'لسه مفيش نتائج من Colab. شغّل النوتبوكين واستورد نتايجهم عشان تقارن.'),
     "adv_all_good": ('No weak point found in the current numbers.', 'مفيش نقطة ضعف ظاهرة في الأرقام الحالية.'),
     "nav_help": ('Help', 'مساعدة'),
+    "nav_care": ("Care", "الرعاية"), "tip_nav_care": ("Talk to Rafiq about how you feel and book a counsellor session.", "احكي لرفيق عن حالتك واحجز جلسة مع الأخصائي."),
+    "tip_nav_care_staff": ("Care dashboard: students who contacted care, today's sessions and open cases.", "لوحة الرعاية: الطلاب اللي تواصلوا، جلسات النهارده والحالات المفتوحة."),
     "tip_nav_help": ('Questions and answers about how to use Masar', 'أسئلة وإجابات عن استخدام الموقع'),
     "tip_my_courses": ('Choose the courses you study', 'اختار المواد اللي بتدرسها'),
     "help_title": ('Help & questions', 'المساعدة والأسئلة'),

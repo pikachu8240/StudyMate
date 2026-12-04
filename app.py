@@ -20,7 +20,7 @@ from core import doctor_requests, bookmarks, audit, announce, plan as planlib, d
 from core import studio as STU
 from core import accountdel
 from core import examdate, backup, events, quota
-from core import rafiq_nlu
+from core import rafiq_nlu, wellbeing
 from core.care import norm as care_norm
 from core import faq, modelspw, autoeval, followup, videos, neural, insights, nbresults
 from core import slideview, rafiq_prefs, ui_prefs
@@ -1788,7 +1788,7 @@ def settings_page():
         meta = {i: (lab, lock) for i, lab, lock in ui_prefs.CATALOG[kind][role]}
         groups.append({"kind": kind, "title": titles[kind], "items": [
             {"id": i, "label": meta[i][0], "locked": meta[i][1], "hidden": i in cur[kind]["hide"]} for i in cur[kind]["order"]]})
-    return render_template("settings.html", bk_freq=backup.get_freq(key), bk_count=len(backup.list_personal(key)), rp=rafiq_prefs.get(key), ui_groups=groups, is_staff=key.startswith("d:"))
+    return render_template("settings.html", bk_freq=backup.get_freq(key), bk_count=len(backup.list_personal(key)), rp=rafiq_prefs.get(key), ui_groups=groups, is_staff=key.startswith("d:"), is_admin_user=bool(session.get("lecturer")) and is_master())
 
 
 @app.route("/settings/ui", methods=["POST"])
@@ -4139,7 +4139,177 @@ def care_page():
         sk = "d:" + (admin_id() or doctors.MASTER)
         if is_main() or sk in (r.get("to") or []) or (scope & mine):
             rows.append(r)
-    return render_template("care.html", rows=rows[:200], cs=care.settings(), main=_care_editor(), c=lambda k, **kw: care.s(k, lang(), **kw))
+    wb = None
+    if _care_editor():
+        wb = wellbeing.stats()
+        names = {}
+        for a in wb["today"] + wb["upcoming"] + wb["past_open"]:
+            names.setdefault(a["student"], a["name"])
+        wb["students"] = {c: wellbeing.student_view(c) for c in names}
+    return render_template("care.html", rows=rows[:200], cs=care.settings(), main=_care_editor(), c=lambda k, **kw: care.s(k, lang(), **kw), wb=wb, ws=wellbeing.settings(),
+                           day_names=wellbeing.DAY_NAMES[lang() if lang() in wellbeing.DAY_NAMES else "en"])
+
+
+# ------------------------------------------------------------------ student wellbeing space: private chat with Rafiq + booking the counsellor
+def _care_staff_keys():
+    """Who is responsible for care: the main admin and every sub-admin that has the "care" permission."""
+    keys = ["d:" + doctors.MASTER]
+    for d in doctors.list_doctors(role="admin"):
+        if "care" in d["perms"] and "d:" + d["id"] not in keys:
+            keys.append("d:" + d["id"])
+    return keys
+
+
+_BOOK_RE = re.compile(r"(احجز|حجز|ميعاد|موعد|اخصائي|أخصائي|مرشد|اتكلم مع (حد|شخص)|عايز اقابل|book|appointment|counsel|therapist|see someone|talk to (a )?(person|someone|human))", re.I)
+
+
+def _wb_level(code, course):
+    """The student's average mastery (%) in a course, or None when there are no answers yet."""
+    if not course or course not in course_codes():
+        return None
+    try:
+        st = STATE.get(course) or load_state(course)
+        rows = [a for a in read_sheet("Answers") if a.get("student_code") == code and a.get("course") == course]
+        if not rows:
+            return None
+        m = M.replay(rows, st.get("mastery_map") or st["qid_topic"])
+        return int(round(100 * sum(m.values()) / len(m))) if m else None
+    except Exception:                                              # noqa: BLE001 - a level is a nice-to-have, never a reason to fail
+        return None
+
+
+def _wb_answer(text):
+    """-> (answer, category, level, course, offer_booking). Layer 0 care rules first (crisis alert), then the trained layer-1 model; study stress stays a plain chat."""
+    code = student()
+    st = students.get(code)
+    lang_ = "ar" if re.search(r"[\u0600-\u06FF]", text) else lang()
+    courses = [c for c in (st["courses"] or []) if c in course_codes()] if st else []
+    course = _l1_course_in(text, courses) or ""
+    p = rafiq_nlu.predict(text)
+    intent = str(p["intent"]) if p else "smalltalk"
+    cat = wellbeing.category_of(intent)
+    care_out = _care_reply(text, lang_=lang_)
+    kind = (care_out or {}).get("kind")
+    if kind == "crisis":
+        cat = "crisis"
+    elif kind in ("support",) and cat == "other":
+        cat = "emotional"
+    lvl = "crisis" if kind == "crisis" else ("support" if kind == "support" else rafiq_nlu.care_level(text, p.get("scores", {}) if p else {}))
+    if care_out and kind not in ("excuse",) and not (kind == "ask_reason" and intent in ("exam_stress", "unmotivated")):
+        ans = care_out["answer"]
+    elif lvl == "crisis":
+        ans = _care_wellbeing("crisis", text)["answer"]
+        cat = "crisis"
+    elif lvl == "support" or intent == "distress":
+        ans = _care_wellbeing("support", text)["answer"]
+        cat = cat if cat != "other" else "emotional"
+    elif care_out:
+        ans = care_out["answer"]
+    elif intent in rafiq_nlu.REPLY_CLASSES and intent != "off_topic":
+        ans = rafiq_nlu.reply_text(intent, lang_)
+    else:
+        ans = random.choice(["احكيلي أكتر، أنا سامعك. إيه اللي حاصل بالظبط؟", "خدّ وقتك واكتب كل اللي في بالك، وأنا هنا أسمعك.", "طب إيه اللي مضايقك أكتر حاجة دلوقتي؟"] if lang_ == "ar" else
+                            ["Tell me more, I'm listening. What exactly is going on?", "Take your time and write everything on your mind. I'm here.", "What is bothering you the most right now?"])
+    recent = [r for r in wellbeing.chat(code) if r["who"] == "me" and r["t"] >= (datetime.now() - timedelta(hours=24)).strftime("%Y-%m-%d %H:%M")]
+    heavy = sum(1 for r in recent if r.get("cat") in ("emotional", "crisis")) + (1 if cat in ("emotional", "crisis") else 0)
+    offer = bool(_BOOK_RE.search(text)) or cat == "crisis" or heavy >= 2
+    if cat in ("emotional", "crisis") and heavy >= 3 and kind != "crisis":      # said it three times today: tell the care team once a day (no text, just the name)
+        key = "wbflag:" + code + datetime.now().strftime("%Y-%m-%d")
+        if not session.get(key):
+            session[key] = 1
+            name = f"{st['first']} {st['last']}".strip()
+            notify.push([k for k in _care_staff_keys()], "care", "Follow-up suggested: " + name + " / يفضّل المتابعة: " + name,
+                        "Wrote about feeling down several times today / كتب عن ضيق أكتر من مرة النهارده", "/care")
+    return ans, cat, lvl or "", course, offer
+
+
+@app.route("/wellbeing")
+@student_required
+def wellbeing_page():
+    code = student()
+    if code.startswith("GUEST-") or not students.get(code):
+        return redirect(url_for("student_home"))
+    st = wellbeing.settings()
+    return render_template("wellbeing.html", chat=wellbeing.chat(code)[-60:], slots=wellbeing.slots(lang()), mine=wellbeing.mine(code), cs=care_settings(), ws=st,
+                           note=wellbeing.recent_summary(code), cat=wellbeing.last_category(code))
+
+
+def care_settings():
+    from core import care
+    return care.settings()
+
+
+@app.route("/wellbeing/chat", methods=["POST"])
+@student_required
+def wellbeing_chat():
+    code = student()
+    text = ((request.get_json(silent=True) or {}).get("text") or "").strip()[:1500]
+    if not text or code.startswith("GUEST-") or not students.get(code):
+        return jsonify(ok=False), 400
+    ans, cat, lvl, course, offer = _wb_answer(text)
+    wellbeing.add_chat(code, "me", text, cat, lvl, course)
+    wellbeing.add_chat(code, "bot", ans)
+    return jsonify(ok=True, answer=ans, category=cat, offer=offer)
+
+
+@app.route("/wellbeing/clear", methods=["POST"])
+@student_required
+def wellbeing_clear():
+    wellbeing.clear_chat(student())
+    return redirect(url_for("wellbeing_page"))
+
+
+@app.route("/wellbeing/book", methods=["POST"])
+@student_required
+def wellbeing_book():
+    code = student()
+    st = students.get(code)
+    if code.startswith("GUEST-") or not st:
+        return jsonify(ok=False), 400
+    f = request.get_json(silent=True) or request.form
+    note = (f.get("note") or wellbeing.recent_summary(code) or "").strip()
+    cat, course = wellbeing.last_category(code), wellbeing.last_course(code)
+    name = f"{st['first']} {st['last']}".strip()
+    a, err = wellbeing.book(code, name, f.get("date", ""), f.get("time", ""), note, cat, course, _wb_level(code, course))
+    msgs = {"taken": ("That time was just taken. Pick another one.", "الميعاد ده اتحجز حالًا. اختار ميعاد تاني."),
+            "bad_slot": ("That time is not available.", "الميعاد ده مش متاح."),
+            "limit": ("You already have 2 upcoming sessions. Cancel one to book another.", "عندك جلستين قادمين بالفعل. الغي واحدة عشان تحجز غيرها."),
+            "same_day": ("You already have a session that day.", "عندك جلسة في نفس اليوم بالفعل.")}
+    if not a:
+        return jsonify(ok=False, error=msgs.get(err, msgs["bad_slot"])[0 if lang() != "ar" else 1]), 409
+    try:
+        events.add(user_key(), a["date"], "جلسة مع الأخصائي النفسي" if lang() == "ar" else "Counselling session", time=a["time"], note="", course="", by="care")
+    except Exception as e:                                         # noqa: BLE001 - the booking stands even if the calendar write fails
+        print("wellbeing calendar:", type(e).__name__, e)
+    notify.push(_care_staff_keys(), "care", f"New counselling booking: {name} / حجز جديد: {name}", f"{a['date']} {a['time']}", "/care")
+    return jsonify(ok=True, appt=a, slots=wellbeing.slots(lang()), mine=wellbeing.mine(code))
+
+
+@app.route("/wellbeing/cancel", methods=["POST"])
+@student_required
+def wellbeing_cancel():
+    a = wellbeing.cancel(request.form.get("id", ""), student())
+    if a:
+        notify.push(_care_staff_keys(), "care", f"Booking cancelled: {a['name']} / اتلغى حجز: {a['name']}", f"{a['date']} {a['time']}", "/care")
+    return redirect(url_for("wellbeing_page"))
+
+
+@app.route("/care/appointment", methods=["POST"])
+def care_appointment():
+    """The care admin marks a session done / missed / cancelled and may write a private note."""
+    if not _care_editor():
+        return redirect(url_for("care_page"))
+    wellbeing.set_status(request.form.get("id", ""), request.form.get("status", ""), request.form.get("admin_note"))
+    return redirect(url_for("care_page") + "#sessions")
+
+
+@app.route("/care/hours", methods=["POST"])
+def care_hours():
+    if not _care_editor():
+        return redirect(url_for("care_page"))
+    wellbeing.set_settings(request.form)
+    flash_t("care_saved")
+    return redirect(url_for("care_page") + "#sessions")
 
 
 @app.route("/assistant/approve/<pid>", methods=["POST"])

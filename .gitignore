@@ -66,3 +66,6 @@ data/care_pending.json
 data/care_log.json
 data/care_settings.json
 data/care_model/raw/
+data/wellbeing_chats.json
+data/wellbeing_appointments.json
+data/wellbeing_settings.json

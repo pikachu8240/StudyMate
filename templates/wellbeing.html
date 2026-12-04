@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% from "_ui.html" import page_head %}
+{% set AR = lang == 'ar' %}
+{% block title %}{{ 'الرعاية' if AR else 'Wellbeing' }}{% endblock %}
+{% block content %}
+{{ page_head('💙', 'الرعاية والدعم' if AR else 'Care and support', 'احكي لرفيق اللي مضايقك، وتقدر تحجز جلسة مع الأخصائي النفسي.' if AR else 'Tell Rafiq what is on your mind, and book a session with the counsellor if you want to talk to a person.') }}
+<style>
+.wb-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .wb-grid { grid-template-columns: 1fr; } }
+.wb-chat { display: flex; flex-direction: column; height: min(72vh, 680px); }
+.wb-log { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 6px 2px 10px; }
+.wb-msg { max-width: 86%; padding: 10px 14px; border-radius: 16px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
+.wb-msg.me { align-self: flex-end; background: var(--teal, #3b4bc8); color: #fff; border-end-end-radius: 4px; }
+.wb-msg.bot { align-self: flex-start; background: var(--teal-soft, #eef0ff); color: var(--ink); border-end-start-radius: 4px; }
+.wb-form { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
+.wb-form textarea { width: 100%; min-height: 96px; resize: vertical; padding: 12px; border-radius: 14px; border: 1px solid var(--line); font: inherit; background: var(--card); color: var(--ink); }
+.wb-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.wb-note { font-size: .86rem; opacity: .8; }
+.wb-offer { display: none; margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: rgba(59,75,200,.10); }
+.wb-offer.show { display: block; }
+.wb-days { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.wb-day { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; font: inherit; }
+.wb-day.on { background: var(--teal, #3b4bc8); color: #fff; border-color: transparent; }
+.wb-times { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin: 8px 0 12px; }
+.wb-time { padding: 9px 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; font: inherit; text-align: center; }
+.wb-time.on { background: var(--teal, #3b4bc8); color: #fff; border-color: transparent; }
+.wb-time:disabled { opacity: .35; cursor: not-allowed; text-decoration: line-through; }
+.wb-appt { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.wb-err { color: #b3261e; min-height: 1.2em; }
+.wb-help { margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--line); font-size: .9rem; }
+</style>
+<div class="wb-grid">
+  <div class="card fade wb-chat" style="--i:1">
+    <h3>{{ icon('chat') }}{{ 'محادثة مع رفيق' if AR else 'Talk to Rafiq' }}</h3>
+    <p class="muted wb-note">{{ 'اكتب مشكلتك بكل التفاصيل. التوتر في المذاكرة بيفضل بينك وبين رفيق. لو الموضوع خطير هنبلّغ المسؤول عن الرعاية فورًا، وتقدر تحجز جلسة بنفسك في أي وقت.' if AR else 'Write your problem with all the details. Study stress stays between you and Rafiq. If something is serious, the person responsible for care is told at once, and you can book a session yourself any time.' }}</p>
+    <div class="wb-log" id="wbLog">
+      {% if not chat %}<div class="wb-msg bot">{{ 'أهلًا، أنا رفيق. مرحبًا بيك في مساحة الرعاية. إيه اللي في بالك النهارده؟' if AR else "Hi, I'm Rafiq. This is your care space. What is on your mind today?" }}</div>{% endif %}
+      {% for m in chat %}<div class="wb-msg {{ 'me' if m.who == 'me' else 'bot' }}"><bdi>{{ m.text }}</bdi></div>{% endfor %}
+    </div>
+    <div class="wb-offer" id="wbOffer">{{ 'لو حابب تتكلم مع شخص، احجز جلسة مع الأخصائي من الجدول.' if AR else 'If you would like to talk to a person, book a session with the counsellor from the calendar.' }}
+      <button type="button" class="btn small" onclick="document.getElementById('wbBook').scrollIntoView({behavior:'smooth'})">{{ 'احجز ميعاد' if AR else 'Book a session' }}</button></div>
+    <form class="wb-form" id="wbForm" autocomplete="off">
+      <textarea id="wbText" maxlength="1500" placeholder="{{ 'اكتب هنا...' if AR else 'Write here...' }}" required></textarea>
+      <div class="wb-row"><span class="wb-note" id="wbState"></span>
+        <span><button type="button" class="btn ghost small" id="wbClear">{{ 'مسح المحادثة' if AR else 'Clear chat' }}</button>
+        <button class="btn" type="submit">{{ icon('send', 16) }}{{ 'ارسل' if AR else 'Send' }}</button></span></div>
+    </form>
+    <div class="wb-help">{{ 'لو في خطر على حياتك دلوقتي اتصل بـ' if AR else 'If your life is in danger right now, call' }} <b dir="ltr">{{ cs.emergency }}</b> · {{ cs.hotline_name_ar if AR else cs.hotline_name_en }}: <b dir="ltr">{{ cs.hotline }}</b></div>
+  </div>
+
+  <div id="wbBook">
+    <div class="card fade" style="--i:2">
+      <h3>{{ icon('cal') }}{{ 'احجز جلسة مع الأخصائي' if AR else 'Book a counsellor session' }}</h3>
+      <p class="muted wb-note">{{ 'من الأحد للخميس، من %d ل %d، كل جلسة %d دقيقة.' % (ws.start, ws.end, ws.minutes) if AR else 'Sunday to Thursday, %d:00 to %d:00, %d minutes each.' % (ws.start, ws.end, ws.minutes) }}</p>
+      <div class="wb-days" id="wbDays"></div>
+      <div class="wb-times" id="wbTimes"></div>
+      <label class="wb-note" for="wbNote">{{ 'عايز تتكلم في إيه؟ (الأخصائي هيشوفها)' if AR else 'What would you like to talk about? (the counsellor will see it)' }}</label>
+      <textarea id="wbNote" maxlength="600" style="width:100%;min-height:70px;padding:10px;border-radius:12px;border:1px solid var(--line);font:inherit;background:var(--card);color:var(--ink)">{{ note }}</textarea>
+      <div class="wb-err" id="wbErr"></div>
+      <button class="btn" type="button" id="wbConfirm" disabled>{{ 'تأكيد الحجز' if AR else 'Confirm booking' }}</button>
+    </div>
+    <div class="card fade" style="--i:3;margin-top:14px">
+      <h3>{{ 'جلساتي' if AR else 'My sessions' }}</h3>
+      <div id="wbMine"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var AR = {{ 'true' if AR else 'false' }}, slots = {{ slots|tojson }}, mine = {{ mine|tojson }};
+  var log = document.getElementById('wbLog'), form = document.getElementById('wbForm'), txt = document.getElementById('wbText'), st = document.getElementById('wbState');
+  var days = document.getElementById('wbDays'), times = document.getElementById('wbTimes'), err = document.getElementById('wbErr'), btn = document.getElementById('wbConfirm');
+  var cur = null, pick = null;
+  function bubble(t, who) { var d = document.createElement('div'); d.className = 'wb-msg ' + who; var b = document.createElement('bdi'); b.textContent = t; d.appendChild(b); log.appendChild(d); log.scrollTop = log.scrollHeight; }
+  log.scrollTop = log.scrollHeight;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); var t = txt.value.trim(); if (!t) return;
+    bubble(t, 'me'); txt.value = ''; st.textContent = AR ? 'رفيق بيكتب...' : 'Rafiq is typing...';
+    fetch('{{ url_for("wellbeing_chat") }}', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text: t})})
+      .then(function (r) { return r.json(); }).then(function (j) {
+        st.textContent = ''; bubble(j.ok ? j.answer : (AR ? 'حصلت مشكلة، جرّب تاني.' : 'Something went wrong, try again.'), 'bot');
+        if (j.ok && j.offer) document.getElementById('wbOffer').classList.add('show');
+      }).catch(function () { st.textContent = ''; bubble(AR ? 'حصلت مشكلة، جرّب تاني.' : 'Something went wrong, try again.', 'bot'); });
+  });
+  txt.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) form.requestSubmit(); });
+  document.getElementById('wbClear').addEventListener('click', function () { if (confirm(AR ? 'تمسح المحادثة؟' : 'Clear the chat?')) { fetch('{{ url_for("wellbeing_clear") }}', {method: 'POST'}).then(function () { location.reload(); }); } });
+  function drawDays() {
+    days.innerHTML = '';
+    slots.forEach(function (d, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'wb-day' + (cur === i ? ' on' : ''); b.textContent = d.label; b.onclick = function () { cur = i; pick = null; drawDays(); drawTimes(); }; days.appendChild(b); });
+    if (!slots.length) days.textContent = AR ? 'مفيش مواعيد متاحة حاليًا.' : 'No sessions available right now.';
+  }
+  function drawTimes() {
+    times.innerHTML = ''; btn.disabled = pick === null;
+    if (cur === null) return;
+    slots[cur].times.forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.className = 'wb-time' + (pick === t.time ? ' on' : ''); b.textContent = t.time; b.disabled = !t.free; b.onclick = function () { pick = t.time; drawTimes(); }; times.appendChild(b); });
+  }
+  function drawMine() {
+    var box = document.getElementById('wbMine'); box.innerHTML = '';
+    var up = mine.filter(function (a) { return a.status === 'booked'; });
+    if (!up.length) { box.textContent = AR ? 'مفيش جلسات محجوزة.' : 'No booked sessions.'; return; }
+    up.sort(function (a, b) { return (a.date + a.time) < (b.date + b.time) ? -1 : 1; }).forEach(function (a) {
+      var r = document.createElement('div'); r.className = 'wb-appt'; var s = document.createElement('span'); s.textContent = a.date + ' · ' + a.time; r.appendChild(s);
+      var f = document.createElement('form'); f.method = 'post'; f.action = '{{ url_for("wellbeing_cancel") }}'; f.innerHTML = '<input type="hidden" name="id" value="' + a.id + '"><button class="btn ghost small" type="submit">' + (AR ? 'إلغاء' : 'Cancel') + '</button>'; r.appendChild(f); box.appendChild(r);
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (cur === null || !pick) return; err.textContent = ''; btn.disabled = true;
+    fetch('{{ url_for("wellbeing_book") }}', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({date: slots[cur].date, time: pick, note: document.getElementById('wbNote').value})})
+      .then(function (r) { return r.json().then(function (j) { return [r.ok, j]; }); }).then(function (x) {
+        if (x[0] && x[1].ok) { slots = x[1].slots; mine = x[1].mine; pick = null; drawDays(); drawTimes(); drawMine(); bubble(AR ? 'تم حجز جلستك. هتلاقيها في التقويم، والأخصائي هيشوف اللي كتبته.' : 'Your session is booked. You will find it in your calendar, and the counsellor will see what you wrote.', 'bot'); }
+        else { err.textContent = x[1].error || (AR ? 'مقدرتش أحجز.' : 'Could not book.'); slots = x[1].slots || slots; drawDays(); drawTimes(); }
+      });
+  });
+  drawDays(); if (slots.length) { cur = 0; drawDays(); drawTimes(); } drawMine();
+})();
+</script>
+{% endblock %}

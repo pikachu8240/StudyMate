@@ -14,9 +14,9 @@ _LOCK = threading.Lock()
 CATALOG = {
     "nav": {
         "staff": [("home", "nav_home", True), ("dash", "nav_dashboard", False), ("content", "nav_content", False),
-                  ("search", "qs_title", False), ("chat", "nav_chat", False), ("help", "nav_help", False)],
+                  ("search", "qs_title", False), ("chat", "nav_chat", False), ("care", "nav_care", False), ("help", "nav_help", False)],
         "student": [("home", "nav_home", True), ("ask", "nav_ask", False), ("studio", "nav_studio", False), ("courses", "cd_nav", False),
-                    ("badges", "nav_badges", False), ("chat", "nav_chat", False), ("help", "nav_help", False)],
+                    ("badges", "nav_badges", False), ("chat", "nav_chat", False), ("care", "nav_care", False), ("help", "nav_help", False)],
     },
     "tools": {
         "staff": [("support", "sup_title", False)],

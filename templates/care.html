@@ -3,6 +3,65 @@
 {% block title %}{{ t('care_title') }}{% endblock %}
 {% block content %}
 {{ page_head('🛟', t('care_title'), t('care_sub')) }}
+{% set AR = lang == 'ar' %}
+{% if wb %}
+<style>
+.cw-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.cw-stat { padding: 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+.cw-stat b { display: block; font-size: 1.7rem; } .cw-stat span { font-size: .85rem; opacity: .75; }
+.cw-stat.red b { color: #b3261e; }
+.cw-sess { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.cw-sess:last-child { border-bottom: 0; }
+.cw-head { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+.cw-tag { font-size: .78rem; padding: 2px 9px; border-radius: 999px; background: var(--teal-soft, #eef0ff); }
+.cw-tag.crisis { background: #fde7e5; color: #b3261e; }
+.cw-say { margin: 6px 0; padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,.04); font-size: .92rem; white-space: pre-wrap; }
+.cw-act { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+.cw-act input[type=text] { flex: 1; min-width: 160px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; }
+</style>
+{% macro sess(a) %}
+<div class="cw-sess">
+  <div class="cw-head"><b>{{ a.date }} · {{ a.time }}</b><span>{{ a.name }}</span>
+    <span class="cw-tag {{ 'crisis' if a.category == 'crisis' }}">{{ {'crisis': ('خطر' if AR else 'Urgent'), 'emotional': ('نفسي' if AR else 'Emotional'), 'academic': ('دراسي' if AR else 'Academic'), 'health': ('صحي' if AR else 'Health'), 'other': ('عام' if AR else 'General')}[a.category] }}</span>
+    {% if a.course %}<span class="cw-tag">{{ a.course }}{% if a.level_pct is not none %} · {{ ('مستواه ' if AR else 'level ') ~ a.level_pct }}%{% endif %}</span>{% endif %}</div>
+  {% if a.note %}<div class="cw-say"><b>{{ 'المشكلة كما كتبها:' if AR else 'In their words:' }}</b> <bdi>{{ a.note }}</bdi></div>{% endif %}
+  {% set said = wb.students.get(a.student, {}).get('chat', []) %}
+  {% if said %}<details><summary class="muted small">{{ 'آخر رسائله لرفيق (%d)' % said|length if AR else 'Latest messages to Rafiq (%d)' % said|length }}</summary>
+    {% for m in said[-6:] %}<div class="cw-say"><span class="muted small">{{ m.t }}</span> <bdi>{{ m.text }}</bdi></div>{% endfor %}</details>{% endif %}
+  <form method="post" action="{{ url_for('care_appointment') }}" class="cw-act"><input type="hidden" name="id" value="{{ a.id }}">
+    <input type="text" name="admin_note" value="{{ a.admin_note }}" placeholder="{{ 'ملاحظة خاصة (للأخصائي بس)' if AR else 'Private note (care team only)' }}" maxlength="600">
+    <button class="btn small" name="status" value="done" type="submit">{{ 'تمت' if AR else 'Done' }}</button>
+    <button class="btn ghost small" name="status" value="missed" type="submit">{{ 'ما حضرش' if AR else 'No-show' }}</button>
+    <button class="btn ghost small" name="status" value="cancelled" type="submit">{{ 'إلغاء' if AR else 'Cancel' }}</button></form>
+</div>
+{% endmacro %}
+<div class="cw-stats" id="sessions">
+  <div class="cw-stat"><b>{{ wb.writers_7 }}</b><span>{{ 'طلاب كلّموا الرعاية (7 أيام)' if AR else 'Students who wrote to care (7 days)' }}</span></div>
+  <div class="cw-stat"><b>{{ wb.writers_30 }}</b><span>{{ 'طلاب (30 يوم)' if AR else 'Students (30 days)' }}</span></div>
+  <div class="cw-stat red"><b>{{ wb.crisis_students }}</b><span>{{ 'حالات خطر (30 يوم)' if AR else 'Urgent cases (30 days)' }}</span></div>
+  <div class="cw-stat"><b>{{ wb.by_cat.emotional }}</b><span>{{ 'مشاكل نفسية' if AR else 'Emotional' }}</span></div>
+  <div class="cw-stat"><b>{{ wb.by_cat.academic }}</b><span>{{ 'مشاكل دراسية' if AR else 'Academic' }}</span></div>
+  <div class="cw-stat"><b>{{ wb.by_cat.health }}</b><span>{{ 'مشاكل صحية' if AR else 'Health' }}</span></div>
+  <div class="cw-stat"><b>{{ wb.booked_total }}</b><span>{{ 'جلسات محجوزة' if AR else 'Booked sessions' }}</span></div>
+  <div class="cw-stat"><b>{{ wb.done_30 }}</b><span>{{ 'جلسات تمت (30 يوم)' if AR else 'Sessions done (30 days)' }}</span></div>
+</div>
+<div class="card fade" style="--i:1"><h3>{{ icon('cal') }}{{ 'جلسات النهارده' if AR else "Today's sessions" }} ({{ wb.today|length }})</h3>
+  {% for a in wb.today %}{{ sess(a) }}{% else %}<p class="muted">{{ 'مفيش جلسات النهارده.' if AR else 'No sessions today.' }}</p>{% endfor %}</div>
+{% if wb.past_open %}<div class="card fade" style="--i:1;margin-top:14px"><h3>{{ 'جلسات فاتت من غير تسجيل نتيجة' if AR else 'Past sessions without an outcome' }} ({{ wb.past_open|length }})</h3>
+  {% for a in wb.past_open %}{{ sess(a) }}{% endfor %}</div>{% endif %}
+<div class="card fade" style="--i:2;margin-top:14px"><h3>{{ 'الجلسات القادمة' if AR else 'Upcoming sessions' }} ({{ wb.upcoming|length }})</h3>
+  {% for a in wb.upcoming %}{{ sess(a) }}{% else %}<p class="muted">{{ 'مفيش جلسات قادمة.' if AR else 'No upcoming sessions.' }}</p>{% endfor %}</div>
+<div class="card fade" style="--i:2;margin-top:14px"><h3>{{ 'مواعيد الأخصائي' if AR else 'Counsellor hours' }}</h3>
+  <p class="muted small">{{ 'الطلاب بيحجزوا من الأيام والساعات دي بس، وكل ميعاد لطالب واحد.' if AR else 'Students can only book inside these days and hours; each slot goes to one student.' }}</p>
+  <form method="post" action="{{ url_for('care_hours') }}" class="care-set care-2">
+    <label>{{ 'من الساعة' if AR else 'From hour' }}<input type="number" name="start" min="0" max="22" value="{{ ws.start }}"></label>
+    <label>{{ 'إلى الساعة' if AR else 'To hour' }}<input type="number" name="end" min="1" max="23" value="{{ ws.end }}"></label>
+    <label>{{ 'مدة الجلسة (دقيقة)' if AR else 'Session length (minutes)' }}<input type="number" name="minutes" min="30" max="180" step="15" value="{{ ws.minutes }}"></label>
+    <label>{{ 'الحجز قدّام كام يوم' if AR else 'Booking window (days)' }}<input type="number" name="horizon" min="1" max="60" value="{{ ws.horizon }}"></label>
+    <div style="grid-column:1/-1">{% for d in [6, 0, 1, 2, 3, 4, 5] %}<label style="display:inline-flex;gap:4px;margin-inline-end:12px"><input type="checkbox" name="day" value="{{ d }}" {{ 'checked' if d in ws.days }}>{{ day_names[d] }}</label>{% endfor %}</div>
+    <div><button class="btn teal" type="submit">{{ t('care_save') if t('care_save') != 'care_save' else ('حفظ' if AR else 'Save') }}</button></div></form></div>
+<h3 style="margin:22px 4px 8px">{{ 'سجل الحالات (خطر / أعذار / رسائل)' if AR else 'Case log (urgent / excuses / messages)' }}</h3>
+{% endif %}
 <div class="card fade" style="--i:1">
   <p class="muted">{{ t('care_note') }}</p>
   {% if not rows %}<p>{{ t('care_none') }}</p>{% endif %}

@@ -898,3 +898,11 @@ html[data-glass="on"][data-mode="dark"] .vlt-table th { background: rgba(15,23,4
 .as-form textarea { box-sizing: border-box; height: 42px; line-height: 20px; padding: 10px 16px; }
 .as-form { align-items: flex-end; }
 .as-send, .as-photo { width: 42px; height: 42px; }
+
+/* 4 Dec: the course menu / bell / language popups must be SOLID in glass mode and sit above every card (backdrop-filter cards make their own stacking layers) */
+html[data-glass="on"] header.top { position: relative; z-index: 200; }
+html[data-glass="on"] .cmenu, html[data-glass="on"] .bell, html[data-glass="on"] .lang { position: relative; z-index: 210; }
+html[data-glass="on"] .cmenu-panel, html[data-glass="on"] .bell-panel, html[data-glass="on"] .lang-panel, html[data-glass="on"] .fsel-p {
+  background: #ffffff !important; background-image: none !important; opacity: 1 !important; z-index: 220 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html[data-glass="on"][data-mode="dark"] .cmenu-panel, html[data-glass="on"][data-mode="dark"] .bell-panel, html[data-glass="on"][data-mode="dark"] .lang-panel, html[data-glass="on"][data-mode="dark"] .fsel-p {
+  background: #16182e !important; }
