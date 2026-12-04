@@ -12,7 +12,7 @@
     <div class="as-msg bot">{{ t('as_hello_staff') if is_lecturer else t('as_hello') }}</div>
   </div>
   <div class="as-chips" id="asChips">
-    {% for c in (['as_c_dash', 'as_c_exam', 'as_c_up', 'as_c_stu'] if is_lecturer else ['as_c_next', 'as_c_exams', 'as_c_prog', 'as_c_files']) %}<button type="button" class="aud-chip as-chip">{{ t(c) }}</button>{% endfor %}
+    {% for c in (['as_c_dash', 'as_c_exam', 'as_c_up', 'as_c_stu'] if is_lecturer else ['as_c_next', 'as_c_plan', 'as_c_quiz', 'as_c_exams', 'as_c_prog', 'as_c_remind', 'as_c_msgdoc', 'as_c_concept', 'as_c_files']) %}<button type="button" class="aud-chip as-chip">{{ t(c) }}</button>{% endfor %}
   </div>
   <div class="as-attach" id="asAttach" hidden></div>
   <form class="as-form" id="asForm" autocomplete="off">

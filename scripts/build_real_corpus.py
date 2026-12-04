@@ -50,6 +50,10 @@ SOURCES = {
                          "Arabic suicide detection (translated tweets) - 1,787 posts"),
     "massive": ("https://amazon-massive-nlu-dataset.s3.amazonaws.com/amazon-massive-dataset-1.1.tar.gz", "amazon-massive-dataset-1.1.tar.gz",
                 "MASSIVE (Amazon, FitzGerald et al. 2022) - real assistant commands, ar-SA and en-US (reminders, e-mails, definitions)"),
+    "suicide_detection": ("https://media.githubusercontent.com/media/nogibjj/Suicide-Text-Classification/main/Suicide_Detection.csv", "suicide_detection.csv",
+                          "Suicide and Depression Detection (Kaggle, N. Komati 2021) - 232,074 Reddit posts, r/SuicideWatch vs r/teenagers"),
+    "labr": ("https://raw.githubusercontent.com/mohamedadaly/LABR/master/data/reviews.tsv", "labr_reviews.tsv",
+             "LABR: Large-scale Arabic Book Reviews (Aly & Atiya, ACL 2013) - 63,257 reviews, 1-5 stars (4-5 positive, 1-2 negative)"),
     "egyptian_student_mh": (None, "egyptian_mental_health_study_dataset.csv",
                             "Egyptian student mental-health statements supplied by the Masar team (Happy / Normal / Sad_Anxious / Academic_Stress)"),
 }
@@ -60,9 +64,8 @@ LABEL_AR = {"crisis": "خطر / أفكار انتحار", "distress": "ضيق ن
             "message_doctor": "رسالة للدكتور", "study_question": "سؤال في المادة", "smalltalk": "عادي / كلام عام", "off_topic": "طلب خارج الموقع"}
 
 # caps keep one huge dataset from drowning the others (and keep the model small enough for the server)
-CAP = {("kaggle_mental_health", "smalltalk"): 7000, ("kaggle_mental_health", "distress"): 9500, ("kaggle_mental_health", "crisis"): 8500,
-       ("kaggle_mental_health", "negative"): 2700, ("goemotions", "positive"): 11000, ("goemotions", "negative"): 11000, ("goemotions", "smalltalk"): 8000,
-       ("astd", "smalltalk"): 4000, ("massive", "off_topic"): 3500}
+CAP = {("suicide_detection", "crisis"): 22000, ("suicide_detection", "smalltalk"): 22000, ("labr", "positive"): 6000, ("labr", "negative"): 6000,
+       ("massive", "off_topic"): 6000}
 MAX_CHARS = 300
 
 
@@ -135,6 +138,24 @@ def rows_astd(p):
                 yield parts[0], m[parts[1].strip()], "ar", parts[1].strip()
 
 
+def rows_suicide(p):
+    import pandas as pd
+    d = pd.read_csv(p)
+    m = {"suicide": "crisis", "non-suicide": "smalltalk"}
+    for t, s in zip(d["text"], d["class"]):
+        if s in m:
+            yield t, m[s], "en", s
+
+
+def rows_labr(p):
+    m = {"5": "positive", "4": "positive", "1": "negative", "2": "negative"}
+    with open(p, encoding="utf-8") as f:
+        for line in f:
+            parts = line.rstrip("\n").split("\t", 4)
+            if len(parts) == 5 and parts[0].strip() in m:
+                yield parts[4], m[parts[0].strip()], "ar", parts[0].strip()
+
+
 def rows_simple(p, text_col, label_col, m, lang="ar", excel=False):
     import pandas as pd
     d = pd.read_excel(p) if excel else pd.read_csv(p)
@@ -144,7 +165,10 @@ def rows_simple(p, text_col, label_col, m, lang="ar", excel=False):
             yield t, m[k], lang, k
 
 
-MASSIVE_MAP = {"calendar_set": "reminder", "alarm_set": "reminder", "email_sendemail": "message_doctor", "qa_definition": "study_question",
+MASSIVE_MAP = {"calendar_remove": "reminder", "alarm_remove": "reminder", "lists_createoradd": "reminder", "qa_maths": "study_question", "qa_factoid": "off_topic",
+               "recommendation_events": "off_topic", "recommendation_movies": "off_topic", "recommendation_locations": "off_topic", "social_post": "off_topic",
+               "audio_volume_up": "off_topic", "audio_volume_down": "off_topic", "iot_hue_lighton": "off_topic", "iot_coffee": "off_topic", "datetime_query": "off_topic",
+               "music_query": "off_topic", "play_podcasts": "off_topic", "play_audiobook": "off_topic", "general_quirky": "smalltalk", "calendar_set": "reminder", "alarm_set": "reminder", "email_sendemail": "message_doctor", "qa_definition": "study_question",
                "general_greet": "smalltalk", "general_joke": "smalltalk",
                "play_music": "off_topic", "weather_query": "off_topic", "news_query": "off_topic", "cooking_recipe": "off_topic", "transport_query": "off_topic",
                "takeaway_order": "off_topic", "play_radio": "off_topic", "iot_hue_lightoff": "off_topic", "qa_currency": "off_topic", "transport_ticket": "off_topic"}
@@ -172,6 +196,8 @@ def build(raw):
     got["arabic_suicide_a"] = rows_simple(fetch("arabic_suicide_a", raw), "tweet", "category", {"1": "crisis", "0": "smalltalk"})
     got["arabic_suicide_b"] = rows_simple(fetch("arabic_suicide_b", raw), "Translated_Tweet", "Suicide", {"Potential Suicide post": "crisis", "Not Suicide post": "smalltalk"})
     got["massive"] = rows_massive(fetch("massive", raw))
+    got["suicide_detection"] = rows_suicide(fetch("suicide_detection", raw))
+    got["labr"] = rows_labr(fetch("labr", raw))
     p = fetch("egyptian_student_mh", raw)
     if p:
         got["egyptian_student_mh"] = rows_simple(p, "text", "label", {"Happy": "positive", "Normal": "smalltalk", "Sad_Anxious": "negative", "Academic_Stress": "exam_stress"})

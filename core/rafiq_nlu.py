@@ -231,7 +231,7 @@ def _fill(rng, tpl, lang):
     return out
 
 
-FIELDS = ["text", "label", "label_ar", "lang", "source", "dataset", "orig_label", "group", "split", "predicted", "predicted_ar", "correct", "words", "chars"]
+FIELDS = ["text", "label", "label_ar", "lang", "source", "dataset", "orig_label", "aug", "group", "split", "predicted", "predicted_ar", "correct", "words", "chars"]
 
 
 def team_rows(seed=7, per_core=8, with_custom=True, gid0=10_000_000):
@@ -283,8 +283,48 @@ def team_rows(seed=7, per_core=8, with_custom=True, gid0=10_000_000):
     return rows
 
 
-def real_rows():
-    """The real-dataset messages: from data/care_model/raw/real_corpus.csv when it was built here, else the real rows kept in dataset.csv."""
+AUG_TARGET = 82000
+
+
+def _elongate(rng, t):
+    letters = [m.start() for m in re.finditer(r"[اويaeoiu]", t)]
+    if not letters:
+        return t
+    i = rng.choice(letters)
+    return t[:i] + t[i] * rng.choice((2, 3)) + t[i:]
+
+
+def _augment(rows, target, seed=5):
+    """Spelling variants of REAL short messages (a typo, a stretched letter, the first two Arabic words glued: "انا تعبان" -> "اناتعبان").
+    Each variant keeps the group of the message it came from, so it is only ever used on the training side; the report counts them separately."""
+    rng = random.Random(seed)
+    pool = [r for r in rows if len(r["text"]) <= 140 and r["label"] not in ("smalltalk", "off_topic")]
+    rng.shuffle(pool)
+    out, seen = [], set()
+    i = 0
+    while len(out) < target and pool and i < 3 * len(pool):
+        r = pool[i % len(pool)]
+        i += 1
+        t = r["text"]
+        k = rng.random()
+        if r["lang"] == "ar" and k < 0.30 and t.count(" ") >= 2:
+            a, b = t.split(" ", 1)
+            t = a + b
+        elif k < 0.55:
+            t = _typo(rng, t)
+        elif k < 0.75:
+            t = _elongate(rng, t)
+        else:
+            t = _typo(rng, _elongate(rng, t))
+        if t == r["text"] or (t, r["label"]) in seen:
+            continue
+        seen.add((t, r["label"]))
+        out.append({**r, "text": t, "aug": 1})
+    return out
+
+
+def real_rows(augment=True):
+    """The real-dataset messages: from data/care_model/raw/real_corpus.csv when it was built here (plus spelling variants), else the rows kept in dataset.csv."""
     out = []
     path, from_ship = (REAL(), False) if REAL().exists() else (SHIP_DATA(), True)
     try:
@@ -292,10 +332,12 @@ def real_rows():
             for i, r in enumerate(csv.DictReader(f)):
                 if r.get("source") != "real" or r.get("label") not in CLASSES:
                     continue
-                out.append({"text": r["text"], "label": r["label"], "lang": r.get("lang") or "en", "group": i + 1, "source": "real",
+                out.append({"text": r["text"], "label": r["label"], "lang": r.get("lang") or "en", "group": i + 1, "source": "real", "aug": int(r.get("aug") or 0),
                             "dataset": r.get("dataset", ""), "orig_label": r.get("orig_label", ""), "split": r.get("split", "") if from_ship else ""})
     except OSError:
         pass
+    if augment and not from_ship:
+        out += _augment(out, AUG_TARGET)
     return out
 
 
@@ -322,6 +364,12 @@ def split_rows(rows, seed=11, val=0.12, test=0.18):
             where[x] = "test"
         for x in g[n_te:n_te + n_va]:
             where[x] = "val"
+    keep = []
+    for r in rows:
+        if r.get("aug") and r.get("split") not in ("train", "val", "test") and where.get(r["group"]) in ("val", "test"):
+            continue                                                 # a spelling variant never lands in validation / test: those score only original messages
+        keep.append(r)
+    rows[:] = keep
     for r in rows:
         if r.get("source") == "admin":
             r["split"] = "train"                                     # what the admin adds is always learned
@@ -356,13 +404,12 @@ def _candidates():
     from sklearn.svm import LinearSVC
     from sklearn.calibration import CalibratedClassifierCV
     lr = lambda c: (lambda: Pipeline([("f", _features()), ("m", LogisticRegression(C=c, max_iter=3000, class_weight="balanced"))]))
-    return {"logreg_C1": lr(1.0), "logreg_C3": lr(3.0), "logreg_C8": lr(8.0),         # smaller C = stronger regularisation (less memorising)
-            "svm_calibrated": lambda: Pipeline([("f", _features()), ("m", CalibratedClassifierCV(LinearSVC(C=0.3, class_weight="balanced"), cv=3))])}
+    return {"logreg_C1": lr(1.0), "logreg_C3": lr(3.0)}                              # smaller C = stronger regularisation (less memorising); C=8 and a calibrated SVM were tried on 63k-96k messages and never won
 
 
 def _weights(rows):
     """Team phrases are few but they are exactly the app's commands: give each a little more weight so 50,000 real tweets do not drown them."""
-    return [2.0 if r["source"] == "admin" else 1.5 if r["source"] == "team" else 3.0 if r.get("dataset") == "egyptian_student_mh" else 1.0 for r in rows]
+    return [2.0 if r["source"] == "admin" else 1.5 if r["source"] == "team" else 3.0 if r.get("dataset") == "egyptian_student_mh" else 0.6 if r.get("aug") else 1.0 for r in rows]
 
 
 def _fit(name, rows):
@@ -477,7 +524,7 @@ def train(save=True, seed=7, log=print, ship=False, quick=False):
     metrics_ = {
         "trained_at": datetime.now().strftime("%Y-%m-%d %H:%M"), "model": best, "validation_macro_f1": val_f1, "classes": list(final.classes_),
         "label_ar": LABEL_AR, "rows_total": len(rows), "rows_train": len(tr), "rows_val": len(va), "rows_test": len(te),
-        "rows_real": sum(1 for r in rows if r["source"] == "real"), "rows_team": sum(1 for r in rows if r["source"] == "team"), "rows_admin": sum(1 for r in rows if r["source"] == "admin"),
+        "rows_real": sum(1 for r in rows if r["source"] == "real" and not r.get("aug")), "rows_augmented": sum(1 for r in rows if r.get("aug")), "rows_team": sum(1 for r in rows if r["source"] == "team"), "rows_admin": sum(1 for r in rows if r["source"] == "admin"),
         "words_total": sum(len(str(r["text"]).split()) for r in rows),
         "core_messages": len({r["group"] for r in rows if r["source"] != "real"}), "lexicon_words": nlu_lexicon.count_words(),
         "by_source": {s_: sum(1 for r in rows if r["source"] == s_) for s_ in ("real", "team", "admin")},

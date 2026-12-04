@@ -39,6 +39,7 @@
     </div>
     <div class="wb-offer" id="wbOffer">{{ 'لو حابب تتكلم مع شخص، احجز جلسة مع الأخصائي من الجدول.' if AR else 'If you would like to talk to a person, book a session with the counsellor from the calendar.' }}
       <button type="button" class="btn small" onclick="document.getElementById('wbBook').scrollIntoView({behavior:'smooth'})">{{ 'احجز ميعاد' if AR else 'Book a session' }}</button></div>
+    <div class="wb-days" id="wbChips">{% for en, ar in [("I'm stressed about my exams", "انا مخنوق بسبب الامتحانات"), ("I can't sleep", "مش عارف انام"), ("I feel alone", "حاسس اني لوحدي"), ("I can't focus on studying", "مش قادر اركز في المذاكرة"), ("I'm tired and burnt out", "انا تعبان ومرهق"), ("I want to talk to someone", "عايز اتكلم مع حد")] %}<button type="button" class="wb-day" data-t="{{ ar if AR else en }}">{{ ar if AR else en }}</button>{% endfor %}</div>
     <form class="wb-form" id="wbForm" autocomplete="off">
       <textarea id="wbText" maxlength="1500" placeholder="{{ 'اكتب هنا...' if AR else 'Write here...' }}" required></textarea>
       <div class="wb-row"><span class="wb-note" id="wbState"></span>
@@ -82,6 +83,7 @@
         if (j.ok && j.offer) document.getElementById('wbOffer').classList.add('show');
       }).catch(function () { st.textContent = ''; bubble(AR ? 'حصلت مشكلة، جرّب تاني.' : 'Something went wrong, try again.', 'bot'); });
   });
+  document.getElementById('wbChips').addEventListener('click', function (e) { var b = e.target.closest('.wb-day'); if (b) { txt.value = (txt.value ? txt.value + ' ' : '') + b.dataset.t; txt.focus(); } });
   txt.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) form.requestSubmit(); });
   document.getElementById('wbClear').addEventListener('click', function () { if (confirm(AR ? 'تمسح المحادثة؟' : 'Clear the chat?')) { fetch('{{ url_for("wellbeing_clear") }}', {method: 'POST'}).then(function () { location.reload(); }); } });
   function drawDays() {

@@ -1,6 +1,45 @@
 # Rafiq layer-1 care & intent model: full analysis (round 4, 96k messages)
 *Masar (مسار) · AI Laboratory · 4 December 2026 (night) · code: `core/rafiq_nlu.py`, `core/care.py`, `core/franco.py`, `core/quick.py`, `scripts/build_real_corpus.py` · notebook: `notebooks/Rafiq_Care_Model.ipynb`*
 
+## 00. Round 5 (5 Dec 2026, after midnight): 247,972 messages: current numbers
+Training was raised to about 250,000 messages. Real unique messages went from 85,513 to **179,903** by removing the per-dataset caps and adding two more public datasets: *Suicide and Depression Detection* (Kaggle, Reddit, 232k posts, 44,000 used) and *LABR* (Arabic book reviews, 12,000 used as positive / negative mood). Another **57,420** rows are spelling variants of real short messages (typo, stretched letter, first two Arabic words glued, as in "اناتعبان"). They are used for training only and never in validation or test. Team phrases: 10,649.
+
+| | |
+|---|---|
+| Messages / words | **247,972** / 4,460,921: real 179,903 + variants 57,420 + team 10,649 (English 171,637 · Arabic 73,976 · Franco 2,359) |
+| Split | train 190,821 · validation 22,865 · test 34,286 (original messages only) |
+| **Test accuracy / macro-F1** | **75.6 % / 0.792** (96k round: 74.8 % / 0.796) |
+| Train accuracy / gap | 86.5 % / 0.11 (96k round: 93.2 % / 0.18): the model memorises much less |
+| Learning curve (test) | 68.1 % → 71.6 % → 73.9 % → 75.7 % at 21,368 / 53,421 / 106,843 / 213,686 rows |
+| By language | English 75.9 % · Arabic 75.2 % · Franco 69.3 % |
+| Layer 1 acting alone | 81.4 % correct on 48.2 % of messages |
+| Crisis: alert / alert or support | 65.3 % / 89.6 % |
+| False care / false crisis on neutral messages | 3.3 % / 0.6 % (96k round: 1.4 % / 0.2 %) |
+
+Honest reading: more data did **not** raise accuracy (75.6 % vs 74.8 % on a bigger, noisier test set), it lowered the train-test gap and brought the model to Reddit-style text. The cost is more false care on neutral messages (3.3 %), because the Reddit "non-suicide" posts are not everyday student chat. The care rules still catch clear crisis wording first. Rows per dataset:
+
+| Dataset | Rows |
+|---|---|
+| kaggle_mental_health | 55,389 |
+| goemotions | 48,951 |
+| emotone_ar | 13,137 |
+| astd | 11,992 |
+| cairodep | 8,312 |
+| egy_disorders | 3,242 |
+| arabic_depression_tweets | 814 |
+| arabic_suicide_a | 2,069 |
+| massive | 19,390 |
+| suicide_detection | 53,823 |
+| labr | 19,938 |
+| egyptian_student_mh | 266 |
+| masar_team | 9,701 |
+| masar_lexicon | 948 |
+
+Per-dataset test accuracy: arabic_depression_tweets 52.8% · arabic_suicide_a 44.2% · astd 61.5% · cairodep 77.3% · egy_disorders 75.9% · egyptian_student_mh 32.0% · emotone_ar 73.6% · goemotions 69.5% · kaggle_mental_health 69.8% · labr 84.4% · masar_lexicon 84.5% · masar_team 72.4% · massive 86.8% · suicide_detection 85.8%.
+Per-class F1: exam_date 0.97 · plan_request 0.97 · reminder 0.94 · message_doctor 0.93 · quiz_request 0.85 · off_topic 0.82 · smalltalk 0.79 · crisis 0.79 · study_question 0.77 · progress_request 0.74 · exam_stress 0.73 · distress 0.72 · sick_tired 0.71 · positive 0.71 · negative 0.63 · unmotivated 0.63.
+
+Sections below describe earlier rounds; the method is unchanged except: C=8 and the calibrated SVM were dropped from the search (they never won), and variants carry weight 0.6.
+
 ## 0. Round 4 (4 Dec 2026, night): 96,162 messages, Arabic + English — current numbers
 The admin asked to raise training to about 100,000 messages in Arabic and English. Caps per dataset were raised, and 8 variants per team phrase (was 5) plus a new batch of Egyptian command phrases (`core/nlu_seeds4.py`: plan, quiz, progress, exam date, reminder, message the doctor, concept question) were added. Feelings and sentiment still come only from real datasets; the commands that exist only in Masar are team-written.
 

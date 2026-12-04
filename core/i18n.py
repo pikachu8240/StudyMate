@@ -76,6 +76,7 @@ T = {
     "as_err": ("Something went wrong. Please try again.", "حصلت مشكلة. جرّب تاني."),
     "as_c_next": ("What should I study next?", "أذاكر إيه؟"), "as_c_exams": ("My exams", "امتحاناتي"),
     "as_c_prog": ("My progress", "مستواي"), "as_c_files": ("Course files", "ملفات المادة"),
+    "as_c_plan": ("Make me a 5-day plan", "اعملي خطة 5 ايام"), "as_c_quiz": ("Quiz me", "امتحني"), "as_c_remind": ("Remind me of my exam", "فكرني بامتحاني"), "as_c_msgdoc": ("Message my doctor", "ابعت رسالة للدكتور"), "as_c_concept": ("Explain a concept", "اشرحلي مفهوم"),
     "as_c_dash": ("Dashboard", "لوحة المحاضر"), "as_c_exam": ("Create an exam", "اعمل امتحان"),
     "as_c_up": ("Upload a lecture", "ارفع محاضرة"), "as_c_stu": ("Students", "الطلاب"),
     "mf_title": ("My files", "ملفاتي"),

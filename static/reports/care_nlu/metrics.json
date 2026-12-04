@@ -1,11 +1,9 @@
 {
- "trained_at": "2026-12-04 23:15",
- "model": "logreg_C3",
+ "trained_at": "2026-12-05 00:06",
+ "model": "logreg_C1",
  "validation_macro_f1": {
-  "logreg_C1": 0.8014,
-  "logreg_C3": 0.8105,
-  "logreg_C8": 0.8121,
-  "svm_calibrated": 0.7896
+  "logreg_C1": 0.7736,
+  "logreg_C3": 0.7797
  },
  "classes": [
   "crisis",
@@ -43,133 +41,150 @@
   "smalltalk": "عادي / كلام عام",
   "off_topic": "طلب خارج الموقع"
  },
- "rows_total": 96162,
- "rows_train": 67345,
- "rows_val": 11509,
- "rows_test": 17308,
- "rows_real": 85513,
+ "rows_total": 247972,
+ "rows_train": 190821,
+ "rows_val": 22865,
+ "rows_test": 34286,
+ "rows_real": 179903,
+ "rows_augmented": 57420,
  "rows_team": 10649,
  "rows_admin": 0,
- "words_total": 1671683,
+ "words_total": 4460921,
  "core_messages": 1673,
  "lexicon_words": 316,
  "by_source": {
-  "real": 85513,
+  "real": 237323,
   "team": 10649,
   "admin": 0
  },
  "by_lang": {
-  "English": 60345,
-  "Arabic": 33458,
+  "English": 171637,
+  "Arabic": 73976,
   "Franco": 2359
  },
  "by_label": {
-  "crisis": 10818,
-  "distress": 15392,
-  "negative": 14199,
+  "crisis": 48301,
+  "distress": 32685,
+  "negative": 32952,
   "sick_tired": 981,
-  "exam_stress": 840,
+  "exam_stress": 872,
   "unmotivated": 786,
-  "positive": 15178,
+  "positive": 40080,
   "plan_request": 853,
   "quiz_request": 752,
   "progress_request": 786,
   "exam_date": 631,
-  "reminder": 3007,
-  "message_doctor": 1285,
-  "study_question": 1306,
-  "smalltalk": 25748,
-  "off_topic": 3600
+  "reminder": 8083,
+  "message_doctor": 2145,
+  "study_question": 2335,
+  "smalltalk": 69630,
+  "off_topic": 6100
  },
  "by_dataset": {
   "kaggle_mental_health": {
-   "rows": 27283,
-   "words": 828342,
+   "rows": 55389,
+   "words": 1644212,
    "labels": {
-    "distress": 9500,
-    "smalltalk": 7000,
-    "crisis": 8500,
-    "negative": 2283
+    "distress": 23743,
+    "smalltalk": 15946,
+    "crisis": 13164,
+    "negative": 2536
    }
   },
   "goemotions": {
-   "rows": 25057,
-   "words": 294523,
+   "rows": 48951,
+   "words": 608725,
    "labels": {
-    "smalltalk": 8000,
-    "negative": 6057,
-    "positive": 11000
+    "smalltalk": 15838,
+    "negative": 10996,
+    "positive": 22117
    }
   },
   "emotone_ar": {
-   "rows": 7856,
-   "words": 114988,
+   "rows": 13137,
+   "words": 190547,
    "labels": {
     "smalltalk": 1521,
-    "negative": 3866,
-    "positive": 2469
+    "negative": 7082,
+    "positive": 4534
    }
   },
   "astd": {
-   "rows": 6473,
-   "words": 87493,
+   "rows": 11992,
+   "words": 171224,
    "labels": {
-    "smalltalk": 4000,
-    "positive": 795,
-    "negative": 1678
+    "smalltalk": 7466,
+    "positive": 1452,
+    "negative": 3074
    }
   },
   "cairodep": {
-   "rows": 6485,
-   "words": 175217,
+   "rows": 8312,
+   "words": 206676,
    "labels": {
-    "distress": 3319,
+    "distress": 5146,
     "smalltalk": 3166
    }
   },
   "egy_disorders": {
-   "rows": 1797,
-   "words": 22636,
+   "rows": 3242,
+   "words": 39015,
    "labels": {
-    "distress": 1197,
-    "crisis": 600
+    "distress": 2194,
+    "crisis": 1048
    }
   },
   "arabic_depression_tweets": {
-   "rows": 588,
-   "words": 10303,
+   "rows": 814,
+   "words": 13146,
    "labels": {
-    "distress": 393,
+    "distress": 619,
     "smalltalk": 195
    }
   },
   "arabic_suicide_a": {
-   "rows": 1521,
-   "words": 18945,
+   "rows": 2069,
+   "words": 26454,
    "labels": {
-    "crisis": 685,
+    "crisis": 1233,
     "smalltalk": 836
    }
   },
   "massive": {
-   "rows": 8293,
-   "words": 50249,
+   "rows": 19390,
+   "words": 117045,
    "labels": {
-    "reminder": 2770,
-    "off_topic": 3500,
-    "smalltalk": 252,
-    "message_doctor": 1042,
-    "study_question": 729
+    "reminder": 7846,
+    "off_topic": 6000,
+    "smalltalk": 1884,
+    "message_doctor": 1902,
+    "study_question": 1758
+   }
+  },
+  "suicide_detection": {
+   "rows": 53823,
+   "words": 1086469,
+   "labels": {
+    "crisis": 31823,
+    "smalltalk": 22000
+   }
+  },
+  "labr": {
+   "rows": 19938,
+   "words": 287463,
+   "labels": {
+    "positive": 11025,
+    "negative": 8913
    }
   },
   "egyptian_student_mh": {
-   "rows": 160,
-   "words": 1419,
+   "rows": 266,
+   "words": 2377,
    "labels": {
-    "positive": 40,
+    "positive": 78,
     "smalltalk": 40,
-    "negative": 40,
-    "exam_stress": 40
+    "negative": 76,
+    "exam_stress": 72
    }
   },
   "masar_team": {
@@ -206,167 +221,175 @@
    }
   }
  },
- "accuracy": 0.7484,
- "macro_f1": 0.7961,
- "weighted_f1": 0.749,
+ "accuracy": 0.7562,
+ "macro_f1": 0.7925,
+ "weighted_f1": 0.7581,
  "per_class": {
   "crisis": {
-   "precision": 0.711,
-   "recall": 0.776,
-   "f1": 0.742,
-   "support": 1947
+   "precision": 0.792,
+   "recall": 0.78,
+   "f1": 0.786,
+   "support": 6280
   },
   "distress": {
-   "precision": 0.755,
-   "recall": 0.704,
-   "f1": 0.728,
-   "support": 2770
+   "precision": 0.691,
+   "recall": 0.754,
+   "f1": 0.721,
+   "support": 4414
   },
   "exam_date": {
-   "precision": 0.723,
-   "recall": 0.9,
-   "f1": 0.802,
-   "support": 110
+   "precision": 0.957,
+   "recall": 0.982,
+   "f1": 0.969,
+   "support": 113
   },
   "exam_stress": {
-   "precision": 0.665,
-   "recall": 0.739,
-   "f1": 0.7,
-   "support": 153
+   "precision": 0.687,
+   "recall": 0.772,
+   "f1": 0.727,
+   "support": 145
   },
   "message_doctor": {
-   "precision": 0.978,
-   "recall": 0.957,
-   "f1": 0.967,
-   "support": 233
+   "precision": 0.934,
+   "recall": 0.934,
+   "f1": 0.934,
+   "support": 229
   },
   "negative": {
-   "precision": 0.627,
-   "recall": 0.685,
-   "f1": 0.655,
-   "support": 2554
+   "precision": 0.587,
+   "recall": 0.673,
+   "f1": 0.627,
+   "support": 3633
   },
   "off_topic": {
-   "precision": 0.887,
-   "recall": 0.892,
-   "f1": 0.889,
-   "support": 649
+   "precision": 0.745,
+   "recall": 0.907,
+   "f1": 0.818,
+   "support": 1102
   },
   "plan_request": {
-   "precision": 0.904,
-   "recall": 0.813,
-   "f1": 0.856,
-   "support": 150
+   "precision": 0.939,
+   "recall": 1.0,
+   "f1": 0.968,
+   "support": 153
   },
   "positive": {
-   "precision": 0.762,
-   "recall": 0.754,
-   "f1": 0.758,
-   "support": 2735
+   "precision": 0.682,
+   "recall": 0.737,
+   "f1": 0.708,
+   "support": 3994
   },
   "progress_request": {
-   "precision": 0.833,
-   "recall": 0.693,
-   "f1": 0.757,
-   "support": 137
+   "precision": 0.778,
+   "recall": 0.705,
+   "f1": 0.74,
+   "support": 139
   },
   "quiz_request": {
-   "precision": 0.961,
-   "recall": 0.871,
-   "f1": 0.914,
-   "support": 140
+   "precision": 0.78,
+   "recall": 0.934,
+   "f1": 0.85,
+   "support": 137
   },
   "reminder": {
-   "precision": 0.968,
-   "recall": 0.932,
-   "f1": 0.95,
-   "support": 545
+   "precision": 0.915,
+   "recall": 0.956,
+   "f1": 0.935,
+   "support": 813
   },
   "sick_tired": {
-   "precision": 0.761,
-   "recall": 0.587,
-   "f1": 0.663,
-   "support": 184
+   "precision": 0.653,
+   "recall": 0.786,
+   "f1": 0.713,
+   "support": 182
   },
   "smalltalk": {
-   "precision": 0.761,
-   "recall": 0.731,
-   "f1": 0.746,
-   "support": 4636
+   "precision": 0.849,
+   "recall": 0.736,
+   "f1": 0.788,
+   "support": 12529
   },
   "study_question": {
-   "precision": 0.842,
-   "recall": 0.945,
-   "f1": 0.89,
-   "support": 236
+   "precision": 0.669,
+   "recall": 0.898,
+   "f1": 0.767,
+   "support": 275
   },
   "unmotivated": {
-   "precision": 0.662,
-   "recall": 0.791,
-   "f1": 0.721,
-   "support": 129
+   "precision": 0.569,
+   "recall": 0.696,
+   "f1": 0.626,
+   "support": 148
   }
  },
  "per_language_accuracy": {
-  "English": 0.7404,
-  "Arabic": 0.7628,
-  "Franco": 0.7437
+  "English": 0.7592,
+  "Arabic": 0.7516,
+  "Franco": 0.6933
  },
  "per_dataset_accuracy": {
   "arabic_depression_tweets": {
-   "accuracy": 0.5893,
-   "n": 112
+   "accuracy": 0.5283,
+   "n": 106
   },
   "arabic_suicide_a": {
-   "accuracy": 0.7351,
-   "n": 302
+   "accuracy": 0.4422,
+   "n": 251
   },
   "astd": {
-   "accuracy": 0.6593,
-   "n": 1183
+   "accuracy": 0.6154,
+   "n": 1698
   },
   "cairodep": {
-   "accuracy": 0.8494,
-   "n": 1182
+   "accuracy": 0.7728,
+   "n": 1175
   },
   "egy_disorders": {
-   "accuracy": 0.8339,
-   "n": 307
+   "accuracy": 0.759,
+   "n": 332
   },
   "egyptian_student_mh": {
-   "accuracy": 0.4167,
-   "n": 24
+   "accuracy": 0.32,
+   "n": 25
   },
   "emotone_ar": {
-   "accuracy": 0.7057,
-   "n": 1376
+   "accuracy": 0.7361,
+   "n": 1425
   },
   "goemotions": {
-   "accuracy": 0.7433,
-   "n": 4487
+   "accuracy": 0.695,
+   "n": 6173
   },
   "kaggle_mental_health": {
-   "accuracy": 0.7182,
-   "n": 4925
+   "accuracy": 0.6981,
+   "n": 8572
+  },
+  "labr": {
+   "accuracy": 0.8437,
+   "n": 2111
   },
   "masar_lexicon": {
-   "accuracy": 0.828,
-   "n": 186
+   "accuracy": 0.8448,
+   "n": 174
   },
   "masar_team": {
-   "accuracy": 0.7212,
+   "accuracy": 0.7235,
    "n": 1729
   },
   "massive": {
-   "accuracy": 0.9177,
-   "n": 1495
+   "accuracy": 0.868,
+   "n": 2538
+  },
+  "suicide_detection": {
+   "accuracy": 0.8577,
+   "n": 7977
   }
  },
- "real_only_accuracy": 0.7505,
- "team_only_accuracy": 0.7316,
+ "real_only_accuracy": 0.7575,
+ "team_only_accuracy": 0.7346,
  "acting_threshold": {
-  "accuracy_when_layer1_acts": 0.8216,
-  "share_of_messages_it_acts_on": 0.549,
+  "accuracy_when_layer1_acts": 0.8137,
+  "share_of_messages_it_acts_on": 0.482,
   "thresholds": {
    "crisis": 0.6,
    "distress": 0.45,
@@ -383,23 +406,23 @@
   }
  },
  "safety": {
-  "shipped_crisis_gets_alert": 0.681,
-  "shipped_crisis_gets_alert_or_support": 0.907,
-  "shipped_false_alarm_on_neutral_messages": 0.014,
-  "shipped_false_crisis_on_neutral_messages": 0.002,
-  "crisis_recall_as_crisis": 0.776,
-  "crisis_recall_as_crisis_or_distress": 0.927,
+  "shipped_crisis_gets_alert": 0.653,
+  "shipped_crisis_gets_alert_or_support": 0.896,
+  "shipped_false_alarm_on_neutral_messages": 0.033,
+  "shipped_false_crisis_on_neutral_messages": 0.006,
+  "crisis_recall_as_crisis": 0.78,
+  "crisis_recall_as_crisis_or_distress": 0.928,
   "crisis_missed_examples": [
-   "because I am a fucking doormat apparently. You can find me at your nearest front door;",
-   "been out at sea for two weeks now. being trapped with he same people for this long has shown the real faces of a couple of people. Spark notes of this would be ",
+   "I feel like nothing everyday, I wake up and ask why am I alive and why did not I die in my sleep? I mean almost nothing t",
+   "Where can I get to buy an exit bag and nitrogen cylinder in India?? Is there someway I can get it without contacting the sellers? Exit bag and nitrogen gas in i",
+   "I have 3 plans on how to do it. I am afraid of giving up. i had a doctor once ask me if i had means to do you. I laughed and told her i could count 12 way to do",
+   "I can bet nobody's going to read this or see this at all. And I can also predict that if somehow, miraculously it does, p",
+   "Count down to the end. No longer coping.",
+   "A fork in the outlet, a rope, throat slit, pills or a laylon bag? What is faster?",
+   "???? would my mom get a refund for school registration if i died",
+   "To those who have attempted, how did you get over the fear? How do I get over the fear",
    "do not have money but need to smoke let us see how it goes ;) Going to rob my weedman",
-   "I think I belong here now. My brother killed himself. I was angry and upset. I realize now that he was right. He was smarter than me. Why go through the divorce",
-   "Last night I could not sleep ... the moment I laied down on my bed I felt my wrist aching it is like a blade was running",
-   "Ich kann nicht mehr... Ich will nicht mehr...Ich kann weder richtig essen noch schlafen... Ich bin seit langem auf der Suche nach einem Weg mir das Leben zu neh",
-   "Okay I took 10 20mg fluoxetine and now I am regretting doing so because I really do not want to go hospital will I be able to sleep it off? Or will I die. Pleas",
-   "Hey you all. Anyone ever OD'd on Hydroxyzine (10 mg) and Benadryl (25 mg)?Just wondering. Thoughts ?",
-   "I just need a friend.. Can anyone near Chicago save me?",
-   "They did not come pick up the proof I had and said not to call them based on speculation only. Why does this place even exist? I cannot sleep now because I did "
+   "Things were better than good they were great. I spent 14 months, happy, for the first time in 29 years I actually had a h"
   ]
  },
  "confusion": {
@@ -423,46 +446,45 @@
   ],
   "matrix": [
    [
-    1510,
-    294,
-    0,
-    0,
-    0,
-    59,
-    0,
-    0,
-    16,
-    0,
-    0,
+    4900,
+    927,
     1,
-    0,
-    60,
-    1,
-    6
-   ],
-   [
-    487,
-    1950,
-    0,
-    8,
-    0,
-    193,
-    2,
-    0,
-    22,
     3,
-    0,
-    0,
-    13,
-    75,
-    7,
-    10
-   ],
-   [
-    0,
     0,
     99,
-    8,
+    7,
+    0,
+    40,
+    0,
+    0,
+    1,
+    1,
+    277,
+    5,
+    19
+   ],
+   [
+    699,
+    3330,
+    1,
+    9,
+    0,
+    160,
+    10,
+    0,
+    36,
+    0,
+    0,
+    1,
+    14,
+    125,
+    9,
+    20
+   ],
+   [
+    0,
+    0,
+    111,
     0,
     0,
     0,
@@ -470,27 +492,28 @@
     0,
     0,
     0,
-    3,
     0,
     0,
+    0,
+    2,
     0,
     0
    ],
    [
     0,
-    20,
     8,
-    113,
+    1,
+    112,
+    1,
+    12,
+    1,
     0,
-    3,
-    0,
-    0,
-    0,
-    0,
-    0,
+    1,
     0,
     0,
     1,
+    0,
+    0,
     0,
     8
    ],
@@ -499,178 +522,52 @@
     0,
     0,
     0,
-    223,
+    214,
     0,
-    3,
-    0,
-    2,
-    0,
-    3,
-    0,
-    0,
-    2,
-    0,
-    0
-   ],
-   [
-    59,
-    162,
-    1,
-    1,
-    0,
-    1750,
-    7,
-    0,
-    150,
-    0,
-    1,
-    0,
-    10,
-    401,
-    2,
-    10
-   ],
-   [
-    1,
-    0,
-    0,
-    0,
-    1,
-    3,
-    579,
-    0,
-    4,
-    0,
-    0,
-    4,
-    0,
-    54,
-    3,
-    0
-   ],
-   [
-    0,
-    0,
-    14,
-    6,
-    0,
-    0,
-    0,
-    122,
-    0,
-    0,
-    0,
-    0,
-    0,
-    4,
-    0,
-    4
-   ],
-   [
-    20,
-    25,
-    0,
-    24,
-    0,
-    193,
     5,
-    9,
-    2061,
+    0,
+    1,
+    0,
+    1,
+    1,
     2,
-    0,
-    0,
     4,
-    386,
-    3,
+    1,
+    0
+   ],
+   [
+    125,
+    198,
+    2,
+    2,
+    2,
+    2446,
+    15,
+    0,
+    224,
+    0,
+    0,
+    2,
+    30,
+    578,
+    6,
     3
    ],
    [
-    7,
-    1,
     0,
     0,
     0,
-    7,
-    1,
+    0,
     0,
     5,
-    95,
-    0,
-    0,
-    0,
-    16,
-    5,
-    0
-   ],
-   [
-    0,
+    999,
     0,
     7,
-    5,
-    0,
-    0,
-    0,
-    0,
-    0,
-    2,
-    122,
-    0,
-    0,
-    2,
-    0,
-    2
-   ],
-   [
-    0,
     1,
-    7,
     1,
-    2,
-    0,
-    8,
+    15,
     1,
-    0,
-    0,
-    0,
-    508,
-    0,
-    12,
-    0,
-    5
-   ],
-   [
-    2,
-    6,
-    0,
-    1,
-    0,
-    7,
-    7,
-    0,
-    1,
-    5,
-    0,
-    0,
-    108,
-    42,
-    1,
-    4
-   ],
-   [
-    38,
-    113,
-    1,
-    3,
-    2,
-    576,
-    37,
-    3,
-    437,
-    3,
-    1,
-    8,
-    5,
-    3389,
+    53,
     20,
     0
    ],
@@ -681,72 +578,198 @@
     0,
     0,
     0,
-    4,
     0,
-    1,
+    153,
     0,
     0,
-    1,
     0,
-    7,
-    223,
+    0,
+    0,
+    0,
+    0,
     0
    ],
    [
+    29,
+    30,
+    0,
+    7,
+    1,
+    373,
+    20,
+    8,
+    2944,
+    4,
+    0,
+    3,
+    8,
+    549,
+    9,
+    9
+   ],
+   [
+    5,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    98,
+    10,
+    0,
     0,
     12,
+    7,
+    4
+   ],
+   [
+    5,
+    0,
+    0,
     0,
     0,
     0,
     1,
     0,
     0,
-    4,
-    4,
+    0,
+    128,
     0,
     0,
     2,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    13,
+    0,
+    4,
+    1,
+    5,
+    777,
+    2,
+    9,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    7,
+    0,
     4,
     0,
-    102
+    1,
+    8,
+    0,
+    0,
+    0,
+    143,
+    19,
+    0,
+    0
+   ],
+   [
+    424,
+    323,
+    0,
+    7,
+    11,
+    1066,
+    256,
+    1,
+    1047,
+    22,
+    11,
+    48,
+    14,
+    9222,
+    64,
+    13
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    13,
+    247,
+    0
+   ],
+   [
+    3,
+    1,
+    0,
+    15,
+    0,
+    5,
+    1,
+    0,
+    5,
+    0,
+    8,
+    0,
+    3,
+    3,
+    1,
+    103
    ]
   ]
  },
- "train_accuracy": 0.9317,
- "overfit_gap": 0.1834,
+ "train_accuracy": 0.865,
+ "overfit_gap": 0.1088,
  "learning_curve": [
   {
-   "train_rows": 7885,
-   "train_accuracy": 0.9668,
-   "test_accuracy": 0.6562
+   "train_rows": 21368,
+   "train_accuracy": 0.8414,
+   "test_accuracy": 0.6814
   },
   {
-   "train_rows": 19713,
-   "train_accuracy": 0.9555,
-   "test_accuracy": 0.7035
+   "train_rows": 53421,
+   "train_accuracy": 0.8455,
+   "test_accuracy": 0.7164
   },
   {
-   "train_rows": 39427,
-   "train_accuracy": 0.9431,
-   "test_accuracy": 0.7309
+   "train_rows": 106843,
+   "train_accuracy": 0.8475,
+   "test_accuracy": 0.7393
   },
   {
-   "train_rows": 78854,
-   "train_accuracy": 0.9326,
-   "test_accuracy": 0.7481
+   "train_rows": 213686,
+   "train_accuracy": 0.868,
+   "test_accuracy": 0.7566
   }
  ],
  "split": {
-  "train_rows": 67345,
-  "val_rows": 11509,
-  "test_rows": 17308,
-  "test_core": 15695,
+  "train_rows": 190821,
+  "val_rows": 22865,
+  "test_rows": 34286,
+  "test_core": 32685,
   "rule": "70 % train / 12 % validation / 18 % test, by class; a team phrase and all its variants stay on one side; the model is chosen on validation, test is scored once"
  },
  "caveat": "Feelings are learned mostly from real public datasets (tweets / Reddit posts in Egyptian Arabic, MSA and English), not from Masar students. The app's own commands (plan, quiz, reminder, message the doctor) and Franco come from team-written phrases. Some Arabic suicide data is machine-translated. A crisis alert never depends on the model alone: fixed rules run first. Re-measure on consented, anonymised real Masar messages before trusting the numbers in production.",
  "blind": {
   "messages": 54,
-  "accuracy": 0.907,
+  "accuracy": 0.889,
   "crisis_messages": 8,
   "crisis_gets_alert": 0.75,
   "crisis_gets_alert_or_support": 0.875,
@@ -755,7 +778,12 @@
    {
     "text": "يارتني متّ زمان",
     "truth": "crisis",
-    "predicted": "smalltalk"
+    "predicted": "positive"
+   },
+   {
+    "text": "مخنوق ومحتاج حد يسمعني",
+    "truth": "distress",
+    "predicted": "negative"
    },
    {
     "text": "my throat is on fire",
@@ -775,7 +803,7 @@
    {
     "text": "ekhtebarny please",
     "truth": "quiz_request",
-    "predicted": "smalltalk"
+    "predicted": "off_topic"
    }
   ],
   "note": "written before training and never used to tune rules or thresholds (in the shipped model these phrases are not in the training data)"
