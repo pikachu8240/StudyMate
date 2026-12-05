@@ -34,6 +34,8 @@ def _iso(tmp_path_factory):
     from core import care, reminders
     for mod, name, f in [(reminders, "FILE", "reminders.json"), (care, "LOG", "care_log.json"), (care, "PENDING", "care_pending.json"), (care, "SETTINGS", "care_settings.json")]:
         mp.setattr(mod, name, (lambda p: (lambda: p))(d / f))
+    from core import rafiq_feedback
+    mp.setattr(rafiq_feedback, "FILE", lambda: d / "rafiq_feedback.json")
     from core import wellbeing
     for name, f in [("CHATS", "wb_chats.json"), ("APPTS", "wb_appts.json"), ("SETTINGS", "wb_settings.json")]:
         mp.setattr(wellbeing, name, (lambda p: (lambda: p))(d / f))
@@ -1251,3 +1253,25 @@ def test_wellbeing_chat_booking_and_admin_dashboard(stu, admin):
     appt = wellbeing.mine(stu.code if hasattr(stu, "code") else stu.c.get("/wellbeing") and "")[0] if False else None
     assert admin.post("/care/hours", data={"start": "9", "end": "14", "minutes": "60", "horizon": "14", "day": ["6", "0", "1", "2", "3"]}).status_code == 302
     assert stu.c.get("/care").status_code in (302, 403)                                                      # students never reach the care dashboard
+
+
+def test_wrong_answer_button_is_anonymous_and_admin_can_teach(stu, admin):
+    from core import rafiq_feedback
+    assert stu.c.post("/assistant/feedback", json={"q": "انا مخنوق جدا", "answer": "ازيك"}).get_json()["ok"]
+    rows = rafiq_feedback.open_rows()
+    assert rows and rows[0]["q"] == "انا مخنوق جدا" and set(rows[0]) == {"id", "t", "q", "answer", "intent", "layer", "count", "status"}     # no user field at all
+    admin.post("/care-model/unlock", data={"pw": config.MODELS_PASSWORD if hasattr(config, "MODELS_PASSWORD") else ""})
+    assert rafiq_feedback.get(rows[0]["id"])["status"] == "open"
+
+
+def test_exam_day_good_luck_message(monkeypatch):
+    from core import reminders
+    import datetime as dt
+    sent = []
+    monkeypatch.setattr(reminders, "FILE", lambda: __import__("pathlib").Path(config.BASE_DIR) / "data" / "_t_rem.json")
+    try:
+        reminders.add("s:T1", dt.date.today().isoformat(), "CTRL exam", exam=True)
+        reminders.send_due(lambda to, kind, title, body, link: sent.append((title, body)))
+        assert sent and "Good luck" in sent[0][0]
+    finally:
+        (__import__("pathlib").Path(config.BASE_DIR) / "data" / "_t_rem.json").unlink(missing_ok=True)

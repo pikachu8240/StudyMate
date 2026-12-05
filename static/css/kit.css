@@ -906,3 +906,6 @@ html[data-glass="on"] .cmenu-panel, html[data-glass="on"] .bell-panel, html[data
   background: #ffffff !important; background-image: none !important; opacity: 1 !important; z-index: 220 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 html[data-glass="on"][data-mode="dark"] .cmenu-panel, html[data-glass="on"][data-mode="dark"] .bell-panel, html[data-glass="on"][data-mode="dark"] .lang-panel, html[data-glass="on"][data-mode="dark"] .fsel-p {
   background: #16182e !important; }
+
+.as-fb { display: block; margin-top: 6px; background: none; border: 0; padding: 0; font: inherit; font-size: .78rem; opacity: .55; cursor: pointer; color: inherit; text-decoration: underline; }
+.as-fb:hover { opacity: .9; } .as-fb:disabled { cursor: default; text-decoration: none; opacity: .7; }

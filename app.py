@@ -20,7 +20,7 @@ from core import doctor_requests, bookmarks, audit, announce, plan as planlib, d
 from core import studio as STU
 from core import accountdel
 from core import examdate, backup, events, quota
-from core import rafiq_nlu, wellbeing
+from core import rafiq_nlu, wellbeing, rafiq_feedback
 from core.care import norm as care_norm
 from core import faq, modelspw, autoeval, followup, videos, neural, insights, nbresults
 from core import slideview, rafiq_prefs, ui_prefs
@@ -4069,6 +4069,15 @@ def care_model_page():
             rafiq_nlu.set_reply(request.form.get("cls", ""), request.form.get("en", ""), request.form.get("ar", ""))
             audit.record(actor(), "care_reply_edit", request.form.get("cls", ""))
             flash_t("care_saved")
+        elif act == "fb_add":
+            fb = rafiq_feedback.get(request.form.get("id", ""))
+            ok = bool(fb) and rafiq_nlu.add_custom(request.form.get("cls", ""), fb["q"], request.form.get("lang", "ar"))
+            if ok:
+                rafiq_feedback.resolve(fb["id"], "taught")
+                audit.record(actor(), "care_feedback_teach", request.form.get("cls", ""))
+            flash_t("cm_added" if ok else "cm_not_added")
+        elif act == "fb_drop":
+            rafiq_feedback.resolve(request.form.get("id", ""), "dropped")
         elif act == "retrain":
             if rafiq_nlu.start_retrain():
                 audit.record(actor(), "care_model_retrain", "started")
@@ -4085,7 +4094,19 @@ def care_model_page():
                  "franco": franco.to_arabic(t) if franco.is_franco(t) else ""}
     return render_template("care_model.html", m=rafiq_nlu.metrics(), custom=rafiq_nlu.custom(), classes=rafiq_nlu.CLASSES, probe=probe,
                            replies=rafiq_nlu.replies(), reply_classes=rafiq_nlu.REPLY_CLASSES, defaults_text=rafiq_nlu.defaults_text,
-                           tm=rafiq_nlu.THRESH, label_ar=rafiq_nlu.LABEL_AR, job=rafiq_nlu.JOB)
+                           tm=rafiq_nlu.THRESH, label_ar=rafiq_nlu.LABEL_AR, job=rafiq_nlu.JOB, fb=rafiq_feedback.open_rows()[:50])
+
+
+@app.route("/assistant/feedback", methods=["POST"])
+def assistant_feedback():
+    """The 'this answer is wrong' button under Rafiq's replies. Anonymous: the report keeps the question, the answer and what the model read, not who sent it."""
+    if not user_key():
+        return jsonify(ok=False), 401
+    f = request.get_json(silent=True) or {}
+    q = str(f.get("q") or "")
+    p = rafiq_nlu.predict(q) if q.strip() else None
+    r = rafiq_feedback.add(q, f.get("answer"), str(p["intent"]) if p else "")
+    return jsonify(ok=bool(r))
 
 
 @app.route("/care-model/<name>.png")
@@ -4898,6 +4919,11 @@ def _close_exam(att, sent):
                   "score_pct": att["pct"], "duration_sec": att["duration"], "lang": att["lang"],
                   "wrong": ",".join(d["id"] for d in att["details"] if d["score"] < 1)})
     award()
+    try:
+        if att["pct"] >= 80:                                        # Rafiq cheers a good result (a notification, once per attempt)
+            notify.push([user_key()], "rafiq", tr("n_cheer_title", lang()), tr("n_cheer_body", lang(), course=cc, pct=att["pct"]), url_for("exams_result", aid=att["id"]))
+    except Exception as e:                                         # noqa: BLE001 - never block grading
+        print("cheer:", type(e).__name__, e)
     return att
 
 

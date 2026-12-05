@@ -74,6 +74,9 @@ def send_due(push, mail=None, email_of=None, today=None):
     for r, when in due(today):
         title = ("Reminder: " if when == "today" else "Tomorrow: ") + r["title"]
         body = r["title"] + (f" · {r['time']}" if r.get("time") else "") + f" · {r['date']}"
+        if r.get("exam") and when == "today":                          # the morning of the exam: a short good-luck note from Rafiq
+            title = "Good luck today! / بالتوفيق النهارده! 🍀"
+            body = body + "\nRafiq: take a breath, read each question twice, and start with the ones you know. / رفيق: خد نفس، اقرا كل سؤال مرتين، وابدأ بالأسئلة اللي عارفها."
         push([r["user"]], "reminder", title, body, "/calendar")
         to = r.get("email") or (email_of(r["user"]) if email_of else "")
         if mail and to:

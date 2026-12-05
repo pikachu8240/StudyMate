@@ -3,7 +3,8 @@
   var C = window.STUDYMATE_AS, fab = document.getElementById('asFab'), panel = document.getElementById('asPanel');
   if (!C || !fab || !panel) return;
   var log = document.getElementById('asLog'), form = document.getElementById('asForm'), input = document.getElementById('asInput'),
-      chips = document.getElementById('asChips'), busy = false;
+      chips = document.getElementById('asChips'), busy = false, lastQ = '';
+  var AR = (document.documentElement.lang || '') === 'ar', FB = {url: C.fb || '/assistant/feedback', label: AR ? '👎 الرد ده غلط' : '👎 Wrong answer', thanks: AR ? 'شكرًا، هنراجعه' : 'Thanks, we will review it'};
 
   var loaded = false, hello = log.innerHTML;
   function load() {                                   // the saved conversation comes back after a reload or on another page
@@ -11,7 +12,7 @@
     fetch(C.hist, {credentials: 'same-origin'}).then(function (r) { return r.json(); }).then(function (j) {
       if (!j || !j.ok || !j.messages.length) return;
       chips.hidden = true;
-      j.messages.forEach(function (m) { add(m.text, m.who === 'me' ? 'me' : 'bot', m.actions); });
+      j.messages.forEach(function (m) { if (m.who === 'me') lastQ = m.text; add(m.text, m.who === 'me' ? 'me' : 'bot', m.actions); });
     }).catch(function () {});
   }
   function open(on) {
@@ -54,6 +55,14 @@
       });
       if (row.childNodes.length) m.appendChild(row);
     }
+    if (who === 'bot' && lastQ && text) {                                   // "this answer is wrong": anonymous, goes to the admin's care-model page
+      var q0 = lastQ, fb = document.createElement('button'); fb.type = 'button'; fb.className = 'as-fb'; fb.textContent = FB.label;
+      fb.addEventListener('click', function () {
+        fb.disabled = true; fb.textContent = FB.thanks;
+        fetch(FB.url, {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({q: q0, answer: text})}).catch(function () {});
+      });
+      m.appendChild(fb);
+    }
     log.appendChild(m); log.scrollTop = log.scrollHeight; return m;
   }
 
@@ -90,7 +99,7 @@
   }
   function send(text) {
     text = (text || '').trim(); if ((!text && !picked) || busy) return;
-    busy = true; chips.hidden = true; add(text || ('📎 ' + (picked ? picked.name : '')), 'me'); input.value = ''; grow();
+    lastQ = text; busy = true; chips.hidden = true; add(text || ('📎 ' + (picked ? picked.name : '')), 'me'); input.value = ''; grow();
     var wait = add(picked ? C.think : C.wait, 'bot wait'), body, headers = {};
     if (picked) { body = new FormData(); body.append('q', text); body.append('page', location.pathname); body.append('image', picked); }
     else { body = JSON.stringify({q: text, page: location.pathname}); headers['Content-Type'] = 'application/json'; }

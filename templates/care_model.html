@@ -68,6 +68,23 @@
   {% endif %}
 </section>
 
+<section class="card fade" style="--i:3" id="feedback">
+  <h3>{{ icon('help') }}{{ t('cm_fb_title') }}{% if fb %} ({{ fb|length }}){% endif %}</h3>
+  <p class="muted small">{{ t('cm_fb_note') }}</p>
+  {% if not fb %}<p class="muted">{{ t('cm_fb_none') }}</p>{% endif %}
+  {% for r in fb %}
+  <div class="cm-row" style="padding:10px 0;border-bottom:1px solid var(--line)">
+    <div><b><bdi>{{ r.q }}</bdi></b>{% if r.count > 1 %} <span class="muted small">×{{ r.count }}</span>{% endif %}</div>
+    <div class="muted small"><bdi>{{ r.answer }}</bdi></div>
+    <div class="muted small">{{ r.t }}{% if r.intent %} · {{ label_ar.get(r.intent, r.intent) }}{% endif %}</div>
+    <form method="post" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><input type="hidden" name="id" value="{{ r.id }}"><input type="hidden" name="anchor" value="feedback">
+      <select name="cls">{% for c in classes %}<option value="{{ c }}" {{ 'selected' if c == r.intent }}>{{ c }} · {{ label_ar.get(c, '') }}</option>{% endfor %}</select>
+      <select name="lang"><option value="ar">العربية</option><option value="en">English</option></select>
+      <button class="btn teal small" name="act" value="fb_add" type="submit">{{ t('cm_fb_teach') }}</button>
+      <button class="btn ghost small" name="act" value="fb_drop" type="submit">{{ t('cm_fb_drop') }}</button></form>
+  </div>
+  {% endfor %}
+</section>
 <section class="card fade" style="--i:3" id="add">
   <h3>{{ icon('plus') }}{{ t('cm_add') }}</h3>
   <p class="muted small">{{ t('cm_add_note') }}</p>
