@@ -1275,3 +1275,31 @@ def test_exam_day_good_luck_message(monkeypatch):
         assert sent and "Good luck" in sent[0][0]
     finally:
         (__import__("pathlib").Path(config.BASE_DIR) / "data" / "_t_rem.json").unlink(missing_ok=True)
+
+
+# ------------------------------------------------------------------ layer 2 in the Care tab (agent/care_chat.py): only the friendly sentence, never the alert
+def test_care_chat_layer2_fail_soft_and_filters(stu, monkeypatch):
+    from agent import care_chat, llm, settings
+    monkeypatch.setattr(settings, "ready", lambda d=None: False)
+    assert care_chat.reply("my roommate keeps me up", "en", [], user=stu.code) is None          # no key -> None, caller keeps its own answer
+    monkeypatch.setattr(settings, "ready", lambda d=None: True)
+    sent = {}
+
+    def fake(msgs, **kw):
+        sent["msgs"], sent["kw"] = msgs, kw
+        return {"ok": True, "text": "That sounds tiring. What happens at night?"}
+    monkeypatch.setattr(llm, "chat", fake)
+    out = care_chat.reply("my roommate keeps me up", "en", [{"who": "me", "text": "hi"}, {"who": "bot", "text": "hello"}], user=stu.code)
+    assert out == "That sounds tiring. What happens at night?"
+    assert sent["kw"]["kind"] == "care" and sent["msgs"][0]["role"] == "system" and sent["msgs"][-1]["content"] == "my roommate keeps me up"
+    monkeypatch.setattr(llm, "chat", lambda m, **k: {"ok": True, "text": "Take 50 mg of this, call 0123456789 or see https://x.io"})
+    assert care_chat.reply("headache", "en", [], user=stu.code) is None                          # medicine / phone / link -> rejected
+    monkeypatch.setattr(llm, "chat", lambda m, **k: {"ok": False, "text": ""})
+    assert care_chat.reply("x", "en", [], user=stu.code) is None
+
+
+def test_care_tab_crisis_never_goes_to_the_model(stu, monkeypatch):
+    from agent import care_chat
+    monkeypatch.setattr(care_chat, "reply", lambda *a, **k: (_ for _ in ()).throw(AssertionError("the model must not be called")))
+    r = stu.c.post("/wellbeing/chat", json={"text": "انا هنتحر"}).get_json()
+    assert r["ok"] and r["category"] == "crisis"

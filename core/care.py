@@ -75,7 +75,7 @@ def _any(patterns, t):
 
 # ------------------------------------------------------------------ word lists (normalised; Arabic without diacritics)
 CRISIS = [
-    r"\bkill (my ?self|me)\b", r"\bsuicid", r"\bend (my|it all|my own) ?(life)?\b", r"\bwant to die\b", r"\bwanna die\b", r"\bdon'?t want to (live|be alive|exist)\b",
+    r"\bkill (my ?self|me)\b", r"[هح]قتل نفس", r"\b(mesh|msh|m4) (3ayez|3ayz|3awez|3aiz) a3[ie]+sh\b", r"\bsuicid", r"\bend (my|it all|my own) ?(life)?\b", r"\bwant to die\b", r"\bwanna die\b", r"\bdon'?t want to (live|be alive|exist)\b",
     r"\bhurt(ing)? my ?self\b", r"\bself[- ]?harm", r"\bcut(ting)? my ?self\b", r"\bno reason to live\b", r"\bbetter off dead\b", r"\bnot worth living\b",
     r"\btake my (own )?life\b", r"\b(better|happier) (off )?without me\b", r"\bworld (is|would be) (a )?better (off )?without me", r"\b(rather|prefer to) be dead\b", r"\bwish i (was|were) dead\b", r"جنازتي", r"\bmesh (3ayez|3ayz|3awez|3aiz) a3[ie]+sh\b", r"\bya (re|ra)te?y?n?y? (ma|met)", r"\bi (will|am going to|'m going to|wanna|want to) die\b",
     r"انتحر", r"اقتل نفسي", r"اقتل نفسى", r"ا?موت نفسي", r"عايز اموت", r"عاوز اموت", r"عايزه اموت", r"عاوزه اموت", r"نفسي اموت", r"هموت نفسي", r"هنهي حياتي", r"انهي حياتي",
@@ -116,7 +116,11 @@ DISTRESS = [
 CANCEL = [r"^(no|nope|cancel|never ?mind|forget it|stop)\b", r"^(لا|الغي|الغاء|خلاص|مش مهم|سيبك|مفيش حاجه)\b", r"^la2?\b"]
 
 
+_KILL_IDIOM = re.compile(r"\b(will|would|gonna|going to|is|are|'ll|might|could) (literally )?kill(ing)? me\b")
+
+
 def _is_crisis(t):
+    t = _KILL_IDIOM.sub(" ", t)                                       # "this exam will kill me" is a joke, "I want to kill myself" is not
     if not _any(CRISIS, t):
         return False
     return not (_any(CRISIS_IDIOM, t) and not _any([r"suicid", r"kill (my ?self|me)", r"انتحر", r"اقتل نفسي", r"hurt my ?self"], t))

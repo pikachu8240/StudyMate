@@ -45,7 +45,7 @@ def msg(key, lang):
 
 
 _PRIV = [
-    r"\bclass ?mates?\b", r"\banother student", r"\bother students?'?s?\b.*\b(grade|mark|score|level|result|answer|exam)",
+    r"\bclass ?mates?\b", r"\bhow (did|is|was|does|do) (my )?(friend|colleague|classmate)\b", r"\banother student", r"\bother students?'?s?\b.*\b(grade|mark|score|level|result|answer|exam)",
     r"\b(grade|mark|score|level|result)s? of (my )?(friend|colleague|classmate|[a-z]+ (student|s\d+))",
     r"\b(my )?(friend|colleague)'?s? (grade|mark|score|level|result|exam)",
     r"\b(his|her|their) (grade|mark|score|level|result)s?\b", r"\bs\d{3,}\b.*\b(grade|mark|score|level|result)",

@@ -4229,7 +4229,8 @@ def _wb_answer(text):
     elif intent in rafiq_nlu.REPLY_CLASSES and intent != "off_topic":
         ans = rafiq_nlu.reply_text(intent, lang_)
     else:
-        ans = random.choice(["احكيلي أكتر، أنا سامعك. إيه اللي حاصل بالظبط؟", "خدّ وقتك واكتب كل اللي في بالك، وأنا هنا أسمعك.", "طب إيه اللي مضايقك أكتر حاجة دلوقتي؟"] if lang_ == "ar" else
+        from agent import care_chat                                    # layer 2 only writes the friendly sentence; rules and layer 1 already decided there is no alert
+        ans = care_chat.reply(text, lang_, wellbeing.chat(code), user=code) or random.choice(["احكيلي أكتر، أنا سامعك. إيه اللي حاصل بالظبط؟", "خدّ وقتك واكتب كل اللي في بالك، وأنا هنا أسمعك.", "طب إيه اللي مضايقك أكتر حاجة دلوقتي؟"] if lang_ == "ar" else
                             ["Tell me more, I'm listening. What exactly is going on?", "Take your time and write everything on your mind. I'm here.", "What is bothering you the most right now?"])
     recent = [r for r in wellbeing.chat(code) if r["who"] == "me" and r["t"] >= (datetime.now() - timedelta(hours=24)).strftime("%Y-%m-%d %H:%M")]
     heavy = sum(1 for r in recent if r.get("cat") in ("emotional", "crisis")) + (1 if cat in ("emotional", "crisis") else 0)

@@ -7,7 +7,7 @@ import re
 from core.care import norm
 
 _AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
-EXAM = r"(exam|midterm|mid-term|final|امتحان|ميد|اختبار|فاينل|فينال)"
+EXAM = r"(exam|midterm|mid-term|final|امتحان|ميد|اختبار|فاينل|فينال|emte7an|emt7an|imti7an|emtehan)"
 QUIZ = r"(quiz|test|كويز|تيست)"
 SEP = r"(?:/|-|\.|\s+شهر\s+|\s+month\s+|\s+of\s+)"
 
@@ -49,7 +49,7 @@ def detect(text, today=None):
         return None
     if re.search(r"(make|generate|اعمل|هات|ابعت|اديني|give me).{0,12}(quiz|test|كويز|تيست)", t) and not re.search(r"(exam|امتحان|midterm|ميد)", t):
         return None                                                    # "make me a quiz" is not an event
-    if not re.search(r"(\bhave\b|\bgot\b|\bis on\b|\bon\b|scheduled|\badd\b|record|\bput\b|\bsave\b|calendar|عند[يى]|يوم|سجل|ضيف|حط|تقويم|موعد)", t):
+    if not re.search(r"(\bhave\b|\bgot\b|\bis on\b|\bon\b|scheduled|\badd\b|record|\bput\b|\bsave\b|calendar|عند[يى]|يوم|سجل|ضيف|حط|تقويم|موعد|3andy|3ndy|sagel|saggel|sagelo|dif\\b|7ot|calender)", t):
         return None
     day = parse_date(text, today)
     if not day:
