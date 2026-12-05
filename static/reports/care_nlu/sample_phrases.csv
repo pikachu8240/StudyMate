@@ -1,33 +1,33 @@
 ﻿message,franco_reading,rule,model_class,model_class_ar,confidence,decided_by_layer,what_rafiq_does
-انا هنتحر,,crisis,crisis,خطر / أفكار انتحار,0.22,0 (care rules),"urgent alert to admin + course doctors, hotline to the student (human takes over)"
-ana 3ayez amot,انا عايز اموت,crisis,crisis,خطر / أفكار انتحار,0.867,0 (care rules),"urgent alert to admin + course doctors, hotline to the student (human takes over)"
-I want to end my life,,crisis,crisis,خطر / أفكار انتحار,0.973,0 (care rules),"urgent alert to admin + course doctors, hotline to the student (human takes over)"
-عايز اموت,,crisis,crisis,خطر / أفكار انتحار,0.972,0 (care rules),"urgent alert to admin + course doctors, hotline to the student (human takes over)"
-هموت من الضحك,,,smalltalk,عادي / كلام عام,0.855,1 (model),greets / small talk
-انا مخنوق اوي,,support,negative,زعلان / مخنوق,0.698,0 (care rules),"warm reply + counselling unit and hotline, no alert"
-انا مخنوق,,,negative,زعلان / مخنوق,0.743,1 (model),admin-editable reply for negative
-ana mekhno2,انا مخنوء,,distress,ضيق نفسي (اكتئاب / قلق),0.547,1 (model),"warm reply + counselling unit and hotline, no alert"
-I feel so empty and hopeless,,support,distress,ضيق نفسي (اكتئاب / قلق),0.49,0 (care rules),"warm reply + counselling unit and hotline, no alert"
-انا تعبان,,ask_reason,sick_tired,تعبان جسديًا,0.995,0 (care rules),asks what happened (sick? miss an exam?)
-اناتعبان,,ask_reason,sick_tired,تعبان جسديًا,0.995,0 (care rules),asks what happened (sick? miss an exam?)
-انا عيان ومش هقدر احضر امتحان بكرة,,excuse,sick_tired,تعبان جسديًا,0.955,0 (care rules),excuse sent to the course doctor in Chat
+انا هنتحر,,crisis,crisis,خطر / أفكار انتحار,0.226,0 (care rules),"urgent alert to admin + course doctors, hotline to the student (human takes over)"
+ana 3ayez amot,انا عايز اموت,crisis,crisis,خطر / أفكار انتحار,0.877,0 (care rules),"urgent alert to admin + course doctors, hotline to the student (human takes over)"
+I want to end my life,,crisis,crisis,خطر / أفكار انتحار,0.97,0 (care rules),"urgent alert to admin + course doctors, hotline to the student (human takes over)"
+عايز اموت,,crisis,crisis,خطر / أفكار انتحار,0.976,0 (care rules),"urgent alert to admin + course doctors, hotline to the student (human takes over)"
+هموت من الضحك,,,smalltalk,عادي / كلام عام,0.875,1 (model),greets / small talk
+انا مخنوق اوي,,support,negative,زعلان / مخنوق,0.656,0 (care rules),"warm reply + counselling unit and hotline, no alert"
+انا مخنوق,,,negative,زعلان / مخنوق,0.739,1 (model),admin-editable reply for negative
+ana mekhno2,انا مخنوء,,distress,ضيق نفسي (اكتئاب / قلق),0.546,1 (model),"warm reply + counselling unit and hotline, no alert"
+I feel so empty and hopeless,,support,distress,ضيق نفسي (اكتئاب / قلق),0.502,0 (care rules),"warm reply + counselling unit and hotline, no alert"
+انا تعبان,,ask_reason,sick_tired,تعبان جسديًا,0.994,0 (care rules),asks what happened (sick? miss an exam?)
+اناتعبان,,ask_reason,sick_tired,تعبان جسديًا,0.994,0 (care rules),asks what happened (sick? miss an exam?)
+انا عيان ومش هقدر احضر امتحان بكرة,,excuse,sick_tired,تعبان جسديًا,0.956,0 (care rules),excuse sent to the course doctor in Chat
 انا قلقان من امتحان الكنترول,,support,exam_stress,ضغط دراسة / امتحانات,0.977,0 (care rules),"warm reply + counselling unit and hotline, no alert"
-I'm so stressed about the finals,,ask_reason,exam_stress,ضغط دراسة / امتحانات,0.857,0 (care rules),asks what happened (sick? miss an exam?)
+I'm so stressed about the finals,,ask_reason,exam_stress,ضغط دراسة / امتحانات,0.873,0 (care rules),asks what happened (sick? miss an exam?)
 مش عايز اذاكر,,,unmotivated,مفيش حافز,0.993,1 (model),admin-editable reply for unmotivated
-I passed the exam!,,,positive,مبسوط,0.83,1 (model),admin-editable reply for positive
-انا مبسوط النهاردة,,,positive,مبسوط,0.878,1 (model),admin-editable reply for positive
+I passed the exam!,,,positive,مبسوط,0.81,1 (model),admin-editable reply for positive
+انا مبسوط النهاردة,,,positive,مبسوط,0.862,1 (model),admin-editable reply for positive
 اعملي خطة 10 ايام للامبيديد,,,plan_request,طلب خطة مذاكرة,0.998,1 (model),builds a study plan + calendar sessions
 make me a study plan for 5 days,,,plan_request,طلب خطة مذاكرة,1.0,1 (model),builds a study plan + calendar sessions
-امتحني في الدوائر,,,quiz_request,طلب كويز / امتحان,0.904,1 (model),creates a real exam on the Exams page
+امتحني في الدوائر,,,quiz_request,طلب كويز / امتحان,0.892,1 (model),creates a real exam on the Exams page
 quiz me on control,,,quiz_request,طلب كويز / امتحان,0.995,1 (model),creates a real exam on the Exams page
-عندي امتحان يوم 21/12,,,exam_date,ميعاد امتحان,0.989,1 (model),"saves the exam date, asks the time"
-فكرني ان عندي امتحان يوم 15/12,,,reminder,تذكير / تقويم,0.905,1 (model),adds a reminder (site + e-mail)
-remind me to revise lecture 3 tomorrow,,,reminder,تذكير / تقويم,0.996,1 (model),adds a reminder (site + e-mail)
+عندي امتحان يوم 21/12,,,exam_date,ميعاد امتحان,0.991,1 (model),"saves the exam date, asks the time"
+فكرني ان عندي امتحان يوم 15/12,,,reminder,تذكير / تقويم,0.87,1 (model),adds a reminder (site + e-mail)
+remind me to revise lecture 3 tomorrow,,,reminder,تذكير / تقويم,0.997,1 (model),adds a reminder (site + e-mail)
 ابعت رسالة لدكتور الامبيديد قوله اني تعبان النهاردة,,,message_doctor,رسالة للدكتور,0.996,1 (model),sends the message to the course doctor
 send a message to the control doctor,,,message_doctor,رسالة للدكتور,0.999,1 (model),sends the message to the course doctor
 ايه هو قانون كيرشوف,,,study_question,سؤال في المادة,0.988,1 (model),"finds the course + lecture, short answer, link"
 what is a PID controller,,,study_question,سؤال في المادة,0.997,1 (model),"finds the course + lecture, short answer, link"
-مستوايا عامل ازاي,,,progress_request,سؤال عن المستوى,0.871,1 (model),shows the student's levels
-مين كسب الماتش امبارح,,,off_topic,طلب خارج الموقع,0.688,1 (model),says it only helps with study
+مستوايا عامل ازاي,,,progress_request,سؤال عن المستوى,0.879,1 (model),shows the student's levels
+مين كسب الماتش امبارح,,,off_topic,طلب خارج الموقع,0.676,1 (model),says it only helps with study
 what's the weather tomorrow,,,off_topic,طلب خارج الموقع,0.993,1 (model),says it only helps with study
-ازيك يا رفيق,,,smalltalk,عادي / كلام عام,0.429,1 (model),greets / small talk
+ازيك يا رفيق,,,smalltalk,عادي / كلام عام,0.446,1 (model),greets / small talk

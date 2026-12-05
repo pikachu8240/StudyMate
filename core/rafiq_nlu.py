@@ -409,7 +409,7 @@ def _candidates():
 
 def _weights(rows):
     """Team phrases are few but they are exactly the app's commands: give each a little more weight so 50,000 real tweets do not drown them."""
-    return [2.0 if r["source"] == "admin" else 1.5 if r["source"] == "team" else 3.0 if r.get("dataset") == "egyptian_student_mh" else 0.6 if r.get("aug") else 1.0 for r in rows]
+    return [2.0 if r["source"] == "admin" else 1.5 if r["source"] == "team" else 3.0 if r.get("dataset") == "egyptian_student_mh" else 0.6 if r.get("aug") else 0.7 if r.get("dataset") == "suicide_detection" else 1.0 for r in rows]
 
 
 def _fit(name, rows):
@@ -444,6 +444,7 @@ def evaluate(pipe, te, log=print):
     lvl = [care_level(te[i]["text"], sc(i)) for i in range(len(te))]
     crisis_idx = [i for i, t in enumerate(y) if t == "crisis"]
     neutral = [i for i, t in enumerate(y) if t in ("smalltalk", "study_question", "quiz_request", "progress_request", "plan_request", "exam_date", "reminder", "message_doctor", "off_topic", "positive")]
+    everyday = [i for i in neutral if te[i].get("dataset") in ("goemotions", "massive", "emotone_ar", "astd", "labr", "masar_team", "masar_lexicon", "egyptian_student_mh")]   # neutral messages from everyday sources, not mental-health forums
     conf_idx = [i for i in range(len(te)) if proba[i].max() >= THRESH.get(pred[i], 1.1)]
     m = {"accuracy": round(float(accuracy_score(y, pred)), 4), "macro_f1": round(float(f1_score(y, pred, average="macro")), 4),
          "weighted_f1": round(float(f1_score(y, pred, average="weighted")), 4),
@@ -456,6 +457,7 @@ def evaluate(pipe, te, log=print):
          "safety": {"shipped_crisis_gets_alert": round(float(np.mean([lvl[i] == "crisis" for i in crisis_idx])), 3) if crisis_idx else None,
                     "shipped_crisis_gets_alert_or_support": round(float(np.mean([lvl[i] in ("crisis", "support") for i in crisis_idx])), 3) if crisis_idx else None,
                     "shipped_false_alarm_on_neutral_messages": round(float(np.mean([lvl[i] is not None for i in neutral])), 3) if neutral else None,
+                    "false_alarm_on_everyday_messages": round(float(np.mean([lvl[i] is not None for i in everyday])), 3) if everyday else None,
                     "shipped_false_crisis_on_neutral_messages": round(float(np.mean([lvl[i] == "crisis" for i in neutral])), 3) if neutral else None,
                     "crisis_recall_as_crisis": round(float(np.mean([pred[i] == "crisis" for i in crisis_idx])), 3) if crisis_idx else None,
                     "crisis_recall_as_crisis_or_distress": round(float(np.mean([pred[i] in ("crisis", "distress") for i in crisis_idx])), 3) if crisis_idx else None,

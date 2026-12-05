@@ -91,6 +91,13 @@ def clean(t):
     return t
 
 
+# Reddit "normal / non-suicide" posts often come from mental-health forums and talk about depression, dying or pills: labelling them "smalltalk" teaches the
+# model to call everyday chat a problem, and the reverse. Such posts are dropped from the smalltalk class (label noise, not everyday student chat).
+NOISY_NEUTRAL = re.compile(r"depress|suicid|kill (my|him|her|your)?\s*self|killed (my|him|her)self|want to die|wanna die|\bdie\b|\bdead\b|\bdeath\b|anxi|hopeless|self[- ]?harm|worthless|"
+                           r"mental (health|illness)|therap|antidepress|medicat|psych|\bcry(ing)?\b|lonel|overdose|\bpills?\b|hate my ?self|panic|trauma|abus|bipolar|\bptsd\b|"
+                           r"اكتئاب|انتحار|اموت|موت|قلق|حزين|وحيد|ادويه|علاج نفسي", re.I)
+
+
 def rows_kaggle(p):
     import pandas as pd
     d = pd.read_csv(p)
@@ -208,6 +215,8 @@ def build(raw):
         for t, lab, lang, orig in it:
             t = clean(t)
             if len(t) < 3 or (lang == "ar" and not re.search(r"[؀-ۿ]", t)):
+                continue
+            if lab == "smalltalk" and ds in ("kaggle_mental_health", "suicide_detection", "arabic_suicide_a", "arabic_depression_tweets") and NOISY_NEUTRAL.search(t):
                 continue
             k = re.sub(r"\W+", "", norm(t))
             if k in seen:                                               # exact duplicates (also across datasets) are kept once
