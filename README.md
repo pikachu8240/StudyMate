@@ -384,12 +384,13 @@ Commits are authored under his GitHub account (pikachu8240). Accounts, logs, upl
 
 <!-- CHANGELOG:START -->
 
-Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 153 changes in total.
+Every change pushed to GitHub, newest first — date and time in Cairo time (UTC+2). 154 changes in total.
 
 ### Saturday 05 December 2026
 
 | Time | Change |
 |---|---|
+| 19:39 | **Competition video** (English, 4 min 21 s): the narration is in `docs/VIDEO_NARRATION.md`; the video itself (`Masar_Competition_Video.mp4`, 58 MB) is not in the repository on purpose, so the live site stays light |
 | 19:14 | **Competition package**: `docs/COMPETITION_PROPOSAL.md` (item-by-item against the judging criteria: what we did, where it is, evidence, honest gaps), `docs/VIDEO_SCRIPT.md` (5-minute demo script), `scripts/seed_demo.py` (demo student / doctor / care-admin accounts with synthetic activity, `--remove` after judging), `scripts/evaluate_guards.py` + `docs/AGENT_GUARDS_EVAL.md` (111 labelled cases, no key needed: privacy guard 20/20, crisis rules 12/12, layer-1 actions 40/40, after-rules 6/6; the first run found 5 misses that were fixed: *"how did my friend do"*, *"هقتل نفسي"*, Franco *"msh 3ayez a3eesh"*, *"this exam will kill me"* no longer a false alarm, Franco *"3andy emte7an 10/12"*). **Care tab layer 2**: for ordinary messages with no ready-made answer Rafiq's LLM writes one short warm sentence (`agent/care_chat.py`): crisis and support are still decided by the rules and layer 1, the model cannot raise or cancel an alert, its text is filtered (no links, phone numbers, medicine, diagnosis) and capped at 20 replies per student per day. 238 tests pass |
 | 03:30 | Rafiq: **"wrong answer" button** under every reply (anonymous: only the question and Rafiq's answer reach the care-model page, where the admin teaches the right class or drops it); **good-luck note** from Rafiq on the morning of an exam; **cheer notification** after an exam result of 80 % or more; ready-made message chips in Rafiq and in the Care tab. Model retrained after the label-noise filter: accuracy **76.2 %**, macro-F1 0.801, gap 0.10; docs/CARE_MODEL.md is now generated from metrics.json (`scripts/make_care_doc.py`) so no number can go stale. 236 tests pass |
 | 02:30 | Rafiq layer 1 **round 5**: trained on **247,447 messages** (179,375 unique real messages from 12 public datasets, now incl. Suicide and Depression Detection and LABR; 57,423 spelling variants of real messages used for training only; 10,649 team phrases). Test accuracy **76.2 %**, macro-F1 0.801, train-test gap down from 0.18 to 0.10; false care on everyday neutral messages 1.0 % (3.0 % when forum posts with noisy 'normal' labels are included). Forum posts labelled 'normal' that talk about depression or dying were then removed from the training data. More ready-made message chips in Rafiq and in the Care tab |
